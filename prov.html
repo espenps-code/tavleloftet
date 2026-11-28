@@ -31,6 +31,12 @@
 .provgrid .kort-tekst .oves strong{color:var(--gronn)}
 .byggesgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:28px}
 .byggesgrid .kort-bilde{height:auto;aspect-ratio:16/10}
+/* Stilkort: ett bredt kort som viser en annen stil enn 3D-verdenene over */
+.stilkort{flex-direction:row;align-items:stretch}
+.stilkort .kort-bilde{height:auto;aspect-ratio:16/10;flex:0 0 52%}
+.stilkort .kort-tekst{justify-content:center}
+.stilkort .kort-tekst p{flex-grow:0}
+@media (max-width:760px){.stilkort{flex-direction:column}.stilkort .kort-bilde{flex:none}}
 .rapportrad{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
 .tema{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;color:var(--lys-dempet)}
 .tema strong{color:var(--lys)}
@@ -174,6 +180,24 @@
         </div>
       </article>
     </div>
+    <article class="kort stilkort">
+      <div class="kort-bilde"><img src="img/prov-dyrehagen.webp" alt="Skjermbilde av dyrehagen i papirstil: seks innhegninger med elefanter, sjiraffer, løve, pingviner, flamingoer og pandaer, klippet ut i papir" loading="lazy"></div>
+      <div class="kort-tekst">
+        <span class="tag">Ny stil: papirdiorama</span>
+        <h3>Dyrehagen</h3>
+        <p>En verden kan også få et helt annet utseende. Her er en dyrehage der alt er klippet ut i papir, og nye områder bretter seg opp som i en pop-up-bok. Oppsettet er det samme som i dinoverdenene, men med dyr som lever i dag.</p>
+        <span class="kommer">Kan bygges for din elev</span>
+      </div>
+    </article>
+    <article class="kort stilkort">
+      <div class="kort-bilde"><img src="img/prov-klosseverden.webp" alt="Skjermbilde av klosseverdenen: en verden bygget av klosser, med skog, gruve i fjellet, strand, åker, handelsbod og elevens egen tomt" loading="lazy"></div>
+      <div class="kort-tekst">
+        <span class="tag">Ny stil: klosser</span>
+        <h3>Klosseverdenen</h3>
+        <p>Her er hele verdenen bygget av klosser. Eleven samler tre, stein og sand, setter det sammen til nye byggeklosser etter en arbeidstegning, og bygger fritt på sin egen tomt. Hvert sted har sine oppgaver, og ingenting kan samles uten at en oppgave er løst.</p>
+        <span class="kommer">Kan bygges for din elev</span>
+      </div>
+    </article>
     <div class="tema">
       <strong>Andre temaer kan være:</strong>
       <div class="brikker mork"><span>Kjæledyr</span><span>Tog</span><span>Verdensrommet</span><span>Dans</span><span>Biler</span><span>Baking</span></div>
