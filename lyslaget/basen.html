@@ -286,7 +286,7 @@ var OMRADER = [
   {id:'sky',   robot:'sky',   ik:'🚁', navn:'Skys landingsplass',x:25.5,  z:-45.3, h:6.5, y:6, sving:[[24,2]], bru:'rampe', luft:18.5, om:'Et fjell med landingsplass og god utsikt.'},
   {id:'ar',    robot:null,    ik:'📷', navn:'AR-plattformen',    x:-7.1,  z:-29.7, h:4.6, fri:true, side:'ar.html', om:'Ta med et robotkort. Pek iPaden mot kortet, så står roboten på det – og du kan forvandle den.'},
   {id:'bolge', robot:'bolge', ik:'⚓', navn:'Bølges havn',       x:33.2,  z:27.6,  h:4, kommer:true, om:'Her kommer det en havn med redningsbåt.'},
-  {id:'bit',   robot:'bit',   ik:'🛸', navn:'Bits dronereir',    x:-19.8, z:67.9,  h:4, kommer:true, om:'Her kommer det et dronereir.'},
+  {id:'bit',   robot:'bit',   ik:'🛸', navn:'Bits dronereir',    x:-19.8, z:67.9,  h:5.5, sving:[[-6,24]], bru:'elv', om:'Et lite reir ved sjøen. Her øver Bit på det vi gjør hver dag.'},
   {id:'rust',  robot:null,    ik:'🧲', navn:'Skrotplassen',      x:67.9,  z:-19.8, h:4, kommer:true, om:'Her kan Rust-gjengen flytte inn senere.'}
 ];
 /* Hva de fire trinnene heter i hvert robotområde (samme rekkefølge som PRIS.omr) */
@@ -294,25 +294,32 @@ var TRINN = {
   pil:  ['Bane og garasje',        'Pil flytter inn',  'Startportal, tribune og dekkstabler', 'Seierspall, flomlys og en bil til'],
   spor: ['Perrong og stasjonshus ved jernbanen', 'Spor flytter inn', 'Tak over perrongen, klokke, signal og sidespor', 'Vanntårn, flere vogner og lykter'],
   brum: ['Tomt, brakke og sperringer', 'Brum flytter inn', 'Stålskjelett og materialer',       'Byggekran og en etasje til'],
-  sky:  ['Høyde med landingsplass', 'Sky flytter inn',  'Kontrolltårn og landingslys',         'Hangar, radar og drivstofftank']
+  sky:  ['Høyde med landingsplass', 'Sky flytter inn',  'Kontrolltårn og landingslys',         'Hangar, radar og drivstofftank'],
+  bit:  ['Landingsplate og et reir på påle', 'Bit flytter inn', 'Øvingshus med håndvask og garderobe', 'Lekeplass, værhane og lykter']
 };
 /* Oppgavestasjonene. Har stasjonen «side», åpnes den Lyslaget-siden oppå verdenen, og hver jobb
    eleven fullfører der gir skruer (se KILDER lenger ned). Har stasjonen «oppg», kommer oppgaven fra
-   basen-oppgaver.js: 'venner' = sosiale ferdigheter med Bit, 'jegser' = fem setninger til et myldrebilde.
+   basen-oppgaver.js: 'venner' = sosiale ferdigheter med Bit, 'jegser' = fem setninger til et myldrebilde,
+   'adl' = hverdagstrening (tema = hvilke temaer stasjonen har).
+   Utrykning: utrykning.html er Pil. utrykning.html?robot=brum (sky, spor) er de andre heltene, med eget fag.
    Uten noen av delene vises en prøveoppgave. */
 var STASJONER = {
   hk:   [{id:'benk',  ik:'🔧', navn:'Arbeidsbenken', fag:'Verkstedet: ukas jobber i matte', side:'verksted.html'},
          {id:'plan',  ik:'💛', b:'venner', navn:'Vennekroken',   fag:'Venner og følelser', oppg:'venner'},
          {id:'kikk',  ik:'🔭', navn:'Kikkerten',     fag:'Jeg ser: skriv fem setninger', oppg:'jegser'}],
-  pil:  [{id:'start', ik:'🚦', navn:'Startstreken',  fag:'Utrykning: matte, lesing og skriving', side:'utrykning.html'},
+  pil:  [{id:'start', ik:'🚦', navn:'Startstreken',  fag:'Utrykning med Pil: matte, lesing og skriving', side:'utrykning.html'},
          {id:'depot', ik:'🛞', navn:'Depotet',       fag:'Fag 2 (f.eks. gangetabellen)'}],
   spor: [{id:'rute',  ik:'🕒', navn:'Rutetavla',     fag:'Lær klokka sammen med Spor', side:'klokka.html'},
-         {id:'luke',  ik:'🎫', navn:'Billettluka',   fag:'Fag 2 (f.eks. penger)'}],
+         {id:'luke',  ik:'🚨', b:'alarm', navn:'Ekstratoget',   fag:'Utrykning med Spor: penger', side:'utrykning.html?robot=spor'}],
   brum: [{id:'pause', ik:'💛', b:'venner', navn:'Pausebrakka',   fag:'Venner og følelser', oppg:'venner'},
-         {id:'tegn',  ik:'📐', navn:'Tegnebordet',   fag:'Fag 1 (f.eks. måling og former)'},
+         {id:'tegn',  ik:'🚨', b:'alarm', navn:'Alarmklokka',   fag:'Utrykning med Brum: måling og former', side:'utrykning.html?robot=brum'},
          {id:'lager', ik:'🧱', navn:'Materiallageret', fag:'Fag 2 (f.eks. pluss og minus)'}],
   sky:  [{id:'utkikk',ik:'🔭', b:'kikk', navn:'Utkikken',      fag:'Jeg ser: skriv fem setninger', oppg:'jegser'},
-         {id:'vaer',  ik:'🌦️', navn:'Værstasjonen',  fag:'Fag 2 (f.eks. tabeller og tall)'}]
+         {id:'vaer',  ik:'🚨', b:'alarm', navn:'Vakttårnet',    fag:'Utrykning med Sky: tabeller og tall', side:'utrykning.html?robot=sky'}],
+  bit:  [{id:'vask',  ik:'🧼', navn:'Vaskerommet',   fag:'Vaske hendene', oppg:'adl', tema:['hender']},
+         {id:'gard',  ik:'🧥', navn:'Garderoben',    fag:'Kle på seg og velge klær', oppg:'adl', tema:['rekkefolge','klaer']},
+         {id:'lekepl',ik:'🤝', navn:'Lekeplassen',   fag:'Invitere til lek og be om hjelp', oppg:'adl', tema:['lek','hjelp']},
+         {id:'lurt',  ik:'💡', navn:'Lurekroken',    fag:'Løse hverdagsproblemer', oppg:'adl', tema:['hverdag']}]
 };
 /* Stasjoner uten «side» og uten «oppg» har bare en prøveoppgave. De er skjult for eleven.
    Sett VIS_PROEVE = true for å se dem igjen mens du lager nye oppgaver. */
@@ -355,6 +362,9 @@ function belonning(id, grunn){   // kalles når en oppgave er løst. grunn = skr
 var KILDER = [
   {prefiks:'rv-ferdig-', omr:'hk',   tell:function(v){var n = 0; for(var k in v) if(v[k]) n++; return n}},                    // Verkstedet: én per ferdig jobb
   {prefiks:'ru-frem-',   omr:'pil',  tell:function(v){return v.ferdig ? 15 : (v.stadium||0)*3 + (v.oppg||0)}},                 // Utrykning: 5 steg med 3 oppgaver
+  {prefiks:'ru-brum-frem-', omr:'brum', tell:function(v){return v.ferdig ? 15 : (v.stadium||0)*3 + (v.oppg||0)}},              // Utrykning med Brum
+  {prefiks:'ru-sky-frem-',  omr:'sky',  tell:function(v){return v.ferdig ? 15 : (v.stadium||0)*3 + (v.oppg||0)}},              // Utrykning med Sky
+  {prefiks:'ru-spor-frem-', omr:'spor', tell:function(v){return v.ferdig ? 15 : (v.stadium||0)*3 + (v.oppg||0)}},              // Utrykning med Spor
   {prefiks:'kl-ferdig',  omr:'spor', tell:function(v){return Array.isArray(v) ? v.length : 0}}                                 // Spors stasjon: én per ferdig stasjon
 ];
 function tellJobber(){
@@ -459,7 +469,7 @@ function apneSide(url, tittel, kamera){
   l.className = 'apen';
   var f = l.querySelector('iframe'), forste = true;
   f.addEventListener('load', function(){   // trykker eleven «tilbake til forsiden» inne på siden, lukkes den i stedet
-    try{ var sti = f.contentWindow.location.pathname; if(!forste && sti.slice(-url.length) !== url) lukkSide(); }catch(e){} forste = false; });
+    try{ var sti = f.contentWindow.location.pathname; var fil = url.split('?')[0]; if(!forste && sti.slice(-fil.length) !== fil) lukkSide(); }catch(e){} forste = false; });
   clearInterval(sideTimer); sideTimer = setInterval(oppdaterSide, 1500);
 }
 function oppdaterSide(){
@@ -600,7 +610,8 @@ function voksenMeny(){
   dialog('<h2>Voksenmeny</h2><p>Løste oppgaver totalt: <strong>'+S.oppg+'</strong></p>'+
     OMRADER.filter(function(a){return !a.kommer && !a.fri}).map(function(a){return '<div class="linje"><span class="flis liten">'+ikon(a.id,a.ik)+'</span><span class="voks">'+a.navn+'</span><strong>'+(S.lost[a.id]||0)+'</strong></div>'}).join('')+
     (o ? '<div class="del"><div class="linje"><span class="flis liten">'+ikon('venner','💛')+'</span><span class="voks">Venner og følelser</span><strong>Nivå '+o.venner.apnet+' av 3</strong></div>'+
-         '<div class="linje"><span class="flis liten">'+ikon('kikk','🔭')+'</span><span class="voks">Jeg ser'+(o.jegser.venter?' <span class="merke vent">venter på godkjenning</span>':'')+'</span><strong>'+o.jegser.godkjent+' av '+o.jegser.av+' bilder</strong></div></div>' : '')+
+         '<div class="linje"><span class="flis liten">'+ikon('kikk','🔭')+'</span><span class="voks">Jeg ser'+(o.jegser.venter?' <span class="merke vent">venter på godkjenning</span>':'')+'</span><strong>'+o.jegser.godkjent+' av '+o.jegser.av+' bilder</strong></div>'+
+         (o.adl && o.adl.some(function(t){return t.startet}) ? o.adl.filter(function(t){return t.startet}).map(function(t){return '<div class="linje"><span class="flis liten"><span class="ikon tegn" aria-hidden="true">'+t.ik+'</span></span><span class="voks">'+t.navn+'</span><strong>Nivå '+t.apnet+' av 3</strong></div>'}).join('') : '')+'</div>' : '')+
     '<div id="vtid"></div>'+
     (inne ? '<p style="margin-top:10px"><a href="../rapport.html" target="_blank" rel="noopener">Se rapporten</a> (åpnes med voksenkoden)</p>' : '')+
     '<div class="rad" style="margin-top:14px"><button class="sek" data-a="lukk">Lukk</button>'+(inne ? '<button class="sek" data-a="loggut">Bytt elev (logg ut)</button>' : '')+'<button class="rod" data-a="nullstill">Nullstill spillet</button></div>',
@@ -966,6 +977,12 @@ function helikopter(g, x, y, z, rot, c1, c2){ const b = gruppe(g, x, z, rot); b.
   const ro = new THREE.Group(); ro.position.set(0,2.9,0); b.add(ro); box(ro,5.6,.06,.3,MORK,0,0,0); box(ro,.3,.06,5.6,MORK,0,0,0); ro.userData.fart = 9; snurr.push(ro);
   const tr = new THREE.Group(); tr.position.set(-3.6,2,.14); b.add(tr); box(tr,.9,.14,.04,MORK,0,0,0); tr.userData.fart = 14; tr.userData.akse = 'z'; snurr.push(tr); }
 
+function drone(g, x, y, z, rot, c1, c2){ const b = gruppe(g, x, z, rot); b.position.y = y;
+  box(b,1.3,.4,.9,c1,0,0,0); flat(box(b,.5,.3,.5,0x35475a,.5,.06,0)); flat(legg(b,new THREE.BoxGeometry(.2,.2,.1),lysMat,.74,-.02,0)); kule(b,.2,MORK,.2,-.32,0);
+  [[-1,-1],[-1,1],[1,-1],[1,1]].forEach(k => { const a = box(b,1.1,.1,.14,c2,k[0]*.6,.12,k[1]*.6); a.rotation.y = -k[0]*k[1]*PI/4; cyl(b,.1,.1,.24,6,MORK,k[0]*.98,.2,k[1]*.98);
+    const ro = new THREE.Group(); ro.position.set(k[0]*.98,.36,k[1]*.98); b.add(ro); box(ro,1,.03,.12,MORK,0,0,0); box(ro,.12,.03,1,MORK,0,0,0); ro.userData.fart = 16; snurr.push(ro); });
+  [-.4,.4].forEach(s => { box(b,.06,.4,.06,MORK,s,-.38,-.3); box(b,.06,.4,.06,MORK,s,-.38,.3); box(b,.08,.06,.8,MORK,s,-.58,0); }); }
+
 /* ---------- Ett byggverk per område. n = trinnet, bil = roboten er forvandlet ---------- */
 const BYGGERE = {
   /* Hovedkvarteret: n = 1 til 5 */
@@ -1074,6 +1091,30 @@ const BYGGERE = {
       box(g,1.2,1.1,1.2,0xf4f6f8,kx,14.2,kz+.3); flat(box(g,1.24,.5,.9,0x2b3a4a,kx,14.3,kz+.6));
       box(g,13,.4,.5,c1,kx-3.6,15.1,kz); box(g,1.6,1,1,MORK,kx+2.2,14.7,kz); legg(g,new THREE.ConeGeometry(.6,1.6,4),c1,kx,16.1,kz).rotation.y = PI/4;
       cyl(g,.04,.04,6.6,4,SVART,kx-7,11.6,kz); box(g,.3,.3,.3,MORK,kx-7,8.3,kz); box(g,2.2,.5,1,0xc79a5b,kx-7,7.8,kz); flagg(g,-8,0,6,c1,2.8); }
+  },
+
+  /* Bits dronereir: hverdagstrening. Trinn 1 landingsplate og reir, 2 Bit, 3 øvingshus med vask og garderobe, 4 lekeplass */
+  bit(g, n, bil){ if(!n) return tilSalgs(g);
+    const c1 = 0x7BC41C, c2 = 0xc9d1d8, TAK = 0x4C7F0E;
+    tomt(g, 9.5, 0xb7e08a);
+    flat(cyl(g,3,3,.16,16,ASF,-3.6,.16,3.2)); const ring = flat(legg(g,new THREE.RingGeometry(2.1,2.4,24),c1,-3.6,.26,3.2)); ring.rotation.x = -PI/2;   // landingsplata
+    [0,1,2,3].forEach(i => { const a = i*PI/2+PI/4; flat(legg(g,new THREE.BoxGeometry(.3,.14,.3),gronnLys,-3.6+Math.cos(a)*2.8,.2,3.2+Math.sin(a)*2.8)); });
+    cyl(g,.16,.2,2.6,6,TRE,4.6,1.3,5.2); cyl(g,1.5,1.2,.9,9,0xb98a4b,4.6,2.9,5.2); flat(cyl(g,1.25,1.25,.12,9,0xe3cf95,4.6,3.3,5.2)); legg(g,new THREE.ConeGeometry(1.9,1.2,9),c1,4.6,4.6,5.2);   // reiret på påle
+    [-1,1].forEach(s => cyl(g,.08,.08,1.3,5,TRE,4.6+s*1.2,3.7,5.2)); box(g,.1,2.6,.1,TRE,5.5,1.3,5.2).rotation.z = -.35;
+    const tv = gruppe(g,-5.6,-4.2,PI/5); box(tv,.16,1.9,.16,TRE,-1.3,.95,0); box(tv,.16,1.9,.16,TRE,1.3,.95,0); box(tv,3.2,1,.14,c1,0,1.9,0); skilt(tv,'BITS REIR',3,.8,0,1.9,.08,0,'#7BC41C','#16210a');
+    busk(g,7.2,-1.6); blomster(g,-7,-.6); blomster(g,1.4,7.6);
+    if(n >= 2){ if(bil) drone(g,-3.6,2.3,3.2,-PI/5,c1,c2); else robot(g,-3.6,3.2,PI/5,'bit',.24); }
+    if(n >= 3){ hus(g,1.6,-4.4,6.4,2.7,4.2,0xf7f3e6,c1); saltak(g,6.4,4.2,1.6,TAK,1.6,2.9,-4.4); dor(g,.4,-2.28,0,TAK,1.1); vindu(g,3.3,1.7,-2.28,0,1.1,1);
+      box(g,1.5,.8,.7,0xf4f6f8,6.3,.4,-1.2); flat(box(g,1.2,.1,.5,0x9fd8f2,6.3,.82,-1.2)); cyl(g,.05,.05,.5,5,0x8f9aa6,6.3,1.05,-1.45); box(g,.3,.06,.06,0x8f9aa6,6.3,1.28,-1.32);   // håndvasken ute
+      flat(box(g,.26,.34,.2,0xffffff,6.85,.98,-1.2)); flat(box(g,.2,.1,.12,0xff8fb1,5.8,.87,-1.05));
+      box(g,.12,1.9,.12,TRE,-3.4,.95,-2.4); box(g,.12,1.9,.12,TRE,-1.2,.95,-2.4); box(g,2.4,.12,.12,TRE,-2.3,1.9,-2.4);                                                        // garderobestativet
+      [[-3,ROD],[-2.3,GUL],[-1.6,BL]].forEach(k => { box(g,.5,.9,.24,k[1],k[0],1.35,-2.4); box(g,.16,.16,.1,MORK,k[0],1.88,-2.4); });
+      [[-2.9,0x2b3a4a],[-2.2,ROD]].forEach(k => box(g,.34,.3,.5,k[1],k[0],.15,-2)); figur(g,-.6,-.8,c1); }
+    if(n >= 4){ const hx = -1.6, hz = 7.4; [-1.3,1.3].forEach(s => { box(g,.14,2.8,.14,ROD,hx+s,1.4,hz-.5).rotation.x = .18; box(g,.14,2.8,.14,ROD,hx+s,1.4,hz+.5).rotation.x = -.18; }); box(g,3,.14,.14,ROD,hx,2.76,hz);   // huska
+      [-.55,.55].forEach(s => { [-.2,.2].forEach(t => cyl(g,.02,.02,1.9,4,MORK,hx+s+t,1.8,hz)); box(g,.6,.08,.3,0x2b3a4a,hx+s,.86,hz); });
+      box(g,3.4,.3,3.4,0xc79a5b,6.6,.15,1.8); flat(box(g,3,.12,3,0xf0dfa8,6.6,.3,1.8)); legg(g,new THREE.ConeGeometry(.5,.5,6),0xe3cf95,6.2,.6,1.4); flat(cyl(g,.22,.26,.3,7,ROD,7.3,.5,2.4));                    // sandkassa
+      cyl(g,.05,.05,1.6,4,MORK,1.6,5.3,-4.4); const vh = new THREE.Group(); vh.position.set(1.6,6.1,-4.4); g.add(vh); box(vh,1.6,.1,.1,MORK,0,0,0); legg(vh,new THREE.ConeGeometry(.2,.5,4),c1,.9,0,0).rotation.z = -PI/2; box(vh,.1,.4,.5,c1,-.75,0,0); vh.userData.fart = .7; snurr.push(vh);   // værhanen
+      lykt(g,-7.6,3.4); lykt(g,3.2,-.6); flagg(g,8,0,-4.6,c1,2.8); figur(g,6.4,3.9,GUL); figur(g,-3.2,6.6,0x5aa9e6); }
   },
 
   /* Skys landingsplass */

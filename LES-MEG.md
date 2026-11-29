@@ -33,6 +33,19 @@ Dette er selve nettsiden til Tavleloftet. Alt ligger i denne mappa, og ingenting
   Oppgavene i verdenen ligger i `lyslaget/basen-oppgaver.js`: Vennekroken (sosiale ferdigheter med roboten Bit, tre nivåer) og
   «Jeg ser» (fem setninger til et myldrebilde, en voksen holder «Godkjenn» inne). Bilder og lyd: `lyslaget/basen/`. Ikonene i menyene (laget i Higgsfield 24.11.2026, gjennomsiktig bakgrunn) ligger i `lyslaget/basen/ikon/`; originalene og klippeskriptet ligger i `Skole\Robotmatte\basen\ikon\original`. Mangler et ikon, vises emoji-tegnet i stedet.
   Hør gjennom klippene på `lyslaget/lydsjekk-basen.html`. Kilden er `Skole\Robotmatte` (frittstående utgave uten innlogging). Se `maler/lyslagetverden/LES-MEG.md`.
+- Lyslaget-basen, 29.11.2026 (lagt ut 29.11.2026): **Bits dronereir** er bygd på en av «Kommer»-tomtene, og **Brum, Sky og Spor har fått egne utrykninger**.
+  - Bits dronereir = hverdagstrening (ADL). Fire stasjoner: Vaskerommet (vaske hendene), Garderoben (kle på seg + klær som passer), Lekeplassen (invitere til lek + be om hjelp)
+    og Lurekroken (hverdagsproblemer). Tre nivåer per tema, neste nivå åpner med 8 riktige av de 10 siste. Koden ligger i `lyslaget/basen-oppgaver.js` (blokka «HVERDAGSTRENING»).
+    Oppgaver, påkledningsfigur, klær og lydklipp er de samme som i Sakuradalen (stemmen Kristine, ikke Terje). Filene ligger i `lyslaget/basen/adl/` (kle, ting, lyd).
+    Blokka lages på nytt fra `sakuradalen/oppgaver.js` med `Claude outputs\lyslaget-adl\bygg.js` (se toppen av fila). Mål i rapporten: `adl-<tema>-<nivå>` i `js/maal-lyslaget.js`.
+  - Utrykning: `lyslaget/utrykning.html` er Pil som før. `utrykning.html?robot=brum` (sky, spor) er de nye heltene. Tre historier hver, og eget fag i stedet for vanlig matte:
+    Brum måling og former, Sky tabeller og tall, Spor penger. Lesing og skriving er med som før. Alt står i `utrykning.html` (HELTER, SCENER, FAG, fagHtml, fagLogikk).
+    Stasjonene i basen: Alarmklokka (Brum), Vakttårnet (Sky) og Ekstratoget (Spor). Lagring: `ru-brum-frem-…`, `ru-sky-frem-…`, `ru-spor-frem-…` (Pil har fortsatt `ru-frem-…`).
+    Bilder (Higgsfield, nano_banana_2): `media/<helt>/1–6.jpg`, `media/alarm/<id>.jpg`, `media/slutt/<id>.jpg`. Video (Seedance 2.5): `media/<helt>-rykker-ut.mp4`.
+    Lyd: 72 nye klipp med Terje i `lyd/u/`. Hør gjennom på `lyslaget/lydsjekk-utrykning.html`. Klipplista og innlesingsskriptet ligger i `Claude outputs\lyslaget-utrykning\`.
+    Mål i rapporten: `u-maaling-…`, `u-tabell-…`, `u-penger-…` (egen gruppe som bare vises når eleven har jobbet der).
+  - Nye ikoner i `lyslaget/basen/ikon/`: alarm, bit, vask, gard, lekepl, lurt. Originalene ligger i `Skole\Robotmatte\basen\ikon\original`.
+  - Kilden `Skole\Robotmatte` har fått de samme endringene. Sikkerhetskopier fra før: `_backups\lyslaget-foer-adl-utrykning-20261129` og `_backups\robotmatte-foer-adl-utrykning-20261129`.
 - «Jeg ser» (Lyslaget-basen og Dinodalen, 26.11.2026): en setning får hake først når den slutter med punktum (! og ? godtas også). Mangler tegnet, kommer tipset
   «Husk punktum» når eleven går ut av feltet eller trykker «Ferdig», og feltet blir oransje. Endret i `lyslaget/basen-oppgaver.js` og `dinodalen/oppgaver.js`.
   Tipset leses opp med klippet `js-punktum.mp3` («Husk å sette punktum til slutt.», Terje, lest inn 26.11.2026): `lyslaget/basen/lyd/` og `dinodalen/lyd/dino/`.

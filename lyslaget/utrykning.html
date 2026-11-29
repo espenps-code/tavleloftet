@@ -499,6 +499,29 @@ dialog[open] > * , .voksen-kort { animation: dl-inn .25s var(--dl-ease); }
 /* Les-høyt-knapp */
 .les:hover { border-color: var(--ink); transform: scale(1.06); }
 .les:active { transform: scale(.94); }
+
+/* Fagene til Brum, Sky og Spor (nov. 2026) */
+.formvis { display: flex; gap: 18px; justify-content: center; align-items: center; background: #fff; border: 2px dashed var(--rule); border-radius: 12px; padding: 10px; }
+.formvalg { padding: 8px 14px; } .formvalg svg, .formvis svg { display: block; }
+.plankevalg { display: grid; gap: 12px; }
+.valgknapp.planke { display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; }
+.planke .plb { flex: 1; min-width: 0; }
+.planke .pl { display: block; height: 26px; border-radius: 5px; border: 2px solid #2a2f3a; background: #c98a45 repeating-linear-gradient(90deg, transparent 0 38px, rgba(90, 50, 10, .35) 38px 40px); }
+.planke b { min-width: 68px; text-align: right; font-variant-numeric: tabular-nums; }
+.pengefelt { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: #fff; border: 2px dashed var(--rule); border-radius: 12px; padding: 14px 12px; }
+.mynt { padding: 2px; border: 3px solid transparent; background: none; border-radius: 50%; line-height: 0; transition: transform .12s; }
+.mynt svg { display: block; }
+.mynt.talt { background: #ffe9a8; }
+.mynt.valgt { border-color: var(--hazard-deep); background: #fff6d6; box-shadow: 0 0 0 4px rgba(255, 200, 61, .5); transform: translateY(-6px); }
+.mynt.ok { border-color: var(--ok); background: var(--ok-bg); box-shadow: none; }
+.prisrad { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.prislapp { display: inline-block; background: #fff; border: 3px solid var(--ink); border-radius: 12px 12px 12px 2px; padding: 6px 16px; font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.betalt { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; }
+.prisvalg { padding: 10px; } .prisvalg .prislapp { border: 0; padding: 4px 12px; background: none; }
+.tabell { border-collapse: collapse; background: #fff; font-size: 24px; font-variant-numeric: tabular-nums; border: 3px solid var(--ink); color: var(--ink); }
+.tabell th, .tabell td { border: 2px solid var(--rule); padding: 8px 24px; text-align: left; }
+.tabell th { background: #e6eefb; } .tabell td:last-child, .tabell th:last-child { text-align: right; }
+.tabell tr.merk td { background: #fff6d6; }
 </style>
 </head>
 <body>
@@ -573,6 +596,159 @@ const SCEN = [
             ['Knas er stor og lilla. Knas teller til fem.', 'Hvilken farge har Knas?', ['lilla', 'rød', 'gul']]],
     ord: [['HJUL', 'Knas har fire store ___.'], ['FEM', 'Knas teller til ___.'], ['SINT', 'Knas er ___.']] }
 ];
+/* ---------- Flere helter (nov. 2026) ----------
+   utrykning.html             = Pil rykker ut (som før)
+   utrykning.html?robot=brum  = Brum rykker ut. Likt for sky og spor.
+   Hver helt har egne historier (SCENER) og sitt eget fag i stedet for vanlig matte (FAG).
+   Bilder: media/<helt>/1.jpg–6.jpg (forvandlingen), media/<helt>-rykker-ut.mp4, media/alarm/<id>.jpg og media/slutt/<id>.jpg.
+   Lyd: lyd/u/alarm-<id>, slutt-<id>, forvandler-<helt>, klar-<helt>, kjor-<helt> og instruksene til faget.
+   Ny helt: legg den inn i HELTER og SCENER, lag et fag i FAG (fem oppgavetyper), og legg stasjonen inn i basen.html. */
+const HELTER = {
+  pil:  { fag: null,      fagnavn: 'Matte',            video: 'media/pil-suser-avgarde.mp4' },
+  brum: { fag: 'maaling', fagnavn: 'Måling og former', video: 'media/brum-rykker-ut.mp4' },
+  sky:  { fag: 'tabell',  fagnavn: 'Tabeller og tall', video: 'media/sky-rykker-ut.mp4' },
+  spor: { fag: 'penger',  fagnavn: 'Penger',           video: 'media/spor-rykker-ut.mp4' }
+};
+const HELT = (() => { let h = 'pil'; try { h = (new URLSearchParams(location.search).get('robot') || 'pil').toLowerCase(); } catch (e) {} return HELTER[h] ? h : 'pil'; })();
+const kr = n => n === 1 ? '1 krone' : `${n} kroner`;
+const SCENER = {
+  pil: SCEN,
+  /* Brum rykker ut: måling og former. pluss og minus er regnefortellinger i meter. */
+  brum: [
+    { id: 'bru', tittel: 'Brua er borte!', hjelper: 'pil',
+      alarm: 'Alarm! Elva har tatt brua. Pil står på feil side og kommer ikke over. Pil trenger hjelp!',
+      slutt: 'Den nye brua er ferdig. Pil kjører over og sier: «Takk, Brum!»',
+      pluss: (a, b) => `Brum legger en planke på ${a} meter. Så legger han en på ${b} meter. Hvor mange meter er det til sammen?`,
+      minus: (n, k) => `Brua skal være ${n} meter lang. Brum har bygd ${k} meter. Hvor mange meter mangler?`,
+      tekst: [['Elva er stor etter regnet. Brua er borte. Pil står på den andre siden og kommer ikke hjem.', 'Hvorfor kommer ikke Pil hjem?', ['Brua er borte.', 'Pil er trøtt.', 'Veien er ny.']],
+              ['Brum bygger en bru. Brua er av tre.', 'Hva bygger Brum?', ['en bru', 'en båt', 'et hus']]],
+      ord: [['BRU', 'Brum bygger en ny ___.'], ['ELV', 'Brua går over en ___.'], ['PLANKE', 'Brum måler en lang ___.']] },
+    { id: 'tre', tittel: 'Et tre over veien!', hjelper: 'volt',
+      alarm: 'Alarm! Vinden har veltet et stort tre. Det ligger tvers over veien, og Volt kommer ikke forbi. Volt trenger hjelp!',
+      slutt: 'Veien er ryddet. Volt kjører forbi og sier: «Takk, Brum!»',
+      pluss: (a, b) => `Brum kapper en stokk på ${a} meter og en stokk på ${b} meter. Hvor mange meter er det til sammen?`,
+      minus: (n, k) => `Treet er ${n} meter langt. Brum kapper av ${k} meter. Hvor mange meter er igjen?`,
+      tekst: [['Det blåser hardt. Et stort tre har falt over veien. Volt står stille med mange passasjerer.', 'Hva har falt over veien?', ['et tre', 'en stein', 'en bru']],
+              ['Volt er en buss. Volt står stille.', 'Hva er Volt?', ['en buss', 'et tog', 'en båt']]],
+      ord: [['TRE', 'Et stort ___ ligger over veien.'], ['VIND', 'Det blåser en sterk ___.'], ['STOKK', 'Brum løfter en tung ___.']] },
+    { id: 'mur', tittel: 'Muren har rast!', hjelper: 'spor',
+      alarm: 'Alarm! Muren ved stasjonen har rast ut. Steinene ligger på perrongen, og Spor kan ikke stoppe der. Spor trenger hjelp!',
+      slutt: 'Muren er hel igjen. Spor stopper ved perrongen og sier: «Takk, Brum!»',
+      pluss: (a, b) => `Brum murer ${a} meter før pausen og ${b} meter etter pausen. Hvor mange meter er det til sammen?`,
+      minus: (n, k) => `Muren skal være ${n} meter lang. Brum har murt ${k} meter. Hvor mange meter mangler?`,
+      tekst: [['Muren ved stasjonen har rast ut. Det ligger steiner på perrongen. Spor kan ikke stoppe der.', 'Hvor ligger steinene?', ['på perrongen', 'i elva', 'på taket']],
+              ['Brum har en mur. Muren er av stein.', 'Hva er muren av?', ['stein', 'tre', 'snø']]],
+      ord: [['MUR', 'Brum bygger en ___.'], ['STEIN', 'Muren er laget av ___.'], ['TUNG', 'Steinen er stor og ___.']] }
+  ],
+  /* Sky rykker ut: tabeller og tall. ting = det Sky har telt fra lufta (flertall). */
+  sky: [
+    { id: 'take', tittel: 'Tåke på fjellet!', hjelper: 'bit', ting: 'fugler',
+      alarm: 'Alarm! Det er tett tåke på fjellet. Bit finner ikke veien hjem. Bit trenger hjelp!',
+      slutt: 'Sky fant Bit i tåka. Nå er Bit trygt hjemme og sier: «Takk, Sky!»',
+      tekst: [['Det er tett tåke på fjellet. Bit ser ingenting og tør ikke fly. Bit blinker med lyset sitt.', 'Hvorfor tør ikke Bit fly?', ['Bit ser ingenting.', 'Bit er sulten.', 'Det er for varmt.']],
+              ['Bit er på fjellet. Bit har et lys.', 'Hvor er Bit?', ['på fjellet', 'på havet', 'i byen']]],
+      ord: [['TÅKE', 'Det er tett ___ på fjellet.'], ['LYS', 'Bit blinker med et ___.'], ['FJELL', 'Sky flyr over et høyt ___.']] },
+    { id: 'fyr', tittel: 'Fyret er mørkt!', hjelper: 'bolge', ting: 'båter',
+      alarm: 'Alarm! Lyset i fyret har sluknet. Det er mørkt på havet, og Bølge finner ikke havna. Bølge trenger hjelp!',
+      slutt: 'Fyret lyser igjen. Bølge finner havna og sier: «Takk, Sky!»',
+      tekst: [['Lyset i fyret har sluknet. Det er mørkt på havet. Bølge ser ikke hvor havna er.', 'Hva har sluknet?', ['lyset i fyret', 'lyset på Bølge', 'månen']],
+              ['Fyret står ved havet. Fyret har et lys.', 'Hvor står fyret?', ['ved havet', 'i skogen', 'på taket']]],
+      ord: [['FYR', 'Et ___ lyser for båtene.'], ['MØRK', 'Natta er ___.'], ['LAMPE', 'Sky flyr ut med en ny ___.']] },
+    { id: 'hylle', tittel: 'Snik sitter fast!', hjelper: 'snik', ting: 'biler',
+      alarm: 'Alarm! Snik har kjørt opp på en smal hylle i fjellet. Nå tør ikke Snik kjøre ned igjen. Snik trenger hjelp!',
+      slutt: 'Sky løftet Snik trygt ned fra fjellet. Snik sier stille: «Takk, Sky.»',
+      tekst: [['Snik ville gjemme seg i fjellet. Nå står Snik på en smal hylle. Det er langt ned.', 'Hvor står Snik?', ['på en smal hylle', 'i en garasje', 'på en bru']],
+              ['Snik er på fjellet. Snik er redd.', 'Hvem er redd?', ['Snik', 'Sky', 'Pil']]],
+      ord: [['TAU', 'Sky senker ned et ___.'], ['HØYT', 'Snik står veldig ___.'], ['SMAL', 'Hylla er ___.']] }
+  ],
+  /* Spor rykker ut: penger. vare = det som har en pris i oppgavene. pluss er en regnefortelling i kroner. */
+  spor: [
+    { id: 'buss', tittel: 'Bussen har punktert!', hjelper: 'volt', vare: 'Billetten',
+      alarm: 'Alarm! Volt har punktert midt på veien. Passasjerene må rekke byen før kvelden. Volt trenger hjelp!',
+      slutt: 'Alle passasjerene kom fram med toget. Volt sier: «Takk, Spor!»',
+      pluss: (a, b) => `En billett koster ${kr(a)}. En annen billett koster ${kr(b)}. Hvor mange kroner er det til sammen?`,
+      tekst: [['Volt har punktert. Passasjerene står ved veien og venter. Spor setter opp et ekstra tog til byen.', 'Hva setter Spor opp?', ['et ekstra tog', 'en ny buss', 'et telt']],
+              ['Volt har punktert. Et dekk er flatt.', 'Hva er flatt?', ['et dekk', 'en vei', 'et tog']]],
+      ord: [['DEKK', 'Volt trenger et nytt ___.'], ['BY', 'Toget kjører til en ___.'], ['BILLETT', 'Du må kjøpe en ___.']] },
+    { id: 'kran', tittel: 'Krana har stoppet!', hjelper: 'brum', vare: 'Delen',
+      alarm: 'Alarm! Byggekrana til Brum har stoppet. En del er ødelagt, og den nye må hentes i byen. Brum trenger hjelp!',
+      slutt: 'Spor kom med den nye delen. Krana går igjen, og Brum sier: «Takk, Spor!»',
+      pluss: (a, b) => `Et tannhjul koster ${kr(a)}. En skrue koster ${kr(b)}. Hvor mange kroner er det til sammen?`,
+      tekst: [['Byggekrana til Brum har stoppet. En del er ødelagt. Spor må kjøre til byen og kjøpe en ny.', 'Hvor må Spor kjøre?', ['til byen', 'til havet', 'til fjellet']],
+              ['Brum har en kran. Krana er høy.', 'Hva har Brum?', ['en kran', 'en båt', 'en buss']]],
+      ord: [['KRAN', 'Brum har en høy ___.'], ['DEL', 'En ___ er ødelagt.'], ['KJØPE', 'Spor må ___ en ny del.']] },
+    { id: 'sno', tittel: 'Snø på alle veier!', hjelper: 'pil', vare: 'Kassa',
+      alarm: 'Alarm! Det har snødd hele natta. Veiene er stengt, og Pil kommer ikke fram med varene. Pil trenger hjelp!',
+      slutt: 'Toget kom fram med alle varene. Pil sier: «Takk, Spor!»',
+      pluss: (a, b) => `En kasse epler koster ${kr(a)}. En kasse brød koster ${kr(b)}. Hvor mange kroner er det til sammen?`,
+      tekst: [['Det har snødd hele natta. Veiene er stengt. Bare toget kan kjøre, for sporet er ryddet.', 'Hvorfor kan toget kjøre?', ['Sporet er ryddet.', 'Toget er rødt.', 'Det er sommer.']],
+              ['Det er snø på veien. Pil står stille.', 'Hva er det på veien?', ['snø', 'vann', 'sand']]],
+      ord: [['SNØ', 'Det ligger ___ på veien.'], ['VARE', 'Butikken selger en ___.'], ['KALD', 'Vinteren er ___.']] }
+  ]
+};
+/* Formene Brum bruker. best = bestemt form («Trykk på trekanten»), hj = antall hjørner. */
+const FORMER = {
+  sirkel: { best: 'sirkelen', hj: 0 }, trekant: { best: 'trekanten', hj: 3 }, kvadrat: { best: 'kvadratet', hj: 4 },
+  rektangel: { best: 'rektangelet', hj: 4 }, femkant: { best: 'femkanten', hj: 5 }, sekskant: { best: 'sekskanten', hj: 6 }
+};
+const DAGER = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag'];
+const TINGFIL = { fugler: 'fugler', 'båter': 'bater', biler: 'biler' };
+/* Fagene. Hver funksjon får verktøyene fra lagUtrykning og gir fem oppgavetyper – én per stadium.
+   Alle oppgaver har kat:'matte' (plassen i utrykningen) og fag (det som vises og det rapporten teller). */
+const FAG = {
+  maaling: ({ r, ri, pick, bland, L, U, sc, pluss, minus }) => {
+    const o = x => Object.assign({ kat: 'matte', fag: 'maaling' }, x);
+    return {
+      linjal: () => { const fra = U ? ri(1, 4) : 0, n = L ? ri(2, 8) : U ? ri(4, 11) : ri(5, 14);
+        return o({ type: 'linjal', fra, n, maks: L ? 10 : 16, svar: n, tekst: U ? 'Planken starter ikke på null. Hvor mange centimeter lang er planken?' : 'Brum måler planken. Hvor mange centimeter lang er planken?', lyd: [U ? 'u/b-linjal-u' : 'u/b-linjal'] }); },
+      form: () => { const alle = Object.keys(FORMER).slice(0, U ? 6 : 4), rett = pick(alle), valg = bland([rett, ...bland(alle.filter(x => x !== rett)).slice(0, 2)]);
+        if (L) return o({ type: 'form', vis: 'former', valg, svar: rett, tekst: `Trykk på ${FORMER[rett].best}.`, lyd: [`u/b-trykk-${rett}`] });
+        return o({ type: 'form', vis: 'ord', form: rett, valg, svar: rett, tekst: 'Se på formen. Hva heter den?', lyd: ['u/b-form'] }); },
+      hjorner: () => { if (U) { const [a, b] = bland(['trekant', 'kvadrat', 'rektangel', 'femkant', 'sekskant']);
+          return o({ type: 'hjorner', former: [a, b], svar: FORMER[a].hj + FORMER[b].hj, tekst: 'Hvor mange hjørner har de to formene til sammen?', lyd: ['u/b-hjorner-to'] }); }
+        const f = pick(L ? ['trekant', 'kvadrat'] : ['trekant', 'kvadrat', 'rektangel', 'femkant']);
+        return o({ type: 'hjorner', former: [f], svar: FORMER[f].hj, tekst: 'Hvor mange hjørner har formen?', lyd: ['u/b-hjorner'] }); },
+      lengst: () => { const s = new Set(); while (s.size < (U ? 4 : 3)) s.add(L ? ri(2, 9) : U ? ri(11, 20) : ri(5, 20)); const t = bland([...s]), kort = !L && r() < .5;
+        return o({ type: 'lengst', planker: t, kort, svar: kort ? Math.min(...t) : Math.max(...t),
+          tekst: kort ? 'Brum trenger den korteste planken. Hvilken planke er kortest?' : 'Brum trenger den lengste planken. Hvilken planke er lengst?', lyd: [kort ? 'u/b-kortest' : 'u/b-lengst'] }); },
+      regn: () => { if (r() < .5) { const [a, b] = pluss(); return o({ type: 'regn', a, b, op: '+', enhet: 'm', svar: a + b, tekst: sc.pluss(a, b), lyd: ['u/b-pluss'] }); }
+        const [n, k] = minus(); return o({ type: 'regn', a: n, b: k, op: '−', enhet: 'm', svar: n - k, tekst: sc.minus(n, k), lyd: ['u/b-minus'] }); }
+    };
+  },
+  penger: ({ r, ri, bland, L, U, sc, pluss }) => {
+    const o = x => Object.assign({ kat: 'matte', fag: 'penger' }, x);
+    const gjenta = (v, n) => Array.from({ length: n }, () => v);
+    return {
+      tell: () => { let m; do { m = L ? [...gjenta(5, ri(0, 1)), ...gjenta(1, ri(1, 5))] : U ? [...gjenta(20, ri(0, 2)), ...gjenta(10, ri(0, 2)), ...gjenta(5, ri(0, 1)), ...gjenta(1, ri(0, 4))] : [...gjenta(10, ri(0, 1)), ...gjenta(5, ri(0, 2)), ...gjenta(1, ri(1, 4))]; } while (m.length < (L ? 2 : 3));
+        return o({ type: 'tellpenger', mynter: m, svar: m.reduce((a, b) => a + b, 0), tekst: 'Tell pengene. Hvor mange kroner er det?', lyd: ['u/p-tell'] }); },
+      betal: () => { const pris = L ? ri(3, 10) : U ? ri(21, 50) : ri(8, 20);
+        return o({ type: 'betal', lomme: L ? [5, 5, 1, 1, 1, 1] : U ? [20, 20, 10, 5, 1, 1, 1, 1] : [10, 5, 5, 1, 1, 1, 1], pris, visSum: L, svar: pris, tekst: `${sc.vare} koster ${pris} kroner. Trykk på pengene du betaler med.`, lyd: ['u/p-betal'] }); },
+      veksel: () => { const betalt = L ? 10 : U ? 50 : 20, pris = L ? ri(3, 9) : U ? ri(21, 45) : ri(6, 19);
+        return o({ type: 'veksel', betalt, pris, visStykke: !U, svar: betalt - pris, tekst: `${sc.vare} koster ${pris} kroner. Du betaler med ${betalt} kroner. Hvor mange kroner får du tilbake?`, lyd: ['u/p-veksel'] }); },
+      mest: () => { const s = new Set(); while (s.size < 3) s.add(L ? ri(2, 10) : U ? ri(21, 99) : ri(5, 20)); const t = bland([...s]), minst = !L && r() < .5;
+        return o({ type: 'mest', priser: t, minst, svar: minst ? Math.min(...t) : Math.max(...t), tekst: minst ? 'Se på prisene. Hva koster minst?' : 'Se på prisene. Hva koster mest?', lyd: [minst ? 'u/p-minst' : 'u/p-mest'] }); },
+      sammen: () => { const [a, b] = pluss(); return o({ type: 'regn', a, b, op: '+', enhet: 'kr', svar: a + b, tekst: sc.pluss(a, b), lyd: ['u/p-sammen'] }); }
+    };
+  },
+  tabell: ({ r, ri, pick, L, U, sc }) => {
+    const o = x => Object.assign({ kat: 'matte', fag: 'tabell', ting: sc.ting }, x);
+    const telte = `Sky telte ${sc.ting}.`, tl = `u/t-telte-${TINGFIL[sc.ting]}`;
+    const tab = (soyle) => { const n = L ? 3 : U ? 5 : 4, s = new Set(); while (s.size < n) s.add(L ? ri(1, 5) : U ? (soyle ? ri(3, 19) : ri(6, 15)) : ri(2, 10)); return [...s]; };
+    const par = v => { const i = ri(0, v.length - 2); return v[i] > v[i + 1] ? [i, i + 1] : [i + 1, i]; };   // to dager etter hverandre, den med flest først
+    return {
+      les: () => { const v = tab(), i = ri(0, v.length - 1);
+        return o({ type: 'tabell', vis: 'tabell', verdier: v, svar: v[i], tekst: `${telte} Hvor mange så Sky på ${DAGER[i]}?`, lyd: [tl, `u/t-paa-${DAGER[i]}`] }); },
+      soyle: () => { const v = tab(true), i = ri(0, v.length - 1);
+        return o({ type: 'tabell', vis: 'soyle', verdier: v, steg: U ? 2 : 1, svar: v[i], tekst: `${telte} Se på søylene. Hvor mange så Sky på ${DAGER[i]}?`, lyd: [tl, 'u/t-soyler', `u/t-paa-${DAGER[i]}`] }); },
+      flest: () => { const v = tab(), faa = !L && r() < .5, m = faa ? Math.min(...v) : Math.max(...v);
+        return o({ type: 'tabell', vis: 'tabell', velg: true, verdier: v, svar: DAGER[v.indexOf(m)], tekst: `${telte} ${faa ? 'Hvilken dag så Sky færrest?' : 'Hvilken dag så Sky flest?'}`, lyd: [tl, faa ? 'u/t-faerrest' : 'u/t-flest'] }); },
+      sum: () => { const v = tab(), i = ri(0, v.length - 2);
+        return o({ type: 'tabell', vis: 'tabell', verdier: v, merk: [i, i + 1], svar: v[i] + v[i + 1], tekst: `${telte} Hvor mange så Sky til sammen på ${DAGER[i]} og ${DAGER[i + 1]}?`, lyd: [tl, `u/t-sum-${DAGER[i]}`] }); },
+      flere: () => { const v = tab(), [a, b] = par(v);
+        return o({ type: 'tabell', vis: 'tabell', verdier: v, merk: [a, b], svar: v[a] - v[b], tekst: `${telte} Hvor mange flere så Sky på ${DAGER[a]} enn på ${DAGER[b]}?`, lyd: [tl, `u/t-flere-${DAGER[a]}-${DAGER[b]}`] }); }
+    };
+  }
+};
 const FELLESORD = [['BIL', 'Pil er en ___.'], ['TOG', 'Spor er et ___.'], ['BÅT', 'Bølge er en ___.'], ['BUSS', 'Volt blir til en ___.'], ['HJUL', 'En bil har fire ___.']];
 const SPORSMAL = [['Hva heter den røde roboten?', 'PIL'], ['Hva heter roboten som er et tog?', 'SPOR'], ['Hva heter roboten som er en båt?', 'BØLGE'],
   ['Hva heter den gule roboten?', 'BRUM'], ['Hva blir Pil til?', 'BIL'], ['Hva blir Spor til?', 'TOG'], ['Hvilken farge har Knas?', 'LILLA'], ['Hva heter den lille dronen?', 'BIT']];
@@ -580,13 +756,13 @@ const ALFABET = 'ABDEFGHIKLMNOPRSTUVØÅ'.split('');
 const VOKAL = 'AEIOUYÆØÅ';
 
 /* Lager én utrykning: 5 stadier × 3 oppgaver (matte, lesing, skriving i blandet rekkefølge). */
-function lagUtrykning(seed, nivaa, sc) {
+function lagUtrykning(seed, nivaa, sc, helt = 'pil') {
   const r = rng(seed);
   const ri = (a, b) => a + Math.floor(r() * (b - a + 1));
   const pick = a => a[Math.floor(r() * a.length)];
   const bland = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const L = nivaa === 'lett', U = nivaa === 'utfordring';
-  const O = OBJ[sc.obj]; const p = n => n === 1 ? O[0] : O[1];
+  const O = OBJ[sc.obj] || ['', '', '']; const p = n => n === 1 ? O[0] : O[1];
   const pluss = () => L ? (a => [a, ri(1, 10 - a)])(ri(1, 8)) : U ? (a => [a, ri(11 - a, 9)])(ri(3, 9)) : (a => [a, ri(1, Math.min(10, 20 - a))])(ri(2, 10));
   const minus = () => L ? (a => [a, ri(1, a - 1)])(ri(3, 10)) : U ? (a => [a, ri(a % 10 + 1, 9)])(ri(11, 18)) : (a => [a, ri(1, Math.min(10, a - 1))])(ri(6, 20));
 
@@ -636,11 +812,12 @@ function lagUtrykning(seed, nivaa, sc) {
     tastatur: () => { if (L) { const [w] = nesteOrd(); return { kat: 'skriving', type: 'tastatur', kopi: true, ord: w, svar: w, tekst: 'Skriv av ordet med tastaturet.', lyd: ['u/s-kopi'] }; }
       const [q, a] = pick(SPORSMAL); return { kat: 'skriving', type: 'tastatur', kopi: false, sporsmal: q, svar: a, tekst: 'Les spørsmålet. Skriv svaret med tastaturet.', lyd: ['u/s-sporsmal'] }; }
   };
-  const mTyper = bland(['tell', 'pluss', 'minus', 'storst', 'mangler']);
+  const egne = HELTER[helt].fag ? FAG[HELTER[helt].fag]({ r, ri, pick, bland, L, U, sc, pluss, minus }) : null;   // helter med eget fag
+  const mTyper = bland(egne ? Object.keys(egne) : ['tell', 'pluss', 'minus', 'storst', 'mangler']);
   const lTyper = bland(['hvem', 'janei', 'svar', 'gjor', pick(['hvem', 'janei'])]);
   const sTyper = bland(['brikker', 'mangler', 'tastatur', 'brikker', pick(['mangler', 'tastatur'])]);
   const stadier = [];
-  for (let s = 0; s < 5; s++) stadier.push(bland([matte[mTyper[s]](), lesing[lTyper[s]](), skriving[sTyper[s]]()]));
+  for (let s = 0; s < 5; s++) stadier.push(bland([(egne || matte)[mTyper[s]](), lesing[lTyper[s]](), skriving[sTyper[s]]()]));
   return stadier;
 }
 /*GEN-END*/
@@ -672,13 +849,15 @@ const B = a => `<button class="svar" data-ans="${a}" aria-label="Svarboks"></but
 const { aar, uke } = isoUke(new Date());
 const UKEKEY = `${aar}-${uke}`;
 let nivaa = les('rv-nivaa', 'middels'); if (!NIVAER[nivaa]) nivaa = 'middels';
-let variant = les(`ru-var-${UKEKEY}`, 0);
+const PRE = HELT === 'pil' ? 'ru' : `ru-${HELT}`;   // Pil beholder de gamle nøklene. De andre: ru-brum-frem-… osv.
+const N = ROB[HELT].navn, LYD = k => HELT === 'pil' ? `u/${k}` : `u/${k}-${HELT}`;
+let variant = les(`${PRE}-var-${UKEKEY}`, 0);
 let SC, STADIER, st;
-const fremKey = () => `ru-frem-${UKEKEY}-${nivaa}-${variant}`;
+const fremKey = () => `${PRE}-frem-${UKEKEY}-${nivaa}-${variant}`;
 function lastUtrykning() {
-  SC = SCEN[(uke + variant) % SCEN.length];
-  const seed = aar * 100003 + uke * 1009 + ({ lett: 1, middels: 2, utfordring: 3 })[nivaa] * 97 + variant * 7919 + 4242;
-  STADIER = lagUtrykning(seed, nivaa, SC);
+  const liste = SCENER[HELT]; SC = liste[(uke + variant) % liste.length];
+  const seed = aar * 100003 + uke * 1009 + ({ lett: 1, middels: 2, utfordring: 3 })[nivaa] * 97 + variant * 7919 + 4242 + Object.keys(HELTER).indexOf(HELT) * 31337;
+  STADIER = lagUtrykning(seed, nivaa, SC, HELT);
   st = les(fremKey(), null) || { stadium: 0, oppg: 0, startet: false, ferdig: false };
 }
 lastUtrykning();
@@ -727,9 +906,9 @@ function koblTopp() {
 function pilPanel(bilde, ekstraKlasse = '') {
   const steg = Array.from({ length: 6 }, (_, i) => `<span class="pst${i < bilde ? ' ferdig' : ''}${i === bilde - 1 ? ' na' : ''}"></span>`).join('');
   const bolter = st.ferdig ? '' : Array.from({ length: 3 }, (_, i) => `<span class="bolt${i < st.oppg ? ' fylt' : ''}"></span>`).join('');
-  return `<section class="pilpanel ${ekstraKlasse}" style="--c:${ROB.pil.farge}">
-    <div class="pilbilde"><img id="pilImg" src="media/pil/${bilde}.jpg" alt="Pil, stadium ${bilde} av 6"><div class="klikk" id="klikk">KLIKK! KLAKK!</div></div>
-    <div class="pilinfo"><div><p class="eyebrow mork">Pil forvandler seg</p><b>Stadium ${bilde} av 6</b></div>
+  return `<section class="pilpanel ${ekstraKlasse}" style="--c:${ROB[HELT].farge}">
+    <div class="pilbilde"><img id="pilImg" src="media/${HELT}/${bilde}.jpg" alt="${N}, stadium ${bilde} av 6"><div class="klikk" id="klikk">KLIKK! KLAKK!</div></div>
+    <div class="pilinfo"><div><p class="eyebrow mork">${N} forvandler seg</p><b>Stadium ${bilde} av 6</b></div>
       <div class="pst-rad" aria-label="Stadium ${bilde} av 6">${steg}</div>
       ${bolter ? `<div class="bolt-rad"><span>Oppgaver på dette stadiet</span><div class="bolter">${bolter}</div></div>` : ''}</div></section>`;
 }
@@ -742,7 +921,7 @@ function alarm() {
     <div class="alarm-innhold"><img class="alarm-bilde" src="media/alarm/${SC.id}.jpg" alt="">
       <div><div class="alarm-hvem"><img src="${face(SC.hjelper)}" alt="${ROB[SC.hjelper].navn}"><span>${nm(SC.hjelper)} trenger hjelp</span></div>
         <p class="alarm-tekst">${SC.alarm}</p>
-        <p class="alarm-plan">Løs 3 oppgaver, så forvandler Pil seg ett steg. Etter 5 steg er Pil klar til å rykke ut.</p>
+        <p class="alarm-plan">Løs 3 oppgaver, så forvandler ${N} seg ett steg. Etter 5 steg er ${N} klar til å rykke ut.</p>
         <div class="alarm-knapper"><button class="stor-knapp" id="start">${st.startet ? 'Fortsett utrykningen' : 'Start utrykningen'}</button>
         <button class="les" id="les" aria-label="Les opp">${HOYTTALER}</button></div></div></div>
   </article>
@@ -754,7 +933,70 @@ function alarm() {
   window.scrollTo(0, 0);
 }
 
+/* ---------- Fagene til Brum, Sky og Spor: tegning og sjekk ---------- */
+const mangekant = (n, rad, rot = -90) => Array.from({ length: n }, (_, i) => { const a = (rot + i * 360 / n) * Math.PI / 180; return `${(rad * Math.cos(a)).toFixed(1)},${(rad * Math.sin(a)).toFixed(1)}`; }).join(' ');
+function formSvg(id, px = 96, farge = '#F2B705') {
+  const s = `fill="${farge}" stroke="#2a2f3a" stroke-width="2.5" stroke-linejoin="round"`;
+  const f = { sirkel: `<circle r="30" ${s}/>`, trekant: `<polygon points="${mangekant(3, 34)}" transform="translate(0 7)" ${s}/>`, kvadrat: `<rect x="-27" y="-27" width="54" height="54" ${s}/>`,
+    rektangel: `<rect x="-37" y="-19" width="74" height="38" ${s}/>`, femkant: `<polygon points="${mangekant(5, 32)}" transform="translate(0 2)" ${s}/>`, sekskant: `<polygon points="${mangekant(6, 32, 0)}" ${s}/>` }[id];
+  return `<svg width="${px}" height="${px}" viewBox="-40 -40 80 80" aria-hidden="true">${f}</svg>`;
+}
+const FORMFARGE = ['#F2B705', '#5aa9e6', '#e8615a', '#6cc070'];
+function myntSvg(v, px = 70) {
+  const d = { 1: [14, '#c9ced6'], 5: [17.5, '#c9ced6'], 10: [16, '#e3b53c'], 20: [20, '#e3b53c'] }[v];
+  if (!d) return `<svg width="${Math.round(px * 1.7)}" height="${px}" viewBox="-34 -20 68 40" aria-hidden="true"><rect x="-32" y="-17" width="64" height="34" rx="4" fill="#9ed0a6" ${S}/><rect x="-27" y="-12" width="54" height="24" rx="2" fill="none" stroke="#2a2f3a" stroke-width=".8" opacity=".5"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#14213d">${v}</text></svg>`;
+  return `<svg width="${px}" height="${px}" viewBox="-22 -22 44 44" aria-hidden="true"><circle r="${d[0]}" fill="${d[1]}" ${S}/><circle r="${d[0] - 2.6}" fill="none" stroke="#2a2f3a" stroke-width=".7" opacity=".45"/><text y="${v > 9 ? 5 : 5.5}" text-anchor="middle" font-size="${v > 9 ? 14 : 15}" font-weight="700" fill="#14213d">${v}</text></svg>`;
+}
+const stor = t => t.charAt(0).toUpperCase() + t.slice(1);
+function fagHtml(o) {
+  if (o.type === 'linjal') { const W = 340, x0 = 20, u = (W - 40) / o.maks, X = c => (x0 + c * u).toFixed(1), a = o.fra, b = o.fra + o.n;
+    const streker = Array.from({ length: o.maks + 1 }, (_, c) => `<line x1="${X(c)}" y1="58" x2="${X(c)}" y2="${c % 5 ? 70 : 76}" stroke="#2a2f3a" stroke-width="${c % 5 ? 1.4 : 2.2}"/><text x="${X(c)}" y="92" text-anchor="middle" font-size="${o.maks > 10 ? 11 : 14}" font-weight="700" fill="#14213d">${c}</text>`).join('');
+    return `<div class="felt"><svg viewBox="0 0 ${W} 108" role="img" aria-label="En planke over en linjal">
+      <rect x="${X(a)}" y="12" width="${(o.n * u).toFixed(1)}" height="34" rx="3" fill="#c98a45" ${S}/><path d="M${+X(a) + 6} 23 H${+X(b) - 6} M${+X(a) + 6} 35 H${+X(b) - 6}" stroke="#8a5a26" stroke-width="1.4" opacity=".6"/>
+      ${[a, b].map(c => `<line x1="${X(c)}" y1="46" x2="${X(c)}" y2="58" stroke="#c0311f" stroke-width="1.6" stroke-dasharray="3 2"/>`).join('')}
+      <rect x="${x0 - 12}" y="58" width="${W - 16}" height="42" rx="4" fill="#ffe08a" ${S}/>${streker}</svg></div>
+      <div class="linje">Planken er ${B(o.svar)} cm</div>`; }
+  if (o.type === 'form') return o.vis === 'former'
+    ? `<div class="valgrad">${o.valg.map((v, i) => `<button class="valgknapp formvalg" data-v="${v}" aria-label="Form ${i + 1}">${formSvg(v, 104, FORMFARGE[i])}</button>`).join('')}</div>`
+    : `<div class="formvis">${formSvg(o.form, 132)}</div><div class="valgrad ord">${o.valg.map(v => `<button class="valgknapp ordvalg" data-v="${v}">${v}</button>`).join('')}</div>`;
+  if (o.type === 'hjorner') return `<div class="formvis">${o.former.map((f, i) => formSvg(f, 124, FORMFARGE[i])).join('')}</div>
+    <div class="linje">${o.former.length > 1 ? 'Til sammen' : 'Formen har'} ${B(o.svar)} hjørner</div>`;
+  if (o.type === 'lengst') return `<div class="plankevalg">${o.planker.map(t => `<button class="valgknapp planke" data-v="${t}"><span class="plb"><span class="pl" style="width:${t * 5}%"></span></span><b>${t} m</b></button>`).join('')}</div>`;
+  if (o.type === 'regn') return `<div class="linje">${o.a} ${o.enhet} ${o.op} ${o.b} ${o.enhet} = ${B(o.svar)} ${o.enhet}</div>`;
+  if (o.type === 'tellpenger') return `<div class="pengefelt">${o.mynter.map(v => `<button class="mynt" aria-label="${kr(v)}">${myntSvg(v)}</button>`).join('')}</div>
+    <p class="hjelp">Trykk på pengene mens du teller.</p><div class="linje">Det er ${B(o.svar)} kr</div>`;
+  if (o.type === 'betal') return `<div class="prisrad"><span class="prislapp">${o.pris} kr</span></div>
+    <div class="pengefelt">${o.lomme.map(v => `<button class="mynt" data-kr="${v}" aria-pressed="false" aria-label="${kr(v)}">${myntSvg(v)}</button>`).join('')}</div>
+    <p class="hjelp">${o.visSum ? 'Du har lagt fram <b class="sum">0 kr</b>. ' : ''}Trykk en gang til for å ta en mynt tilbake.</p>`;
+  if (o.type === 'veksel') return `<div class="prisrad"><span class="prislapp">${o.pris} kr</span><span class="betalt">Du betaler med ${myntSvg(o.betalt, 76)}</span></div>
+    <div class="linje">${o.visStykke ? `${o.betalt} − ${o.pris} =` : 'Tilbake:'} ${B(o.svar)} kr</div>`;
+  if (o.type === 'mest') return `<div class="valgrad">${o.priser.map(p => `<button class="valgknapp prisvalg" data-v="${p}"><span class="prislapp">${p} kr</span></button>`).join('')}</div>`;
+  if (o.type === 'tabell') { const v = o.verdier, merk = o.merk || []; let vis;
+    if (o.vis === 'soyle') { const maks = o.steg === 2 ? 20 : v.length < 4 ? 5 : 10, W = 340, y = t => (164 - t / maks * 150).toFixed(1), bw = 250 / v.length;
+      const linjer = Array.from({ length: maks / o.steg + 1 }, (_, i) => i * o.steg).map(t => `<line x1="38" y1="${y(t)}" x2="${W - 8}" y2="${y(t)}" stroke="${t ? '#d4dbe7' : '#14213d'}" stroke-width="${t ? 1 : 2}"/><text x="32" y="${+y(t) + 4}" text-anchor="end" font-size="11" font-weight="700" fill="#14213d">${t}</text>`).join('');
+      vis = `<div class="felt"><svg viewBox="0 0 ${W} 190" role="img" aria-label="Søylediagram over ${o.ting}">${linjer}${v.map((t, i) => { const x = 48 + i * (bw + 8);
+        return `<rect x="${x.toFixed(1)}" y="${y(t)}" width="${bw.toFixed(1)}" height="${(164 - y(t)).toFixed(1)}" fill="#2E9C7C" ${S}/><text x="${(x + bw / 2).toFixed(1)}" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#14213d">${stor(DAGER[i])}</text>`; }).join('')}</svg></div>`; }
+    else vis = `<table class="tabell"><thead><tr><th>Dag</th><th>${stor(o.ting)}</th></tr></thead><tbody>${v.map((t, i) => `<tr${merk.includes(i) ? ' class="merk"' : ''}><td>${stor(DAGER[i])}</td><td>${t}</td></tr>`).join('')}</tbody></table>`;
+    return vis + (o.velg ? `<div class="valgrad ord">${v.map((_, i) => `<button class="valgknapp ordvalg" data-v="${DAGER[i]}">${stor(DAGER[i])}</button>`).join('')}</div>` : `<div class="linje">Svar: ${B(o.svar)}</div>`); }
+  return '';
+}
+function fagLogikk(o, el) {
+  if (o.type === 'tellpenger') { el.querySelectorAll('.mynt').forEach(b => b.addEventListener('click', () => b.classList.toggle('talt'))); return null; }
+  if (o.type === 'betal') { const m = [...el.querySelectorAll('.mynt')], sum = () => m.filter(b => b.classList.contains('valgt')).reduce((a, b) => a + +b.dataset.kr, 0);
+    m.forEach(b => b.addEventListener('click', () => { b.classList.toggle('valgt'); b.setAttribute('aria-pressed', b.classList.contains('valgt')); const s = el.querySelector('.sum'); if (s) s.textContent = `${sum()} kr`; }));
+    return () => { const s = sum(); if (!s) return { msg: 'Trykk på pengene du vil betale med.', lyd: 'u/p-betal' };
+      if (s === o.pris) { m.forEach(b => { if (b.classList.contains('valgt')) b.classList.add('ok'); b.disabled = true; }); return null; }
+      return s > o.pris ? { msg: 'Det ble for mye. Ta bort noen penger og prøv igjen.', lyd: 'u/p-for-mye' } : { msg: 'Det ble for lite. Legg på mer og prøv igjen.', lyd: 'u/p-for-lite' }; }; }
+  const knapper = [...el.querySelectorAll('.valgknapp')]; if (!knapper.length) return null;
+  let valgt = null;
+  knapper.forEach(b => b.addEventListener('click', () => { knapper.forEach(x => x.classList.remove('på', 'feil')); b.classList.add('på'); valgt = b.dataset.v; }));
+  return () => { if (valgt === null) return { msg: 'Velg et svar først.', lyd: 'u/velg-svar' };
+    const b = el.querySelector('.valgknapp.på'); if (String(valgt) === String(o.svar)) { b.classList.add('ok'); return null; }
+    b.classList.add('feil'); return { msg: 'Nesten! Se en gang til og prøv igjen.', lyd: 'u/se-igjen' }; };
+}
+
 function oppgaveHtml(o) {
+  if (o.fag) return fagHtml(o);
   if (o.kat === 'matte') {
     if (o.type === 'tell') { const p = spredt(o.n, 7, 3, 340, 165, o.seed);
       return `<div class="felt"><svg viewBox="0 0 340 165" role="img" aria-label="${o.n} ${OBJ[SC.obj][1]}">${p.map((q, i) =>
@@ -789,6 +1031,7 @@ function oppgaveHtml(o) {
 }
 function oppgaveLogikk(o, el, ctx) {
   /* Returnerer en sjekk-funksjon: null = riktig, ellers melding. Tallsvar sjekkes av motoren. */
+  if (o.fag) return fagLogikk(o, el);
   if (o.type === 'tell') { const order = []; const g = [...el.querySelectorAll('.tapp')];
     const tegn = () => { g.forEach((nd, i) => { const k = order.indexOf(i); const b = nd.querySelector('.badge'); if (k < 0) b.setAttribute('hidden', ''); else { b.removeAttribute('hidden'); b.querySelector('text').textContent = k + 1; } });
       el.querySelector('.teller').textContent = `Du har talt ${order.length}.`; };
@@ -833,10 +1076,10 @@ function oppgave() {
   app.innerHTML = `${topp()}${pilPanel(bilde)}
   <div class="arbeid">
     <article class="kort" style="--c:${ROB[SC.hjelper].farge}">
-      <div class="kort-topp"><span class="kat kat-${o.kat}">${KATNAVN[o.kat]}</span><span>Oppgave ${st.stadium * 3 + st.oppg + 1} av 15</span></div>
+      <div class="kort-topp"><span class="kat kat-${o.kat}">${o.fag ? HELTER[HELT].fagnavn : KATNAVN[o.kat]}</span><span>Oppgave ${st.stadium * 3 + st.oppg + 1} av 15</span></div>
       <div class="oppdrag"><img src="${face(SC.hjelper)}" alt="${ROB[SC.hjelper].navn}"><p>${o.tekst}</p><button class="les" id="les" aria-label="Les opp oppgaven">${HOYTTALER}</button></div>
       <div class="kropp" id="kropp">${oppgaveHtml(o)}</div>
-      <div class="bunn"><div class="boble" id="boble"><img src="${face('pil')}" alt=""><span>Hjelp meg å forvandle meg!</span></div>
+      <div class="bunn"><div class="boble" id="boble"><img src="${face(HELT)}" alt=""><span>Hjelp meg å forvandle meg!</span></div>
         <button class="stor-knapp" id="sjekk">Sjekk</button></div>
     </article>
     <aside class="tastatur" id="tastatur"><p>Talltastatur</p><div class="taster">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('')}
@@ -859,7 +1102,7 @@ function oppgave() {
   document.getElementById('les').addEventListener('click', () => spill(o.lyd, o.tekst, true));
   spill(o.lyd, o.tekst);
   const knapp = document.getElementById('sjekk');
-  let bom = false; const maalId = 'u-' + o.kat + '-' + nivaa;   // rapporten: ett svar per oppgave, riktig bare hvis første «Sjekk» var riktig
+  let bom = false; const maalId = 'u-' + (o.fag || o.kat) + '-' + nivaa;   // rapporten: ett svar per oppgave, riktig bare hvis første «Sjekk» var riktig
   const logg = ok => { if (window.TLFramgang) TLFramgang.logg(maalId, ok); };
   knapp.onclick = () => {
     const tomme = bokser.filter(b => !b.låst && b.val === '');
@@ -886,7 +1129,7 @@ function oppgave() {
     const bolter = document.querySelectorAll('.pilpanel .bolt'); if (bolter[nyttStadium ? 2 : st.oppg - 1]) bolter[nyttStadium ? 2 : st.oppg - 1].classList.add('fylt');
     if (nyttStadium) {
       forvandle(st.stadium + 1);
-      ctx.si(st.ferdig ? 'Pil er ferdig forvandlet! Nå kan han rykke ut.' : `Pil forvandler seg! Klikk! Klakk! Stadium ${st.stadium + 1} av 6.`, 'ok', st.ferdig ? 'u/klar' : 'u/forvandler');
+      ctx.si(st.ferdig ? (HELT === 'pil' ? 'Pil er ferdig forvandlet! Nå kan han rykke ut.' : `${N} er ferdig forvandlet! Nå kan ${N} rykke ut.`) : `${N} forvandler seg! Klikk! Klakk! Stadium ${st.stadium + 1} av 6.`, 'ok', LYD(st.ferdig ? 'klar' : 'forvandler'));
       knapp.textContent = st.ferdig ? 'Rykk ut! →' : 'Neste oppgave →';
     } else { ctx.si(ros[ri], 'ok', `svar/riktig-${ri + 1}`); knapp.textContent = 'Neste oppgave →'; }
     knapp.className = 'stor-knapp gronn'; knapp.onclick = () => { stopp(); st.ferdig ? klar() : oppgave(); }; knapp.focus();
@@ -895,7 +1138,7 @@ function oppgave() {
 }
 function forvandle(nyttBilde) {
   const img = document.getElementById('pilImg'), k = document.getElementById('klikk');
-  const ny = new Image(); ny.src = `media/pil/${nyttBilde}.jpg`;
+  const ny = new Image(); ny.src = `media/${HELT}/${nyttBilde}.jpg`;
   const bytt = () => { img.classList.add('blink'); setTimeout(() => { img.src = ny.src; img.classList.remove('blink'); }, 220); };
   ny.complete ? bytt() : (ny.onload = bytt);
   k.classList.remove('vis'); void k.offsetWidth; k.classList.add('vis');
@@ -906,10 +1149,10 @@ function forvandle(nyttBilde) {
 function klar() {
   stopp();
   app.innerHTML = `${topp()}
-  <article class="kort klar-kort" style="--c:${ROB.pil.farge}">
-    <div class="kort-topp"><span>Pil er klar</span><span>15 av 15 oppgaver</span></div>
-    <div class="videoramme"><video id="video" playsinline preload="auto" poster="media/pil/6.jpg"><source src="media/pil-suser-avgarde.mp4" type="video/mp4"></video></div>
-    <div class="bunn"><div class="boble ok"><img src="${face('pil')}" alt=""><span>Klar, ferdig, kjør!</span></div>
+  <article class="kort klar-kort" style="--c:${ROB[HELT].farge}">
+    <div class="kort-topp"><span>${N} er klar</span><span>15 av 15 oppgaver</span></div>
+    <div class="videoramme"><video id="video" playsinline preload="auto" poster="media/${HELT}/6.jpg"><source src="${HELTER[HELT].video}" type="video/mp4"></video></div>
+    <div class="bunn"><div class="boble ok"><img src="${face(HELT)}" alt=""><span>${ROB[HELT].sier}</span></div>
       <button class="stor-knapp" id="rykkut">Rykk ut!</button></div>
   </article>`;
   koblTopp();
@@ -917,7 +1160,7 @@ function klar() {
   const knapp = document.getElementById('rykkut');
   let reserve = null;
   const videre = () => { clearTimeout(reserve); knapp.disabled = false; knapp.dataset.ferdig = '1'; knapp.textContent = 'Se hvordan det gikk →'; knapp.className = 'stor-knapp gronn'; knapp.focus(); };
-  knapp.addEventListener('click', () => { if (knapp.dataset.ferdig) { slutt(); return; } knapp.disabled = true; spill(['u/kjor'], 'Klar, ferdig, kjør!');
+  knapp.addEventListener('click', () => { if (knapp.dataset.ferdig) { slutt(); return; } knapp.disabled = true; spill([LYD('kjor')], ROB[HELT].sier);
     reserve = setTimeout(videre, 9000); /* om videoen ikke kan spilles, kommer eleven likevel videre */
     try { v.currentTime = 0; } catch (e) {} const pr = v.play(); if (pr && pr.catch) pr.catch(videre); });
   v.addEventListener('ended', videre);
@@ -940,7 +1183,7 @@ function slutt() {
   document.getElementById('ny').addEventListener('click', nyUtrykning);
   window.scrollTo(0, 0);
 }
-function nyUtrykning() { stopp(); variant += 1; skrivLS(`ru-var-${UKEKEY}`, variant); lastUtrykning(); alarm(); }
+function nyUtrykning() { stopp(); variant += 1; skrivLS(`${PRE}-var-${UKEKEY}`, variant); lastUtrykning(); alarm(); }
 
 function voksne() {
   const el = document.createElement('div'); el.className = 'voksen'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
@@ -950,7 +1193,7 @@ function voksne() {
       <p>Hver utrykning har 15 oppgaver: én matte, én lesing og én skriving per stadium. Situasjonen byttes hver mandag. Nå: <b>${SC.tittel}</b>, nivå <b>${NIVAER[nivaa].navn}</b>.</p>
       <h3>Nivå (gjelder også Verkstedet)</h3><div class="nivaavalg">${Object.entries(NIVAER).map(([k, v]) =>
         `<button class="nivaa${k === nivaa ? ' på' : ''}" data-n="${k}"><b>${v.navn}</b><span>${v.besk}</span></button>`).join('')}</div>
-      <h3>Fasit</h3><div class="fasit">${STADIER.map((s, si) => s.map((o, oi) => `<div><b>${si * 3 + oi + 1}.</b> ${KATNAVN[o.kat]}: ${fasit(o)}</div>`).join('')).join('')}</div>
+      <h3>Fasit</h3><div class="fasit">${STADIER.map((s, si) => s.map((o, oi) => `<div><b>${si * 3 + oi + 1}.</b> ${o.fag ? HELTER[HELT].fagnavn : KATNAVN[o.kat]}: ${fasit(o)}</div>`).join('')).join('')}</div>
       <h3>Tips</h3><ul>
         <li>Lesetekstene leses ikke opp, bare instruksen. Da må eleven lese selv.</li>
         <li>Skriveoppgavene bruker bokstavbrikker, én bokstav som mangler, og tastatur.</li>

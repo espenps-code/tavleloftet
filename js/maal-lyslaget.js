@@ -5,7 +5,8 @@
      • Klokka (Spors stasjon): ett mål per stasjon. Målet er nådd når eleven
        har fullført stasjonen i spillet (samme regel som spillet selv).
      • Verkstedet: ett mål per arbeidsordre og nivå.
-     • Utrykning: ett mål per fag og nivå.
+     • Utrykning: ett mål per fag og nivå. Brum, Sky og Spor har egne fag.
+     • Basen: Vennekroken, «Jeg ser» og hverdagstreningen i Bits dronereir.
    I Verkstedet og Utrykning gjelder standardregelen: 8 riktige av de 10 siste
    på første forsøk. Gruppene for Lett og Utfordring vises bare i rapporten
    når eleven har jobbet på det nivået («skjulTom»).
@@ -29,6 +30,12 @@
     grupper.push({ id: 'utrykning-' + n[0], navn: 'Utrykning – ' + n[1], ikon: '🚨', skjulTom: n[0] !== 'middels', maal: [
       { id: 'u-matte-' + n[0], navn: 'Matte' }, { id: 'u-lesing-' + n[0], navn: 'Lesing' }, { id: 'u-skriving-' + n[0], navn: 'Skriving' } ] });
   });
+  /* Utrykning med Brum, Sky og Spor (utrykning.html?robot=…): hver helt har sitt eget fag i stedet for vanlig matte.
+     Lesing og skriving teller i gruppa over. */
+  NIVAA.forEach(function (n) {
+    grupper.push({ id: 'utrykning-fag-' + n[0], navn: 'Utrykning med Brum, Sky og Spor – ' + n[1], ikon: '🚨', skjulTom: true, maal: [
+      { id: 'u-maaling-' + n[0], navn: 'Måling og former (Brum)' }, { id: 'u-tabell-' + n[0], navn: 'Tabeller og tall (Sky)' }, { id: 'u-penger-' + n[0], navn: 'Penger (Spor)' } ] });
+  });
   /* Basen (basen.html): Vennekroken og «Jeg ser». */
   grupper.push({ id: 'venner', navn: 'Vennekroken (venner og følelser)', ikon: '💛', skjulTom: true, maal: [
     { id: 'venn-1', navn: 'Kjenn igjen følelser' }, { id: 'venn-2', navn: 'Hva føler Bit nå?' }, { id: 'venn-3', navn: 'Lurt eller ikke lurt?' } ] });
@@ -38,6 +45,12 @@
     { id: 'jegser-1', navn: 'Første bilde godkjent (5 setninger)', krav: { oppgaver: 5, andel: 1, dager: 1 } },
     { id: 'jegser-5', navn: 'Fem bilder godkjent', krav: { oppgaver: 20, andel: 1, dager: 1 } },
     { id: 'jegser-10', navn: 'Alle ti bildene godkjent', krav: { oppgaver: 25, andel: 1, dager: 1 } } ] });
+  /* Bits dronereir (basen.html): hverdagstrening. Ett mål per tema og nivå. */
+  [['hender', 'Vaske hendene', '🧼'], ['rekkefolge', 'Kle på seg i riktig rekkefølge', '👕'], ['klaer', 'Klær som passer', '🌦️'],
+   ['lek', 'Invitere til lek', '⚽'], ['hjelp', 'Be om hjelp', '🙋'], ['hverdag', 'Hverdagsproblemer', '💡']].forEach(function (t) {
+    grupper.push({ id: 'adl-' + t[0], navn: 'Hverdagstrening – ' + t[1], ikon: t[2], skjulTom: true, maal: [
+      { id: 'adl-' + t[0] + '-1', navn: 'Nivå 1 (lett)' }, { id: 'adl-' + t[0] + '-2', navn: 'Nivå 2 (middels)' }, { id: 'adl-' + t[0] + '-3', navn: 'Nivå 3 (vanskelig)' } ] });
+  });
   (window.TL_MAAL = window.TL_MAAL || {}).lyslaget = {
     navn: 'Lyslaget',
     nokkel: 'rv-framgang-v1',                  // må starte med et av verdenens prefikser (kl-, rv-, ru-)
