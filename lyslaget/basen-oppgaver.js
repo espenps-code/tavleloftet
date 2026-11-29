@@ -246,6 +246,26 @@
   function jsNesten(t) { return /^jeg\s+ser\s+(?:\d+\s+)?\p{L}\S+/iu.test(String(t || '').trim()); }
   function jsGyldig(t) { t = String(t || '').trim(); return jsNesten(t) && /[.!?]$/.test(t); }
   function jsManglerPunktum(t) { return jsNesten(t) && !jsGyldig(t); }
+
+  /* Ordliste per bilde (Lyslaget): hva som faktisk finnes i myldrebildet. Grønn hake bare når setningen
+     nevner noe herfra. Ellers blir setningen gul («?»): eleven får sjekke stavingen, og den voksne ser ekstra nøye på den.
+     Stammer: «klokk» dekker klokke/klokka/klokker. Stammer på 4+ bokstaver godtas også sist i sammensatte ord (robothund). */
+  var JS_ORD = {"felles": ["robot", "maskin", "venn"], "1": ["klokk", "ur", "vindu", "by", "hus", "bygning", "sky", "maling", "spann", "bøtt", "boks", "rull", "pensel", "mal", "vegg", "kost", "fei", "hammer", "hamr", "spiker", "spikr", "skru", "mutter", "mutr", "nøkkel", "nøkl", "skiftenøkkel", "verktøy", "tannhjul", "hjul", "dekk", "hyll", "kass", "esk", "pakk", "tårn", "stig", "lyspær", "pær", "lamp", "lys", "sveis", "gnist", "brill", "blomst", "blomstr", "pott", "kann", "vann", "seng", "sov", "put", "dyn", "bok", "bøker", "les", "hund", "valp", "fjær", "olj", "kopp", "te", "kaffe", "drikk", "tank", "belt", "skrutrekker", "fil", "plank", "bord", "benk", "slang", "ledning", "knapp", "skjerm", "panel", "gulv", "tak", "rydd", "reparer", "fiks", "bygg", "bær", "stabl", "sag", "maler", "sover", "leser", "sveiser", "feier"], "2": ["sol", "sky", "hav", "sjø", "vann", "bølg", "strand", "sand", "slott", "sandslott", "borg", "flagg", "drag", "måk", "fugl", "båt", "seilbåt", "seil", "fyrtårn", "fyr", "tårn", "brygg", "fisk", "fiskestang", "stang", "fisker", "is", "iskrem", "isbil", "bil", "kjølebag", "kjøleboks", "boks", "håndkl", "spad", "bøtt", "ball", "badeball", "brill", "solbrill", "krabb", "sjøstjern", "stjern", "skjell", "snegl", "flask", "flaskepost", "nøkkel", "nøkl", "mynt", "peng", "metalldetektor", "detektor", "kamera", "fotograf", "kikkert", "badering", "ring", "smultring", "svøm", "bad", "sov", "stol", "strandstol", "solseng", "sekk", "ryggsekk", "delfin", "hval", "øy", "parasoll", "paraply", "teppe", "håndklær"], "3": ["hus", "bygning", "vindu", "butikk", "buss", "bil", "sykkel", "sykl", "syklist", "fontene", "vann", "fisk", "katt", "fugl", "tre", "trær", "lyktestolp", "lykt", "lamp", "stig", "ballong", "ballonger", "gangfelt", "fotgjengerfelt", "sebrastrip", "strip", "vei", "gate", "kryss", "trafikk", "politi", "benk", "smørbrød", "brødskiv", "brød", "mat", "spis", "handlevogn", "vogn", "handl", "frukt", "epl", "grønnsak", "hund", "bånd", "luft", "pakk", "post", "postbud", "blomst", "pott", "vask", "markis", "tak", "pipe", "dør", "kass", "esk", "skilt", "by", "fortau", "tavl"], "4": ["tre", "trær", "fugl", "and", "ender", "dam", "vann", "sklie", "skli", "huske", "husk", "disse", "vipp", "vippehusk", "karusell", "hoppetau", "hopp", "tau", "klatr", "klatrestativ", "nett", "klatrenett", "sandkass", "sand", "spad", "bøtt", "ball", "rugbyball", "fotball", "gjerd", "flask", "drikk", "plaster", "skad", "trøst", "trist", "gråt", "lei", "sky", "gress", "busk", "lekehus", "hytt", "tårn", "gjem", "lek", "lekeplass", "dusk", "stige", "trapp"], "5": ["låv", "fjøs", "silo", "traktor", "høy", "høyball", "vogn", "henger", "ku", "kua", "kuer", "kyr", "høn", "høns", "kylling", "hane", "egg", "hønsehus", "kurv", "sau", "sauer", "hatt", "gris", "hest", "ri", "rir", "gulrot", "gulrøtter", "kann", "vann", "gresskar", "trillebår", "epl", "epletre", "tre", "trær", "blomst", "sommerfugl", "gjerd", "høygaffel", "greip", "gaffel", "pensel", "mal", "maling", "stig", "sov", "åker", "jord", "mark", "gård", "bonde", "regnbue"], "6": ["ballong", "ballonger", "kak", "bursdagskak", "lys", "gave", "gaver", "pakk", "presang", "hatt", "bursdagshatt", "partyhatt", "flagg", "girland", "gitar", "spill", "musikk", "sang", "syng", "dans", "lykt", "lamp", "kamera", "fotograf", "cupcake", "muffin", "pølse", "pølser", "frukt", "epl", "bord", "duk", "saft", "jus", "juice", "mugg", "glass", "hund", "tre", "trær", "blomst", "gjerd", "fugl", "bie", "teppe", "piknik", "stig", "tegning", "bind", "bursdag", "fest", "blås", "blåser", "maskin", "tannhjul", "spindel", "edderkopp", "gress", "kopp"], "7": ["snø", "snømann", "gulrot", "skjerf", "lue", "hatt", "ski", "skistav", "stav", "aking", "ake", "akebrett", "kjelk", "spark", "skøyt", "skøyter", "is", "isflate", "dam", "tre", "trær", "jul", "juletre", "lys", "lysslynge", "lyspær", "hytt", "hus", "pipe", "røyk", "fjell", "elv", "vann", "hare", "harer", "kanin", "snøball", "snøballkrig", "iglo", "spad", "bål", "kopp", "kakao", "varm", "sov", "snøengel", "engel", "snøfnugg", "fnugg", "vinter", "kald", "skog", "brett", "skilt", "plakat"], "8": ["tog", "lokomotiv", "damplok", "damp", "røyk", "vogn", "togvogn", "skinn", "spor", "stasjon", "togstasjon", "perrong", "plattform", "klokk", "ur", "tårn", "flagg", "kuffert", "koffert", "bag", "veske", "sekk", "ryggsekk", "avis", "les", "benk", "due", "fugl", "kost", "fei", "bur", "katt", "boller", "bolle", "mat", "vogn", "konduktør", "billett", "luke", "vindu", "hus", "bygning", "klem", "klemm", "løp", "fjell", "konduktørlue", "lue", "tannhjul"], "9": ["kjøkken", "kjøl", "kjøleskap", "komfyr", "ovn", "stekeovn", "gryt", "kjel", "pann", "stekepann", "kniv", "kniver", "bolle", "boller", "brød", "deig", "kjevl", "mel", "egg", "eggeskall", "krukk", "glass", "hyll", "mus", "pott", "plant", "urter", "blomst", "vindu", "vask", "oppvask", "tallerken", "tallerkner", "fat", "bord", "duk", "kopp", "kak", "bursdagskak", "gulrot", "gulrøtter", "skjære", "skjær", "suppe", "rør", "sleiv", "skje", "gaffel", "klokk", "håndkl", "sås", "søl", "mat", "lag", "kokk", "bak", "stek", "steker", "visp"], "10": ["måne", "månebil", "bil", "rakett", "romskip", "satellitt", "planet", "stjern", "jord", "jorda", "jordklode", "flagg", "spad", "teleskop", "kikkert", "parabol", "antenne", "kamera", "fotograf", "drivhus", "plant", "tre", "krater", "stein", "bøtt", "romvesen", "alien", "hul", "hule", "grott", "kuppel", "boble", "verktøy", "verktøykass", "kass", "koffert", "skiftenøkkel", "nøkkel", "tub", "mat", "hopp", "svev", "romdrakt", "astronaut", "rom", "verdensrom"]};
+  var JS_END = ['', 'e', 'en', 'a', 'er', 'ene', 'et', 'r', 'ne', 'n', 's', 'ar', 'ane', 't', 'te', 'ens', 'ers'];
+  function jsPasser(w, s) {
+    for (var i = 0; i < JS_END.length; i++) {
+      var h = s + JS_END[i];
+      if (w === h) return true;
+      if (s.length >= 4 && w.length > h.length + 1 && w.slice(-h.length) === h) return true;
+    }
+    return false;
+  }
+  function jsOrdOk(t, n) {
+    var ord = String(t || '').toLowerCase().replace(/^\s*jeg\s+ser\s+/, '').split(/[^\p{L}-]+/u);
+    var liste = JS_ORD.felles.concat(JS_ORD[String(n)] || []);
+    return ord.some(function (w) { return w && liste.some(function (s) { return jsPasser(w, s); }); });
+  }
+  function jsUkjent(t, n) { return jsGyldig(t) && !jsOrdOk(t, n); }
   function jsBilde(n) { return ROT + 'jegser/jegser-' + to(n) + '.webp'; }
   function jsStatus() { var s = lesJS(); return { godkjent: Math.min(s.ferdig.length, JEGSER.antallBilder), av: JEGSER.antallBilder, venter: !!(s.aktivt && s.aktivt.sendt), paabegynt: !!s.aktivt }; }
   function holdeknapp(b, ferdig) {
@@ -290,13 +310,14 @@
     $('loFot').innerHTML = '<p class="lo-dom" id="jsMld"></p><div class="rad lo-knapper"><button id="jsFerdig">Ferdig – vis til en voksen ▶</button></div>';
     $('jsBilde').onclick = function () { jsStortBilde(a.bilde); };
     var felt = Array.prototype.slice.call(boks.querySelectorAll('.lo-jsinn'));
-    var merk = function (inn) { var li = inn.parentNode; li.classList.toggle('ok', jsGyldig(inn.value)); li.classList.remove('feil'); if (!jsManglerPunktum(inn.value)) li.classList.remove('punktum'); };
+    var merk = function (inn) { var li = inn.parentNode, g = jsGyldig(inn.value), kj = g && jsOrdOk(inn.value, a.bilde); li.classList.toggle('ok', kj); li.classList.toggle('ukjent', g && !kj); li.classList.remove('feil'); if (!jsManglerPunktum(inn.value)) li.classList.remove('punktum'); };
     /* Tips om punktum: kommer først når eleven går ut av feltet, ikke mens eleven skriver */
     var tips = function (inn) {
       var mangler = jsManglerPunktum(inn.value), ny = mangler && !inn.parentNode.classList.contains('punktum');
       inn.parentNode.classList.toggle('punktum', mangler);
       if (ny) spill(['js-punktum']);          // leses bare første gang, ikke hver gang eleven er innom feltet
       if (mangler) $('jsMld').innerHTML = '<b>Husk punktum</b> til slutt i setning ' + (+inn.dataset.i + 1) + '.';
+      else if (jsUkjent(inn.value, a.bilde)) $('jsMld').innerHTML = '<b>Sjekk setning ' + (+inn.dataset.i + 1) + '.</b> Jeg finner ikke det ordet i bildet. Er det skrevet riktig?';
     };
     var ta = function () { var s2 = lesJS(); if (!s2.aktivt) return; s2.aktivt.setn = felt.map(function (f) { return f.value.trim().toLowerCase() === 'jeg ser' ? '' : f.value.trim(); }); lagreJS(s2); };
     var taTimer = null;
@@ -310,6 +331,7 @@
         if (felt[i + 1]) { felt[i + 1].focus(); var v = felt[i + 1].value; felt[i + 1].setSelectionRange(v.length, v.length); } else inn.blur();
       });
     });
+    var jsAdvart = '';   // eleven får beskjed om ukjente ord én gang; trykker eleven «Ferdig» igjen uten endringer, går det videre
     $('jsFerdig').onclick = function () {
       clearTimeout(taTimer); ta();
       var tekster = felt.map(function (f) { return f.value.trim().replace(/\s+/g, ' '); }), feil = 0, barePunktum = 0;
@@ -322,6 +344,10 @@
       // Mangler det bare punktum, får eleven et tips om det, med eget lydklipp
       if (feil && feil === barePunktum) { $('jsMld').innerHTML = '<b>Nesten!</b> Husk punktum til slutt i ' + (feil === 1 ? 'setningen som er merket.' : 'setningene som er merket.'); spill(['js-punktum']); return; }
       if (feil) { $('jsMld').innerHTML = '<b>Ikke helt ferdig.</b> Alle fem setningene må begynne med «Jeg ser», slutte med punktum og være ulike.'; spill(['js-mangler']); return; }
+      // Ord som ikke er på ordlista for bildet: eleven får sjekke stavingen først. Den voksne ser dem merket med «?».
+      var ukj = []; tekster.forEach(function (t, i) { var u = jsUkjent(t, a.bilde); felt[i].parentNode.classList.toggle('ukjent', u); if (u) ukj.push(i + 1); });
+      var advar = ukj.join(',') + '|' + tekster.join('|');
+      if (ukj.length && jsAdvart !== advar) { jsAdvart = advar; $('jsMld').innerHTML = '<b>Sjekk ' + (ukj.length === 1 ? 'setning ' + ukj[0] : 'setning ' + ukj.slice(0, -1).join(', ') + ' og ' + ukj[ukj.length - 1]) + '.</b> Jeg finner ikke ' + (ukj.length === 1 ? 'det ordet' : 'de ordene') + ' i bildet. Er det skrevet riktig? Er du sikker, trykker du «Ferdig» en gang til.'; return; }
       var s2 = lesJS(); s2.aktivt.setn = tekster; s2.aktivt.sendt = true; lagreJS(s2);
       jsTilVoksen(true);
     };
@@ -332,8 +358,8 @@
     $('loUnder').innerHTML = '<div class="lo-navn">Venter på en voksen · Bilde ' + a.bilde + ' av ' + JEGSER.antallBilder + '</div>';
     $('loTekst').innerHTML = '<b>Bra jobba!</b> Vis setningene til en voksen.';
     NA.si = ['js-vis-voksen'];
-    $('loBoks').innerHTML = '<div class="lo-js">' + jsBildeknapp(a.bilde) + '<ol class="lo-jsliste les">' + a.setn.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></div>';
-    $('loFot').innerHTML = '<div class="lo-voksen"><small>Til den voksne: Les setningene sammen med eleven. Passer de til bildet, holder du «Godkjenn» inne et lite øyeblikk.</small>' +
+    $('loBoks').innerHTML = '<div class="lo-js">' + jsBildeknapp(a.bilde) + '<ol class="lo-jsliste les">' + a.setn.map(function (t) { return '<li' + (jsUkjent(t, a.bilde) ? ' class="ukjent"' : '') + '>' + esc(t) + '</li>'; }).join('') + '</ol></div>';
+    $('loFot').innerHTML = '<div class="lo-voksen"><small>Til den voksne: Les setningene sammen med eleven. Passer de til bildet, holder du «Godkjenn» inne et lite øyeblikk.' + (a.setn.some(function (t) { return jsUkjent(t, a.bilde); }) ? ' <b>Setninger merket med ? har ord som ikke står på ordlista for bildet. Se ekstra nøye på dem.</b>' : '') + '</small>' +
       '<div class="rad lo-knapper"><button class="sek" id="jsRett">✏️ Må rettes</button><button class="gronn" id="jsOk">✓ Godkjenn</button></div></div>';
     $('jsBilde').onclick = function () { jsStortBilde(a.bilde); };
     $('jsRett').onclick = function () { var s2 = lesJS(); s2.aktivt.sendt = false; lagreJS(s2); jsSkriv(); };
@@ -420,6 +446,7 @@
     '.lo-jsok{position:absolute;right:12px;top:50%;transform:translateY(-50%);font:700 22px Fredoka,sans-serif;color:#1d7a35}' +
     '.lo-jsliste li.ok .lo-jsok::before{content:"✓"}.lo-jsliste li.feil .lo-jsinn{border-color:#c2453a;background:#fff3ee}' +
     '.lo-jsliste li.punktum .lo-jsinn{border-color:#c77d0a;background:#fff8e6}.lo-jsliste li.punktum .lo-jsok{color:#8a5500}.lo-jsliste li.punktum .lo-jsok::before{content:"."}' +
+    '.lo-jsliste li.ukjent .lo-jsinn{border-color:#c99a0a;background:#fffbe6}.lo-jsliste li.ukjent .lo-jsok{color:#8a6a00}.lo-jsliste li.ukjent .lo-jsok::before{content:"?"}.lo-jsliste.les li.ukjent{background:#fff6d6;border-radius:8px}.lo-jsliste.les li.ukjent::after{content:" ?";font-weight:700;color:#8a6a00}' +
     '.lo-jsliste.les li{font:400 22px "Atkinson Hyperlegible",system-ui,sans-serif;line-height:1.35;border-bottom:2px dashed var(--kant);padding:4px 2px 8px}' +
     '.lo-jsstor{position:fixed;inset:0;z-index:70;background:rgba(15,23,45,.94);display:grid;place-items:center;padding:10px;cursor:zoom-out}' +
     '.lo-jsstor img{max-width:100%;max-height:100%;border-radius:12px;display:block}' +
