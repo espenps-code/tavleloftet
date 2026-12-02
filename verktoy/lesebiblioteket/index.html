@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesebiblioteket – begynnertekster og tekster i tre nivåer – Tavleloftet</title>
+<link rel="canonical" href="https://tavleloftet.no/verktoy/lesebiblioteket/">
+<meta name="description" content="20 begynnertekster som følger bokstavinnlæringen og 100 lesetekster i tre nivåer for 1.–7. trinn – fakta og fortellinger om dinosaurer, roboter, hester, havet, rommet og mye mer. Med illustrasjoner, opplesing og spørsmål til hver tekst.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tavleloftet.no/verktoy/lesebiblioteket/">
+<meta property="og:title" content="Lesebiblioteket – 100 tekster i tre nivåer">
+<meta property="og:description" content="Begynnertekster og lesetekster for 1.–7. trinn med tre nivåer, illustrasjoner, opplesing og spørsmål. Velg tema og nivå, og les rett i nettleseren.">
+<meta property="og:image" content="https://tavleloftet.no/img/deling/lesebiblioteket.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../fonts/skrifter.css">
+<style>
+:root{--bg:#FFF7EA;--card:#FFFFFF;--ink:#2B2350;--muted:#6B6480;--line:#EADFCB;--shadow:#EFE3CF;--accent:#C2410C;--accent-d:#8F2F08;--teal:#0F766E;--teal-bg:#E6F4F1;--warm:#FFE9D4;--ok:#15803D;--ok-bg:#DCFCE7;--no:#B91C1C;--no-bg:#FEE2E2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--teal)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #E8641E;outline-offset:2px}
+.f{font-family:Fredoka,sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:24px 32px 56px}
+header.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+header.top img{width:58px;height:58px;border-radius:14px}
+.logo{font-weight:700;font-size:34px;line-height:1.05}
+.sub{font-size:15px;color:var(--muted)}
+.hbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;color:var(--ink)}
+.hbtn:hover{border-color:var(--accent)}
+.hright{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+
+/* Filter */
+.filter{background:var(--card);border-radius:24px;padding:20px 22px;box-shadow:0 2px 0 var(--shadow);display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flabel{font-weight:700;font-size:14px;color:var(--muted);min-width:70px}
+.chip{border:2px solid var(--line);background:#FFFCF6;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.niv{display:inline-flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.niv button{border:0;background:#FFFCF6;padding:8px 14px;font-weight:700;font-size:15px}
+.niv button+button{border-left:2px solid var(--line)}
+.niv button.on{background:var(--accent);color:#fff}
+.sok{flex:1 1 220px;min-width:180px;height:44px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:#FFFCF6}
+.antall{font-size:14px;color:var(--muted)}
+
+/* Rutenett */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.kort{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 2px 0 var(--shadow);border:2px solid transparent;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.kort:hover{transform:translateY(-3px);border-color:var(--accent)}
+.kort img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--warm)}
+.kort .kt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kort h3{margin:0;font-size:19px;font-weight:600;line-height:1.2}
+.merk{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--teal-bg);color:var(--teal)}
+.tag.fort{background:#F3E8FF;color:#6B21A8}
+.tag.fakta{background:#E0F2FE;color:#075985}
+.tom{padding:40px;text-align:center;color:var(--muted)}
+
+/* Leser */
+#leser{display:none}
+body.lesemodus #bibliotek{display:none}
+body.lesemodus #leser{display:block}
+.lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.lhead h1{margin:0;font-size:32px;line-height:1.15;font-weight:600}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.bildeboks{background:var(--card);border-radius:24px;padding:12px;box-shadow:0 2px 0 var(--shadow);position:sticky;top:16px}
+.bildeboks img{width:100%;border-radius:16px;display:block;aspect-ratio:4/3;object-fit:cover;background:var(--warm)}
+.bildeboks .bnav{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.bildeboks .bnav button{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);background:transparent;padding:0}
+.bildeboks .bnav button.on{background:var(--accent);border-color:var(--accent)}
+.tekstboks{background:var(--card);border-radius:24px;padding:24px 28px;box-shadow:0 2px 0 var(--shadow)}
+.verktoylinje{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.lydknapp{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--teal);color:#fff;font-weight:700;font-size:16px}
+.lydknapp.spiller{background:var(--accent)}
+.liten{height:40px;min-width:44px;border-radius:12px;border:2px solid var(--line);background:#FFFCF6;font-weight:700}
+.lesetekst{font-size:var(--fs,22px);line-height:1.65;max-width:68ch}
+.lesetekst p{margin:0 0 .8em}
+body.n1 .lesetekst{--fs:28px;letter-spacing:.01em}
+body.n3 .lesetekst{--fs:19px}
+.lesetekst.stor{font-size:calc(var(--fs,22px)*1.2)}
+.lesetekst.ekstrastor{font-size:calc(var(--fs,22px)*1.4)}
+.ord{color:var(--muted);font-size:14px;margin-top:4px}
+
+.sporsmal{margin-top:26px;border-top:3px dashed var(--line);padding-top:20px}
+.sporsmal h2{margin:0 0 12px;font-size:24px;font-weight:600}
+.sp{margin-bottom:18px}
+.sp .q{font-weight:700;font-size:19px;margin-bottom:8px}
+.alts{display:flex;flex-direction:column;gap:8px}
+.alt{text-align:left;border:2px solid var(--line);background:#FFFCF6;border-radius:14px;padding:10px 14px;font-size:17px}
+.alt:hover:not(:disabled){border-color:var(--teal)}
+.alt.riktig{background:var(--ok-bg);border-color:var(--ok);color:#14532D}
+.alt.feil{background:var(--no-bg);border-color:var(--no);color:#7F1D1D}
+.alt:disabled{cursor:default}
+.tilbake{font-weight:700;font-size:15px;margin-top:6px;min-height:22px}
+.tilbake.ok{color:var(--ok)}.tilbake.no{color:var(--no)}
+.tenk textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:17px;background:#FFFCF6;resize:vertical}
+.tenk .hint{font-size:14px;color:var(--muted);margin-top:4px}
+.resultat{background:var(--warm);border-radius:16px;padding:12px 16px;font-weight:700;display:none}
+.laerer{margin-top:22px;font-size:15px;color:var(--muted)}
+.laerer summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.laerer ul{margin:6px 0 0;padding-left:20px}
+.forrige-neste{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+
+/* Begynnertekster */
+.tag.beg{background:#FEF3C7;color:#92400E}
+.begboks{background:#FFFBEB;border:2px solid #FDE68A;border-radius:18px;padding:14px 16px;margin-bottom:18px;display:flex;flex-direction:column;gap:10px}
+.begboks .bl{font-weight:700;font-size:14px;color:var(--muted)}
+.bokst{display:flex;flex-wrap:wrap;gap:6px}
+.bokst span{min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:18px}
+.bokst span.ny{background:var(--accent);border-color:var(--accent);color:#fff}
+.ovord{display:flex;flex-wrap:wrap;gap:8px}
+.ovord span{font-size:26px;font-family:Andika,"Atkinson Hyperlegible",sans-serif;background:#fff;border:2px solid var(--line);border-radius:12px;padding:2px 14px}
+.ovord span.hel{background:#FEF08A;border-color:#FACC15}
+body.begmodus .lesetekst{font-family:Andika,"Atkinson Hyperlegible",sans-serif;--fs:34px;line-height:1.75}
+body.begmodus .lesetekst p{margin:0 0 .35em}
+mark.hel{background:#FEF08A;color:inherit;border-radius:6px;padding:0 3px}
+body.uten-merk mark.hel{background:transparent;padding:0}
+body.begmodus .nivvelg{display:none}
+.skjul{position:relative;cursor:pointer}
+.skjul img{filter:blur(22px) saturate(.6)}
+.skjul .over{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:20px;color:var(--ink);background:rgba(255,247,234,.55);border-radius:16px;padding:20px}
+.begintro{background:#FFFBEB;border:2px solid #FDE68A;border-radius:16px;padding:12px 16px;font-size:15px;display:none}
+body.vis-begintro .begintro{display:block}
+@media (max-width:900px){body.begmodus .lesetekst{--fs:28px}}
+
+/* Enkel visning for innbygging i læringsverdener */
+body.enkel header.top,body.enkel .tilbib,body.enkel .forrige-neste,body.enkel .laerer{display:none}
+body.enkel.laast .nivvelg{display:none}
+body.enkel .wrap{padding-top:16px}
+
+@media (max-width:900px){.lgrid{grid-template-columns:1fr}.bildeboks{position:static}.wrap{padding:18px 16px 48px}.lhead h1{font-size:26px}body.n1 .lesetekst{--fs:24px}}
+
+@media print{
+  body{background:#fff}
+  header.top,.filter,#bibliotek,.verktoylinje,.forrige-neste,.tilbib,.bnav,.laerer,.resultat,.nivvelg{display:none!important}
+  #leser{display:block!important}
+  .lgrid{display:block}.bildeboks{position:static;box-shadow:none;padding:0;max-width:60%;margin:0 auto 14px}
+  .tekstboks{box-shadow:none;padding:0}
+  .alt{border:1.5px solid #999;background:#fff!important;color:#000!important}
+  .tenk textarea{min-height:110px;border:1.5px solid #999}
+  .sp{break-inside:avoid}
+}
+
+/* ===== BOKTEST: bokhylle og oppslått bok ===== */
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:54px 20px;padding:6px 10px 30px}
+.kort{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;position:relative;text-align:center}
+.kort:hover{transform:none;border-color:transparent}
+.kort::after{content:"";position:absolute;left:-10px;right:-10px;bottom:-16px;height:16px;background:linear-gradient(#DDA76C,#B07A40);box-shadow:0 7px 6px -2px rgba(80,50,20,.3)}
+.bok{flex:1;display:flex;flex-direction:column;gap:8px;position:relative;background:var(--bok,#1F5F8B);border-radius:4px 10px 10px 4px;padding:14px 14px 12px 26px;min-height:280px;
+  box-shadow:3px 0 0 #FFFDF7,4px 0 0 #CFC5B4,6px 0 0 #FFFDF7,7px 0 0 #CFC5B4,12px 4px 10px rgba(60,40,10,.22);transition:transform .18s;transform-origin:bottom center}
+.bok::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.12) 70%,rgba(255,255,255,.22))}
+.kort:hover .bok,.kort:focus-visible .bok{transform:translateY(-8px) rotate(-1.5deg)}
+.kort .bok img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:3px solid #FFF8E7;background:var(--warm)}
+.serie{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FFF8E7}
+.bok h3{margin:0;font-size:19px;font-weight:600;line-height:1.2;color:#FFF8E7}
+.bok .merk{margin-top:auto;justify-content:center}
+
+.lgrid{grid-template-columns:1fr 1fr;gap:0;position:relative;background:var(--bok,#1F5F8B);padding:14px;border-radius:18px;box-shadow:0 12px 26px rgba(60,40,10,.28)}
+.lgrid::before{content:"";position:absolute;inset:14px;border-radius:8px;
+  background:linear-gradient(90deg,#D8CFBF 0,#FFFDF7 3px,#D8CFBF 4px,#FFFDF7 7px,transparent 8px,transparent calc(100% - 8px),#FFFDF7 calc(100% - 7px),#D8CFBF calc(100% - 4px),#FFFDF7 calc(100% - 3px),#D8CFBF 100%),
+  linear-gradient(90deg,transparent calc(50% - 34px),rgba(60,40,10,.13) 50%,transparent calc(50% + 34px)),#FFFDF7}
+.bildeboks,.tekstboks{position:relative;z-index:1;background:transparent;box-shadow:none;border-radius:0}
+.bildeboks{position:sticky;padding:30px 40px 30px 34px}
+.bildeboks img{border-radius:6px;box-shadow:0 0 0 1px #E3D9C6,0 3px 10px rgba(60,40,10,.15)}
+.skjul .over{inset:30px 40px 30px 34px}
+.tekstboks{padding:30px 34px 30px 40px}
+.lgrid.blar .tekstboks{animation:blad .45s ease-out;transform-origin:left center}
+@keyframes blad{from{transform:perspective(1400px) rotateY(-38deg);opacity:.15}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lgrid.blar .tekstboks{animation:none}.bok{transition:none}.kort:hover .bok,.kort:focus-visible .bok{transform:none}}
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.bok{min-height:240px;padding-left:22px}
+  .lgrid{grid-template-columns:1fr;padding:10px}.lgrid::before{inset:10px;background:#FFFDF7}
+  .bildeboks{position:relative;padding:18px 18px 6px}.tekstboks{padding:14px 18px 22px}.skjul .over{inset:18px 18px 6px}
+}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.lgrid{display:block;background:none;padding:0;box-shadow:none}.lgrid::before{display:none}.bildeboks{padding:0}.tekstboks{padding:0}}
+
+/* ===== BOKTEST 2: tekst fordelt på boksider, spørsmål på eget oppslag ===== */
+#leser>.verktoylinje{margin-bottom:14px}
+.lgrid{--sideh:clamp(400px,calc(100vh - 370px),640px);align-items:stretch}
+.side{display:none;position:relative;z-index:1;padding:30px 40px 46px 34px;min-height:var(--sideh);background:transparent;box-shadow:none;border-radius:0}
+.side.synlig{display:block}
+.side.hoyre{padding:30px 34px 46px 40px}
+.lgrid.maaler .side{display:none}
+.lgrid.maaler .side.maal{display:block}
+.tekstside{height:auto}
+.tekstside .lesetekst{height:calc(var(--sideh) - 62px);overflow:hidden;max-width:none}
+.tekstside .lesetekst p:last-child{margin-bottom:0}
+.tekstside,.tekstside.hoyre{padding-top:24px;padding-bottom:38px}
+.lgrid[data-skrift=stor] .lesetekst{font-size:calc(var(--fs,22px)*1.2)}
+.lgrid[data-skrift=ekstrastor] .lesetekst{font-size:calc(var(--fs,22px)*1.4)}
+.side[data-nr]::after{content:attr(data-nr);position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:14px;color:var(--muted)}
+.bildeboks{position:relative;top:0}
+.bildeside.synlig{display:flex;flex-direction:column;justify-content:center}
+.bildeside img{width:auto;max-width:100%;max-height:calc(var(--sideh) - 90px);margin:0 auto}
+.skjul .over{inset:20px}
+.begside .begboks{margin:0}
+.spside{margin:0;border:0}
+.spside.synlig{grid-column:1/-1;padding:28px 44px 34px}
+.spside h2{text-align:center;margin-bottom:18px}
+.spside #lsporsmal{column-count:2;column-gap:88px}
+.spside .sp{break-inside:avoid}
+.bokfot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.fotmidt{text-align:center;font-weight:700}
+.fotmidt .ord{font-weight:400;margin-top:0}
+.hbtn:disabled{opacity:.35;cursor:default}
+.hbtn:disabled:hover{border-color:var(--line)}
+.blafram{background:var(--teal);border-color:var(--teal);color:#fff}
+.blafram:disabled{background:var(--card);border-color:var(--line);color:var(--ink)}
+.lgrid.blarF .side.synlig,.lgrid.blarB .side.synlig{animation:inn .3s ease-out}
+.lgrid.blarF .side.synlig.hoyre{animation:blad .42s ease-out;transform-origin:left center}
+.lgrid.blarB .side.synlig.venstre{animation:bladB .42s ease-out;transform-origin:right center}
+@keyframes inn{from{opacity:.2}to{opacity:1}}
+@keyframes bladB{from{transform:perspective(1400px) rotateY(38deg);opacity:.15}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lgrid .side{animation:none!important}}
+@media (max-width:900px){
+  .lgrid{--sideh:clamp(340px,calc(100vh - 330px),620px)}
+  .side,.side.hoyre{padding:20px 20px 42px}
+  .spside.synlig{padding:20px 18px 24px}.spside #lsporsmal{column-count:1}
+  .bildeside.synlig{min-height:0;padding-bottom:20px}.bildeside::after{display:none}
+  .bokfot .hbtn{padding:0 10px;font-size:14px;white-space:nowrap}
+}
+@media print{
+  .bokfot{display:none!important}
+  .side{display:block!important;height:auto!important;min-height:0!important;padding:0!important}
+  .side::after{display:none!important}
+  .tekstside .lesetekst{height:auto;overflow:visible}
+  .spside #lsporsmal{column-count:1}
+  .spside{margin-top:20px}.spside h2{text-align:left}
+}
+
+/* ===== BOKTEST 3: låst skrift for iPad, forside, bilde + spørsmål, sveip ===== */
+body.lesemodus header.top{display:none}
+.lhead{margin-bottom:14px}
+.lhead .verktoylinje{margin:0 0 0 auto}
+.lesetekst,.lesetekst.stor,.lesetekst.ekstrastor{font-size:var(--fs)}
+.lesetekst{--fs:clamp(19px,2vw,22px)}
+body.n1 .lesetekst{--fs:clamp(22px,2.5vw,28px)}
+body.n3 .lesetekst{--fs:clamp(17px,1.75vw,19px)}
+body.begmodus .lesetekst{--fs:clamp(26px,2.9vw,34px)}
+.lgrid{--sideh:clamp(360px,calc(100vh - 215px),640px);--sideh:clamp(360px,calc(100dvh - 215px),640px);touch-action:pan-y}
+.forside.synlig{display:flex;flex-direction:column;justify-content:center}
+.forside img{display:block;max-width:100%;max-height:calc(var(--sideh) - 90px);margin:0 auto;border-radius:6px;box-shadow:0 0 0 1px #E3D9C6,0 3px 10px rgba(60,40,10,.15)}
+.lgrid.beg .spside.synlig{grid-column:auto;padding:28px 34px 34px 40px}
+.lgrid.beg .spside #lsporsmal{column-count:1}
+.lgrid.beg .spside h2{text-align:left}
+@media (max-width:900px){
+  .lgrid{--sideh:clamp(320px,calc(100vh - 300px),620px);--sideh:clamp(320px,calc(100dvh - 300px),620px)}
+  .lhead .verktoylinje{margin:0;width:100%}
+  body.n1 .lesetekst{--fs:22px}.lesetekst{--fs:19px}body.n3 .lesetekst{--fs:17px}body.begmodus .lesetekst{--fs:26px}
+  .forside.synlig{min-height:0;padding-bottom:20px}.forside::after{display:none}
+  .lgrid.beg .spside.synlig{padding:20px 18px 24px}
+}
+@media print{.forside{display:none!important}}
+
+/* ===== Boka har samme form og samme tekstbilde på alle skjermer (skaleres som én enhet) ===== */
+@media (min-width:901px){
+  .lgrid,.bokfot{width:min(100%,calc((100vh - 187px)*1.8));width:min(100%,calc((100dvh - 187px)*1.8));min-width:640px;margin-left:auto;margin-right:auto}
+  .lesetekst{--fs:calc(var(--bw,1016px)*0.0202)}
+  body.n1 .lesetekst{--fs:calc(var(--bw,1016px)*0.0252)}
+  body.n3 .lesetekst{--fs:calc(var(--bw,1016px)*0.0176)}
+  body.begmodus .lesetekst{--fs:calc(var(--bw,1016px)*var(--begf,0.0292))}
+  .side{padding-left:calc(var(--bw,1016px)*0.034);padding-right:calc(var(--bw,1016px)*0.039)}
+  .side.hoyre{padding-left:calc(var(--bw,1016px)*0.039);padding-right:calc(var(--bw,1016px)*0.034)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <img src="../../icon-192.png" alt="">
+  <div><div class="logo f">Lesebiblioteket</div><div class="sub">120 tekster – 20 begynnertekster og 100 tekster i tre nivåer</div></div>
+  <div class="hright">
+    <a class="hbtn" href="../../verktoy.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Lærerverktøy</a>
+  </div>
+</header>
+
+<main id="bibliotek">
+  <section class="filter" aria-label="Velg tekster">
+    <div class="frow"><span class="flabel">Nivå</span>
+      <div class="niv" id="nivFilter" role="group" aria-label="Lesenivå">
+        <button data-n="1" class="on">Nivå 1 · 1.–2. trinn</button><button data-n="2">Nivå 2 · 3.–4. trinn</button><button data-n="3">Nivå 3 · 5.–7. trinn</button>
+      </div>
+    </div>
+    <div class="frow"><span class="flabel">Tema</span><div class="frow" id="temaer"></div></div>
+    <div class="frow"><span class="flabel">Type</span>
+      <button class="chip on" data-s="alle">Alle</button><button class="chip" data-s="fakta">Fakta</button><button class="chip" data-s="fortelling">Fortellinger</button><button class="chip" data-s="begynner">Begynnertekster</button>
+      <input class="sok" id="sok" type="search" placeholder="Søk etter tittel eller ord …" aria-label="Søk">
+    </div>
+    <div class="begintro"><b>Begynnertekster:</b> 20 korte tekster som følger bokstavinnlæringen. Hver tekst bruker bare bokstavene som er lært så langt. Gule ord er helord som eleven lærer å kjenne igjen. Bildet vises først etter lesing, slik at eleven leser ordene i stedet for å gjette ut fra bildet.</div>
+    <div class="antall" id="antall"></div>
+  </section>
+  <div class="grid" id="grid"></div>
+</main>
+
+<main id="leser">
+  <div class="lhead">
+    <button class="hbtn tilbib" id="tilbake"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Alle tekster</button>
+    <h1 class="f" id="ltittel"></h1>
+  <div class="verktoylinje">
+    <div class="niv nivvelg" id="nivLeser" role="group" aria-label="Velg nivå">
+      <button data-n="1">Nivå 1</button><button data-n="2">Nivå 2</button><button data-n="3">Nivå 3</button>
+    </div>
+    <button class="lydknapp" id="lyd" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Hør teksten</span></button>
+    <button class="liten" id="skrivut" aria-label="Skriv ut" title="Skriv ut tekst og spørsmål"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
+  </div>
+  </div>
+  <div class="lgrid" id="bok">
+    <div class="side bildeside bildeboks" id="bildeside"><img id="lbilde" alt=""><div class="bnav" id="bnav"></div></div>
+    <div class="side forside" id="forside"><img id="fbilde" alt=""></div>
+    <div class="side begside" id="begside"><div class="begboks" id="begboks" hidden></div></div>
+    <section class="side spside sporsmal" id="spside">
+      <h2 class="f">Spørsmål til teksten</h2>
+      <div id="lsporsmal"></div>
+      <div class="resultat" id="resultat"></div>
+    </section>
+  </div>
+  <div class="bokfot">
+    <button class="hbtn" id="blaTilbake">← Bla tilbake</button>
+    <div class="fotmidt"><div id="sideinfo" aria-live="polite"></div><div class="ord" id="lord"></div></div>
+    <button class="hbtn blafram" id="blaFram"><span>Bla videre</span> →</button>
+  </div>
+  <details class="laerer"><summary>For læreren</summary><div id="linfo"></div></details>
+  <div class="forrige-neste"><button class="hbtn" id="forrige">← Forrige tekst</button><button class="hbtn" id="neste">Neste tekst →</button></div>
+  <audio id="spiller" preload="none"></audio>
+</main>
+
+</div>
+<script src="tekster.js"></script>
+<script>
+(function(){
+const T=window.LESETEKSTER||[];
+const $=s=>document.querySelector(s);
+const params=new URLSearchParams(location.search);
+const st={niva:1,tema:'alle',sjanger:'alle',sok:'',aktiv:null,bilde:0,skrift:0};
+try{const n=+localStorage.getItem('lesebib-niva');if(n>=1&&n<=3)st.niva=n;}catch(e){}
+if(params.get('enkel')==='1')document.body.classList.add('enkel');
+if(params.get('laas')==='1'||params.get('lås')==='1')document.body.classList.add('laast');
+
+const temaer=[...new Set(T.map(t=>t.tema))];
+const FARGER=['#1F5F8B','#8F2F08','#0F766E','#6B21A8','#9D174D','#3F6212','#1E3A8A','#155E75','#713F12','#4C1D95','#14532D','#7F1D1D'];
+const farge=t=>FARGER[temaer.indexOf(t.tema)%FARGER.length];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Seeded stokking, så samme spørsmål har samme rekkefølge på alle maskiner
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+function stokk(arr,seed){const a=arr.map((x,i)=>[x,i]);let h=hash(seed);for(let i=a.length-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function settNiva(n){st.niva=n;try{localStorage.setItem('lesebib-niva',n);}catch(e){}
+  document.querySelectorAll('#nivFilter button,#nivLeser button').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
+  document.body.classList.remove('n1','n2','n3');document.body.classList.add('n'+n);}
+
+// Bibliotek
+const tw=$('#temaer');
+tw.innerHTML='<button class="chip on" data-t="alle">Alle</button>'+temaer.map(t=>`<button class="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+tw.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;st.tema=b.dataset.t;tw.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));document.body.classList.toggle('vis-begintro',st.sjanger==='begynner'||st.tema==='Begynnerlesing');tegnGrid();});
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{st.sjanger=b.dataset.s;document.body.classList.toggle('vis-begintro',st.sjanger==='begynner'||st.tema==='Begynnerlesing');document.querySelectorAll('[data-s]').forEach(c=>c.classList.toggle('on',c===b));tegnGrid();}));
+$('#sok').addEventListener('input',e=>{st.sok=e.target.value.trim().toLowerCase();tegnGrid();});
+$('#nivFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(b){settNiva(+b.dataset.n);tegnGrid();}});
+
+function filtrert(){return T.filter(t=>(st.tema==='alle'||t.tema===st.tema)&&(st.sjanger==='alle'||t.sjanger===st.sjanger)&&(!st.sok||(t.tittel+' '+t.tema+' '+t.nivaer.map(n=>n.tekst).join(' ')).toLowerCase().includes(st.sok)));}
+function tegnGrid(){
+  const L=filtrert();
+  $('#antall').textContent=L.length+(L.length===1?' tekst':' tekster')+' · trykk på en tekst for å lese';
+  $('#grid').innerHTML=L.length?L.map(t=>`<button class="kort" data-id="${t.id}" style="--bok:${farge(t)}"><span class="bok"><img src="bilder/${t.begynner?t.id+'-forside':t.bilder[0]}-liten.webp" alt="" loading="lazy"><span class="serie">${esc(t.tema)}</span><h3 class="f">${esc(t.tittel)}</h3><span class="merk">${t.begynner?`<span class="tag beg">Trinn ${t.begynner.trinn}</span>`:`<span class="tag ${t.sjanger==='fakta'?'fakta':'fort'}">${t.sjanger==='fakta'?'Fakta':'Fortelling'}</span>`}</span></span></button>`).join(''):'<div class="tom">Ingen tekster passer med valgene dine.</div>';
+}
+$('#grid').addEventListener('click',e=>{const k=e.target.closest('.kort');if(k)apne(k.dataset.id,st.niva,true);});
+
+// Leser
+const sp=$('#spiller');
+function stoppLyd(){sp.pause();$('#lyd').classList.remove('spiller');$('#lyd span').textContent=(st.aktiv&&st.aktiv.begynner)?'Hør teksten etter at du har lest':'Hør teksten';}
+sp.addEventListener('ended',stoppLyd);
+$('#lyd').addEventListener('click',()=>{if(!sp.paused){stoppLyd();return;}st.lydOpp=-1;sp.play().then(()=>{$('#lyd').classList.add('spiller');$('#lyd span').textContent='Stopp';}).catch(()=>{});});
+
+function apne(id,niva,push){
+  const t=T.find(x=>x.id===id);if(!t)return;
+  st.aktiv=t;st.bilde=0;st.bildeVist=true;settNiva(niva||st.niva);stoppLyd();
+  document.body.classList.add('lesemodus');
+  if(push){history.pushState({id:t.id},'', '#'+t.id);}
+  $('#leser').style.setProperty('--bok',farge(t));tegnLeser();visOppslag(1);window.scrollTo(0,0);
+}
+function tegnBilde(){const t=st.aktiv;$('#lbilde').src='bilder/'+t.bilder[st.bilde]+'.webp';
+  const bb=$('.bildeboks');bb.classList.toggle('skjul',!!t.begynner&&!st.bildeVist);let ov=bb.querySelector('.over');if(t.begynner&&!st.bildeVist){if(!ov){ov=document.createElement('div');ov.className='over';bb.appendChild(ov);}ov.textContent='Les teksten først – trykk her for å se bildet';}else if(ov)ov.remove();
+  $('#bnav').innerHTML=t.bilder.length>1?t.bilder.map((b,i)=>`<button aria-label="Bilde ${i+1}" class="${i===st.bilde?'on':''}" data-i="${i}"></button>`).join(''):'';}
+$('.bildeboks').addEventListener('click',e=>{if(st.aktiv&&st.aktiv.begynner&&!st.bildeVist&&!e.target.closest('.bnav')){st.bildeVist=true;tegnBilde();}});
+$('#bnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.bilde=+b.dataset.i;tegnBilde();}});
+
+function tegnLeser(){
+  const t=st.aktiv,nv=t.begynner?t.nivaer[0]:t.nivaer.find(n=>n.niva===st.niva);
+  document.body.classList.toggle('begmodus',!!t.begynner);
+  document.title=t.tittel+' – Lesebiblioteket';
+  $('#ltittel').textContent=t.tittel;tegnBilde();if(t.begynner)$('#fbilde').src='bilder/'+t.id+'-forside.webp';
+  const bg=$('#begboks');
+  if(t.begynner){const b=t.begynner,hel=new Set(b.helord.map(x=>x.toLowerCase()));
+    const merk=line=>esc(line).replace(/[A-Za-zÆØÅæøå]+/g,w=>hel.has(w.toLowerCase())?'<mark class="hel">'+w+'</mark>':w);
+    st.avsnitt=nv.tekst.split('\n').map(p=>merk(p));st.kanDele=false;
+    const nye=b.trinn<=10?b.nye.split(' '):[];
+    const bokst=b.kjente?`<div class="bl">Bokstaver i teksten${nye.length?' (nye er oransje)':''}</div><div class="bokst">${b.kjente.map(x=>`<span class="${nye.includes(x)?'ny':''}">${x}</span>`).join('')}</div>`:`<div class="bl">Fokus</div><div>${esc(b.fokus)}</div>`;
+    bg.innerHTML=`${bokst}<div class="bl">Øv på disse ordene først</div><div class="ovord">${b.ovingsord.map(w=>`<span>${esc(w)}</span>`).join('')}</div><div class="bl">Helord – ord vi kjenner igjen</div><div class="ovord">${b.helord.map(w=>`<span class="hel">${esc(w)}</span>`).join('')}</div><label style="font-size:14px"><input type="checkbox" id="merkHel" ${document.body.classList.contains('uten-merk')?'':'checked'}> Marker helord i teksten</label>`;
+    bg.hidden=false;
+    $('#merkHel').onchange=e=>document.body.classList.toggle('uten-merk',!e.target.checked);
+    $('#lord').textContent=nv.tekst.split(/\s+/).length+' ord · begynnertekst, trinn '+b.trinn+' av 20';
+    $('#lyd span').textContent='Hør teksten etter at du har lest';
+  } else {
+    bg.hidden=true;
+    st.avsnitt=nv.tekst.split('\n\n').map(p=>esc(p));st.kanDele=true;
+    $('#lord').textContent=nv.tekst.split(/\s+/).length+' ord · '+(st.niva===1?'1.–2. trinn':st.niva===2?'3.–4. trinn':'5.–7. trinn');
+  }
+    const lydNiva=t.begynner?1:st.niva;
+  $('#lyd').hidden=!(t.lyd||[]).includes(lydNiva); if(!$('#lyd').hidden){sp.src='lyd/'+t.id+'-'+lydNiva+'.mp3';}
+  // Spørsmål
+  let html='';
+  nv.sporsmal.forEach((q,qi)=>{
+    if(q.tenk){html+=`<div class="sp tenk"><div class="q">${qi+1}. ${esc(q.s)}</div><textarea aria-label="Ditt svar"></textarea><div class="hint">Tenk selv – skriv svaret ditt eller snakk om det sammen.</div></div>`;}
+    else{const a=stokk(q.a,t.id+st.niva+qi);
+      html+=`<div class="sp mc" data-q="${qi}"><div class="q">${qi+1}. ${esc(q.s)}</div><div class="alts">${a.map(([txt,orig])=>`<button class="alt" data-r="${orig===q.r?1:0}">${esc(txt)}</button>`).join('')}</div><div class="tilbake" aria-live="polite"></div></div>`;}
+  });
+  $('#lsporsmal').innerHTML=html;$('#resultat').style.display='none';
+  const kilder=(t.kilder||[]).map(k=>{const u=k.startsWith('http')?k:'https://'+k;return `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a></li>`;}).join('');
+  if(t.begynner){$('#linfo').innerHTML=`<p>${esc(t.begynner.fokus)}.</p><p>Teksten følger bokstavrekkefølgen i Lesesenterets eksempel (i s o l e v a t b ø m å j r d u g n p y h f k æ), med to nye bokstaver per trinn til og med trinn 10. Trinn 11–20 bruker alle bokstavene og øver på ordstruktur: dobbel konsonant, konsonantforbindelser, diftonger, ng/nk, kj- og sj-lyd, stumme bokstaver og sammensatte ord. Spørsmålene kan leses høyt av en voksen.</p><p>Lenke rett til teksten:<br><code>tavleloftet.no/verktoy/lesebiblioteket/?tekst=${t.id}&amp;enkel=1</code></p>`;}
+  else $('#linfo').innerHTML=`<p>Tema: ${esc(t.tema)} · Passer til: ${esc(t.verden)} · ${t.sjanger==='fakta'?'Faktatekst':'Fortelling'}</p>${kilder?'<p>Kilder til faktaopplysningene:</p><ul>'+kilder+'</ul>':(t.sjanger==='fortelling'?'<p>Fortellingen er diktet, men bygger på fakta der den handler om natur, dyr og steder.</p>':'')}<p>Lenke rett til denne teksten i en læringsverden:<br><code>tavleloftet.no/verktoy/lesebiblioteket/?tekst=${t.id}&amp;niva=${st.niva}&amp;enkel=1</code></p>`;
+  const L=filtrert(),i=L.findIndex(x=>x.id===t.id);
+  $('#forrige').disabled=i<=0;$('#neste').disabled=i<0||i>=L.length-1;
+  st.oppslag=0;paginer();
+  $('#forrige').onclick=()=>{if(i>0)apne(L[i-1].id,st.niva,true);};
+  $('#neste').onclick=()=>{if(i>=0&&i<L.length-1)apne(L[i+1].id,st.niva,true);};
+}
+$('#lsporsmal').addEventListener('click',e=>{
+  const b=e.target.closest('.alt');if(!b||b.disabled)return;
+  const box=b.closest('.sp'),fb=box.querySelector('.tilbake');
+  if(b.dataset.r==='1'){b.classList.add('riktig');box.querySelectorAll('.alt').forEach(x=>x.disabled=true);fb.className='tilbake ok';fb.textContent=box.dataset.forsok?'Riktig!':'Riktig på første forsøk!';box.dataset.ferdig=box.dataset.forsok?'2':'1';visResultat();}
+  else{b.classList.add('feil');b.disabled=true;box.dataset.forsok='1';fb.className='tilbake no';fb.textContent='Ikke helt. Se i teksten og prøv igjen.';}
+});
+function visResultat(){const mc=[...document.querySelectorAll('.sp.mc')];if(mc.some(x=>!x.dataset.ferdig))return;
+  const r=mc.filter(x=>x.dataset.ferdig==='1').length;const el=$('#resultat');el.style.display='block';
+  el.textContent=r===mc.length?`Supert! Du hadde alle ${mc.length} riktige på første forsøk.`:`Du hadde ${r} av ${mc.length} riktige på første forsøk. Godt jobbet!`;}
+$('#nivLeser').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&st.aktiv){settNiva(+b.dataset.n);stoppLyd();tegnLeser();}});
+const STR=['','stor','ekstrastor'];
+$('#skrivut').addEventListener('click',()=>window.print());
+$('#tilbake').addEventListener('click',()=>{lukk();history.pushState({},'',location.pathname+location.search.replace(/[?&]tekst=[^&]*/,''));});
+function lukk(){stoppLyd();document.body.classList.remove('lesemodus');document.title='Lesebiblioteket – begynnertekster og tekster i tre nivåer – Tavleloftet';tegnGrid();}
+window.addEventListener('popstate',()=>{const id=location.hash.slice(1);if(id&&T.find(x=>x.id===id))apne(id,st.niva,false);else lukk();});
+
+// Boksider: teksten måles og fordeles på sider som passer i boka
+const smal=window.matchMedia('(max-width:900px)');
+function paginer(){
+  const bok=$('#bok'),t=st.aktiv;if(!t||!st.avsnitt)return;
+  bok.querySelectorAll('.tekstside').forEach(x=>x.remove());
+  // Boka skaleres som én enhet: skrift og sidehøyde følger bokas bredde
+  if(!smal.matches){const bw=bok.clientWidth;bok.style.setProperty('--bw',bw+'px');bok.style.setProperty('--sideh',Math.round(bw/1.8-28)+'px');}
+  else{bok.style.removeProperty('--bw');bok.style.removeProperty('--sideh');}
+  const spS=$('#spside');let sider=[];
+  bok.classList.add('maaler');
+  // Fyller sidene opp til en gitt høyde. Returnerer sidene.
+  function fordel(maks){
+    bok.querySelectorAll('.tekstside').forEach(x=>x.remove());
+    const ut=[];let l;
+    const ny=()=>{ut.forEach(x=>x.classList.remove('maal'));const s=document.createElement('div');s.className='side tekstside maal';l=document.createElement('div');l.className='lesetekst';if(maks)l.style.height=maks+'px';s.appendChild(l);bok.insertBefore(s,spS);ut.push(s);};
+    const full=()=>l.scrollHeight>l.clientHeight+1;
+    ny();
+    for(const a of st.avsnitt){
+      const p=document.createElement('p');p.innerHTML=a;l.appendChild(p);
+      if(!full())continue;
+      if(!st.kanDele){if(l.children.length>1){p.remove();ny();l.appendChild(p);}continue;}
+      const set=p.textContent.match(/[^.!?…]+[.!?…»”"]*\s*/g)||[p.textContent];
+      p.textContent='';let i=0;
+      for(;i<set.length;i++){p.textContent+=set[i];if(full()){p.textContent=p.textContent.slice(0,-set[i].length);break;}}
+      if(!p.textContent.trim())p.remove();
+      while(i<set.length){
+        if(l.children.length)ny();
+        const q=document.createElement('p');l.appendChild(q);let n=0;
+        for(;i<set.length;i++){q.textContent+=set[i];if(n>0&&full()){q.textContent=q.textContent.slice(0,-set[i].length);break;}n++;}
+      }
+    }
+    ut.forEach(x=>x.classList.remove('maal'));
+    return ut;
+  }
+  // Begynnerbøker: velg den største skriften som gir plass på to sider uten at noen linje brytes
+  bok.style.removeProperty('--begf');
+  if(t.begynner&&!smal.matches){
+    const ok=f=>{bok.style.setProperty('--begf',f);const ut=fordel(0);if(ut.length>2)return false;let brutt=false;
+      ut.forEach(s=>{s.classList.add('maal');const l=s.firstChild,fs=parseFloat(getComputedStyle(l).fontSize);[...l.children].forEach(p=>{if(p.offsetHeight>fs*2.6)brutt=true;});s.classList.remove('maal');});return !brutt;};
+    let lo=0.026,hi=0.040,best=null;
+    if(ok(hi))best=hi;else if(ok(lo)){best=lo;for(let r=0;r<6;r++){const m=(lo+hi)/2;if(ok(m)){best=m;lo=m;}else hi=m;}}
+    if(best)bok.style.setProperty('--begf',best.toFixed(4));else bok.style.removeProperty('--begf');
+  }
+  sider=fordel(0);
+  // Flere sider: finn den laveste sidehøyden som gir like mange sider, så teksten deles jevnt
+  // Ønsket antall tekstsider: to og to på oppslagene skal gå opp (bok: bilde + oddetall, begynner: partall)
+  let n=sider.length;
+  if(!smal.matches){if(t.begynner){if(n%2)n++;}else if(n%2===0)n++;}
+  if(n>1){
+    sider[0].classList.add('maal');const H=sider[0].firstChild.clientHeight;sider[0].classList.remove('maal');
+    let lo=Math.floor(H/n*0.6),hi=H;
+    for(let r=0;r<9&&hi-lo>6;r++){const m=Math.round((lo+hi)/2);if(fordel(m).length<=n)hi=m;else lo=m;}
+    sider=fordel(hi);
+    if(sider.length>n)sider=fordel(0);
+    sider.forEach(x=>{x.firstChild.style.height='';});
+  }
+  bok.classList.remove('maaler');
+  bok.classList.toggle('beg',!!t.begynner);
+  st.sider=t.begynner?[$('#forside'),$('#begside'),...sider]:[$('#bildeside'),...sider];
+  [$('#bildeside'),$('#begside'),$('#forside')].forEach(x=>{x.classList.remove('synlig');x.removeAttribute('data-nr');});
+  st.sider.forEach((s,i)=>{s.style.order=i;s.dataset.nr=i+1;});
+  spS.style.order=999;
+  st.per=smal.matches?1:2;
+  st.antOpp=Math.ceil(st.sider.length/st.per)+1;
+  st.oppslag=Math.min(st.oppslag||0,st.antOpp-1);
+  visOppslag();
+}
+function visOppslag(d){
+  if(!st.sider)return;
+  const bok=$('#bok'),k=st.oppslag,per=st.per,siste=k===st.antOpp-1,n=st.sider.length;
+  st.sider.forEach((s,i)=>{s.classList.toggle('synlig',!siste&&Math.floor(i/per)===k);s.classList.toggle('hoyre',per===2&&i%2===1);s.classList.toggle('venstre',per===2&&i%2===0);});
+  $('#spside').classList.toggle('synlig',siste);
+  if(st.aktiv&&st.aktiv.begynner){const bs=$('#bildeside');bs.classList.toggle('synlig',siste);bs.classList.remove('hoyre');bs.classList.toggle('venstre',per===2);bs.style.order=998;}
+  $('#blaTilbake').disabled=k===0;$('#blaFram').disabled=siste;
+  $('#blaFram span').textContent=k===st.antOpp-2?'Til spørsmålene':'Bla videre';
+  const a=k*per+1,b=Math.min(n,a+per-1);
+  $('#sideinfo').textContent=siste?'Spørsmål':'Side '+a+(b>a?'–'+b:'')+' av '+n;
+  if(d){bok.classList.remove('blarF','blarB');void bok.offsetWidth;bok.classList.add(d<0?'blarB':'blarF');}
+}
+function bla(d){const n=st.oppslag+d;if(!st.sider||n<0||n>=st.antOpp)return;st.oppslag=n;visOppslag(d);
+  const r=$('#bok').getBoundingClientRect();if(r.top<0)window.scrollTo(0,window.scrollY+r.top-10);}
+$('#blaFram').addEventListener('click',()=>bla(1));
+$('#blaTilbake').addEventListener('click',()=>bla(-1));
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('lesemodus')||e.target.closest('textarea,input,select'))return;if(e.key==='ArrowRight')bla(1);else if(e.key==='ArrowLeft')bla(-1);});
+let rt,rw=window.innerWidth,rh=window.innerHeight;
+window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(window.innerWidth===rw&&Math.abs(window.innerHeight-rh)<120)return;rw=window.innerWidth;rh=window.innerHeight;if(st.aktiv&&document.body.classList.contains('lesemodus'))paginer();},200);});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(st.aktiv&&document.body.classList.contains('lesemodus'))paginer();});
+
+// Sveip med fingeren for å bla
+(function(){const bok=$('#bok');let x0=null,y0=0;
+  bok.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('textarea,input')){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  bok.addEventListener('touchend',e=>{if(x0===null)return;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))bla(dx<0?1:-1);},{passive:true});
+})();
+// Bla automatisk under opplesing: tidspunktet beregnes ut fra hvor mye tekst som står på hver side
+sp.addEventListener('timeupdate',()=>{
+  if(sp.paused||!sp.duration||!st.sider||!st.aktiv)return;
+  const ts=st.sider.filter(s=>s.classList.contains('tekstside'));if(!ts.length)return;
+  const w=s=>s.firstChild.textContent.length+s.firstChild.children.length*14;
+  const tittel=st.aktiv.tittel.length+14,tot=tittel+ts.reduce((a,s)=>a+w(s),0),f=sp.currentTime/sp.duration-0.01;
+  let acc=tittel,side=ts[ts.length-1];
+  for(const s of ts){acc+=w(s);if(f<acc/tot){side=s;break;}}
+  const k=Math.floor(st.sider.indexOf(side)/st.per);
+  if(k!==st.lydOpp){st.lydOpp=k;if(k!==st.oppslag){const d=k>st.oppslag?1:-1;st.oppslag=k;visOppslag(d);}}
+});
+
+// Oppstart
+settNiva(+params.get('niva')||st.niva);tegnGrid();
+const start=params.get('tekst')||location.hash.slice(1);
+if(start&&T.find(x=>x.id===start))apne(start,+params.get('niva')||st.niva,false);
+})();
+</script>
+</body>
+</html>

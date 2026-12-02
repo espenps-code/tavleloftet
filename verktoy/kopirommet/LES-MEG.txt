@@ -1,0 +1,35 @@
+KOPIROMMET – lærerverktøy på Tavleloftet (laget 30.11.2026)
+==============================================================
+Fire verktøy på én side. Alt skjer i nettleseren på enheten – ingen filer eller bilder sendes noe sted.
+
+  Heftemaskinen    PDF-er og bilder → A5-hefte (brett A4), 2 eller 4 sider per ark, eller bare slå sammen.
+                   Sidene kan flyttes, snus og fjernes. Mangler det sider for å gå opp i fire, legges det til tomme sider.
+                   Utskrift: tosidig, «vend på kortsiden».
+  Plakatskriveren  Ett bilde eller én PDF-side delt over 1–6 A4-ark i bredden, med limkant (0/1/2 cm),
+                   klippemerker og arknummer. Velger selv stående eller liggende ark som sløser minst papir.
+  Bildekort-arket  Bilder + ord → kort med klippelinjer, 2–20 per ark. Memory: to like, eller bilde + ord-par.
+                   Ordene lages som bilder med skolefonten Andika (300 dpi), så æ/ø/å alltid blir riktige.
+  Fjern bakgrunn   Trykk på bakgrunnen (fjerner fargen – automatisk fra kantene når bildet lastes),
+                   viskelær, hent tilbake, angre. «Klipp ut personer (KI)» bruker KI-en som ligger i
+                   ../fotostudio/lib (MediaPipe, Apache 2.0) – den virker bare når siden ligger på nett, ikke som fil.
+                   Utklippet kan sendes rett til Bildekort-arket.
+
+  PDF-verkstedet   (lagt til 30.11.2026) Fem jobber:
+                   – Slå sammen: flere PDF-er (og bilder) til én PDF, rekkefølge med piler.
+                   – Del opp / hent ut sider: velg sider (trykk eller skriv «1-3, 5»), lag ny PDF, fjern sider,
+                     eller del i filer på N sider (flere filer kommer i én zip).
+                   – Krymp: sidene gjøres om til JPG-bilder (110/150/200 dpi, ev. svart-hvitt). Stor effekt på skannede
+                     PDF-er, men teksten kan ikke merkes/søkes etterpå. Blir filen ikke mindre, sier verktøyet fra.
+                   – Bilder → PDF: én side per bilde, A4 eller bildets størrelse. Skann-modus jevner ut lys/skygge,
+                     gjør papiret hvitt og skriften mørk (for mobilbilder av ark).
+                   – PDF → bilder: PNG eller JPG, skjerm (150 dpi) eller utskrift (300 dpi). Flere sider = zip.
+
+LENKER
+  index.html#hefte   #plakat   #kort   #bakgrunn   #verksted   åpner rett på riktig verktøy
+
+FILENE
+  index.html   selve siden
+  sw.js        lagrer filene på enheten så siden virker uten nett etter første besøk (bare på https)
+  lib/         pdf-lib 1.17.1 (MIT) lager PDF-ene, PDF.js 3.11.174 (Apache 2.0) tegner forhåndsvisningene
+  Skrifter og ikon hentes fra ../../fonts og ../../icon-192.png
+  Delebilde: ../../img/deling/kopirommet.jpg

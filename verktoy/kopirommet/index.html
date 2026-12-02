@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopirommet – hefter, plakater, bildekort og utklipp – Tavleloftet</title>
+<link rel="canonical" href="https://tavleloftet.no/verktoy/kopirommet/">
+<meta name="description" content="Gjør PDF-er om til hefter, skriv ut store plakater på vanlige A4-ark, lag bildekort med klippelinjer, fjern bakgrunnen på bilder, og slå sammen, del opp og krymp PDF-er. Alt skjer på din egen maskin – ingenting lastes opp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tavleloftet.no/verktoy/kopirommet/">
+<meta property="og:title" content="Kopirommet – hefter, plakater, bildekort og utklipp">
+<meta property="og:description" content="Hefter, plakater på A4, bildekort med klippelinjer og bilder uten bakgrunn. Alt skjer på din egen maskin – ingenting lastes opp.">
+<meta property="og:image" content="https://tavleloftet.no/img/deling/kopirommet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../fonts/skrifter.css">
+<style>
+:root{--bg:#FFF7EA;--card:#FFFFFF;--ink:#2B2350;--muted:#6B6480;--line:#EADFCB;--shadow:#EFE3CF;--accent:#C2410C;--accent-d:#8F2F08;--sel:#0F766E;--sel-bg:#E6F4F1;--warm:#FFE9D4}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,label.drop:focus-within{outline:3px solid #E8641E;outline-offset:2px}
+.f{font-family:Fredoka,sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 40px 60px;display:flex;flex-direction:column;gap:24px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header img{width:64px;height:64px;border-radius:16px}
+.logo{font-weight:700;font-size:34px;line-height:1}
+.sub{font-size:15px;color:var(--muted)}
+.hbtn{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;color:inherit}
+.trygg{display:flex;align-items:center;gap:12px;background:var(--sel-bg);color:#0B5A53;border-radius:16px;padding:12px 18px;font-size:16px;line-height:1.35}
+.trygg svg{flex:none}
+.verktoy{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.vk{border-radius:20px;background:var(--card);border:3px solid transparent;padding:16px 18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left;box-shadow:0 2px 0 var(--shadow)}
+.vk .ik{flex:none;width:52px;height:52px;border-radius:14px;background:var(--warm);display:grid;place-items:center;color:var(--accent)}
+.vk b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;margin-bottom:2px}
+.vk small{font-size:14px;color:var(--muted);line-height:1.3;display:block}
+.vk.on{border-color:var(--accent);background:#FFF1E4}
+.vk.on .ik{background:var(--accent);color:#fff}
+.tool{display:none}.tool.on{display:flex}
+.cols{flex-wrap:wrap;gap:24px;align-items:flex-start}
+.left{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px}
+section{background:var(--card);border-radius:24px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 var(--shadow)}
+h2{margin:0;font-weight:600;font-size:22px}
+.forkl{margin:0;font-size:15px;color:var(--muted);line-height:1.45}
+.glabel{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:3px dashed #E5CFAE;border-radius:20px;padding:26px 16px;background:#FFFBF4;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.drop.hover{background:#FFF1E4;border-color:var(--accent)}
+.drop b{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px}
+.drop span{font-size:14px;color:var(--muted)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{min-height:44px;padding:6px 16px;border-radius:999px;font-size:15px;font-weight:700;border:2px solid var(--line);background:var(--card)}
+.chip.on{background:var(--sel);border-color:var(--sel);color:#fff}
+.chip small{font-weight:400;opacity:.85}
+.checks{display:flex;flex-wrap:wrap;gap:4px 22px}
+.checks label{display:flex;align-items:center;gap:8px;font-size:16px;min-height:44px;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--sel)}
+.rad{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.rad label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.rad input[type=range]{width:200px;accent-color:var(--accent);height:30px}
+select,.tekstfelt{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 10px;height:44px}
+aside{flex:1 1 400px;min-width:300px;background:var(--warm);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px;position:sticky;top:16px}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A4B1C}
+.forh{background:#fff;border-radius:20px;min-height:260px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;box-shadow:0 4px 0 #F2D2B2;max-height:62vh;overflow:auto}
+.forh .tom{align-self:center;color:var(--muted);font-size:15px;text-align:center;padding:30px 10px;line-height:1.45}
+.forh figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.forh figure canvas,.forh figure img{box-shadow:0 1px 4px rgba(43,35,80,.25);max-width:100%;background:#fff;display:block}
+.forh figcaption{font-size:13px;color:var(--muted)}
+.info{font-size:15px;line-height:1.45;text-align:center}
+.info b{color:var(--accent)}
+.start{width:100%;min-height:64px;border-radius:20px;border:0;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-family:Fredoka,sans-serif;font-weight:600;font-size:24px;box-shadow:0 5px 0 var(--accent-d)}
+.start:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--accent-d)}
+.knapper2{display:flex;gap:10px}
+.knapper2 .start{flex:1}
+.sek{min-height:48px;border-radius:14px;border:2px solid #E5CFAE;background:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.hint{font-size:14px;color:var(--muted);text-align:center;line-height:1.4}
+.tips{background:#FFFBF4;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;color:#5A4E3A}
+.tips b{color:var(--ink)}
+
+/* Sidene i heftemaskinen */
+.sider{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.side{position:relative;background:#FFFBF4;border:2px solid var(--line);border-radius:14px;padding:8px 8px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.side .bilde{width:100%;height:118px;display:grid;place-items:center;overflow:hidden}
+.side .bilde img{max-width:92px;max-height:92px;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s;background:#fff}
+.side .bilde .blank{width:66px;height:92px;background:#fff;border:1px dashed #C9B89C;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.side .nr{font-size:13px;font-weight:700;color:var(--muted)}
+.side .sb{display:flex;gap:4px}
+.side .sb button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;padding:0;color:var(--muted)}
+.side .sb button:hover{color:var(--accent);border-color:var(--accent)}
+
+/* Bildekort-lista */
+.kortliste{display:flex;flex-direction:column;gap:8px}
+.krad{display:flex;align-items:center;gap:10px;background:#FFFBF4;border:2px solid var(--line);border-radius:14px;padding:6px 8px}
+.krad .kb{width:52px;height:52px;flex:none;border-radius:10px;background:#fff center/contain no-repeat;border:1px solid var(--line);display:grid;place-items:center;font-family:Andika,sans-serif;font-size:13px;color:var(--muted)}
+.krad input{flex:1;min-width:0;height:44px;font:inherit;font-size:17px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font-family:Andika,sans-serif}
+.krad button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--muted);flex:none}
+
+/* Fjern bakgrunn */
+.lerretboks{position:relative;width:100%;border-radius:16px;overflow:hidden;background-color:#fff;background-image:linear-gradient(45deg,#E9E4DA 25%,transparent 25%),linear-gradient(-45deg,#E9E4DA 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#E9E4DA 75%),linear-gradient(-45deg,transparent 75%,#E9E4DA 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;display:grid;place-items:center;min-height:300px}
+.lerretboks canvas{max-width:100%;max-height:64vh;display:block;touch-action:none}
+.lerretboks.trykk canvas{cursor:crosshair}
+.lerretboks.pensel canvas{cursor:none}
+#fbRing{position:absolute;pointer-events:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #2B2350;display:none;transform:translate(-50%,-50%)}
+.fb-melding{min-height:22px;font-size:15px;color:var(--sel);font-weight:700;text-align:center}
+.fb-melding.feil{color:var(--accent)}
+.verkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.verkt button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;font-size:15px;padding:6px}
+.verkt button small{font-weight:400;font-size:12px;color:var(--muted)}
+.verkt button.on{border-color:var(--sel);background:var(--sel-bg)}
+.kibtn{min-height:56px;border-radius:16px;border:2px solid #C9B4F0;background:#F4EEFF;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;color:#4B2E8A}
+
+
+/* PDF-verkstedet */
+.vsside{font:inherit;color:inherit;cursor:default;text-align:center}
+.velgbar .vsside{cursor:pointer}
+.vsside .hake{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--sel);display:none;place-items:center}
+.vsside.valgt{border-color:var(--sel);background:var(--sel-bg)}
+.vsside.valgt .hake{display:grid}
+.velgbar .vsside:not(.valgt) img{opacity:.5}
+.krad button:disabled{opacity:.3}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-size:16px;transition:all .25s;z-index:50;pointer-events:none;max-width:90vw;text-align:center}
+#toast.vis{opacity:1;transform:translate(-50%,0)}
+.jobber{position:fixed;inset:0;background:rgba(43,35,80,.35);display:none;place-items:center;z-index:40}
+.jobber.vis{display:grid}
+.jobber div{background:#fff;border-radius:20px;padding:22px 30px;font-family:Fredoka,sans-serif;font-size:20px;box-shadow:0 6px 0 var(--shadow)}
+footer{font-size:13px;color:var(--muted);text-align:center;line-height:1.5}
+footer a{color:inherit}
+
+@media (max-width:1250px){.verktoy{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.verktoy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.wrap{padding:18px 14px 40px}.verktoy{grid-template-columns:1fr}.vk{padding:12px;flex-direction:row}.logo{font-size:28px}aside{position:static}}
+@media print{body{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="../../icon-192.png" alt="">
+  <div><div class="logo f">Kopirommet</div><div class="sub">Hefter, plakater, bildekort og utklipp – ferdig til skriveren</div></div>
+  <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="hbtn" href="../../verktoy.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Lærerverktøy</a>
+  </div>
+</header>
+
+<div class="trygg">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+  <div><b>Alt skjer på din egen maskin.</b> Filene og bildene dine lastes aldri opp noe sted – derfor kan du trygt bruke elevarbeid og klassebilder.</div>
+</div>
+
+<nav class="verktoy" id="velger" aria-label="Velg verktøy">
+  <button class="vk on" data-tool="hefte">
+    <span class="ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.4-5-2-8-1.6v14c3-.4 6 .2 8 1.6 2-1.4 5-2 8-1.6v-14c-3-.4-6 .2-8 1.6z"/><path d="M12 6v14"/></svg></span>
+    <span><b>Heftemaskinen</b><small>PDF til hefte du bretter, 2 eller 4 sider per ark, eller sorter og slå sammen</small></span>
+  </button>
+  <button class="vk" data-tool="plakat">
+    <span class="ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M12 3v18M3 12h18"/></svg></span>
+    <span><b>Plakatskriveren</b><small>Ett bilde over mange A4-ark – lim sammen til veggplakat</small></span>
+  </button>
+  <button class="vk" data-tool="kort">
+    <span class="ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke-dasharray="2 2"/></svg></span>
+    <span><b>Bildekort-arket</b><small>Ordkort, memory og bildestøtte med klippelinjer</small></span>
+  </button>
+  <button class="vk" data-tool="bakgrunn">
+    <span class="ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></span>
+    <span><b>Fjern bakgrunn</b><small>Klipp ut tegninger, clipart og personer – lagres som PNG</small></span>
+  </button>
+  <button class="vk" data-tool="verksted">
+    <span class="ik"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14h6M12 11v6"/></svg></span>
+    <span><b>PDF-verkstedet</b><small>Slå sammen, del opp, krymp, og gjør bilder til PDF – og omvendt</small></span>
+  </button>
+</nav>
+
+<!-- ================= HEFTEMASKINEN ================= -->
+<div class="tool cols on" id="t-hefte">
+  <div class="left">
+    <section>
+      <h2 class="f">1. Legg inn sidene</h2>
+      <label class="drop" data-for="hefte">
+        <b>Slipp PDF-er eller bilder her</b>
+        <span>eller trykk for å velge · flere filer settes etter hverandre</span>
+        <input type="file" id="hefteFil" accept="application/pdf,image/*" multiple>
+      </label>
+      <div class="sider" id="hefteSider"></div>
+      <div class="chips" id="hefteEkstra" hidden>
+        <button class="chip" id="hefteTom">+ Tom side</button>
+        <button class="chip" id="hefteTomAlle">Fjern alle sider</button>
+      </div>
+    </section>
+    <section>
+      <h2 class="f">2. Hva vil du lage?</h2>
+      <div class="chips" id="hefteModus">
+        <button class="chip on" data-v="hefte">Hefte <small>(brett A4 → A5)</small></button>
+        <button class="chip" data-v="2">2 sider per ark</button>
+        <button class="chip" data-v="4">4 sider per ark</button>
+        <button class="chip" data-v="samle">Bare slå sammen</button>
+      </div>
+      <p class="forkl" id="hefteForkl"></p>
+      <div class="checks">
+        <label id="hefteBakLbl"><input type="checkbox" id="hefteBak"> Siste side er baksiden av heftet</label>
+        <label id="hefteMargLbl"><input type="checkbox" id="hefteMarg"> Fyll hele plassen (ingen marg)</label>
+        <label id="hefteLinjeLbl"><input type="checkbox" id="hefteLinje"> Vis brett- og klippelinjer</label>
+      </div>
+    </section>
+  </div>
+  <aside>
+    <div class="kicker">Slik blir det</div>
+    <div class="forh" id="hefteForh"><div class="tom">Legg inn en PDF, så ser du resultatet her.</div></div>
+    <div class="info" id="hefteInfo"></div>
+    <div class="knapper2">
+      <button class="start" id="hefteLast" disabled>Last ned PDF</button>
+    </div>
+    <button class="sek" id="hefteApne" disabled>Åpne PDF-en (for å skrive ut)</button>
+    <div class="tips" id="hefteTips"></div>
+  </aside>
+</div>
+
+<!-- ================= PLAKATSKRIVEREN ================= -->
+<div class="tool cols" id="t-plakat">
+  <div class="left">
+    <section>
+      <h2 class="f">1. Velg bildet</h2>
+      <label class="drop" data-for="plakat">
+        <b>Slipp et bilde eller en PDF her</b>
+        <span>eller trykk for å velge · du kan også lime inn et bilde (Ctrl+V)</span>
+        <input type="file" id="plakatFil" accept="application/pdf,image/*">
+      </label>
+      <div class="rad" id="plakatSideRad" hidden>
+        <label>Hvilken side i PDF-en?<select id="plakatSide"></select></label>
+      </div>
+    </section>
+    <section>
+      <h2 class="f">2. Hvor stor skal plakaten bli?</h2>
+      <div class="glabel">Antall ark i bredden</div>
+      <div class="chips" id="plakatBredde">
+        <button class="chip" data-v="1">1</button><button class="chip on" data-v="2">2</button><button class="chip" data-v="3">3</button><button class="chip" data-v="4">4</button><button class="chip" data-v="5">5</button><button class="chip" data-v="6">6</button>
+      </div>
+      <div class="glabel">Arkene</div>
+      <div class="chips" id="plakatRetning">
+        <button class="chip on" data-v="auto">Velg selv det beste</button>
+        <button class="chip" data-v="staa">Stående</button>
+        <button class="chip" data-v="ligg">Liggende</button>
+      </div>
+      <div class="glabel">Limkant</div>
+      <div class="chips" id="plakatOverlapp">
+        <button class="chip" data-v="0">Ingen <small>(tape kant i kant)</small></button>
+        <button class="chip on" data-v="10">1 cm</button>
+        <button class="chip" data-v="20">2 cm</button>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="plakatMerk" checked> Klippemerker og arknummer i kanten</label>
+      </div>
+    </section>
+  </div>
+  <aside>
+    <div class="kicker">Slik deles plakaten opp</div>
+    <div class="forh" id="plakatForh"><div class="tom">Velg et bilde, så ser du hvordan det deles opp i ark.</div></div>
+    <div class="info" id="plakatInfo"></div>
+    <button class="start" id="plakatLast" disabled>Last ned PDF</button>
+    <button class="sek" id="plakatApne" disabled>Åpne PDF-en (for å skrive ut)</button>
+    <div class="tips"><b>Slik setter du den sammen:</b> Skriv ut i «faktisk størrelse» (100 %, ikke «tilpass»). Klipp bort den hvite kanten langs klippemerkene. Legg arkene i rekkefølge etter nummeret i hjørnet, og la limkanten gli inn under nabo-arket til bildet passer.</div>
+  </aside>
+</div>
+
+<!-- ================= BILDEKORT-ARKET ================= -->
+<div class="tool cols" id="t-kort">
+  <div class="left">
+    <section>
+      <h2 class="f">1. Legg inn bilder og ord</h2>
+      <label class="drop" data-for="kort">
+        <b>Slipp bilder her</b>
+        <span>eller trykk for å velge · lim inn med Ctrl+V · filnavnet blir ordet</span>
+        <input type="file" id="kortFil" accept="image/*" multiple>
+      </label>
+      <div class="kortliste" id="kortListe"></div>
+      <div class="chips">
+        <button class="chip" id="kortOrd">+ Kort med bare ord</button>
+        <button class="chip" id="kortTom" hidden>Fjern alle kort</button>
+      </div>
+    </section>
+    <section>
+      <h2 class="f">2. Velg oppsett</h2>
+      <div class="glabel">Kort per ark</div>
+      <div class="chips" id="kortAntall">
+        <button class="chip" data-v="2">2</button><button class="chip" data-v="4">4</button><button class="chip on" data-v="6">6</button><button class="chip" data-v="9">9</button><button class="chip" data-v="12">12</button><button class="chip" data-v="20">20</button>
+      </div>
+      <div class="glabel">Ordet</div>
+      <div class="chips" id="kortTekst">
+        <button class="chip on" data-v="under">Under bildet</button>
+        <button class="chip" data-v="over">Over bildet</button>
+        <button class="chip" data-v="ingen">Bare bilde</button>
+      </div>
+      <div class="glabel">Memory</div>
+      <div class="chips" id="kortMemory">
+        <button class="chip on" data-v="nei">Ett av hvert</button>
+        <button class="chip" data-v="par">To like</button>
+        <button class="chip" data-v="bildeord">Bilde + ord-par</button>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="kortStore"> STORE BOKSTAVER</label>
+        <label><input type="checkbox" id="kortRamme" checked> Farget ramme</label>
+        <label><input type="checkbox" id="kortLinjer" checked> Klippelinjer</label>
+      </div>
+      <div class="rad">
+        <label>Rammefarge<select id="kortFarge">
+          <option value="#2B2350">Mørk lilla</option><option value="#C2410C">Oransje</option><option value="#0F766E">Grønn</option><option value="#1D4ED8">Blå</option><option value="#BE185D">Rosa</option><option value="#A16207">Gul</option><option value="#6B6480">Grå</option>
+        </select></label>
+      </div>
+    </section>
+  </div>
+  <aside>
+    <div class="kicker">Første ark</div>
+    <div class="forh" id="kortForh"><div class="tom">Legg inn noen bilder – eller lag kort med bare ord.</div></div>
+    <div class="info" id="kortInfo"></div>
+    <button class="start" id="kortLast" disabled>Last ned PDF</button>
+    <button class="sek" id="kortApne" disabled>Åpne PDF-en (for å skrive ut)</button>
+    <div class="tips"><b>Tips:</b> Fjern bakgrunnen på bildene først, så blir kortene renere. Bruk «Bilde + ord-par» til memory der elevene skal koble ordet til bildet.</div>
+  </aside>
+</div>
+
+<!-- ================= PDF-VERKSTEDET ================= -->
+<div class="tool cols" id="t-verksted">
+  <div class="left">
+    <section>
+      <h2 class="f">1. Hva vil du gjøre?</h2>
+      <div class="chips" id="vsModus">
+        <button class="chip on" data-v="samle">Slå sammen</button>
+        <button class="chip" data-v="del">Del opp / hent ut sider</button>
+        <button class="chip" data-v="krymp">Krymp filen</button>
+        <button class="chip" data-v="bilder">Bilder → PDF</button>
+        <button class="chip" data-v="tilbilde">PDF → bilder</button>
+      </div>
+      <p class="forkl" id="vsForkl"></p>
+    </section>
+
+    <!-- Lister: slå sammen og bilder → PDF -->
+    <section id="vsListeSek">
+      <h2 class="f" id="vsListeTittel">2. Legg inn filene</h2>
+      <label class="drop" id="vsListeDrop">
+        <b id="vsListeDropB">Slipp PDF-er her</b>
+        <span id="vsListeDropS">eller trykk for å velge · flere på en gang går fint</span>
+        <input type="file" id="vsListeFil" multiple>
+      </label>
+      <div class="kortliste" id="vsListe"></div>
+      <div class="chips"><button class="chip" id="vsListeTom" hidden>Fjern alle</button></div>
+      <div id="vsBildeValg" hidden>
+        <div class="glabel">Sidestørrelse</div>
+        <div class="chips" id="vsBildeSide">
+          <button class="chip on" data-v="a4">A4 – snus etter bildet</button>
+          <button class="chip" data-v="bilde">Samme som bildet</button>
+        </div>
+        <div class="glabel" id="vsBildeMargL">Marg</div>
+        <div class="chips" id="vsBildeMarg">
+          <button class="chip" data-v="0">Ingen</button>
+          <button class="chip on" data-v="10">1 cm</button>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="vsSkann"> Skann-modus: svart-hvitt, hvitt papir og skarp skrift (for bilder av ark tatt med mobil/iPad)</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Én PDF: del opp, krymp, PDF → bilder -->
+    <section id="vsPdfSek" hidden>
+      <h2 class="f">2. Velg PDF-en</h2>
+      <label class="drop" id="vsPdfDrop">
+        <b id="vsPdfDropB">Slipp en PDF her</b>
+        <span>eller trykk for å velge</span>
+        <input type="file" id="vsPdfFil" accept="application/pdf">
+      </label>
+      <div id="vsPdfInfo" class="forkl"></div>
+    </section>
+
+    <section id="vsValgSek" hidden>
+      <h2 class="f">3. Valg</h2>
+      <div id="vsValgDel" hidden>
+        <div class="chips" id="vsDelModus">
+          <button class="chip on" data-v="hent">Lag ny PDF med de valgte sidene</button>
+          <button class="chip" data-v="fjern">Fjern de valgte sidene</button>
+          <button class="chip" data-v="biter">Del opp i flere filer</button>
+        </div>
+        <div class="rad" id="vsBiterRad" hidden>
+          <label>Antall sider i hver fil<input class="tekstfelt" id="vsBiter" type="number" min="1" value="1" style="width:110px"></label>
+          <p class="forkl" style="flex:1;min-width:220px">Fint når du har skannet én bunke med alle elevenes prøver: 2 sider per elev gir én fil per elev.</p>
+        </div>
+      </div>
+      <div id="vsValgKrymp" hidden>
+        <div class="chips" id="vsKrympNiva">
+          <button class="chip" data-v="110">Minst <small>(e-post)</small></button>
+          <button class="chip on" data-v="150">Middels <small>(lese på skjerm)</small></button>
+          <button class="chip" data-v="200">Pen <small>(skrive ut)</small></button>
+        </div>
+        <div class="checks"><label><input type="checkbox" id="vsKrympGraa"> Svart-hvitt (blir enda mindre)</label></div>
+      </div>
+      <div id="vsValgBilde" hidden>
+        <div class="glabel">Format</div>
+        <div class="chips" id="vsBildeFormat">
+          <button class="chip on" data-v="png">PNG <small>(skarp tekst)</small></button>
+          <button class="chip" data-v="jpg">JPG <small>(mindre filer, foto)</small></button>
+        </div>
+        <div class="glabel">Oppløsning</div>
+        <div class="chips" id="vsBildeDpi">
+          <button class="chip on" data-v="150">Skjerm og tavle</button>
+          <button class="chip" data-v="300">Utskrift</button>
+        </div>
+      </div>
+    </section>
+    <section id="vsSiderSek" hidden>
+      <h2 class="f" id="vsSiderTittel">4. Velg sider</h2>
+      <div id="vsVelgRad">
+        <div class="rad">
+          <label style="flex:1;min-width:220px">Sider (f.eks. 1-3, 5, 8–10)<input class="tekstfelt" id="vsSider" type="text" placeholder="alle" style="width:100%"></label>
+          <div class="chips"><button class="chip" id="vsAlle">Velg alle</button><button class="chip" id="vsIngen">Velg ingen</button></div>
+        </div>
+        <p class="forkl" style="margin-top:8px">Trykk på sidene for å velge dem.</p>
+      </div>
+      <div class="sider vsSider" id="vsSideGrid"></div>
+    </section>
+  </div>
+  <aside>
+    <div class="kicker">Resultat</div>
+    <div class="forh" id="vsForh" style="min-height:140px"><div class="tom" id="vsTom">Legg inn filer til venstre.</div></div>
+    <div class="info" id="vsInfo"></div>
+    <button class="start" id="vsKjor" disabled>Slå sammen</button>
+    <button class="sek" id="vsApne" hidden>Åpne PDF-en</button>
+    <div class="tips" id="vsTips"></div>
+  </aside>
+</div>
+
+<!-- ================= FJERN BAKGRUNN ================= -->
+<div class="tool cols" id="t-bakgrunn">
+  <div class="left">
+    <section>
+      <h2 class="f">1. Velg bildet</h2>
+      <label class="drop" data-for="bakgrunn" id="fbDrop">
+        <b>Slipp et bilde her</b>
+        <span>eller trykk for å velge · lim inn med Ctrl+V</span>
+        <input type="file" id="fbFil" accept="image/*">
+      </label>
+      <div class="lerretboks trykk" id="fbBoks" hidden>
+        <canvas id="fbLerret"></canvas>
+        <div id="fbRing"></div>
+      </div>
+      <div class="fb-melding" id="fbMelding"></div>
+    </section>
+    <section id="fbVerktoy" hidden>
+      <h2 class="f">2. Fjern det du ikke vil ha</h2>
+      <div class="verkt" id="fbModus">
+        <button class="on" data-v="trykk">Trykk på bakgrunnen<small>fjerner fargen du trykker på</small></button>
+        <button data-v="visk">Viskelær<small>mal bort med fingeren</small></button>
+        <button data-v="hent">Hent tilbake<small>mal fram igjen</small></button>
+      </div>
+      <div class="rad">
+        <label id="fbTolLbl">Hvor lik fargen må være: <span id="fbTolV">30</span><input type="range" id="fbTol" min="5" max="80" value="30"></label>
+        <label id="fbPenselLbl" hidden>Penselstørrelse<input type="range" id="fbPensel" min="6" max="120" value="36"></label>
+      </div>
+      <div class="checks">
+        <label id="fbAlleLbl"><input type="checkbox" id="fbAlle"> Fjern fargen <i>overalt</i> i bildet (fint for tegninger og tekst – tar også hullene i bokstaver)</label>
+        <label><input type="checkbox" id="fbMyk" checked> Myke kanter</label>
+      </div>
+      <button class="kibtn" id="fbKI">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        Klipp ut personer automatisk (KI)
+      </button>
+      <div class="chips">
+        <button class="chip" id="fbAngre" disabled>Angre</button>
+        <button class="chip" id="fbAuto">Fjern fra kantene igjen</button>
+        <button class="chip" id="fbNull">Start på nytt</button>
+      </div>
+    </section>
+  </div>
+  <aside>
+    <div class="kicker">Ferdig utklipp</div>
+    <div class="tips" id="fbHjelp"><b>Slik gjør du:</b><br>1. Velg et bilde. Er bakgrunnen ensfarget (hvit, et ark, en vegg), forsvinner den med en gang.<br>2. Trykk på det som er igjen av bakgrunnen for å fjerne mer.<br>3. Bruk viskelær og «hent tilbake» til finpuss.<br>4. Er det et bilde av personer, bruk KI-knappen.</div>
+    <div class="checks"><label><input type="checkbox" id="fbBeskjaer" checked> Beskjær til motivet</label></div>
+    <button class="start" id="fbLast" disabled>Last ned PNG</button>
+    <button class="sek" id="fbTilKort" disabled>Lag bildekort av utklippet</button>
+    <p class="hint">PNG-filen har gjennomsiktig bakgrunn, så den kan legges oppå andre farger i Word, PowerPoint, Canva og Book Creator.</p>
+  </aside>
+</div>
+
+<footer>Kopirommet er laget av en lærer på Tavleloftet. Bruker de åpne bibliotekene pdf-lib (MIT) og PDF.js (Apache 2.0).<br>
+Husk at bilder du finner på nettet kan være opphavsrettslig beskyttet – bruk egne bilder eller bilder du har lov til å bruke.</footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="jobber" id="jobber"><div id="jobberTekst">Jobber …</div></div>
+
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/pdf.min.js"></script>
+<script>
+'use strict';
+/* =====================================================================
+   Kopirommet – alt skjer i nettleseren. Ingen filer sendes noe sted.
+   pdf-lib lager PDF-ene, PDF.js tegner forhåndsvisningene.
+   ===================================================================== */
+const { PDFDocument, degrees, rgb, StandardFonts, pushGraphicsState, popGraphicsState, rectangle, clip, endPath } = PDFLib;
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
+
+const MM = 72 / 25.4;
+const A4W = 595.28, A4H = 841.89;
+const $ = (id) => document.getElementById(id);
+
+/* ---------- små hjelpere ---------- */
+let toastTid;
+function toast(t, ms = 3200) { const e = $('toast'); e.textContent = t; e.classList.add('vis'); clearTimeout(toastTid); toastTid = setTimeout(() => e.classList.remove('vis'), ms); }
+function jobber(vis, t) { $('jobber').classList.toggle('vis', !!vis); if (t) $('jobberTekst').textContent = t; }
+function filnavn(n) { return (n || 'fil').replace(/\.[a-z0-9]{2,5}$/i, ''); }
+function trygtNavn(n) { return filnavn(n).replace(/[^\wæøåÆØÅ\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 50) || 'kopirommet'; }
+function lesFil(f) { return f.arrayBuffer().then((b) => new Uint8Array(b)); }
+function erPdf(f) { return f.type === 'application/pdf' || /\.pdf$/i.test(f.name); }
+function erBilde(f) { return (f.type || '').startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|heic|avif)$/i.test(f.name); }
+function venteTid(fn, ms = 250) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+
+function lastNed(data, navn, type = 'application/pdf') {
+  const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
+  const a = document.createElement('a'); a.href = url; a.download = navn; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function apnePdf(data) {
+  const url = URL.createObjectURL(new Blob([data], { type: 'application/pdf' }));
+  const w = window.open(url, '_blank');
+  if (!w) lastNed(data, 'kopirommet.pdf');
+  setTimeout(() => URL.revokeObjectURL(url), 600000);
+}
+
+/* Leser et bilde til et lerret (canvas). Store bilder skaleres ned så iPaden orker dem. */
+async function lastBilde(fil, maks = 3600) {
+  const url = URL.createObjectURL(fil);
+  try {
+    const img = await new Promise((ok, feil) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => feil(new Error('Kunne ikke lese bildet')); i.src = url; });
+    const s = Math.min(1, maks / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+function skalert(c, maks) {
+  const s = Math.min(1, maks / Math.max(c.width, c.height));
+  if (s >= 1) return c;
+  const n = document.createElement('canvas'); n.width = Math.round(c.width * s); n.height = Math.round(c.height * s);
+  const x = n.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, n.width, n.height); return n;
+}
+function harGjennomsiktig(c) {
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  for (let i = 3; i < d.length; i += 4) if (d[i] < 250) return true;
+  return false;
+}
+/* toDataURL i stedet for toBlob: toBlob kan bli forsinket i nettleseren. pdf-lib tar imot data-URL direkte. */
+async function lerretTilBytes(c, png) {
+  return c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.9);
+}
+async function bakInnBilde(doc, c) {
+  const png = harGjennomsiktig(c);
+  const b = await lerretTilBytes(c, png);
+  return png ? doc.embedPng(b) : doc.embedJpg(b);
+}
+
+/* Tegner en side eller et bilde i en boks, også når den er rotert.
+   rot = 0/90/180/270 med klokka. (bx,by) = nedre venstre hjørne, dw×dh = slik den ser ut ferdig rotert. */
+function tegnPlassert(side, emb, erPdfSide, rot, bx, by, dw, dh) {
+  const f = erPdfSide ? side.drawPage.bind(side) : side.drawImage.bind(side);
+  rot = ((rot % 360) + 360) % 360;
+  if (rot === 0) f(emb, { x: bx, y: by, width: dw, height: dh });
+  else if (rot === 90) f(emb, { x: bx, y: by + dh, width: dh, height: dw, rotate: degrees(-90) });
+  else if (rot === 180) f(emb, { x: bx + dw, y: by + dh, width: dw, height: dh, rotate: degrees(180) });
+  else f(emb, { x: bx + dw, y: by, width: dh, height: dw, rotate: degrees(90) });
+}
+function passInn(w, h, bw, bh) { const s = Math.min(bw / w, bh / h); return { w: w * s, h: h * s }; }
+
+/* Forhåndsvisning: tegner sidene i en ferdig PDF med PDF.js */
+async function visPdf(bytes, boks, maksSider, merkelapp, bredde = 190) {
+  const doc = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+  const n = Math.min(doc.numPages, maksSider);
+  const figurer = [];
+  for (let i = 1; i <= n; i++) {
+    const p = await doc.getPage(i);
+    const v0 = p.getViewport({ scale: 1 });
+    const s = (bredde * (window.devicePixelRatio || 1)) / Math.max(v0.width, v0.height);
+    const v = p.getViewport({ scale: s });
+    const c = document.createElement('canvas'); c.width = Math.ceil(v.width); c.height = Math.ceil(v.height);
+    c.style.width = (v.width / (window.devicePixelRatio || 1)) + 'px';
+    await p.render({ canvasContext: c.getContext('2d'), viewport: v }).promise;
+    const fig = document.createElement('figure'); fig.appendChild(c);
+    const cap = document.createElement('figcaption'); cap.textContent = merkelapp(i); fig.appendChild(cap);
+    figurer.push(fig);
+  }
+  const totalt = doc.numPages; doc.destroy();
+  boks.replaceChildren(...figurer);
+  return totalt;
+}
+
+/* Slipp-felt: dra og slipp + trykk for å velge */
+function koblSlipp(drop, input, vedFiler) {
+  input.addEventListener('change', () => { if (input.files.length) vedFiler([...input.files]); input.value = ''; });
+  ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('hover'); }));
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('hover'); }));
+  drop.addEventListener('drop', (e) => { const f = [...(e.dataTransfer.files || [])]; if (f.length) vedFiler(f); });
+}
+/* Chip-grupper (velg ett) */
+function chipGruppe(id, vedValg) {
+  const g = $(id);
+  g.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b || !g.contains(b)) return;
+    g.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c === b));
+    vedValg(b.dataset.v);
+  });
+}
+
+/* ---------- Bytte verktøy ---------- */
+let aktiv = 'hefte';
+function velgVerktoy(t) {
+  if (!$('t-' + t)) t = 'hefte';
+  aktiv = t;
+  document.querySelectorAll('.vk').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
+  document.querySelectorAll('.tool').forEach((d) => d.classList.toggle('on', d.id === 't-' + t));
+  if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
+}
+$('velger').addEventListener('click', (e) => { const b = e.target.closest('.vk'); if (b) velgVerktoy(b.dataset.tool); });
+velgVerktoy((location.hash || '#hefte').slice(1));
+
+/* Lim inn bilde fra utklippstavla (Ctrl+V) – går til verktøyet som er åpent */
+document.addEventListener('paste', (e) => {
+  if (e.target.closest && e.target.closest('input[type=text],textarea')) return;
+  const filer = [...(e.clipboardData?.files || [])].filter(erBilde);
+  if (!filer.length) return;
+  e.preventDefault();
+  if (aktiv === 'kort') kortLeggTil(filer);
+  else if (aktiv === 'plakat') plakatFil(filer);
+  else if (aktiv === 'bakgrunn') fbFil(filer);
+  else if (aktiv === 'verksted') { if (V.modus === 'samle' || V.modus === 'bilder') vsListeLeggTil(filer); else toast('Lim inn bilder under «Bilder → PDF» eller «Slå sammen».'); }
+  else hefteLeggTil(filer);
+});
+
+/* =====================================================================
+   1. HEFTEMASKINEN
+   ===================================================================== */
+const H = { kilder: [], sider: [], modus: 'hefte', bytes: null, navn: 'hefte', id: 0, gen: 0 };
+// kilde: { type:'pdf', bytes, doc (pdf-lib) } eller { type:'bilde', lerret }
+// side:  { id, k (kilde-indeks), i (sidenr), w, h (naturlig), grunnRot, rot (ekstra), thumb } – k = -1 er tom side
+
+const MODUSTEKST = {
+  hefte: 'Sidene settes i riktig rekkefølge to og to på liggende A4-ark. Skriv ut tosidig, brett arkene på midten og stift – så har du et A5-hefte. Mangler det sider for å gå opp i fire, legges det til tomme sider.',
+  '2': 'To sider ved siden av hverandre på hvert liggende A4-ark. Sparer halvparten av papiret.',
+  '4': 'Fire sider på hvert stående A4-ark. Fint for oversikter, små kort eller å spare papir.',
+  samle: 'Alle sidene blir én PDF i rekkefølgen du ser til venstre – med rotasjonene og sidene du har fjernet.',
+};
+const TIPSTEKST = {
+  hefte: '<b>Slik skriver du ut heftet:</b> Velg «tosidig» og <b>«vend på kortsiden»</b> (på noen skrivere heter det «snu langs kortsiden»). Skriv ut i faktisk størrelse. Legg arkene oppå hverandre i rekkefølge, brett på midten og stift i bretten.',
+  '2': '<b>Tips:</b> Skriv ut i faktisk størrelse. Vil du ha det tosidig, velg «vend på kortsiden».',
+  '4': '<b>Tips:</b> Skriv ut i faktisk størrelse. Slå på klippelinjer om sidene skal klippes fra hverandre.',
+  samle: '<b>Tips:</b> Bruk pilene på sidene for å bytte rekkefølge, og snu-knappen for sider som ligger feil vei.',
+};
+
+async function hefteLeggTil(filer) {
+  jobber(true, 'Leser filene …');
+  let feil = 0;
+  try {
+    for (const f of filer) {
+      try {
+        if (erPdf(f)) {
+          const bytes = await lesFil(f);
+          const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+          const k = H.kilder.push({ type: 'pdf', bytes, doc }) - 1;
+          const pjs = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+          const sider = doc.getPages();
+          for (let i = 0; i < sider.length; i++) {
+            const p = sider[i];
+            const s = { id: ++H.id, k, i, w: p.getWidth(), h: p.getHeight(), grunnRot: ((p.getRotation().angle % 360) + 360) % 360, rot: 0, thumb: null };
+            H.sider.push(s);
+            try {
+              const pg = await pjs.getPage(i + 1);
+              const v0 = pg.getViewport({ scale: 1 });
+              const v = pg.getViewport({ scale: 180 / Math.max(v0.width, v0.height) });
+              const c = document.createElement('canvas'); c.width = Math.ceil(v.width); c.height = Math.ceil(v.height);
+              await pg.render({ canvasContext: c.getContext('2d'), viewport: v }).promise;
+              s.thumb = c.toDataURL('image/jpeg', 0.7);
+            } catch (e) { console.warn(e); }
+          }
+          pjs.destroy();
+          if (H.sider.length === sider.length) H.navn = trygtNavn(f.name);
+        } else if (erBilde(f)) {
+          const c = await lastBilde(f, 2600);
+          const k = H.kilder.push({ type: 'bilde', lerret: c }) - 1;
+          // Bildet blir en egen side på A4 (stående eller liggende etter bildet)
+          const ligg = c.width > c.height;
+          H.sider.push({ id: ++H.id, k, i: 0, w: ligg ? A4H : A4W, h: ligg ? A4W : A4H, grunnRot: 0, rot: 0, thumb: skalert(c, 180).toDataURL('image/jpeg', 0.7) });
+          if (H.sider.length === 1) H.navn = trygtNavn(f.name);
+        } else feil++;
+      } catch (e) { console.error(e); feil++; }
+    }
+  } finally { jobber(false); }
+  if (feil) toast(feil === 1 ? 'Én fil kunne ikke leses. Er den en PDF eller et bilde?' : feil + ' filer kunne ikke leses.');
+  hefteTegnSider(); hefteOppdater();
+}
+
+function hefteTegnSider() {
+  const boks = $('hefteSider');
+  boks.replaceChildren(...H.sider.map((s, n) => {
+    const d = document.createElement('div'); d.className = 'side';
+    const b = document.createElement('div'); b.className = 'bilde';
+    if (s.k < 0) { const t = document.createElement('div'); t.className = 'blank'; t.textContent = 'tom'; b.appendChild(t); }
+    else if (s.thumb) { const im = document.createElement('img'); im.src = s.thumb; im.alt = 'Side ' + (n + 1); im.style.transform = `rotate(${s.rot}deg)`; b.appendChild(im); }
+    d.appendChild(b);
+    const nr = document.createElement('div'); nr.className = 'nr'; nr.textContent = 'Side ' + (n + 1); d.appendChild(nr);
+    const sb = document.createElement('div'); sb.className = 'sb';
+    sb.innerHTML =
+      `<button data-a="venstre" title="Flytt fram" aria-label="Flytt side ${n + 1} fram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>` +
+      `<button data-a="snu" title="Snu 90°" aria-label="Snu side ${n + 1}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>` +
+      `<button data-a="fjern" title="Fjern siden" aria-label="Fjern side ${n + 1}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>` +
+      `<button data-a="hoyre" title="Flytt bakover" aria-label="Flytt side ${n + 1} bakover"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>`;
+    sb.addEventListener('click', (e) => {
+      const a = e.target.closest('button')?.dataset.a; if (!a) return;
+      const i = H.sider.indexOf(s);
+      if (a === 'snu') s.rot = (s.rot + 90) % 360;
+      else if (a === 'fjern') H.sider.splice(i, 1);
+      else if (a === 'venstre' && i > 0) [H.sider[i - 1], H.sider[i]] = [H.sider[i], H.sider[i - 1]];
+      else if (a === 'hoyre' && i < H.sider.length - 1) [H.sider[i + 1], H.sider[i]] = [H.sider[i], H.sider[i + 1]];
+      hefteTegnSider(); hefteOppdater();
+    });
+    d.appendChild(sb);
+    return d;
+  }));
+  $('hefteEkstra').hidden = !H.sider.length;
+}
+
+/* Bygger PDF-en ut fra valgene */
+async function hefteBygg() {
+  const ut = await PDFDocument.create();
+  ut.setTitle(H.navn); ut.setCreator('Kopirommet – Tavleloftet'); ut.setProducer('Kopirommet – Tavleloftet');
+  const modus = H.modus, ingenMarg = $('hefteMarg').checked, linjer = $('hefteLinje').checked;
+
+  // Hent inn sidene som trengs (hver kilde én gang)
+  const cache = new Map();
+  async function hent(s) {
+    if (s.k < 0) return null;
+    const key = s.k + ':' + s.i;
+    if (cache.has(key)) return cache.get(key);
+    const kilde = H.kilder[s.k]; let v;
+    if (kilde.type === 'pdf') {
+      const [emb] = await ut.embedPdf(kilde.doc, [s.i]);
+      v = { emb, pdf: true };
+    } else {
+      if (!kilde.emb || kilde.embDoc !== ut) { kilde.emb = await bakInnBilde(ut, kilde.lerret); kilde.embDoc = ut; }
+      v = { emb: kilde.emb, pdf: false };
+    }
+    cache.set(key, v); return v;
+  }
+  // Tegner side s i boksen (bx,by,bw,bh) – sentrert og så stor som mulig
+  async function tegnI(blad, s, bx, by, bw, bh, marg) {
+    if (!s || s.k < 0) return;
+    const v = await hent(s);
+    const kilde = H.kilder[s.k];
+    if (kilde.type === 'bilde') {
+      const rot = s.rot, c = kilde.lerret;
+      const nw = (rot % 180) ? c.height : c.width, nh = (rot % 180) ? c.width : c.height;
+      const m = marg + (ingenMarg ? 0 : 6 * MM);  // bilder får litt luft
+      const st = passInn(nw, nh, bw - 2 * m, bh - 2 * m);
+      tegnPlassert(blad, v.emb, false, rot, bx + (bw - st.w) / 2, by + (bh - st.h) / 2, st.w, st.h);
+      return;
+    }
+    const rot = (s.grunnRot + s.rot) % 360;
+    const nw = (rot % 180) ? s.h : s.w, nh = (rot % 180) ? s.w : s.h;
+    const st = passInn(nw, nh, bw - 2 * marg, bh - 2 * marg);
+    tegnPlassert(blad, v.emb, true, rot, bx + (bw - st.w) / 2, by + (bh - st.h) / 2, st.w, st.h);
+  }
+  const strek = (blad, x1, y1, x2, y2) => blad.drawLine({ start: { x: x1, y: y1 }, end: { x: x2, y: y2 }, thickness: 0.6, color: rgb(0.62, 0.6, 0.66), dashArray: [4, 4] });
+
+  const sider = H.sider;
+  if (modus === 'samle') {
+    for (const s of sider) {
+      if (s.k < 0) { ut.addPage([A4W, A4H]); continue; }
+      const kilde = H.kilder[s.k];
+      if (kilde.type === 'bilde') {
+        const ligg = (kilde.lerret.width > kilde.lerret.height) !== !!(s.rot % 180);
+        const blad = ut.addPage(ligg ? [A4H, A4W] : [A4W, A4H]);
+        await tegnI(blad, s, 0, 0, blad.getWidth(), blad.getHeight(), 0);
+      } else {
+        const rot = (s.grunnRot + s.rot) % 360;
+        const w = (rot % 180) ? s.h : s.w, h = (rot % 180) ? s.w : s.h;
+        const blad = ut.addPage([w, h]);
+        await tegnI(blad, s, 0, 0, w, h, 0);
+      }
+    }
+    return { bytes: await ut.save(), ark: sider.length, tomme: 0 };
+  }
+
+  const marg = ingenMarg ? 0 : 4 * MM;
+  if (modus === 'hefte') {
+    const liste = sider.slice();
+    const tomme = (4 - (liste.length % 4)) % 4;
+    const tom = { k: -1 };
+    if ($('hefteBak').checked && liste.length > 1) { const bak = liste.pop(); for (let i = 0; i < tomme; i++) liste.push(tom); liste.push(bak); }
+    else for (let i = 0; i < tomme; i++) liste.push(tom);
+    const P = liste.length, cw = A4H / 2, ch = A4W;
+    for (let a = 0; a < P / 4; a++) {
+      const par = [[P - 1 - 2 * a, 2 * a], [2 * a + 1, P - 2 - 2 * a]];   // [venstre, høyre] for forside og bakside
+      for (const [v, h] of par) {
+        const blad = ut.addPage([A4H, A4W]);
+        await tegnI(blad, liste[v], 0, 0, cw, ch, marg);
+        await tegnI(blad, liste[h], cw, 0, cw, ch, marg);
+        if (linjer) strek(blad, cw, 0, cw, ch);
+      }
+    }
+    return { bytes: await ut.save(), ark: P / 4, tomme };
+  }
+  // 2 eller 4 per ark
+  const per = modus === '2' ? 2 : 4;
+  const bw = per === 2 ? A4H : A4W, bh = per === 2 ? A4W : A4H;
+  const cw = per === 2 ? bw / 2 : bw / 2, ch = per === 2 ? bh : bh / 2;
+  for (let n = 0; n < sider.length; n += per) {
+    const blad = ut.addPage([bw, bh]);
+    for (let j = 0; j < per && n + j < sider.length; j++) {
+      const kol = j % 2, rad = per === 2 ? 0 : Math.floor(j / 2);
+      await tegnI(blad, sider[n + j], kol * cw, bh - (rad + 1) * ch, cw, ch, marg);
+    }
+    if (linjer) { strek(blad, cw, 0, cw, bh); if (per === 4) strek(blad, 0, ch, bw, ch); }
+  }
+  return { bytes: await ut.save(), ark: Math.ceil(sider.length / per), tomme: 0 };
+}
+
+const hefteOppdater = venteTid(async () => {
+  const m = H.modus;
+  $('hefteForkl').textContent = MODUSTEKST[m];
+  $('hefteTips').innerHTML = TIPSTEKST[m];
+  $('hefteBakLbl').hidden = m !== 'hefte';
+  $('hefteMargLbl').hidden = m === 'samle';
+  $('hefteLinjeLbl').hidden = m === 'samle';
+  const gen = ++H.gen;
+  if (!H.sider.length) {
+    H.bytes = null; $('hefteLast').disabled = $('hefteApne').disabled = true;
+    $('hefteForh').innerHTML = '<div class="tom">Legg inn en PDF, så ser du resultatet her.</div>'; $('hefteInfo').textContent = '';
+    return;
+  }
+  try {
+    const r = await hefteBygg();
+    if (gen !== H.gen) return;
+    H.bytes = r.bytes;
+    $('hefteLast').disabled = $('hefteApne').disabled = false;
+    const merk = m === 'hefte' ? (i) => `Ark ${Math.ceil(i / 2)} – ${i % 2 ? 'forside' : 'bakside'}` : (i) => (m === 'samle' ? 'Side ' : 'Ark ') + i;
+    const totalt = await visPdf(r.bytes, $('hefteForh'), m === 'samle' ? 8 : 6, merk, m === 'hefte' || m === '2' ? 230 : 170);
+    if (gen !== H.gen) return;
+    let t;
+    if (m === 'hefte') t = `<b>${r.ark}</b> ${r.ark === 1 ? 'ark' : 'ark'} (tosidig) blir et hefte på <b>${H.sider.length + r.tomme}</b> sider` + (r.tomme ? ` – ${r.tomme} tom${r.tomme > 1 ? 'me' : ''} side${r.tomme > 1 ? 'r' : ''} lagt til.` : '.');
+    else if (m === 'samle') t = `<b>${totalt}</b> sider i én PDF.`;
+    else t = `<b>${totalt}</b> ark i stedet for ${H.sider.length}.`;
+    if (totalt > (m === 'samle' ? 8 : 6)) t += ` <span style="color:var(--muted)">(viser de første)</span>`;
+    $('hefteInfo').innerHTML = t;
+  } catch (e) {
+    console.error(e);
+    if (gen !== H.gen) return;
+    $('hefteForh').innerHTML = '<div class="tom">Noe gikk galt med denne PDF-en. Er den låst med passord?</div>';
+    $('hefteLast').disabled = $('hefteApne').disabled = true;
+  }
+}, 200);
+
+koblSlipp(document.querySelector('[data-for=hefte]'), $('hefteFil'), hefteLeggTil);
+chipGruppe('hefteModus', (v) => { H.modus = v; hefteOppdater(); });
+['hefteBak', 'hefteMarg', 'hefteLinje'].forEach((id) => $(id).addEventListener('change', hefteOppdater));
+$('hefteTom').addEventListener('click', () => { H.sider.push({ id: ++H.id, k: -1 }); hefteTegnSider(); hefteOppdater(); });
+$('hefteTomAlle').addEventListener('click', () => { H.sider = []; H.kilder = []; hefteTegnSider(); hefteOppdater(); });
+$('hefteLast').addEventListener('click', () => H.bytes && lastNed(H.bytes, `${H.navn}-${{ hefte: 'hefte', '2': '2-per-ark', '4': '4-per-ark', samle: 'samlet' }[H.modus]}.pdf`));
+$('hefteApne').addEventListener('click', () => H.bytes && apnePdf(H.bytes));
+hefteOppdater();
+
+/* =====================================================================
+   2. PLAKATSKRIVEREN
+   ===================================================================== */
+const PL = { kilde: null, bredde: 2, retning: 'auto', overlapp: 10, bytes: null, navn: 'plakat', gen: 0 };
+// kilde: { type:'bilde', lerret } eller { type:'pdf', bytes, doc, pjs, side, w, h, rot, forh (lerret) }
+
+async function plakatFil(filer) {
+  const f = filer[0]; if (!f) return;
+  jobber(true, 'Leser filen …');
+  try {
+    if (PL.kilde?.pjs) PL.kilde.pjs.destroy();
+    if (erPdf(f)) {
+      const bytes = await lesFil(f);
+      const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+      const pjs = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+      PL.kilde = { type: 'pdf', bytes, doc, pjs, side: 0 };
+      const sel = $('plakatSide');
+      sel.replaceChildren(...doc.getPages().map((_, i) => new Option('Side ' + (i + 1), i)));
+      $('plakatSideRad').hidden = doc.getPageCount() < 2;
+      await plakatVelgSide(0);
+    } else if (erBilde(f)) {
+      PL.kilde = { type: 'bilde', lerret: await lastBilde(f, 5000) };
+      $('plakatSideRad').hidden = true;
+    } else { toast('Velg et bilde eller en PDF.'); return; }
+    PL.navn = trygtNavn(f.name);
+  } catch (e) { console.error(e); toast('Kunne ikke lese filen.'); PL.kilde = null; }
+  finally { jobber(false); }
+  plakatOppdater();
+}
+async function plakatVelgSide(i) {
+  const k = PL.kilde; k.side = i;
+  const p = k.doc.getPage(i);
+  k.w = p.getWidth(); k.h = p.getHeight(); k.rot = ((p.getRotation().angle % 360) + 360) % 360;
+  const pg = await k.pjs.getPage(i + 1);
+  const v0 = pg.getViewport({ scale: 1 });
+  const v = pg.getViewport({ scale: 900 / Math.max(v0.width, v0.height) });
+  const c = document.createElement('canvas'); c.width = Math.ceil(v.width); c.height = Math.ceil(v.height);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  await pg.render({ canvasContext: x, viewport: v }).promise;
+  k.forh = c;
+}
+function plakatSideforhold() {
+  const k = PL.kilde; if (!k) return 1;
+  if (k.type === 'bilde') return k.lerret.width / k.lerret.height;
+  return (k.rot % 180) ? k.h / k.w : k.w / k.h;
+}
+/* Regner ut hvor mange ark og hvordan bildet ligger over dem */
+function plakatOppsett(retning) {
+  const asp = plakatSideforhold();
+  const beregn = (ligg) => {
+    const pw = ligg ? A4H : A4W, ph = ligg ? A4W : A4H;
+    const m = 8 * MM, o = PL.overlapp * MM;
+    const iw = pw - 2 * m, ih = ph - 2 * m, sx = iw - o, sy = ih - o;
+    const kol = PL.bredde;
+    const W = kol * sx + o, Hh = W / asp;
+    const rader = Math.max(1, Math.ceil((Hh - o) / sy - 1e-6));
+    const gridH = rader * sy + o;
+    return { ligg, pw, ph, m, o, iw, ih, sx, sy, kol, rader, W, H: Hh, oy: (gridH - Hh) / 2, gridW: W, gridH, ark: kol * rader, spill: Hh / gridH };
+  };
+  if (retning === 'staa') return beregn(false);
+  if (retning === 'ligg') return beregn(true);
+  const a = beregn(false), b = beregn(true);
+  // Velg det som gir minst bortkastet papir, og ved likt: størst plakat
+  const sa = a.H * a.W / (a.ark * a.iw * a.ih), sb = b.H * b.W / (b.ark * b.iw * b.ih);
+  return sb > sa + 0.04 ? b : a;
+}
+async function plakatBygg() {
+  const L = plakatOppsett(PL.retning);
+  const ut = await PDFDocument.create();
+  ut.setTitle('Plakat – ' + PL.navn); ut.setCreator('Kopirommet – Tavleloftet'); ut.setProducer('Kopirommet – Tavleloftet');
+  const k = PL.kilde;
+  let emb, erPdfSide = false, rot = 0;
+  if (k.type === 'pdf') { [emb] = await ut.embedPdf(k.doc, [k.side]); erPdfSide = true; rot = k.rot; }
+  else emb = await bakInnBilde(ut, k.lerret);
+  const merk = $('plakatMerk').checked;
+  const font = merk ? await ut.embedFont(StandardFonts.Helvetica) : null;
+  const gra = rgb(0.55, 0.53, 0.6);
+  for (let r = 0; r < L.rader; r++) for (let c = 0; c < L.kol; c++) {
+    const blad = ut.addPage([L.pw, L.ph]);
+    const x0 = c * L.sx, y0 = r * L.sy;                   // arkets øvre venstre hjørne i plakaten (y nedover)
+    const bx = L.m - x0;
+    const by = (L.ph - L.m) - (L.oy - y0) - L.H;
+    blad.pushOperators(pushGraphicsState(), rectangle(L.m, L.m, L.iw, L.ih), clip(), endPath());
+    tegnPlassert(blad, emb, erPdfSide, rot, bx, by, L.W, L.H);
+    blad.pushOperators(popGraphicsState());
+    if (merk) {
+      const l = 5 * MM, g = 1.5 * MM, X = [L.m, L.m + L.iw], Y = [L.m, L.m + L.ih];
+      for (const x of X) for (const y of Y) {
+        const dx = x === L.m ? -1 : 1, dy = y === L.m ? -1 : 1;
+        blad.drawLine({ start: { x: x + dx * g, y }, end: { x: x + dx * (g + l), y }, thickness: 0.5, color: gra });
+        blad.drawLine({ start: { x, y: y + dy * g }, end: { x, y: y + dy * (g + l) }, thickness: 0.5, color: gra });
+      }
+      const navn = `Ark ${r * L.kol + c + 1} av ${L.ark}  ·  rad ${r + 1}, kolonne ${c + 1}  ·  Kopirommet på tavleloftet.no`;
+      blad.drawText(navn, { x: L.m + 8 * MM, y: L.m - 5.2 * MM, size: 7, font, color: gra });
+    }
+  }
+  return { bytes: await ut.save(), L };
+}
+function plakatTegnForh(L) {
+  const k = PL.kilde;
+  const src = k.type === 'pdf' ? k.forh : k.lerret;
+  const maks = 360, s = maks / Math.max(L.gridW, L.gridH);
+  const c = document.createElement('canvas'), dpr = window.devicePixelRatio || 1;
+  c.width = Math.round(L.gridW * s * dpr); c.height = Math.round(L.gridH * s * dpr);
+  c.style.width = (L.gridW * s) + 'px';
+  const x = c.getContext('2d'); x.scale(dpr * s, dpr * s);
+  x.fillStyle = '#fff'; x.fillRect(0, 0, L.gridW, L.gridH);
+  x.drawImage(src, 0, L.oy, L.W, L.H);
+  for (let r = 0; r < L.rader; r++) for (let cc = 0; cc < L.kol; cc++) {
+    const X = cc * L.sx, Y = r * L.sy;
+    x.lineWidth = 2 / s; x.strokeStyle = 'rgba(194,65,12,.9)'; x.setLineDash([]);
+    x.strokeRect(X + 1 / s, Y + 1 / s, L.iw - 2 / s, L.ih - 2 / s);
+    const nr = String(r * L.kol + cc + 1);
+    const fs = Math.min(L.sx, L.sy) * 0.22;
+    x.font = `700 ${fs}px Fredoka, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const cx = X + L.iw / 2, cy = Y + L.ih / 2;
+    x.fillStyle = 'rgba(255,255,255,.82)'; x.beginPath(); x.arc(cx, cy, fs * 0.8, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#C2410C'; x.fillText(nr, cx, cy + fs * 0.04);
+  }
+  const fig = document.createElement('figure'); fig.appendChild(c);
+  const cap = document.createElement('figcaption'); cap.textContent = 'Oransje ruter = ett ark. Tallet viser rekkefølgen.';
+  fig.appendChild(cap);
+  $('plakatForh').replaceChildren(fig);
+}
+const plakatOppdater = venteTid(async () => {
+  const gen = ++PL.gen;
+  if (!PL.kilde) { $('plakatLast').disabled = $('plakatApne').disabled = true; return; }
+  try {
+    const L = plakatOppsett(PL.retning);
+    plakatTegnForh(L);
+    $('plakatInfo').innerHTML = `Plakaten blir ca. <b>${Math.round(L.W / MM / 10)} × ${Math.round(L.H / MM / 10)} cm</b> · <b>${L.ark}</b> ${L.ligg ? 'liggende' : 'stående'} A4-ark (${L.kol} × ${L.rader})`;
+    $('plakatLast').disabled = $('plakatApne').disabled = true;
+    const r = await plakatBygg();
+    if (gen !== PL.gen) return;
+    PL.bytes = r.bytes;
+    $('plakatLast').disabled = $('plakatApne').disabled = false;
+  } catch (e) { console.error(e); toast('Noe gikk galt da plakaten skulle lages.'); }
+}, 220);
+
+koblSlipp(document.querySelector('[data-for=plakat]'), $('plakatFil'), plakatFil);
+$('plakatSide').addEventListener('change', async (e) => { jobber(true, 'Henter siden …'); try { await plakatVelgSide(+e.target.value); } finally { jobber(false); } plakatOppdater(); });
+chipGruppe('plakatBredde', (v) => { PL.bredde = +v; plakatOppdater(); });
+chipGruppe('plakatRetning', (v) => { PL.retning = v; plakatOppdater(); });
+chipGruppe('plakatOverlapp', (v) => { PL.overlapp = +v; plakatOppdater(); });
+$('plakatMerk').addEventListener('change', plakatOppdater);
+$('plakatLast').addEventListener('click', () => PL.bytes && lastNed(PL.bytes, `plakat-${PL.navn}.pdf`));
+$('plakatApne').addEventListener('click', () => PL.bytes && apnePdf(PL.bytes));
+
+/* =====================================================================
+   3. BILDEKORT-ARKET
+   ===================================================================== */
+const K = { kort: [], antall: 6, tekst: 'under', memory: 'nei', bytes: null, gen: 0, id: 0 };
+const OPPSETT = { 2: [1, 2], 4: [2, 2], 6: [2, 3], 9: [3, 3], 12: [3, 4], 20: [4, 5] };
+
+function ordFraFilnavn(n) {
+  let o = filnavn(n).replace(/[_\-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (/^(img|image|dsc|pxl|photo|bilde|screenshot|skjermbilde|whatsapp|unnamed)\b|^\d+$|\d{5,}/i.test(o)) return '';
+  return o.length > 40 ? '' : o;
+}
+async function kortLeggTil(filer) {
+  jobber(true, 'Leser bildene …');
+  let feil = 0;
+  try {
+    for (const f of filer) {
+      if (!erBilde(f)) { feil++; continue; }
+      try { const c = await lastBilde(f, 1400); kortNytt(c, ordFraFilnavn(f.name)); } catch { feil++; }
+    }
+  } finally { jobber(false); }
+  if (feil) toast('Noen filer var ikke bilder og ble hoppet over.');
+  kortTegnListe(); kortOppdater();
+}
+function kortNytt(lerret, tekst) { K.kort.push({ id: ++K.id, lerret, tekst: tekst || '', thumb: lerret ? skalert(lerret, 120).toDataURL('image/png') : null }); }
+function kortTegnListe() {
+  $('kortListe').replaceChildren(...K.kort.map((k, n) => {
+    const d = document.createElement('div'); d.className = 'krad';
+    const b = document.createElement('div'); b.className = 'kb';
+    if (k.thumb) b.style.backgroundImage = `url(${k.thumb})`; else b.textContent = 'ord';
+    const inp = document.createElement('input'); inp.type = 'text'; inp.value = k.tekst; inp.placeholder = k.lerret ? 'Skriv ordet (kan stå tomt)' : 'Skriv ordet';
+    inp.setAttribute('aria-label', 'Ord på kort ' + (n + 1));
+    inp.addEventListener('input', () => { k.tekst = inp.value; kortOppdater(); });
+    const x = document.createElement('button'); x.title = 'Fjern kortet'; x.setAttribute('aria-label', 'Fjern kort ' + (n + 1));
+    x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    x.addEventListener('click', () => { K.kort.splice(K.kort.indexOf(k), 1); kortTegnListe(); kortOppdater(); });
+    d.append(b, inp, x); return d;
+  }));
+  $('kortTom').hidden = !K.kort.length;
+}
+
+/* Teksten lages som et skarpt bilde (300 dpi) med skolefonten Andika, så æ, ø og å alltid blir riktige */
+function tekstBilde(tekst, wPt, hPt, farge, maksLinjer = 1) {
+  const dpi = 300 / 72, W = Math.max(4, Math.round(wPt * dpi)), Hh = Math.max(4, Math.round(hPt * dpi));
+  const c = document.createElement('canvas'); c.width = W; c.height = Hh;
+  const x = c.getContext('2d');
+  const FONT = (fs) => `700 ${fs}px Andika, "Atkinson Hyperlegible", sans-serif`;
+  x.font = FONT(100);
+  const ord = tekst.trim().split(/\s+/);
+  // Prøv 1, 2 og 3 linjer – velg delingen som gir størst skrift
+  let best = { fs: 0, linjer: [tekst] };
+  for (let n = 1; n <= Math.min(maksLinjer, ord.length); n++) {
+    for (const linjer of delOrd(ord, n)) {
+      const bredest = Math.max(...linjer.map((l) => x.measureText(l).width));
+      const fs = Math.min((W * 0.94) / bredest * 100, Hh * 0.78 / (1 + (n - 1) * 1.12));
+      if (fs > best.fs * 1.05) best = { fs, linjer };
+    }
+  }
+  x.font = FONT(best.fs);
+  x.fillStyle = farge; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const lh = best.fs * 1.12, n = best.linjer.length;
+  best.linjer.forEach((l, k) => x.fillText(l, W / 2, Hh / 2 + (k - (n - 1) / 2) * lh + best.fs * 0.04));
+  return c;
+}
+/* Alle måter å dele ordene i n linjer (n ≤ 3, få ord – så det går fort) */
+function delOrd(ord, n) {
+  if (n === 1) return [[ord.join(' ')]];
+  const ut = [];
+  for (let a = 1; a < ord.length; a++) {
+    if (n === 2) ut.push([ord.slice(0, a).join(' '), ord.slice(a).join(' ')]);
+    else for (let b = a + 1; b < ord.length; b++) ut.push([ord.slice(0, a).join(' '), ord.slice(a, b).join(' '), ord.slice(b).join(' ')]);
+  }
+  return ut.slice(0, 400);
+}
+function hexTilRgb(h) { const n = parseInt(h.slice(1), 16); return rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255); }
+
+async function kortBygg() {
+  await document.fonts.load('700 40px Andika').catch(() => {});
+  const store = $('kortStore').checked, ramme = $('kortRamme').checked, linjer = $('kortLinjer').checked;
+  const fargeHex = $('kortFarge').value, farge = hexTilRgb(fargeHex);
+  // Lag lista over kort som skal skrives ut
+  const liste = [];
+  for (const k of K.kort) {
+    const tekst = store ? k.tekst.toLocaleUpperCase('nb') : k.tekst;
+    if (K.memory === 'par') { liste.push({ k, tekst }, { k, tekst }); }
+    else if (K.memory === 'bildeord' && k.lerret && tekst.trim()) { liste.push({ k, tekst: '', kunBilde: true }, { k: { lerret: null }, tekst }); }
+    else liste.push({ k, tekst });
+  }
+  const ut = await PDFDocument.create();
+  ut.setTitle('Bildekort'); ut.setCreator('Kopirommet – Tavleloftet'); ut.setProducer('Kopirommet – Tavleloftet');
+  const [kol, rad] = OPPSETT[K.antall];
+  const m = 10 * MM, cw = (A4W - 2 * m) / kol, ch = (A4H - 2 * m) / rad;
+  const innerMarg = Math.min(cw, ch) * (K.antall >= 12 ? 0.07 : 0.06);
+  const maksPx = K.antall <= 4 ? 1400 : K.antall <= 9 ? 900 : 600;
+  const embCache = new Map();
+  const emb = async (k) => { if (!embCache.has(k)) embCache.set(k, await bakInnBilde(ut, skalert(k.lerret, maksPx))); return embCache.get(k); };
+  const tekstCache = new Map();
+  let blad = null;
+  for (let n = 0; n < liste.length; n++) {
+    const pos = n % (kol * rad);
+    if (pos === 0) {
+      blad = ut.addPage([A4W, A4H]);
+      if (linjer) {
+        const g = rgb(0.68, 0.66, 0.72);
+        for (let i = 0; i <= kol; i++) blad.drawLine({ start: { x: m + i * cw, y: m }, end: { x: m + i * cw, y: A4H - m }, thickness: 0.5, color: g, dashArray: [3, 3] });
+        for (let j = 0; j <= rad; j++) blad.drawLine({ start: { x: m, y: m + j * ch }, end: { x: A4W - m, y: m + j * ch }, thickness: 0.5, color: g, dashArray: [3, 3] });
+      }
+    }
+    const { k, tekst, kunBilde } = liste[n];
+    const c = pos % kol, r = Math.floor(pos / kol);
+    const x0 = m + c * cw, y0 = A4H - m - (r + 1) * ch;
+    const ix = x0 + innerMarg, iy = y0 + innerMarg, iw = cw - 2 * innerMarg, ih = ch - 2 * innerMarg;
+    if (ramme) blad.drawRectangle({ x: ix, y: iy, width: iw, height: ih, borderColor: farge, borderWidth: Math.max(1.5, Math.min(cw, ch) * 0.018), opacity: 0, borderOpacity: 1 });
+    const pad = Math.min(iw, ih) * 0.07;
+    const harBilde = !!k.lerret, harTekst = !kunBilde && K.tekst !== 'ingen' && tekst.trim();
+    if (harBilde) {
+      let bx = ix + pad, by = iy + pad, bw = iw - 2 * pad, bh = ih - 2 * pad;
+      if (harTekst) {
+        const th = ih * 0.22;
+        const tb = tekstBilde(tekst, bw, th * 0.92, fargeHex, 2);
+        const tEmb = await ut.embedPng(await lerretTilBytes(tb, true));
+        const ty = K.tekst === 'over' ? iy + ih - pad - th : iy + pad;
+        blad.drawImage(tEmb, { x: bx, y: ty + th * 0.04, width: bw, height: th * 0.92 });
+        bh -= th + pad * 0.4;
+        if (K.tekst !== 'over') by += th + pad * 0.4;
+      }
+      const e = await emb(k);
+      const st = passInn(e.width, e.height, bw, bh);
+      blad.drawImage(e, { x: bx + (bw - st.w) / 2, y: by + (bh - st.h) / 2, width: st.w, height: st.h });
+    } else if (tekst.trim()) {
+      // Bare ord – stort og midt på
+      const tw = iw - 2 * pad, th = Math.min(ih * 0.62, tw * 0.75);
+      const key = tekst + '|' + Math.round(tw) + '|' + fargeHex;
+      if (!tekstCache.has(key)) tekstCache.set(key, await ut.embedPng(await lerretTilBytes(tekstBilde(tekst, tw, th, fargeHex, 3), true)));
+      blad.drawImage(tekstCache.get(key), { x: ix + pad, y: iy + (ih - th) / 2, width: tw, height: th });
+    }
+  }
+  if (!liste.length) ut.addPage([A4W, A4H]);
+  return { bytes: await ut.save(), antallKort: liste.length, ark: Math.max(1, Math.ceil(liste.length / (kol * rad))) };
+}
+const kortOppdater = venteTid(async () => {
+  const gen = ++K.gen;
+  if (!K.kort.length) {
+    K.bytes = null; $('kortLast').disabled = $('kortApne').disabled = true; $('kortInfo').textContent = '';
+    $('kortForh').innerHTML = '<div class="tom">Legg inn noen bilder – eller lag kort med bare ord.</div>';
+    return;
+  }
+  try {
+    const r = await kortBygg();
+    if (gen !== K.gen) return;
+    K.bytes = r.bytes;
+    await visPdf(r.bytes, $('kortForh'), 1, () => 'Ark 1', 330);
+    if (gen !== K.gen) return;
+    $('kortInfo').innerHTML = `<b>${r.antallKort}</b> kort på <b>${r.ark}</b> ark`;
+    $('kortLast').disabled = $('kortApne').disabled = false;
+  } catch (e) { console.error(e); toast('Noe gikk galt da kortene skulle lages.'); }
+}, 350);
+
+koblSlipp(document.querySelector('[data-for=kort]'), $('kortFil'), kortLeggTil);
+$('kortOrd').addEventListener('click', () => { kortNytt(null, ''); kortTegnListe(); kortOppdater(); const inp = $('kortListe').lastElementChild?.querySelector('input'); inp && inp.focus(); });
+$('kortTom').addEventListener('click', () => { K.kort = []; kortTegnListe(); kortOppdater(); });
+chipGruppe('kortAntall', (v) => { K.antall = +v; kortOppdater(); });
+chipGruppe('kortTekst', (v) => { K.tekst = v; kortOppdater(); });
+chipGruppe('kortMemory', (v) => { K.memory = v; kortOppdater(); });
+['kortStore', 'kortRamme', 'kortLinjer', 'kortFarge'].forEach((id) => $(id).addEventListener('change', kortOppdater));
+$('kortLast').addEventListener('click', () => K.bytes && lastNed(K.bytes, 'bildekort.pdf'));
+$('kortApne').addEventListener('click', () => K.bytes && apnePdf(K.bytes));
+
+/* =====================================================================
+   4. FJERN BAKGRUNN
+   ===================================================================== */
+const F = { w: 0, h: 0, orig: null, alfa: null, angre: [], modus: 'trykk', navn: 'utklipp', bilde: null };
+const fl = $('fbLerret'), fctx = fl.getContext('2d', { willReadFrequently: true });
+const MAKS_FB = 1800;
+
+function fbMeld(t, feil) { const e = $('fbMelding'); e.textContent = t || ''; e.classList.toggle('feil', !!feil); }
+
+async function fbFil(filer) {
+  const f = filer.find(erBilde); if (!f) { toast('Velg et bilde.'); return; }
+  jobber(true, 'Leser bildet …');
+  try {
+    const c = await lastBilde(f, MAKS_FB);
+    F.w = c.width; F.h = c.height; fl.width = F.w; fl.height = F.h;
+    F.orig = c.getContext('2d').getImageData(0, 0, F.w, F.h);
+    F.alfa = new Uint8ClampedArray(F.w * F.h);
+    for (let i = 0; i < F.alfa.length; i++) F.alfa[i] = F.orig.data[i * 4 + 3];
+    F.bilde = new ImageData(F.w, F.h);
+    F.angre = []; F.navn = trygtNavn(f.name);
+    $('fbBoks').hidden = false; $('fbVerktoy').hidden = false;
+    $('fbDrop').querySelector('b').textContent = 'Velg et annet bilde';
+    fbTegn();
+    const ok = fbAutoKant(true);
+    if (ok) fbMeld('Bakgrunnen ble fjernet automatisk. Trykk på rester for å fjerne mer – eller Angre.');
+    else fbMeld('Trykk på bakgrunnen for å fjerne den – eller bruk KI-knappen hvis det er personer på bildet.');
+    $('fbLast').disabled = $('fbTilKort').disabled = false;
+  } catch (e) { console.error(e); toast('Kunne ikke lese bildet.'); }
+  finally { jobber(false); }
+}
+
+function fbTegn(x0 = 0, y0 = 0, x1 = F.w, y1 = F.h) {
+  x0 = Math.max(0, x0 | 0); y0 = Math.max(0, y0 | 0); x1 = Math.min(F.w, Math.ceil(x1)); y1 = Math.min(F.h, Math.ceil(y1));
+  if (x1 <= x0 || y1 <= y0) return;
+  const o = F.orig.data, d = F.bilde.data, a = F.alfa;
+  for (let y = y0; y < y1; y++) {
+    let i = y * F.w + x0;
+    for (let x = x0; x < x1; x++, i++) { const p = i * 4; d[p] = o[p]; d[p + 1] = o[p + 1]; d[p + 2] = o[p + 2]; d[p + 3] = a[i]; }
+  }
+  fctx.putImageData(F.bilde, 0, 0, x0, y0, x1 - x0, y1 - y0);
+}
+function fbLagreAngre() { F.angre.push(F.alfa.slice()); if (F.angre.length > 20) F.angre.shift(); $('fbAngre').disabled = false; }
+
+/* Fjerner farge lik referansefargen – enten sammenhengende fra frøpunktene, eller overalt */
+function fbFjernFarge(fro, ref, overalt) {
+  const tol = +$('fbTol').value;
+  const terskel = tol * 4.4, terskel2 = terskel * terskel;
+  const myk = $('fbMyk').checked, ytre = terskel * 1.6, ytre2 = ytre * ytre;
+  const o = F.orig.data, a = F.alfa, W = F.w, Hh = F.h, N = W * Hh;
+  const avst2 = (i) => { const p = i * 4, dr = o[p] - ref[0], dg = o[p + 1] - ref[1], db = o[p + 2] - ref[2]; return dr * dr + dg * dg + db * db; };
+  const fjernet = new Uint8Array(N);
+  if (overalt) {
+    for (let i = 0; i < N; i++) if (a[i] && avst2(i) <= terskel2) { a[i] = 0; fjernet[i] = 1; }
+  } else {
+    const sett = new Uint8Array(N), ko = new Int32Array(N); let h = 0, t = 0;
+    for (const i of fro) if (!sett[i]) { sett[i] = 1; ko[t++] = i; }
+    while (h < t) {
+      const i = ko[h++];
+      // Allerede gjennomsiktige piksler kan vi gå gjennom, men de teller ikke
+      if (a[i] === 0 || avst2(i) <= terskel2) {
+        if (a[i]) { a[i] = 0; fjernet[i] = 1; }
+        const x = i % W;
+        if (x > 0 && !sett[i - 1]) { sett[i - 1] = 1; ko[t++] = i - 1; }
+        if (x < W - 1 && !sett[i + 1]) { sett[i + 1] = 1; ko[t++] = i + 1; }
+        if (i >= W && !sett[i - W]) { sett[i - W] = 1; ko[t++] = i - W; }
+        if (i < N - W && !sett[i + W]) { sett[i + W] = 1; ko[t++] = i + W; }
+      }
+    }
+  }
+  // Myke kanter: piksler like ved det som ble fjernet, og som ligner litt, blir halvgjennomsiktige
+  if (myk) {
+    for (let i = 0; i < N; i++) {
+      if (!a[i] || fjernet[i]) continue;
+      const x = i % W;
+      if (!((x > 0 && fjernet[i - 1]) || (x < W - 1 && fjernet[i + 1]) || (i >= W && fjernet[i - W]) || (i < N - W && fjernet[i + W]))) continue;
+      const d2 = avst2(i);
+      if (d2 < ytre2) { const v = (Math.sqrt(d2) - terskel) / (ytre - terskel); a[i] = Math.min(a[i], Math.round(Math.max(0.15, v) * 255)); }
+    }
+  }
+  let antall = 0; for (let i = 0; i < N; i++) antall += fjernet[i];
+  return antall;
+}
+function snittFarge(x, y) {
+  let r = 0, g = 0, b = 0, n = 0;
+  for (let yy = y - 1; yy <= y + 1; yy++) for (let xx = x - 1; xx <= x + 1; xx++) {
+    if (xx < 0 || yy < 0 || xx >= F.w || yy >= F.h) continue;
+    const p = (yy * F.w + xx) * 4; r += F.orig.data[p]; g += F.orig.data[p + 1]; b += F.orig.data[p + 2]; n++;
+  }
+  return [r / n, g / n, b / n];
+}
+/* Finner den vanligste fargen langs kanten og fjerner den innover. Returnerer false hvis kanten er for broket. */
+function fbAutoKant(stille) {
+  const W = F.w, Hh = F.h, o = F.orig.data;
+  const kant = [];
+  for (let x = 0; x < W; x++) kant.push(x, (Hh - 1) * W + x);
+  for (let y = 1; y < Hh - 1; y++) kant.push(y * W, y * W + W - 1);
+  const telling = new Map();
+  for (const i of kant) { if (F.alfa[i] === 0) continue; const p = i * 4; const key = (o[p] >> 4) << 8 | (o[p + 1] >> 4) << 4 | (o[p + 2] >> 4); telling.set(key, (telling.get(key) || 0) + 1); }
+  if (!telling.size) { if (!stille) fbMeld('Kanten er allerede fjernet.'); return false; }
+  let best = 0, bestN = 0; for (const [k, n] of telling) if (n > bestN) { best = k; bestN = n; }
+  // Gjennomsnitt av pikslene i den vanligste fargegruppa
+  let r = 0, g = 0, b = 0, n = 0;
+  for (const i of kant) { const p = i * 4; const key = (o[p] >> 4) << 8 | (o[p + 1] >> 4) << 4 | (o[p + 2] >> 4); if (key === best) { r += o[p]; g += o[p + 1]; b += o[p + 2]; n++; } }
+  const ref = [r / n, g / n, b / n];
+  const tol = +$('fbTol').value * 4.4;
+  const fro = kant.filter((i) => { const p = i * 4, dr = o[p] - ref[0], dg = o[p + 1] - ref[1], db = o[p + 2] - ref[2]; return dr * dr + dg * dg + db * db <= tol * tol; });
+  if (fro.length < kant.length * 0.45) { if (!stille) fbMeld('Bakgrunnen er for broket til å fjernes automatisk. Trykk på den, eller prøv KI-knappen.', true); return false; }
+  fbLagreAngre();
+  const antall = fbFjernFarge(fro, ref, false);
+  if (antall > F.w * F.h * 0.97) { F.alfa = F.angre.pop(); $('fbAngre').disabled = !F.angre.length; if (!stille) fbMeld('Da ville hele bildet forsvunnet. Prøv en lavere verdi for «Hvor lik fargen må være».', true); return false; }
+  fbTegn();
+  return true;
+}
+
+/* Klikk / pensel på lerretet */
+function fbPunkt(e) {
+  const r = fl.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (F.w / r.width), y: (e.clientY - r.top) * (F.h / r.height), skala: F.w / r.width };
+}
+let fbMaler = false, fbSist = null;
+function fbPensel(x, y, skala) {
+  const rad = (+$('fbPensel').value / 2) * skala, hent = F.modus === 'hent';
+  const x0 = Math.floor(x - rad - 1), x1 = Math.ceil(x + rad + 1), y0 = Math.floor(y - rad - 1), y1 = Math.ceil(y + rad + 1);
+  for (let yy = Math.max(0, y0); yy < Math.min(F.h, y1); yy++) for (let xx = Math.max(0, x0); xx < Math.min(F.w, x1); xx++) {
+    const d = Math.hypot(xx + 0.5 - x, yy + 0.5 - y); if (d > rad) continue;
+    const kraft = Math.min(1, (rad - d) / Math.max(1.5, rad * 0.25));   // litt myk kant på penselen
+    const i = yy * F.w + xx, maks = F.orig.data[i * 4 + 3];
+    F.alfa[i] = hent ? Math.max(F.alfa[i], Math.round(maks * kraft)) : Math.min(F.alfa[i], Math.round(maks * (1 - kraft)));
+  }
+  fbTegn(x0, y0, x1, y1);
+}
+function fbStrek(a, b, skala) {
+  const steg = Math.max(1, (+$('fbPensel').value * skala) / 5);
+  const d = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(1, Math.ceil(d / steg));
+  for (let i = 1; i <= n; i++) fbPensel(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n, skala);
+}
+fl.addEventListener('pointerdown', (e) => {
+  if (!F.orig) return;
+  const p = fbPunkt(e);
+  if (F.modus === 'trykk') {
+    const x = Math.floor(p.x), y = Math.floor(p.y);
+    if (x < 0 || y < 0 || x >= F.w || y >= F.h) return;
+    fbLagreAngre();
+    const antall = fbFjernFarge([y * F.w + x], snittFarge(x, y), $('fbAlle').checked);
+    fbTegn();
+    if (!antall) { F.angre.pop(); $('fbAngre').disabled = !F.angre.length; fbMeld('Her var det ingenting å fjerne. Prøv et annet sted, eller øk «Hvor lik fargen må være».'); }
+    else fbMeld('');
+    return;
+  }
+  fbLagreAngre(); fbMaler = true; fbSist = p; fl.setPointerCapture(e.pointerId);
+  fbPensel(p.x, p.y, p.skala);
+});
+fl.addEventListener('pointermove', (e) => {
+  if (F.modus !== 'trykk') {
+    const r = fl.getBoundingClientRect(), br = $('fbBoks').getBoundingClientRect(), ring = $('fbRing');
+    const st = +$('fbPensel').value;
+    ring.style.display = 'block'; ring.style.width = ring.style.height = st + 'px';
+    ring.style.left = (e.clientX - br.left) + 'px'; ring.style.top = (e.clientY - br.top) + 'px';
+  }
+  if (!fbMaler) return;
+  const p = fbPunkt(e); fbStrek(fbSist, p, p.skala); fbSist = p;
+});
+const fbSlutt = () => { fbMaler = false; fbSist = null; };
+fl.addEventListener('pointerup', fbSlutt); fl.addEventListener('pointercancel', fbSlutt);
+fl.addEventListener('pointerleave', () => { $('fbRing').style.display = 'none'; });
+
+$('fbModus').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  F.modus = b.dataset.v;
+  $('fbModus').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+  const trykk = F.modus === 'trykk';
+  $('fbTolLbl').hidden = !trykk; $('fbAlleLbl').hidden = !trykk; $('fbPenselLbl').hidden = trykk;
+  $('fbBoks').classList.toggle('trykk', trykk); $('fbBoks').classList.toggle('pensel', !trykk);
+});
+$('fbTol').addEventListener('input', () => { $('fbTolV').textContent = $('fbTol').value; });
+$('fbAngre').addEventListener('click', () => { if (!F.angre.length) return; F.alfa = F.angre.pop(); $('fbAngre').disabled = !F.angre.length; fbTegn(); fbMeld(''); });
+$('fbAuto').addEventListener('click', () => { if (F.orig && fbAutoKant(false)) fbMeld('Fjernet fargen langs kanten.'); });
+$('fbNull').addEventListener('click', () => { if (!F.orig) return; fbLagreAngre(); for (let i = 0; i < F.alfa.length; i++) F.alfa[i] = F.orig.data[i * 4 + 3]; fbTegn(); fbMeld('Tilbake til originalen. (Angre virker fortsatt.)'); });
+
+/* KI for personer – bruker modellen som allerede ligger i Fotostudio (MediaPipe, Apache 2.0) */
+const KI_MAPPE = '../fotostudio/lib';
+let kiLover = null;
+function hentKI() {
+  if (!kiLover) kiLover = (async () => {
+    const [vision, modell] = await Promise.all([
+      import(KI_MAPPE + '/vision_bundle.mjs'),
+      fetch(KI_MAPPE + '/selfie_multiclass_256x256.tflite').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); }),
+    ]);
+    const filer = await vision.FilesetResolver.forVisionTasks(new URL(KI_MAPPE + '/wasm', location.href).href);
+    return vision.ImageSegmenter.createFromOptions(filer, {
+      baseOptions: { modelAssetBuffer: new Uint8Array(modell), delegate: 'CPU' },
+      runningMode: 'IMAGE', outputConfidenceMasks: true, outputCategoryMask: false,
+    });
+  })().catch((e) => { kiLover = null; throw e; });
+  return kiLover;
+}
+/* Kjører modellen på hele bildet og på overlappende ruter, og tar det sikreste svaret – gir skarpere kanter */
+function kiSegmenter(seg) {
+  const W = F.w, Hh = F.h, sum = new Float32Array(W * Hh);
+  const kilde = document.createElement('canvas'); kilde.width = W; kilde.height = Hh;
+  kilde.getContext('2d').putImageData(F.orig, 0, 0);
+  const ruter = [{ x: 0, y: 0, w: W, h: Hh }];
+  const side = Math.round(Math.min(W, Hh) * 0.62);
+  if (side > 300) {
+    const nx = Math.max(1, Math.ceil((W - side) / (side * 0.6))) + 1, ny = Math.max(1, Math.ceil((Hh - side) / (side * 0.6))) + 1;
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const x = nx === 1 ? 0 : Math.round(i * (W - side) / (nx - 1)), y = ny === 1 ? 0 : Math.round(j * (Hh - side) / (ny - 1));
+      ruter.push({ x, y, w: Math.min(side, W), h: Math.min(side, Hh) });
+    }
+  }
+  for (const r of ruter) {
+    const s = Math.max(r.w, r.h);
+    const c = document.createElement('canvas'); c.width = s; c.height = s;
+    const x = c.getContext('2d'); x.fillStyle = '#7f7f7f'; x.fillRect(0, 0, s, s);
+    const ox = Math.floor((s - r.w) / 2), oy = Math.floor((s - r.h) / 2);
+    x.drawImage(kilde, r.x, r.y, r.w, r.h, ox, oy, r.w, r.h);
+    const res = seg.segment(c);
+    const maske = res.confidenceMasks[0], bak = maske.getAsFloat32Array(), mw = maske.width, mh = maske.height;
+    const sk = mw / s;
+    for (let yy = 0; yy < r.h; yy++) {
+      const my = (yy + oy) * sk - 0.5, y0 = Math.max(0, Math.floor(my)), y1 = Math.min(mh - 1, y0 + 1), fy = Math.min(1, Math.max(0, my - y0));
+      for (let xx = 0; xx < r.w; xx++) {
+        const mx = (xx + ox) * sk - 0.5, x0 = Math.max(0, Math.floor(mx)), x1 = Math.min(mw - 1, x0 + 1), fx = Math.min(1, Math.max(0, mx - x0));
+        const b = bak[y0 * mw + x0] * (1 - fx) * (1 - fy) + bak[y0 * mw + x1] * fx * (1 - fy) + bak[y1 * mw + x0] * (1 - fx) * fy + bak[y1 * mw + x1] * fx * fy;
+        const v = 1 - b, ut = (r.y + yy) * W + r.x + xx;
+        if (v > sum[ut]) sum[ut] = v;
+      }
+    }
+    if (typeof res.close === 'function') res.close(); else res.confidenceMasks.forEach((mm) => mm.close && mm.close());
+  }
+  return sum;
+}
+$('fbKI').addEventListener('click', async () => {
+  if (!F.orig) return;
+  jobber(true, 'Henter KI-en … (første gang tar det litt tid)');
+  try {
+    const seg = await hentKI();
+    jobber(true, 'Finner personene …');
+    await new Promise((r) => setTimeout(r, 30));
+    const sum = kiSegmenter(seg);
+    let funnet = 0;
+    fbLagreAngre();
+    for (let i = 0; i < sum.length; i++) {
+      const v = Math.min(1, Math.max(0, (sum[i] - 0.35) / 0.3));
+      if (v > 0.5) funnet++;
+      F.alfa[i] = Math.round(Math.min(F.orig.data[i * 4 + 3], v * 255));
+    }
+    if (funnet < sum.length * 0.01) { F.alfa = F.angre.pop(); $('fbAngre').disabled = !F.angre.length; fbMeld('KI-en fant ingen personer. Den kan bare klippe ut mennesker – bruk «Trykk på bakgrunnen» for andre ting.', true); }
+    else fbMeld('Personene er klippet ut. Bruk viskelær og «hent tilbake» til finpuss.');
+    fbTegn();
+  } catch (e) {
+    console.error(e);
+    fbMeld('KI-en kunne ikke starte her. Den virker bare når siden er åpnet fra nettet (tavleloftet.no), ikke som fil på maskinen.', true);
+  } finally { jobber(false); }
+});
+
+/* Lager det ferdige utklippet (eventuelt beskåret) */
+function fbResultat() {
+  let x0 = 0, y0 = 0, x1 = F.w - 1, y1 = F.h - 1;
+  if ($('fbBeskjaer').checked) {
+    x0 = F.w; y0 = F.h; x1 = -1; y1 = -1;
+    for (let y = 0; y < F.h; y++) for (let x = 0; x < F.w; x++) if (F.alfa[y * F.w + x] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return null;
+    const luft = Math.round(Math.max(F.w, F.h) * 0.01);
+    x0 = Math.max(0, x0 - luft); y0 = Math.max(0, y0 - luft); x1 = Math.min(F.w - 1, x1 + luft); y1 = Math.min(F.h - 1, y1 + luft);
+  }
+  fbTegn();
+  const c = document.createElement('canvas'); c.width = x1 - x0 + 1; c.height = y1 - y0 + 1;
+  c.getContext('2d').drawImage(fl, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
+  return c;
+}
+$('fbLast').addEventListener('click', async () => {
+  const c = fbResultat(); if (!c) { toast('Det er ingenting igjen av bildet.'); return; }
+  const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+  lastNed(blob, `${F.navn}-utklipp.png`, 'image/png');
+});
+$('fbTilKort').addEventListener('click', () => {
+  const c = fbResultat(); if (!c) { toast('Det er ingenting igjen av bildet.'); return; }
+  kortNytt(skalert(c, 1400), ordFraFilnavn(F.navn));
+  kortTegnListe(); kortOppdater(); velgVerktoy('kort');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('Utklippet er lagt til som bildekort.');
+});
+koblSlipp($('fbDrop'), $('fbFil'), fbFil);
+
+/* =====================================================================
+   5. PDF-VERKSTEDET – slå sammen, del opp, krymp, bilder → PDF, PDF → bilder
+   ===================================================================== */
+const V = {
+  modus: 'samle',
+  liste: [],          // slå sammen: { navn, type:'pdf'|'bilde', bytes|lerret, sider, str }
+  bilder: [],         // bilder → PDF: { navn, lerret, thumb }
+  pdf: null,          // én PDF: { navn, bytes, doc, pjs, n, valgt:Set }
+  delModus: 'hent', krympDpi: 150, bildeSide: 'a4', bildeMarg: 10, format: 'png', dpi: 150,
+  ut: null,           // siste resultat: { blob, navn, pdfBytes? }
+  id: 0,
+};
+const VS_TEKST = {
+  samle: ['Legg inn flere PDF-er (og bilder om du vil) og få én samlet PDF. Bytt rekkefølge med pilene.', 'Slå sammen', '<b>Tips:</b> Vil du snu eller fjerne enkeltsider først, bruk Heftemaskinen og velg «Bare slå sammen».'],
+  del: ['Hent ut sidene du trenger, fjern sider du ikke vil ha, eller del en stor PDF i flere filer.', 'Lag PDF', '<b>Tips:</b> Deler du opp i flere filer, får du dem samlet i én zip-fil. Dobbeltklikk på den for å pakke ut.'],
+  krymp: ['Gjør store PDF-er små nok til e-post og opplasting. Virker best på skannede ark og PDF-er med mange bilder.', 'Krymp PDF-en', '<b>Godt å vite:</b> Sidene blir gjort om til bilder. Det ser likt ut, men teksten kan ikke lenger merkes eller søkes i. Originalen din endres ikke.'],
+  bilder: ['Gjør bilder om til én PDF – én side per bilde. Perfekt for bilder av elevarbeid eller tavla.', 'Lag PDF', '<b>Tips:</b> Ta bildet rett ovenfra i godt lys. Skann-modus fjerner skygger og gjør papiret hvitt.'],
+  tilbilde: ['Gjør sider i en PDF om til bilder du kan bruke i PowerPoint, Book Creator, Showbie eller på tavla.', 'Lag bilder', '<b>Tips:</b> Velger du flere sider, kommer bildene i én zip-fil.'],
+};
+const fmtStr = (b) => b > 1048576 ? (b / 1048576).toLocaleString('nb', { maximumFractionDigits: 1 }) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' kB';
+function dataUrlTilBytes(u) { const s = atob(u.slice(u.indexOf(',') + 1)); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+const vent = () => new Promise((r) => setTimeout(r, 0));
+
+/* Liten zip-lager (uten komprimering – PDF og bilder er komprimert fra før) */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function lagZip(filer) {
+  const enc = new TextEncoder(), deler = [], sentral = []; let off = 0;
+  const d = new Date(), tid = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dato = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of filer) {
+    const n = enc.encode(f.navn), crc = crc32(f.data), L = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, tid, true); h.setUint16(12, dato, true); h.setUint32(14, crc, true); h.setUint32(18, L, true); h.setUint32(22, L, true); h.setUint16(26, n.length, true);
+    deler.push(new Uint8Array(h.buffer), n, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint16(12, tid, true); c.setUint16(14, dato, true); c.setUint32(16, crc, true); c.setUint32(20, L, true); c.setUint32(24, L, true); c.setUint16(28, n.length, true); c.setUint32(42, off, true);
+    sentral.push(new Uint8Array(c.buffer), n);
+    off += 30 + n.length + L;
+  }
+  const sz = sentral.reduce((s, a) => s + a.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, filer.length, true); e.setUint16(10, filer.length, true); e.setUint32(12, sz, true); e.setUint32(16, off, true);
+  return new Blob([...deler, ...sentral, new Uint8Array(e.buffer)], { type: 'application/zip' });
+}
+
+/* Tolker «1-3, 5, 8–» til sideindekser (0-basert) */
+function tolkSider(t, n) {
+  t = (t || '').trim(); if (!t) return null;
+  const ut = new Set();
+  for (const del of t.split(/[,;\s]+/).filter(Boolean)) {
+    const m = del.match(/^(\d*)\s*[-–]\s*(\d*)$/);
+    if (m) { const a = m[1] ? +m[1] : 1, b = m[2] ? +m[2] : n; for (let i = Math.max(1, Math.min(a, b)); i <= Math.min(n, Math.max(a, b)); i++) ut.add(i - 1); }
+    else if (/^\d+$/.test(del)) { const i = +del; if (i >= 1 && i <= n) ut.add(i - 1); }
+  }
+  return ut;
+}
+function skrivSider(set) {
+  const a = [...set].sort((x, y) => x - y).map((i) => i + 1), deler = [];
+  for (let i = 0; i < a.length; i++) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; deler.push(j > i ? `${a[i]}-${a[j]}` : `${a[i]}`); i = j; }
+  return deler.join(', ');
+}
+
+/* ---------- visning ---------- */
+const vsVelgbar = () => V.modus !== 'krymp' && !(V.modus === 'del' && V.delModus === 'biter');
+function vsVisModus() {
+  const m = V.modus, [forkl, knapp, tips] = VS_TEKST[m];
+  $('vsForkl').textContent = forkl; $('vsKjor').textContent = knapp; $('vsTips').innerHTML = tips;
+  const liste = m === 'samle' || m === 'bilder';
+  $('vsListeSek').hidden = !liste; $('vsPdfSek').hidden = liste;
+  $('vsBildeValg').hidden = m !== 'bilder';
+  $('vsListeDropB').textContent = m === 'samle' ? 'Slipp PDF-er her' : 'Slipp bilder her';
+  $('vsListeDropS').textContent = m === 'samle' ? 'eller trykk for å velge · bilder blir egne A4-sider' : 'eller trykk for å velge · lim inn med Ctrl+V · flere på en gang går fint';
+  $('vsListeFil').accept = m === 'samle' ? 'application/pdf,image/*' : 'image/*';
+  $('vsValgSek').hidden = liste || !V.pdf;
+  $('vsValgDel').hidden = m !== 'del'; $('vsValgKrymp').hidden = m !== 'krymp'; $('vsValgBilde').hidden = m !== 'tilbilde';
+  $('vsSiderSek').hidden = liste || !V.pdf || !vsVelgbar();
+  $('vsSideGrid').classList.toggle('velgbar', vsVelgbar());
+  vsTegnListe(); vsTegnValgt(); vsNullstillUt();
+}
+function vsNullstillUt() {
+  V.ut = null; $('vsApne').hidden = true;
+  $('vsForh').innerHTML = '<div class="tom">' + (vsKlar() ? 'Trykk på knappen under når du er klar.' : (V.modus === 'samle' ? 'Legg inn minst to filer.' : V.modus === 'bilder' ? 'Legg inn bilder til venstre.' : 'Velg en PDF til venstre.')) + '</div>';
+  $('vsKjor').disabled = !vsKlar();
+  vsInfo();
+}
+function vsKlar() {
+  const m = V.modus;
+  if (m === 'samle') return V.liste.length >= 2 || (V.liste.length === 1 && V.liste[0].type === 'bilde');
+  if (m === 'bilder') return V.bilder.length > 0;
+  if (!V.pdf) return false;
+  if (m === 'krymp') return true;
+  if (m === 'del' && V.delModus === 'biter') return true;
+  return V.pdf.valgt.size > 0 && !(m === 'del' && V.delModus === 'fjern' && V.pdf.valgt.size >= V.pdf.n);
+}
+function vsInfo() {
+  const m = V.modus; let t = '';
+  if (m === 'samle' && V.liste.length) { const s = V.liste.reduce((a, f) => a + f.sider, 0); t = `<b>${V.liste.length}</b> filer · <b>${s}</b> sider til sammen`; }
+  else if (m === 'bilder' && V.bilder.length) t = `<b>${V.bilder.length}</b> ${V.bilder.length === 1 ? 'bilde' : 'bilder'} blir <b>${V.bilder.length}</b> ${V.bilder.length === 1 ? 'side' : 'sider'}`;
+  else if (V.pdf && m === 'del') {
+    const v = V.pdf.valgt.size, n = V.pdf.n;
+    if (V.delModus === 'hent') t = `Ny PDF med <b>${v}</b> av ${n} sider`;
+    else if (V.delModus === 'fjern') t = v >= n ? 'Du kan ikke fjerne alle sidene.' : `Fjerner <b>${v}</b> – igjen blir <b>${n - v}</b> sider`;
+    else { const b = Math.max(1, +$('vsBiter').value || 1); t = `<b>${Math.ceil(n / b)}</b> filer med ${b} ${b === 1 ? 'side' : 'sider'} hver`; }
+  } else if (V.pdf && m === 'krymp') t = `Nå: <b>${fmtStr(V.pdf.bytes.length)}</b> · ${V.pdf.n} sider`;
+  else if (V.pdf && m === 'tilbilde') t = `<b>${V.pdf.valgt.size}</b> ${V.pdf.valgt.size === 1 ? 'bilde' : 'bilder'}`;
+  if (!V.ut) $('vsInfo').innerHTML = t;
+}
+
+/* Listene (slå sammen / bilder → PDF) */
+function vsTegnListe() {
+  const samle = V.modus === 'samle', arr = samle ? V.liste : V.bilder;
+  $('vsListe').replaceChildren(...arr.map((f, n) => {
+    const d = document.createElement('div'); d.className = 'krad';
+    const b = document.createElement('div'); b.className = 'kb';
+    if (f.thumb) b.style.backgroundImage = `url(${f.thumb})`; else b.textContent = 'PDF';
+    const t = document.createElement('div'); t.style.cssText = 'flex:1;min-width:0;line-height:1.3';
+    const nv = document.createElement('div'); nv.style.cssText = 'font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'; nv.textContent = f.navn;
+    const st = document.createElement('div'); st.style.cssText = 'font-size:13px;color:var(--muted)';
+    st.textContent = samle ? (f.type === 'pdf' ? `${f.sider} ${f.sider === 1 ? 'side' : 'sider'} · ${fmtStr(f.str)}` : 'bilde · 1 side') : `${f.lerret.width} × ${f.lerret.height} px`;
+    t.append(nv, st);
+    const knapp = (svg, tittel, fn) => { const x = document.createElement('button'); x.title = tittel; x.setAttribute('aria-label', tittel + ': ' + f.navn); x.innerHTML = svg; x.addEventListener('click', fn); return x; };
+    const opp = knapp('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>', 'Flytt opp', () => { if (n > 0) { [arr[n - 1], arr[n]] = [arr[n], arr[n - 1]]; vsTegnListe(); vsNullstillUt(); } });
+    const ned = knapp('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>', 'Flytt ned', () => { if (n < arr.length - 1) { [arr[n + 1], arr[n]] = [arr[n], arr[n + 1]]; vsTegnListe(); vsNullstillUt(); } });
+    const x = knapp('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>', 'Fjern', () => { arr.splice(n, 1); vsTegnListe(); vsNullstillUt(); });
+    opp.disabled = n === 0; ned.disabled = n === arr.length - 1;
+    d.append(b, t, opp, ned, x); return d;
+  }));
+  $('vsListeTom').hidden = !arr.length;
+}
+async function vsListeLeggTil(filer) {
+  jobber(true, 'Leser filene …'); let feil = 0;
+  try {
+    for (const f of filer) {
+      try {
+        if (V.modus === 'samle' && erPdf(f)) {
+          const bytes = await lesFil(f);
+          const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+          let thumb = null;
+          try {
+            const pjs = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+            const pg = await pjs.getPage(1), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: 110 / Math.max(v0.width, v0.height) });
+            const c = document.createElement('canvas'); c.width = Math.ceil(v.width); c.height = Math.ceil(v.height);
+            const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+            await pg.render({ canvasContext: x, viewport: v }).promise; thumb = c.toDataURL('image/jpeg', 0.7); pjs.destroy();
+          } catch (e) { console.warn(e); }
+          V.liste.push({ id: ++V.id, navn: f.name, type: 'pdf', bytes, doc, sider: doc.getPageCount(), str: bytes.length, thumb });
+        } else if (erBilde(f)) {
+          const c = await lastBilde(f, V.modus === 'bilder' ? 2400 : 2600);
+          const obj = { id: ++V.id, navn: f.name, type: 'bilde', lerret: c, sider: 1, thumb: skalert(c, 110).toDataURL('image/jpeg', 0.7) };
+          (V.modus === 'samle' ? V.liste : V.bilder).push(obj);
+        } else feil++;
+      } catch (e) { console.error(e); feil++; }
+    }
+  } finally { jobber(false); }
+  if (feil) toast(feil === 1 ? 'Én fil kunne ikke leses.' : feil + ' filer kunne ikke leses.');
+  vsTegnListe(); vsNullstillUt();
+}
+
+/* Én PDF med sideoversikt */
+async function vsPdfVelg(filer) {
+  const f = filer.find(erPdf); if (!f) { toast('Velg en PDF-fil.'); return; }
+  jobber(true, 'Leser PDF-en …');
+  try {
+    if (V.pdf?.pjs) V.pdf.pjs.destroy();
+    const bytes = await lesFil(f);
+    const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    const pjs = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+    V.pdf = { navn: trygtNavn(f.name), filnavn: f.name, bytes, doc, pjs, n: pjs.numPages, valgt: new Set() };
+    for (let i = 0; i < V.pdf.n; i++) V.pdf.valgt.add(i);
+    $('vsPdfDropB').textContent = 'Velg en annen PDF';
+    $('vsPdfInfo').innerHTML = `<b>${f.name}</b> · ${V.pdf.n} ${V.pdf.n === 1 ? 'side' : 'sider'} · ${fmtStr(bytes.length)}`;
+    await vsTegnSider();
+  } catch (e) { console.error(e); toast('Kunne ikke lese PDF-en. Er den låst med passord?'); V.pdf = null; }
+  finally { jobber(false); }
+  vsVisModus();
+}
+async function vsTegnSider() {
+  const grid = $('vsSideGrid'), p = V.pdf; grid.replaceChildren();
+  if (!p) return;
+  const maks = Math.min(p.n, 300);
+  for (let i = 0; i < maks; i++) {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'side vsside'; d.dataset.i = i;
+    d.innerHTML = `<div class="bilde"><img alt="Side ${i + 1}"></div><div class="nr">Side ${i + 1}</div><span class="hake" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>`;
+    grid.appendChild(d);
+  }
+  vsTegnValgt();
+  // Miniatyrene tegnes litt etter litt, så siden ikke fryser
+  for (let i = 0; i < maks; i++) {
+    if (V.pdf !== p) return;
+    try {
+      const pg = await p.pjs.getPage(i + 1), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: 160 / Math.max(v0.width, v0.height) });
+      const c = document.createElement('canvas'); c.width = Math.ceil(v.width); c.height = Math.ceil(v.height);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      await pg.render({ canvasContext: x, viewport: v }).promise;
+      const img = grid.children[i]?.querySelector('img'); if (img) img.src = c.toDataURL('image/jpeg', 0.7);
+    } catch (e) { console.warn(e); }
+  }
+}
+function vsTegnValgt() {
+  if (!V.pdf) return;
+  [...$('vsSideGrid').children].forEach((d) => d.classList.toggle('valgt', vsVelgbar() && V.pdf.valgt.has(+d.dataset.i)));
+  if (document.activeElement !== $('vsSider')) $('vsSider').value = V.pdf.valgt.size === V.pdf.n ? '' : skrivSider(V.pdf.valgt);
+  $('vsSider').placeholder = V.pdf.valgt.size === V.pdf.n ? 'alle' : 'ingen valgt';
+}
+$('vsSideGrid').addEventListener('click', (e) => {
+  const d = e.target.closest('.vsside'); if (!d || !V.pdf || !vsVelgbar()) return;
+  const i = +d.dataset.i; V.pdf.valgt.has(i) ? V.pdf.valgt.delete(i) : V.pdf.valgt.add(i);
+  vsTegnValgt(); vsNullstillUt();
+});
+$('vsSider').addEventListener('input', () => {
+  if (!V.pdf) return;
+  const s = tolkSider($('vsSider').value, V.pdf.n);
+  V.pdf.valgt = s || new Set([...Array(V.pdf.n).keys()]);
+  [...$('vsSideGrid').children].forEach((d) => d.classList.toggle('valgt', V.pdf.valgt.has(+d.dataset.i)));
+  vsNullstillUt();
+});
+$('vsSider').addEventListener('blur', vsTegnValgt);
+$('vsAlle').addEventListener('click', () => { if (!V.pdf) return; V.pdf.valgt = new Set([...Array(V.pdf.n).keys()]); vsTegnValgt(); vsNullstillUt(); });
+$('vsIngen').addEventListener('click', () => { if (!V.pdf) return; V.pdf.valgt = new Set(); vsTegnValgt(); vsNullstillUt(); });
+
+/* ---------- selve jobbene ---------- */
+async function nyPdf(tittel) { const d = await PDFDocument.create(); d.setTitle(tittel); d.setCreator('Kopirommet – Tavleloftet'); d.setProducer('Kopirommet – Tavleloftet'); return d; }
+
+async function vsSamle() {
+  const ut = await nyPdf('Samlet PDF');
+  for (const f of V.liste) {
+    if (f.type === 'pdf') { const sider = await ut.copyPages(f.doc, f.doc.getPageIndices()); sider.forEach((s) => ut.addPage(s)); }
+    else {
+      const c = f.lerret, ligg = c.width > c.height, side = ut.addPage(ligg ? [A4H, A4W] : [A4W, A4H]);
+      const e = await bakInnBilde(ut, c), m = 10 * MM, st = passInn(c.width, c.height, side.getWidth() - 2 * m, side.getHeight() - 2 * m);
+      side.drawImage(e, { x: (side.getWidth() - st.w) / 2, y: (side.getHeight() - st.h) / 2, width: st.w, height: st.h });
+    }
+  }
+  const navn = trygtNavn(V.liste.find((f) => f.type === 'pdf')?.navn || V.liste[0].navn) + '-samlet.pdf';
+  return { pdf: await ut.save(), navn };
+}
+async function vsDel() {
+  const p = V.pdf;
+  const kopi = async (idx, tittel) => { const ut = await nyPdf(tittel); (await ut.copyPages(p.doc, idx)).forEach((s) => ut.addPage(s)); return ut.save(); };
+  const valgt = [...p.valgt].sort((a, b) => a - b);
+  if (V.delModus === 'hent') return { pdf: await kopi(valgt, p.navn), navn: `${p.navn}-side-${skrivSider(p.valgt).replace(/[ ,]+/g, '_')}.pdf`.slice(0, 120) };
+  if (V.delModus === 'fjern') { const rest = [...Array(p.n).keys()].filter((i) => !p.valgt.has(i)); return { pdf: await kopi(rest, p.navn), navn: `${p.navn}-redigert.pdf` }; }
+  const b = Math.max(1, Math.floor(+$('vsBiter').value || 1)), filer = [], antall = Math.ceil(p.n / b), w = String(antall).length;
+  for (let k = 0; k < antall; k++) {
+    jobber(true, `Lager fil ${k + 1} av ${antall} …`); await vent();
+    const idx = []; for (let i = k * b; i < Math.min(p.n, (k + 1) * b); i++) idx.push(i);
+    filer.push({ navn: `${p.navn}-del-${String(k + 1).padStart(Math.max(2, w), '0')}.pdf`, data: await kopi(idx, `${p.navn} – del ${k + 1}`) });
+  }
+  if (filer.length === 1) return { pdf: filer[0].data, navn: filer[0].navn };
+  return { blob: lagZip(filer), navn: `${p.navn}-delt-opp.zip`, antall: filer.length };
+}
+async function rendSide(i, dpi, graa) {
+  const pg = await V.pdf.pjs.getPage(i + 1);
+  const v1 = pg.getViewport({ scale: 1 });
+  let s = dpi / 72;
+  const maksPx = 4500; if (Math.max(v1.width, v1.height) * s > maksPx) s = maksPx / Math.max(v1.width, v1.height);   // vern mot enorme sider
+  const v = pg.getViewport({ scale: s });
+  const c = document.createElement('canvas'); c.width = Math.ceil(v.width); c.height = Math.ceil(v.height);
+  const x = c.getContext('2d', { willReadFrequently: graa }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  await pg.render({ canvasContext: x, viewport: v }).promise;
+  if (graa) { const d = x.getImageData(0, 0, c.width, c.height), p = d.data; for (let k = 0; k < p.length; k += 4) { const l = p[k] * 0.299 + p[k + 1] * 0.587 + p[k + 2] * 0.114; p[k] = p[k + 1] = p[k + 2] = l; } x.putImageData(d, 0, 0); }
+  return { c, w: v1.width, h: v1.height };
+}
+async function vsKrymp() {
+  const p = V.pdf, ut = await nyPdf(p.navn), dpi = V.krympDpi, graa = $('vsKrympGraa').checked;
+  const kval = dpi <= 110 ? 0.55 : dpi <= 150 ? 0.68 : 0.8;
+  for (let i = 0; i < p.n; i++) {
+    jobber(true, `Krymper side ${i + 1} av ${p.n} …`); await vent();
+    const { c, w, h } = await rendSide(i, dpi, graa);
+    const e = await ut.embedJpg(c.toDataURL('image/jpeg', kval));
+    c.width = c.height = 0;
+    ut.addPage([w, h]).drawImage(e, { x: 0, y: 0, width: w, height: h });
+  }
+  const pdf = await ut.save();
+  return { pdf, navn: `${p.navn}-krympet.pdf`, for: p.bytes.length, etter: pdf.length };
+}
+
+/* Skann-modus: jevner ut lyset, gjør papiret hvitt og skriften mørk */
+function skannModus(src) {
+  const W = src.width, Hh = src.height;
+  const c = document.createElement('canvas'); c.width = W; c.height = Hh;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0);
+  const d = x.getImageData(0, 0, W, Hh), p = d.data, N = W * Hh, lum = new Uint8ClampedArray(N);
+  for (let i = 0, k = 0; i < N; i++, k += 4) lum[i] = p[k] * 0.299 + p[k + 1] * 0.587 + p[k + 2] * 0.114;
+  // Bakgrunnen: lys «maks» i små ruter, så glattet ut – det er papiret uten skrift
+  const R = Math.max(8, Math.round(Math.max(W, Hh) / 60)), gw = Math.ceil(W / R), gh = Math.ceil(Hh / R);
+  const rute = new Float32Array(gw * gh);
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+    const ver = [];
+    for (let y = gy * R; y < Math.min(Hh, (gy + 1) * R); y += 2) for (let xx = gx * R; xx < Math.min(W, (gx + 1) * R); xx += 2) ver.push(lum[y * W + xx]);
+    ver.sort((a, b) => a - b); rute[gy * gw + gx] = ver[Math.floor(ver.length * 0.9)] || 255;
+  }
+  // glatt ut rutene litt (3×3 snitt) så det ikke blir skarpe overganger
+  const glatt = new Float32Array(gw * gh);
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+    let s = 0, n = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const yy = gy + dy, xx = gx + dx; if (yy >= 0 && xx >= 0 && yy < gh && xx < gw) { s += rute[yy * gw + xx]; n++; } }
+    glatt[gy * gw + gx] = s / n;
+  }
+  for (let y = 0; y < Hh; y++) {
+    const fy = Math.min(gh - 1, Math.max(0, y / R - 0.5)), y0 = Math.floor(fy), y1 = Math.min(gh - 1, y0 + 1), ty = fy - y0;
+    for (let xx = 0; xx < W; xx++) {
+      const fx = Math.min(gw - 1, Math.max(0, xx / R - 0.5)), x0 = Math.floor(fx), x1 = Math.min(gw - 1, x0 + 1), tx = fx - x0;
+      const bg = (glatt[y0 * gw + x0] * (1 - tx) + glatt[y0 * gw + x1] * tx) * (1 - ty) + (glatt[y1 * gw + x0] * (1 - tx) + glatt[y1 * gw + x1] * tx) * ty;
+      let v = lum[y * W + xx] / Math.max(30, bg);           // 1 = papir, lavere = skrift
+      v = (v - 0.55) / 0.37; v = v < 0 ? 0 : v > 1 ? 1 : v;
+      v = Math.pow(v, 1.5) * 255;
+      const k = (y * W + xx) * 4; p[k] = p[k + 1] = p[k + 2] = v;
+    }
+  }
+  x.putImageData(d, 0, 0);
+  return c;
+}
+async function vsBilderTilPdf() {
+  const ut = await nyPdf('Bilder'), skann = $('vsSkann').checked, m = V.bildeMarg * MM;
+  for (let i = 0; i < V.bilder.length; i++) {
+    jobber(true, `Legger inn bilde ${i + 1} av ${V.bilder.length} …`); await vent();
+    let c = V.bilder[i].lerret;
+    if (skann) c = skannModus(c);
+    const e = await bakInnBilde(ut, c);
+    if (V.bildeSide === 'bilde') {
+      const s = Math.min(A4H / Math.max(c.width, c.height), 1) ;   // bildets form, maks A4 på langsiden
+      const w = Math.max(c.width * s, 72), h = Math.max(c.height * s, 72);
+      ut.addPage([w, h]).drawImage(e, { x: 0, y: 0, width: w, height: h });
+    } else {
+      const ligg = c.width > c.height, side = ut.addPage(ligg ? [A4H, A4W] : [A4W, A4H]);
+      const st = passInn(c.width, c.height, side.getWidth() - 2 * m, side.getHeight() - 2 * m);
+      side.drawImage(e, { x: (side.getWidth() - st.w) / 2, y: (side.getHeight() - st.h) / 2, width: st.w, height: st.h });
+    }
+  }
+  return { pdf: await ut.save(), navn: (V.bilder.length === 1 ? trygtNavn(V.bilder[0].navn) : 'bilder') + '.pdf' };
+}
+async function vsTilBilder() {
+  const p = V.pdf, idx = [...p.valgt].sort((a, b) => a - b), png = V.format === 'png', filer = [];
+  const w = String(p.n).length;
+  for (let k = 0; k < idx.length; k++) {
+    jobber(true, `Lager bilde ${k + 1} av ${idx.length} …`); await vent();
+    const { c } = await rendSide(idx[k], V.dpi, false);
+    filer.push({ navn: `${p.navn}-side-${String(idx[k] + 1).padStart(Math.max(2, w), '0')}.${png ? 'png' : 'jpg'}`, data: dataUrlTilBytes(c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.88)), lerret: k === 0 ? skalert(c, 600) : null });
+    c.width = c.height = 0;
+  }
+  if (filer.length === 1) return { blob: new Blob([filer[0].data], { type: png ? 'image/png' : 'image/jpeg' }), navn: filer[0].navn, forh: filer[0].lerret };
+  return { blob: lagZip(filer), navn: `${p.navn}-bilder.zip`, antall: filer.length, forh: filer[0].lerret };
+}
+
+$('vsKjor').addEventListener('click', async () => {
+  if (V.ut) { lastNed(V.ut.blob, V.ut.navn); return; }
+  const m = V.modus;
+  jobber(true, 'Jobber …'); await vent();
+  try {
+    const r = await ({ samle: vsSamle, del: vsDel, krymp: vsKrymp, bilder: vsBilderTilPdf, tilbilde: vsTilBilder })[m]();
+    jobber(false);
+    const blob = r.blob || new Blob([r.pdf], { type: 'application/pdf' });
+    // Krympet ble ikke mindre? Si det rett ut.
+    if (m === 'krymp' && r.etter >= r.for * 0.95) {
+      $('vsInfo').innerHTML = `Filen ble ikke mindre (${fmtStr(r.for)} → ${fmtStr(r.etter)}). Den er allerede liten – behold originalen.`;
+      $('vsForh').innerHTML = '<div class="tom">Ingenting å hente her – originalen er best.</div>';
+      return;
+    }
+    V.ut = { blob, navn: r.navn, pdf: r.pdf };
+    if (r.pdf) await visPdf(r.pdf, $('vsForh'), 4, (i) => 'Side ' + i, 150);
+    else if (r.forh) { const fig = document.createElement('figure'); r.forh.style.width = Math.min(300, r.forh.width) + 'px'; fig.append(r.forh); const cap = document.createElement('figcaption'); cap.textContent = r.antall ? `Første av ${r.antall} bilder` : r.navn; fig.append(cap); $('vsForh').replaceChildren(fig); }
+    else $('vsForh').innerHTML = `<div class="tom"><b>${r.antall}</b> filer ligger klare i én zip-fil.</div>`;
+    let t = `Ferdig: <b>${r.navn}</b> · ${fmtStr(blob.size)}`;
+    if (m === 'krymp') t = `<b>${fmtStr(r.for)} → ${fmtStr(r.etter)}</b> · ${Math.round((1 - r.etter / r.for) * 100)} % mindre`;
+    if (r.antall) t += ` · ${r.antall} filer i zip`;
+    $('vsInfo').innerHTML = t;
+    $('vsKjor').textContent = r.blob && !r.pdf ? (r.antall ? 'Last ned zip-filen' : 'Last ned bildet') : 'Last ned PDF';
+    $('vsApne').hidden = !r.pdf;
+    lastNed(blob, r.navn);
+  } catch (e) {
+    console.error(e); jobber(false);
+    toast('Noe gikk galt. Er PDF-en låst med passord, eller veldig stor?');
+  }
+});
+$('vsApne').addEventListener('click', () => V.ut?.pdf && apnePdf(V.ut.pdf));
+
+chipGruppe('vsModus', (v) => { V.modus = v; vsVisModus(); });
+chipGruppe('vsDelModus', (v) => { V.delModus = v; $('vsBiterRad').hidden = v !== 'biter'; vsVisModus(); });
+chipGruppe('vsKrympNiva', (v) => { V.krympDpi = +v; vsNullstillUt(); });
+chipGruppe('vsBildeSide', (v) => { V.bildeSide = v; $('vsBildeMarg').hidden = $('vsBildeMargL').hidden = v === 'bilde'; vsNullstillUt(); });
+chipGruppe('vsBildeMarg', (v) => { V.bildeMarg = +v; vsNullstillUt(); });
+chipGruppe('vsBildeFormat', (v) => { V.format = v; vsNullstillUt(); });
+chipGruppe('vsBildeDpi', (v) => { V.dpi = +v; vsNullstillUt(); });
+['vsKrympGraa', 'vsSkann'].forEach((id) => $(id).addEventListener('change', vsNullstillUt));
+$('vsBiter').addEventListener('input', vsNullstillUt);
+$('vsListeTom').addEventListener('click', () => { if (V.modus === 'samle') V.liste = []; else V.bilder = []; vsTegnListe(); vsNullstillUt(); });
+koblSlipp($('vsListeDrop'), $('vsListeFil'), vsListeLeggTil);
+koblSlipp($('vsPdfDrop'), $('vsPdfFil'), vsPdfVelg);
+vsVisModus();
+
+/* Virker uten nett etter første besøk (bare når siden ligger på nett) */
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
