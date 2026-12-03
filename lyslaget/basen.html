@@ -8,6 +8,7 @@
 <script src="../js/maal-lyslaget.js"></script>
 <script src="../js/tavleloftet-framgang.js" data-verden="lyslaget"></script>
 <script src="../js/tavleloftet-apningstid.js"></script>
+<script src="../js/tavleloftet-historier.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Lyslaget-basen: eleven løser oppgaver, tjener skruer og bygger ut basen til robotene i Lyslaget.">
 <meta property="og:type" content="website">
@@ -512,6 +513,7 @@ function tegnTopp(){
   document.getElementById('toppv').innerHTML = '<div class="skilt"><img class="volt" src="media/ansikt/volt.jpg" alt="" onerror="this.outerHTML=fjes(\'volt\',40)">'+
     '<span class="navn">Lyslaget-basen<span class="under">Nivå '+S.hk+' · '+HK[S.hk-1].navn+'</span></span></div>';
   document.getElementById('topph').innerHTML = '<span class="brikke" title="Skruer">'+ikon('skrue','🔩')+S.skruer+'</span><span class="brikke" title="Ladeplasser i bruk">'+ikon('lader','🔋')+antallEid()+'/'+S.hk+'</span>'+
+    '<button class="brikke" type="button" onclick="TLHistorier.apne()" aria-label="Historiebøker"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6.5C9.8 5 6.6 4.6 3 5v13.5c3.6-.4 6.8 0 9 1.5 2.2-1.5 5.4-1.9 9-1.5V5c-3.6-.4-6.8 0-9 1.5z\" fill=\"#F2C14E\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M12 6.5V20\" stroke=\"#ffffff\" stroke-width=\"2\"/></svg>Bøker</button>'+
     '<button id="gir" data-a="voksen" aria-label="Voksenmeny">'+ikon('tannhjul','⚙️')+'</button>';
 }
 function tegnTags(){

@@ -30,6 +30,16 @@ Lenke rett til én tekst, uten meny:
 `/verktoy/lesebiblioteket/?tekst=dino-01&niva=1&enkel=1`
 Legg til `&laas=1` for å skjule nivåvelgeren.
 
+### Historiebibliotek i hver verden (fra 3.12.2026)
+`/verktoy/lesebiblioteket/?verden=dinoparken&niva=1&laas=1` viser bare bøkene som hører til verdenen
+(feltet `verden` i tekster.js), som bokhylle uten Tavleloftet-meny og uten begynnerbøkene.
+Kjente verdens-ID-er og hvilke bøker de får: dinoparken / dinoparken2 / dinodalen (Dinoparken + Dinodalen),
+lyslaget, sakuradalen, dyrehagen, galoppen (Galoppen gård), fotballverden, fiskeverden, klosseverden.
+Ny verden: legg den til i `VERDENER` øverst i skriptet i index.html.
+**Nye bøker kommer automatisk inn i riktig verden** når `verden` er satt riktig i tekster.js.
+Verdenene åpner hylla med `js/tavleloftet-historier.js` (se nettsted/LES-MEG.md). Bare lesing, ingen mynter.
+Lesenivået velges per elev på rapportsiden (lagres i `elever/<kode>/innst/lesenivaa`).
+
 ## Kildearbeidet
 Faktatekstene bygger på Store norske leksikon og offisielle kilder (NASA, Norsk Polarinstitutt, Miljødirektoratet o.l.).
 Noen opplysninger er sjekket ekstra mot nettkilder: Norges dinosaurfunn (Snorre/Plateosaurus), fotspor på Svalbard,

@@ -89,3 +89,13 @@ Dobbeltklikk `index.html`, så åpnes den i nettleseren.
 - Legg inn personvernerklæringen når ENK-en er registrert
 - Bestillingsskjemaet («Fortell om eleven») må lages
 - Menyen og bunnteksten er like på index, spill, skreddersydd og personvern – endres de ett sted, må de endres på alle fire
+
+## Historiebibliotek i verdenene (3.12.2026)
+- `js/tavleloftet-historier.js` legges i `<head>` etter åpningstid-skriptet. Verdenen lager en egen knapp i sin meny som kaller `TLHistorier.apne()`.
+- Da åpnes Lesebiblioteket i fullskjerm oppå verdenen med bare verdenens bøker (`?verden=<id>`), og en «Tilbake til …»-knapp øverst til høyre.
+- Bare lesing: ingen mynter, ingenting sendes til skyen. Stenger åpningstiden, lukkes boka også.
+- Lesenivå: velges per elev på rapportsiden (kortet «Lesenivå i historiebøkene»), lagres i `elever/<kode>/innst/lesenivaa` (1–3, standard 1). Eleven ser ikke nivåvelgeren. I «Prøv en verden» kan den som titter velge selv.
+- Knapp «Historiebøker» lagt inn i: Dinoparken, Dinoparken 2, Dinodalen (venstremenyen), Lyslaget-basen og Sakuradalen («Bøker» øverst til høyre), Dyrehagen (nederst, ved Dyrebiblioteket – bare lokalt, Dyrehagen er ikke lagt ut ennå).
+- Galoppen gård og malene for fotball, fiske og klosser: bøkene finnes, legg inn skriptet og en knapp når verdenen tas i bruk.
+- Krever regelen `lesenivaa` under `elever/$kode/innst` i database-regler.json (publiseres i Firebase-konsollen).
+

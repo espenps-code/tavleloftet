@@ -164,6 +164,8 @@ function mld(t){ $('mld').textContent = t || ''; }
 
 /* Åpningstid: valgene må stå før «Start», for eksempelvisningen tegner rapporten med en gang. */
 var TID_STANDARD = 30, TID_VALG = [10, 15, 20, 30, 45, 60, 90, 0];
+/* Lesenivå i historiebøkene (samme grunn: må stå før «Start») */
+var LES_NAVN = { 1: 'Nivå 1 · 1.–2. trinn', 2: 'Nivå 2 · 3.–4. trinn', 3: 'Nivå 3 · 5.–7. trinn' };
 /* ================= Start ================= */
 if (demo) { vis('demoMerke', true); vis('leggTil', false); lagDemo(); fyllVelger('DEMO'); }
 else {
@@ -266,6 +268,7 @@ function tegn(){
        '<div><b>' + dager.length + '</b><span>dager med øving</span></div></div>';
 
   h += tidKort(el);
+  h += lesKort(el);
 
   /* --- Oppsummering i klartekst --- */
   h += '<h2>Oppsummering</h2><ul class="oppsum">';
@@ -338,14 +341,14 @@ function tidKort(el){
     '<div class="linje"><label>Åpent hver dag: <select id="tidValg"' + (demo ? ' disabled' : '') + '>' + valg.map(function(v){ return '<option value="' + v + '"' + (v === t.tid ? ' selected' : '') + '>' + (v ? v + ' minutter' : 'Ingen grense') + '</option>'; }).join('') + '</select></label>' +
     (t.tid > 0 ? '<button id="tidEkstra"' + (demo ? ' disabled' : '') + '>Gi 10 minutter ekstra i dag</button>' : '') + '<span class="ok" id="tidMld"></span></div></div>';
 }
-function tidLagre(endring, tekst){
+function tidLagre(endring, tekst, mldId){
   var el = elever[valgt]; if (!el || demo) return;
   var kommentar = ($('kommentar') || {}).value || '';
   fetch(DB + '/elever/' + el.kode + '/innst.json', { method: 'PATCH', body: JSON.stringify(endring) })
     .then(function(r){ if (!r.ok) throw 0; return fetch(DB + '/elever/' + el.kode + '/innst.json', { cache: 'no-store' }); })
     .then(function(r){ return r.json(); })
-    .then(function(i){ el.innst = i || {}; tegn(); if ($('kommentar')) $('kommentar').value = kommentar; $('tidMld').textContent = tekst; })
-    .catch(function(){ mld('Klarte ikke å lagre åpningstiden. Sjekk nettet og prøv igjen.'); });
+    .then(function(i){ el.innst = i || {}; tegn(); if ($('kommentar')) $('kommentar').value = kommentar; $(mldId || 'tidMld').textContent = tekst; })
+    .catch(function(){ mld('Klarte ikke å lagre innstillingen. Sjekk nettet og prøv igjen.'); });
 }
 $('ark').addEventListener('change', function(e){
   if (e.target.id === 'tidValg') tidLagre({ tid: +e.target.value }, 'Lagret. Gjelder i verdenen innen ett minutt.');
@@ -354,6 +357,17 @@ $('ark').addEventListener('click', function(e){
   if (e.target.id !== 'tidEkstra') return;
   var t = tidNaa(elever[valgt]), mangler = Math.max(0, t.brukt - (t.tid + t.ekstra));     // er tiden brukt opp, gir knappen 10 hele minutter
   tidLagre({ ekstraDag: F.idag(), ekstraMin: t.ekstra + mangler + 10 }, '10 minutter lagt til. Verdenen åpner igjen innen ett minutt.');
+});
+
+/* ================= Lesenivå i historiebiblioteket (bøkene i verdenen) ================= */
+function lesKort(el){
+  var i = el.innst || {}, n = (i.lesenivaa >= 1 && i.lesenivaa <= 3) ? i.lesenivaa : 1;
+  return '<div class="tid ikkeprint"><h3>Lesenivå i historiebøkene</h3><div>Bøkene i verdenens historiebibliotek vises på dette nivået. Eleven kan ikke bytte nivå selv.</div>' +
+    '<div class="linje"><label>Nivå: <select id="lesValg"' + (demo ? ' disabled' : '') + '>' + [1,2,3].map(function(v){ return '<option value="' + v + '"' + (v === n ? ' selected' : '') + '>' + LES_NAVN[v] + '</option>'; }).join('') + '</select></label>' +
+    '<span class="ok" id="lesMld"></span></div></div>';
+}
+$('ark').addEventListener('change', function(e){
+  if (e.target.id === 'lesValg') tidLagre({ lesenivaa: +e.target.value }, 'Lagret. Gjelder neste gang eleven åpner en bok.', 'lesMld');
 });
 
 /* ================= Læreren godkjenner / opphever ================= */

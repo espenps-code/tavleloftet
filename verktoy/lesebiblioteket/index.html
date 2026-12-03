@@ -136,6 +136,19 @@ body.enkel header.top,body.enkel .tilbib,body.enkel .forrige-neste,body.enkel .l
 body.enkel.laast .nivvelg{display:none}
 body.enkel .wrap{padding-top:16px}
 
+/* Verdensmodus: historiebiblioteket inne i en læringsverden (?verden=dinoparken osv.) */
+.vtopp{display:none}
+body.verdensmodus header.top,body.verdensmodus .filter,body.verdensmodus .laerer,body.verdensmodus #skrivut,body.verdensmodus .forrige-neste{display:none}
+body.verdensmodus .tilbib{display:inline-flex}
+body.verdensmodus .vtopp{display:block;text-align:center;margin:4px 0 18px}
+.vtopp h1{margin:0;font-size:34px;line-height:1.1}
+.vtopp p{margin:6px 0 0;color:var(--muted);font-size:17px}
+body.verdensmodus .wrap{padding-top:16px}
+/* plass til «Tilbake til verdenen»-knappen øverst til høyre (den ligger utenfor boka, i verdenen) */
+body.verdensmodus .lhead{padding-right:250px}
+body.verdensmodus .vtopp{padding:0 230px}
+@media (max-width:900px){body.verdensmodus .lhead{padding-right:0;padding-top:58px}body.verdensmodus .vtopp{padding:58px 0 0}}
+
 @media (max-width:900px){.lgrid{grid-template-columns:1fr}.bildeboks{position:static}.wrap{padding:18px 16px 48px}.lhead h1{font-size:26px}body.n1 .lesetekst{--fs:24px}}
 
 @media print{
@@ -338,13 +351,33 @@ body.begmodus .lesetekst{--fs:clamp(26px,2.9vw,34px)}
 <script src="tekster.js"></script>
 <script>
 (function(){
-const T=window.LESETEKSTER||[];
+/* Verdensmodus: ?verden=<id> viser bare bøkene som hører til den verdenen (ikke begynnerbøkene).
+   Nye bøker med riktig «verden» i tekster.js dukker opp i verdenen av seg selv. */
+const VERDENER={
+  dinoparken:{tittel:'Dinoparkens historiebibliotek',verdener:['Dinoparken','Dinodalen']},
+  dinoparken2:{tittel:'Dinoparkens historiebibliotek',verdener:['Dinoparken','Dinodalen']},
+  dinodalen:{tittel:'Dinodalens historiebibliotek',verdener:['Dinodalen','Dinoparken']},
+  lyslaget:{tittel:'Lyslagets historiebibliotek',verdener:['Lyslaget']},
+  sakuradalen:{tittel:'Sakuradalens historiebibliotek',verdener:['Sakuradalen']},
+  dyrehagen:{tittel:'Dyrehagens historiebibliotek',verdener:['Dyrehagen']},
+  galoppen:{tittel:'Galoppen gårds historiebibliotek',verdener:['Galoppen gård']},
+  fotballverden:{tittel:'Historiebiblioteket',verdener:['Fotballverden']},
+  fiskeverden:{tittel:'Historiebiblioteket',verdener:['Fiskeverden']},
+  klosseverden:{tittel:'Historiebiblioteket',verdener:['Klosseverden']}
+};
+const VM=VERDENER[new URLSearchParams(location.search).get('verden')]||null;
+const T=(window.LESETEKSTER||[]).filter(t=>!VM||(!t.begynner&&VM.verdener.includes(t.verden)))
+  .sort((a,b)=>VM?VM.verdener.indexOf(a.verden)-VM.verdener.indexOf(b.verden):0);
 const $=s=>document.querySelector(s);
 const params=new URLSearchParams(location.search);
 const st={niva:1,tema:'alle',sjanger:'alle',sok:'',aktiv:null,bilde:0,skrift:0};
 try{const n=+localStorage.getItem('lesebib-niva');if(n>=1&&n<=3)st.niva=n;}catch(e){}
 if(params.get('enkel')==='1')document.body.classList.add('enkel');
 if(params.get('laas')==='1'||params.get('lås')==='1')document.body.classList.add('laast');
+if(VM){document.body.classList.add('enkel','verdensmodus');document.title=VM.tittel;
+  const v=document.createElement('div');v.className='vtopp';v.innerHTML=`<h1 class="f">${VM.tittel.replace(/[&<>]/g,'')}</h1><p>Velg en bok og les. Svar på spørsmålene til slutt.</p>`;
+  document.getElementById('bibliotek').prepend(v);
+  document.querySelector('#tilbake').lastChild.textContent='Til bokhylla';}
 
 const temaer=[...new Set(T.map(t=>t.tema))];
 const FARGER=['#1F5F8B','#8F2F08','#0F766E','#6B21A8','#9D174D','#3F6212','#1E3A8A','#155E75','#713F12','#4C1D95','#14532D','#7F1D1D'];
@@ -370,7 +403,7 @@ $('#nivFilter').addEventListener('click',e=>{const b=e.target.closest('button');
 function filtrert(){return T.filter(t=>(st.tema==='alle'||t.tema===st.tema)&&(st.sjanger==='alle'||t.sjanger===st.sjanger)&&(!st.sok||(t.tittel+' '+t.tema+' '+t.nivaer.map(n=>n.tekst).join(' ')).toLowerCase().includes(st.sok)));}
 function tegnGrid(){
   const L=filtrert();
-  $('#antall').textContent=L.length+(L.length===1?' tekst':' tekster')+' · trykk på en tekst for å lese';
+  $('#antall').textContent=VM?'':L.length+(L.length===1?' tekst':' tekster')+' · trykk på en tekst for å lese';
   $('#grid').innerHTML=L.length?L.map(t=>`<button class="kort" data-id="${t.id}" style="--bok:${farge(t)}"><span class="bok"><img src="bilder/${t.begynner?t.id+'-forside':t.bilder[0]}-liten.webp" alt="" loading="lazy"><span class="serie">${esc(t.tema)}</span><h3 class="f">${esc(t.tittel)}</h3><span class="merk">${t.begynner?`<span class="tag beg">Trinn ${t.begynner.trinn}</span>`:`<span class="tag ${t.sjanger==='fakta'?'fakta':'fort'}">${t.sjanger==='fakta'?'Fakta':'Fortelling'}</span>`}</span></span></button>`).join(''):'<div class="tom">Ingen tekster passer med valgene dine.</div>';
 }
 $('#grid').addEventListener('click',e=>{const k=e.target.closest('.kort');if(k)apne(k.dataset.id,st.niva,true);});

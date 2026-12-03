@@ -8,6 +8,7 @@
 <script src="../js/maal-sakuradalen.js"></script>
 <script src="../js/tavleloftet-framgang.js" data-verden="sakuradalen"></script>
 <script src="../js/tavleloftet-apningstid.js"></script>
+<script src="../js/tavleloftet-historier.js"></script>
 <meta name="description" content="Sakuradalen: eleven fanger og trener monstre i en japansk dal, og kommer videre ved å løse oppgaver.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tavleloftet">
@@ -474,7 +475,7 @@ function tegnTopp(){
   document.getElementById('topp').innerHTML = ik('<div class="skilt">'+emblemSvg(S.f1,S.f2,36)+
     '<span class="navn">'+esc(S.navn)+'<span class="under">'+S.fanget+' monstre fanget</span></span></div><span class="luft"></span>'+
     '<span class="brikke" title="Mynter">🪙 '+S.mynter+'</span><span class="brikke" title="Bokser">📦 '+bokserTotalt()+'</span>'+
-    '<button class="brikke" data-a="bok" aria-label="Monsterboka, '+antall()+' av '+MONSTRE.length+' monstre">📖 '+antall()+'/'+MONSTRE.length+'</button><button id="gir" data-a="voksen" aria-label="Voksenmeny">⚙️</button>');
+    '<button class="brikke" data-a="bok" aria-label="Monsterboka, '+antall()+' av '+MONSTRE.length+' monstre">📖 '+antall()+'/'+MONSTRE.length+'</button><button class="brikke" type="button" onclick="TLHistorier.apne()" aria-label="Historiebøker"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6.5C9.8 5 6.6 4.6 3 5v13.5c3.6-.4 6.8 0 9 1.5 2.2-1.5 5.4-1.9 9-1.5V5c-3.6-.4-6.8 0-9 1.5z\" fill=\"#f4a9c0\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M12 6.5V20\" stroke=\"currentColor\" stroke-width=\"2\"/></svg> Bøker</button><button id="gir" data-a="voksen" aria-label="Voksenmeny">⚙️</button>');
 }
 function tegnTags(){
   document.getElementById('tags').innerHTML = ik(OMRADER.map(function(o){
