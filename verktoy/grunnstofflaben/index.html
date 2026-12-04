@@ -428,6 +428,10 @@ footer{color:var(--dempet)}
 .kilder a{color:#7FD8FF}
 .rapport input,.rapport textarea{background:#F2F5FF;color:#0B1130;border-color:#7F8CFF}
 #laerer summary{color:#fff}
+#bokLag{position:fixed;inset:0;z-index:80;background:#FFF7EA}
+#bokLag[hidden]{display:none}
+#bokLag iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#bokLukk{position:absolute;top:14px;right:14px;z-index:2;height:48px;padding:0 18px;border-radius:14px;border:0;background:#1B2558;color:#fff;font:700 17px Fredoka,"Atkinson Hyperlegible",sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 #toast{position:fixed;left:50%;top:14px;z-index:70;transform:translate(-50%,-140%);background:linear-gradient(90deg,#2EE6A6,#38D6FF);color:#04281C;font:700 1.1rem var(--mono);padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px #000A,0 0 24px #2EE6A6AA;max-width:92vw;text-align:center;pointer-events:none;opacity:0}
 #toast.vis{animation:toastInn 3.4s ease both}
 @keyframes toastInn{0%{transform:translate(-50%,-140%) scale(.8);opacity:0}9%{transform:translate(-50%,0) scale(1.06);opacity:1}14%{transform:translate(-50%,0) scale(1)}86%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-140%);opacity:0}}
@@ -905,7 +909,7 @@ function tegnBib(){
 }
 function tegnBib0(){
   const kn=(d)=>`<button type="button" class="${d.cat||''}" data-bib="${d.id}" aria-current="${d.id===bibValgt}" aria-label="${d.navn}">${d.sy}</button>`;
-  $('#bibListe').innerHTML=`<span class="gravert">Grunnstoffer</span><div class="hylle">${Object.values(EL).map(kn).join('')}</div><span class="gravert">Stoffer du kan lage</span><div class="hylle">${Object.values(FORB).map(kn).join('')}</div><span class="gravert">Historier om oppdagelser</span><div class="histListe">${HISTORIER.map(h=>`<button type="button" data-bib="hist:${h.id}" aria-current="${'hist:'+h.id===bibValgt}"><b>${h.aar}</b>${h.tittel}</button>`).join('')}</div><span class="gravert">Forsøk i klasserommet</span><div class="histListe">${FORSOK.map(f=>`<button type="button" data-bib="forsok:${f.id}" aria-current="${'forsok:'+f.id===bibValgt||'rapport:'+f.id===bibValgt}">${f.tittel}</button>`).join('')}</div><span class="gravert">Mer</span><div class="histListe"><button type="button" data-bib="ord" aria-current="${bibValgt==='ord'}">Ordliste</button><button type="button" data-bib="gjett" aria-current="${bibValgt==='gjett'}">Gjettelek: Hvilket grunnstoff er jeg?</button></div>`;
+  $('#bibListe').innerHTML=`<span class="gravert">Grunnstoffer</span><div class="hylle">${Object.values(EL).map(kn).join('')}</div><span class="gravert">Stoffer du kan lage</span><div class="hylle">${Object.values(FORB).map(kn).join('')}</div><span class="gravert">Historier om oppdagelser · bøker med tre lesenivåer</span><div class="histListe">${HISTORIER.map(h=>`<button type="button" data-bib="hist:${h.id}" aria-current="${'hist:'+h.id===bibValgt}"><b>${h.aar}</b>${h.tittel}</button>`).join('')}</div><span class="gravert">Forsøk i klasserommet</span><div class="histListe">${FORSOK.map(f=>`<button type="button" data-bib="forsok:${f.id}" aria-current="${'forsok:'+f.id===bibValgt||'rapport:'+f.id===bibValgt}">${f.tittel}</button>`).join('')}</div><span class="gravert">Mer</span><div class="histListe"><button type="button" data-bib="ord" aria-current="${bibValgt==='ord'}">Ordliste</button><button type="button" data-bib="gjett" aria-current="${bibValgt==='gjett'}">Gjettelek: Hvilket grunnstoff er jeg?</button></div>`;
   if(ekstraSide())return;
   if(bibValgt.startsWith('hist:')){
     const h=HISTORIER.find(x=>'hist:'+x.id===bibValgt);
@@ -991,6 +995,18 @@ document.querySelectorAll('.el').forEach(b=>{
   b.addEventListener('click',e=>{if(e.detail===0)settInn(b.dataset.id)});
 });
 
+/* Historiene åpnes som bøker i Lesebiblioteket (tre lesenivåer og spørsmål), i et lag oppå laben */
+const BOK={fosfor:'stoff-01',ytterby:'stoff-02',vanadium:'stoff-03',thorium:'stoff-04',helium:'stoff-05',gallium:'stoff-06',curie:'stoff-07',technetium:'stoff-08'};
+function apneBok(id){
+  try{speechSynthesis.cancel()}catch(e){}
+  let lag=$('#bokLag');
+  if(!lag){lag=document.createElement('div');lag.id='bokLag';lag.setAttribute('role','dialog');lag.setAttribute('aria-modal','true');lag.setAttribute('aria-label','Historier om oppdagelser');
+    lag.innerHTML='<button id="bokLukk" type="button">Tilbake til Grunnstofflaben</button><iframe title="Historier om oppdagelser"></iframe>';document.body.appendChild(lag);
+    lag.querySelector('#bokLukk').onclick=()=>{lag.hidden=true;lag.querySelector('iframe').src='about:blank'}}
+  lag.querySelector('iframe').src='../lesebiblioteket/?verden=grunnstofflaben&niva=3'+(BOK[id]?'&tekst='+BOK[id]:'');
+  lag.hidden=false;lag.querySelector('#bokLukk').focus();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bib^="hist:"]');if(b){e.stopPropagation();e.preventDefault();apneBok(b.dataset.bib.slice(5))}},true);
 tegnOppdrag();tegnChips();tegnMaalere();requestAnimationFrame(bilde);
 </script>
 </body>

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesebiblioteket – begynnertekster og tekster i tre nivåer – Tavleloftet</title>
 <link rel="canonical" href="https://tavleloftet.no/verktoy/lesebiblioteket/">
-<meta name="description" content="20 begynnertekster som følger bokstavinnlæringen og 100 lesetekster i tre nivåer for 1.–7. trinn – fakta og fortellinger om dinosaurer, roboter, hester, havet, rommet og mye mer. Med illustrasjoner, opplesing og spørsmål til hver tekst.">
+<meta name="description" content="20 begynnertekster som følger bokstavinnlæringen og 108 lesetekster i tre nivåer for 1.–7. trinn – fakta og fortellinger om dinosaurer, roboter, hester, havet, rommet og mye mer. Med illustrasjoner, opplesing og spørsmål til hver tekst.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tavleloftet.no/verktoy/lesebiblioteket/">
-<meta property="og:title" content="Lesebiblioteket – 100 tekster i tre nivåer">
+<meta property="og:title" content="Lesebiblioteket – 108 tekster i tre nivåer">
 <meta property="og:description" content="Begynnertekster og lesetekster for 1.–7. trinn med tre nivåer, illustrasjoner, opplesing og spørsmål. Velg tema og nivå, og les rett i nettleseren.">
 <meta property="og:image" content="https://tavleloftet.no/img/deling/lesebiblioteket.jpg">
 <meta property="og:image:width" content="1200">
@@ -291,7 +291,7 @@ body.begmodus .lesetekst{--fs:clamp(26px,2.9vw,34px)}
 
 <header class="top">
   <img src="../../icon-192.png" alt="">
-  <div><div class="logo f">Lesebiblioteket</div><div class="sub">120 tekster – 20 begynnertekster og 100 tekster i tre nivåer</div></div>
+  <div><div class="logo f">Lesebiblioteket</div><div class="sub">128 tekster – 20 begynnertekster og 108 tekster i tre nivåer</div></div>
   <div class="hright">
     <a class="hbtn" href="../../verktoy.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Lærerverktøy</a>
   </div>
@@ -363,7 +363,8 @@ const VERDENER={
   galoppen:{tittel:'Galoppen gårds historiebibliotek',verdener:['Galoppen gård']},
   fotballverden:{tittel:'Historiebiblioteket',verdener:['Fotballverden']},
   fiskeverden:{tittel:'Historiebiblioteket',verdener:['Fiskeverden']},
-  klosseverden:{tittel:'Historiebiblioteket',verdener:['Klosseverden']}
+  klosseverden:{tittel:'Historiebiblioteket',verdener:['Klosseverden']},
+  grunnstofflaben:{tittel:'Historier om oppdagelser',verdener:['Grunnstofflaben']}
 };
 const VM=VERDENER[new URLSearchParams(location.search).get('verden')]||null;
 const T=(window.LESETEKSTER||[]).filter(t=>!VM||(!t.begynner&&VM.verdener.includes(t.verden)))

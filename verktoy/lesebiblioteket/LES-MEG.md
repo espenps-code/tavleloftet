@@ -15,6 +15,13 @@ diftonger (ei, øy, au), ng/nk, kj-lyd, sj-lyd, stumme bokstaver og sammensatte 
 100 lesetekster i tre nivåer (nivå 1 = 1.–2. trinn, nivå 2 = 3.–4., nivå 3 = 5.–7.), med 3–4 spørsmål per nivå,
 1–2 illustrasjoner per tekst (Higgsfield, nano_banana_2) og opplesing av nivå 1 (ElevenLabs, Kristine, eleven_v4).
 
+## Grunnstoffer og oppdagelser (stoff-01 – stoff-08, lagt ut 4.12.2026)
+Åtte faktabøker om hvordan grunnstoffer ble oppdaget (fosfor, Ytterby, vanadium, thorium, helium, gallium, Curie, technetium), i tre nivåer med fire spørsmål per nivå.
+Samme historier som i Grunnstofflaben (`verktoy/grunnstofflaben/`), som åpner dem herfra med `?verden=grunnstofflaben&niva=3&tekst=stoff-0X`.
+Bildene er de samme Higgsfield-bildene som i Grunnstofflaben (16:9, ikke 4:3 som de andre). Kildene står under «For læreren».
+**Ingen opplesing ennå** (`lyd: []`). Lagt ut på Espens bestilling utenom planen med fem bøker i uka, og før hans gjennomlesing.
+Tekstene lages fra `Claude outputs`-skriptet stoffboker.py (ligger foreløpig bare i Claudes arbeidsmappe).
+
 ## Filer
 - `index.html` – biblioteket og leseren (alt i én fil, leser data fra `tekster.js`)
 - `bilder/<id>-forside.webp` og `-forside-liten.webp` – forsidebilder til de 20 begynnerbøkene (Higgsfield, laget med hovedbildet som referanse)
@@ -34,7 +41,7 @@ Legg til `&laas=1` for å skjule nivåvelgeren.
 `/verktoy/lesebiblioteket/?verden=dinoparken&niva=1&laas=1` viser bare bøkene som hører til verdenen
 (feltet `verden` i tekster.js), som bokhylle uten Tavleloftet-meny og uten begynnerbøkene.
 Kjente verdens-ID-er og hvilke bøker de får: dinoparken / dinoparken2 / dinodalen (Dinoparken + Dinodalen),
-lyslaget, sakuradalen, dyrehagen, galoppen (Galoppen gård), fotballverden, fiskeverden, klosseverden.
+lyslaget, sakuradalen, dyrehagen, galoppen (Galoppen gård), fotballverden, fiskeverden, klosseverden, grunnstofflaben (ikke en læringsverden, men Grunnstofflaben bruker samme hylle).
 Ny verden: legg den til i `VERDENER` øverst i skriptet i index.html.
 **Nye bøker kommer automatisk inn i riktig verden** når `verden` er satt riktig i tekster.js.
 Verdenene åpner hylla med `js/tavleloftet-historier.js` (se nettsted/LES-MEG.md). Bare lesing, ingen mynter.

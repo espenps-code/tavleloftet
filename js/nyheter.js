@@ -2,8 +2,9 @@
 // Ny ting ut? Legg en linje ØVERST i lista. Forsiden viser de seks nyeste, og merket «Ny» står i 7 dager.
 // dato: åååå-mm-dd · tittel · tekst (én kort setning) · lenke · bilde (ekte skjermbilde, helst 16:10) · hvor (hvilken del av loftet)
 window.TL_NYHETER = [
+  { dato: '2026-12-04', tittel: 'Åtte bøker om oppdagelser', tekst: 'Historiene om hvordan helium, fosfor, thorium og fem andre grunnstoffer ble funnet. I tre lesenivåer, med spørsmål.', lenke: 'verktoy/lesebiblioteket/?verden=grunnstofflaben', bilde: 'verktoy/lesebiblioteket/bilder/stoff-04-1.webp', hvor: 'Lesebiblioteket' },
   { dato: '2026-12-04', tittel: 'Grunnstofflaben', tekst: 'Simulator for periodesystemet. Dra grunnstoffer inn i kammeret, vri på temperatur og trykk, og se hva som skjer.', lenke: 'verktoy/grunnstofflaben/', bilde: 'img/verktoy-grunnstofflaben.webp', hvor: 'Lærerverktøy' },
-  { dato: '2026-12-02', tittel: 'Lesebiblioteket', tekst: '120 lesetekster i tre nivåer, med illustrasjoner, opplesing og spørsmål.', lenke: 'verktoy/lesebiblioteket/', bilde: 'img/verktoy-lesebiblioteket.webp', hvor: 'Lærerverktøy' },
+  { dato: '2026-12-02', tittel: 'Lesebiblioteket', tekst: '128 lesetekster i tre nivåer, med illustrasjoner, opplesing og spørsmål.', lenke: 'verktoy/lesebiblioteket/', bilde: 'img/verktoy-lesebiblioteket.webp', hvor: 'Lærerverktøy' },
   { dato: '2026-12-02', tittel: 'Kopirommet', tekst: 'Lag hefter, plakater og bildekort, fjern bakgrunnen på bilder og slå sammen PDF-er.', lenke: 'verktoy/kopirommet/', bilde: 'img/verktoy-kopirommet.webp', hvor: 'Lærerverktøy' },
   { dato: '2026-11-26', tittel: 'Prøv en verden', tekst: 'Test læringsverdenene i et kvarter før du bestiller en til eleven din.', lenke: 'prov.html', bilde: 'img/deling/prov.jpg', hvor: 'Skreddersydd' },
   { dato: '2026-11-26', tittel: 'Lesetrim', tekst: 'Høyfrekvente ord på bokmål og nynorsk, ett ord om gangen på tavla.', lenke: 'verktoy/lesetrim/', bilde: 'img/verktoy-lesetrim.webp', hvor: 'Lærerverktøy' },
