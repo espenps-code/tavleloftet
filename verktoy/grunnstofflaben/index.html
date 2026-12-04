@@ -909,7 +909,7 @@ function tegnBib(){
 }
 function tegnBib0(){
   const kn=(d)=>`<button type="button" class="${d.cat||''}" data-bib="${d.id}" aria-current="${d.id===bibValgt}" aria-label="${d.navn}">${d.sy}</button>`;
-  $('#bibListe').innerHTML=`<span class="gravert">Grunnstoffer</span><div class="hylle">${Object.values(EL).map(kn).join('')}</div><span class="gravert">Stoffer du kan lage</span><div class="hylle">${Object.values(FORB).map(kn).join('')}</div><span class="gravert">Historier om oppdagelser · bøker med tre lesenivåer</span><div class="histListe">${HISTORIER.map(h=>`<button type="button" data-bib="hist:${h.id}" aria-current="${'hist:'+h.id===bibValgt}"><b>${h.aar}</b>${h.tittel}</button>`).join('')}</div><span class="gravert">Forsøk i klasserommet</span><div class="histListe">${FORSOK.map(f=>`<button type="button" data-bib="forsok:${f.id}" aria-current="${'forsok:'+f.id===bibValgt||'rapport:'+f.id===bibValgt}">${f.tittel}</button>`).join('')}</div><span class="gravert">Mer</span><div class="histListe"><button type="button" data-bib="ord" aria-current="${bibValgt==='ord'}">Ordliste</button><button type="button" data-bib="gjett" aria-current="${bibValgt==='gjett'}">Gjettelek: Hvilket grunnstoff er jeg?</button></div>`;
+  $('#bibListe').innerHTML=`<span class="gravert">Grunnstoffer</span><div class="hylle">${Object.values(EL).map(kn).join('')}</div><span class="gravert">Stoffer du kan lage</span><div class="hylle">${Object.values(FORB).map(kn).join('')}</div><span class="gravert">Historier om oppdagelser · bøker med spørsmål</span><div class="histListe">${HISTORIER.map(h=>`<button type="button" data-bib="hist:${h.id}" aria-current="${'hist:'+h.id===bibValgt}"><b>${h.aar}</b>${h.tittel}</button>`).join('')}</div><span class="gravert">Forsøk i klasserommet</span><div class="histListe">${FORSOK.map(f=>`<button type="button" data-bib="forsok:${f.id}" aria-current="${'forsok:'+f.id===bibValgt||'rapport:'+f.id===bibValgt}">${f.tittel}</button>`).join('')}</div><span class="gravert">Mer</span><div class="histListe"><button type="button" data-bib="ord" aria-current="${bibValgt==='ord'}">Ordliste</button><button type="button" data-bib="gjett" aria-current="${bibValgt==='gjett'}">Gjettelek: Hvilket grunnstoff er jeg?</button></div>`;
   if(ekstraSide())return;
   if(bibValgt.startsWith('hist:')){
     const h=HISTORIER.find(x=>'hist:'+x.id===bibValgt);
@@ -1003,7 +1003,7 @@ function apneBok(id){
   if(!lag){lag=document.createElement('div');lag.id='bokLag';lag.setAttribute('role','dialog');lag.setAttribute('aria-modal','true');lag.setAttribute('aria-label','Historier om oppdagelser');
     lag.innerHTML='<button id="bokLukk" type="button">Tilbake til Grunnstofflaben</button><iframe title="Historier om oppdagelser"></iframe>';document.body.appendChild(lag);
     lag.querySelector('#bokLukk').onclick=()=>{lag.hidden=true;lag.querySelector('iframe').src='about:blank'}}
-  lag.querySelector('iframe').src='../lesebiblioteket/?verden=grunnstofflaben&niva=3'+(BOK[id]?'&tekst='+BOK[id]:'');
+  lag.querySelector('iframe').src='../lesebiblioteket/?verden=grunnstofflaben'+(BOK[id]?'&tekst='+BOK[id]:'');
   lag.hidden=false;lag.querySelector('#bokLukk').focus();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bib^="hist:"]');if(b){e.stopPropagation();e.preventDefault();apneBok(b.dataset.bib.slice(5))}},true);

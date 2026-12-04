@@ -16,11 +16,14 @@ diftonger (ei, øy, au), ng/nk, kj-lyd, sj-lyd, stumme bokstaver og sammensatte 
 1–2 illustrasjoner per tekst (Higgsfield, nano_banana_2) og opplesing av nivå 1 (ElevenLabs, Kristine, eleven_v4).
 
 ## Grunnstoffer og oppdagelser (stoff-01 – stoff-08, lagt ut 4.12.2026)
-Åtte faktabøker om hvordan grunnstoffer ble oppdaget (fosfor, Ytterby, vanadium, thorium, helium, gallium, Curie, technetium), i tre nivåer med fire spørsmål per nivå.
-Samme historier som i Grunnstofflaben (`verktoy/grunnstofflaben/`), som åpner dem herfra med `?verden=grunnstofflaben&niva=3&tekst=stoff-0X`.
+Åtte korte faktabøker om hvordan grunnstoffer ble oppdaget (fosfor, Ytterby, vanadium, thorium, helium, gallium, Curie, technetium).
+**Bare ett nivå** (Espens valg 4.12.2026): den korte teksten på rundt 100 ord, merket 5.–7. trinn (`niva: 3`), med fire spørsmål.
+Leseren skjuler nivåvelgeren når en bok bare har ett nivå (`ett` i `tegnLeser`, klassen `ettniva`). Det virker for alle bøker med ett nivå, ikke bare disse.
+Samme historier som i Grunnstofflaben (`verktoy/grunnstofflaben/`), som åpner dem herfra med `?verden=grunnstofflaben&tekst=stoff-0X`.
 Bildene er de samme Higgsfield-bildene som i Grunnstofflaben (16:9, ikke 4:3 som de andre). Kildene står under «For læreren».
-**Ingen opplesing ennå** (`lyd: []`). Lagt ut på Espens bestilling utenom planen med fem bøker i uka, og før hans gjennomlesing.
-Tekstene og spørsmålene ligger samlet i `Tavleloftet/Claude outputs/lesebibliotek/stoffboker.py`, som skriver bøkene ut som JSON.
+**Ingen opplesing ennå** (`lyd: []`). Teksten er lest inn med Terje (`Claude outputs\grunnstofflaben-lyd\ut`), men klippene venter på lydsjekk. Legges de ut, skal de hete `lyd/stoff-0X-3.mp3` og `lyd` settes til `[3]`.
+Lagt ut på Espens bestilling utenom planen med fem bøker i uka.
+Tekstene og spørsmålene ligger i `Tavleloftet/Claude outputs/lesebibliotek/stoffboker.py`. Der ligger også en lett og en lang utgave av hver tekst, som ikke er i bruk.
 
 ## Filer
 - `index.html` – biblioteket og leseren (alt i én fil, leser data fra `tekster.js`)

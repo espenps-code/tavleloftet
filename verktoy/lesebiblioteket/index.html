@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lesebiblioteket – begynnertekster og tekster i tre nivåer – Tavleloftet</title>
 <link rel="canonical" href="https://tavleloftet.no/verktoy/lesebiblioteket/">
-<meta name="description" content="20 begynnertekster som følger bokstavinnlæringen og 108 lesetekster i tre nivåer for 1.–7. trinn – fakta og fortellinger om dinosaurer, roboter, hester, havet, rommet og mye mer. Med illustrasjoner, opplesing og spørsmål til hver tekst.">
+<meta name="description" content="20 begynnertekster som følger bokstavinnlæringen og 100 lesetekster i tre nivåer for 1.–7. trinn – fakta og fortellinger om dinosaurer, roboter, hester, havet, rommet og mye mer. Med illustrasjoner, opplesing og spørsmål til hver tekst.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tavleloftet.no/verktoy/lesebiblioteket/">
-<meta property="og:title" content="Lesebiblioteket – 108 tekster i tre nivåer">
+<meta property="og:title" content="Lesebiblioteket – 100 tekster i tre nivåer">
 <meta property="og:description" content="Begynnertekster og lesetekster for 1.–7. trinn med tre nivåer, illustrasjoner, opplesing og spørsmål. Velg tema og nivå, og les rett i nettleseren.">
 <meta property="og:image" content="https://tavleloftet.no/img/deling/lesebiblioteket.jpg">
 <meta property="og:image:width" content="1200">
@@ -124,6 +124,7 @@ body.begmodus .lesetekst p{margin:0 0 .35em}
 mark.hel{background:#FEF08A;color:inherit;border-radius:6px;padding:0 3px}
 body.uten-merk mark.hel{background:transparent;padding:0}
 body.begmodus .nivvelg{display:none}
+body.ettniva #nivLeser{display:none}
 .skjul{position:relative;cursor:pointer}
 .skjul img{filter:blur(22px) saturate(.6)}
 .skjul .over{position:absolute;inset:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:20px;color:var(--ink);background:rgba(255,247,234,.55);border-radius:16px;padding:20px}
@@ -291,7 +292,7 @@ body.begmodus .lesetekst{--fs:clamp(26px,2.9vw,34px)}
 
 <header class="top">
   <img src="../../icon-192.png" alt="">
-  <div><div class="logo f">Lesebiblioteket</div><div class="sub">128 tekster – 20 begynnertekster og 108 tekster i tre nivåer</div></div>
+  <div><div class="logo f">Lesebiblioteket</div><div class="sub">128 tekster – 20 begynnertekster, 100 tekster i tre nivåer og 8 korte bøker om grunnstoffer</div></div>
   <div class="hright">
     <a class="hbtn" href="../../verktoy.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Lærerverktøy</a>
   </div>
@@ -429,8 +430,8 @@ $('.bildeboks').addEventListener('click',e=>{if(st.aktiv&&st.aktiv.begynner&&!st
 $('#bnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.bilde=+b.dataset.i;tegnBilde();}});
 
 function tegnLeser(){
-  const t=st.aktiv,nv=t.begynner?t.nivaer[0]:t.nivaer.find(n=>n.niva===st.niva);
-  document.body.classList.toggle('begmodus',!!t.begynner);
+  const t=st.aktiv,ett=!t.begynner&&t.nivaer.length===1,nv=(t.begynner||ett)?t.nivaer[0]:t.nivaer.find(n=>n.niva===st.niva),visNiva=ett?nv.niva:st.niva;
+  document.body.classList.toggle('begmodus',!!t.begynner);document.body.classList.toggle('ettniva',ett);document.body.classList.remove('n1','n2','n3');document.body.classList.add('n'+(t.begynner?st.niva:visNiva));
   document.title=t.tittel+' – Lesebiblioteket';
   $('#ltittel').textContent=t.tittel;tegnBilde();if(t.begynner)$('#fbilde').src='bilder/'+t.id+'-forside.webp';
   const bg=$('#begboks');
@@ -447,9 +448,9 @@ function tegnLeser(){
   } else {
     bg.hidden=true;
     st.avsnitt=nv.tekst.split('\n\n').map(p=>esc(p));st.kanDele=true;
-    $('#lord').textContent=nv.tekst.split(/\s+/).length+' ord · '+(st.niva===1?'1.–2. trinn':st.niva===2?'3.–4. trinn':'5.–7. trinn');
+    $('#lord').textContent=nv.tekst.split(/\s+/).length+' ord · '+(visNiva===1?'1.–2. trinn':visNiva===2?'3.–4. trinn':'5.–7. trinn');
   }
-    const lydNiva=t.begynner?1:st.niva;
+    const lydNiva=t.begynner?1:visNiva;
   $('#lyd').hidden=!(t.lyd||[]).includes(lydNiva); if(!$('#lyd').hidden){sp.src='lyd/'+t.id+'-'+lydNiva+'.mp3';}
   // Spørsmål
   let html='';
