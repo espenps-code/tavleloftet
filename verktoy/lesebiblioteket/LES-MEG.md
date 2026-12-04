@@ -21,7 +21,7 @@ diftonger (ei, øy, au), ng/nk, kj-lyd, sj-lyd, stumme bokstaver og sammensatte 
 Leseren skjuler nivåvelgeren når en bok bare har ett nivå (`ett` i `tegnLeser`, klassen `ettniva`). Det virker for alle bøker med ett nivå, ikke bare disse.
 Samme historier som i Grunnstofflaben (`verktoy/grunnstofflaben/`), som åpner dem herfra med `?verden=grunnstofflaben&tekst=stoff-0X`.
 Bildene er de samme Higgsfield-bildene som i Grunnstofflaben (16:9, ikke 4:3 som de andre). Kildene står under «For læreren».
-**Ingen opplesing ennå** (`lyd: []`). Teksten er lest inn med Terje (`Claude outputs\grunnstofflaben-lyd\ut`), men klippene venter på lydsjekk. Legges de ut, skal de hete `lyd/stoff-0X-3.mp3` og `lyd` settes til `[3]`.
+**Opplesing med Terje** (`lyd/stoff-0X-3.mp3`, `lyd: [3]`), lagt ut 4.12.2026 for at Espen skal høre gjennom. Ikke lydsjekket ennå. Tittelen leses først. Stemmen er Terje, ikke Kristine som i resten av biblioteket. Klippene er 128 kbit/s (resten er 64). Kilde: `Claude outputs\grunnstofflaben-lyd` (manus.json, lesinn.py).
 Lagt ut på Espens bestilling utenom planen med fem bøker i uka.
 Tekstene og spørsmålene ligger i `Tavleloftet/Claude outputs/lesebibliotek/stoffboker.py`. Der ligger også en lett og en lang utgave av hver tekst, som ikke er i bruk.
 
