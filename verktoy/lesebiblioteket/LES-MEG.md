@@ -20,7 +20,7 @@ diftonger (ei, øy, au), ng/nk, kj-lyd, sj-lyd, stumme bokstaver og sammensatte 
 Samme historier som i Grunnstofflaben (`verktoy/grunnstofflaben/`), som åpner dem herfra med `?verden=grunnstofflaben&niva=3&tekst=stoff-0X`.
 Bildene er de samme Higgsfield-bildene som i Grunnstofflaben (16:9, ikke 4:3 som de andre). Kildene står under «For læreren».
 **Ingen opplesing ennå** (`lyd: []`). Lagt ut på Espens bestilling utenom planen med fem bøker i uka, og før hans gjennomlesing.
-Tekstene lages fra `Claude outputs`-skriptet stoffboker.py (ligger foreløpig bare i Claudes arbeidsmappe).
+Tekstene og spørsmålene ligger samlet i `Tavleloftet/Claude outputs/lesebibliotek/stoffboker.py`, som skriver bøkene ut som JSON.
 
 ## Filer
 - `index.html` – biblioteket og leseren (alt i én fil, leser data fra `tekster.js`)
