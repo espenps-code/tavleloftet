@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnstofflaben – simulator for periodesystemet – Tavleloftet</title>
+<link rel="canonical" href="https://tavleloftet.no/verktoy/grunnstofflaben/">
+<meta name="description" content="Dra grunnstoffer inn i kammeret, vri på temperatur og trykk, og se hva som skjer. Alle 118 grunnstoffene, oppdrag, bibliotek, historier og forsøk til klasserommet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tavleloftet.no/verktoy/grunnstofflaben/">
+<meta property="og:title" content="Grunnstofflaben – simulator for periodesystemet">
+<meta property="og:description" content="Dra grunnstoffer inn i kammeret, vri på temperatur og trykk, og se hva som skjer. Alle 118 grunnstoffene, oppdrag, bibliotek, historier og forsøk til klasserommet.">
+<meta property="og:image" content="https://tavleloftet.no/img/deling/grunnstofflaben.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../fonts/skrifter.css">
+<style>
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-mono-latin-700-normal.woff2) format('woff2')}
+</style>
+<style>
+/* Plan: stålgrått instrumentpanel, ett mørkt kammervindu, displayer i grønt og gult. Faregult er forbeholdt verktøy som kan smelle. */
+:root{color-scheme:light;--benk:#D5DAD4;--panel:#EEF0EB;--papir:#FBFBF6;--blekk:#17272D;--dempet:#44545A;--kant:#8D9A94;--kammer:#0D1A20;--fare:#F2A900;--funn:#0B6B5E;
+--mono:"IBM Plex Mono","Courier New",monospace;--tekst:"Atkinson Hyperlegible",Verdana,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--benk);color:var(--blekk);font:17px/1.45 var(--tekst)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 32px;display:grid;gap:16px}
+h1,h2,h3{font-family:var(--mono);margin:0;text-wrap:balance}
+h2{font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,.vrider:focus-within{outline:3px solid var(--funn);outline-offset:3px}
+.gravert{font:500 .75rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dempet)}
+.plate{background:var(--panel);border:1px solid #AEB8B2;border-radius:10px;box-shadow:inset 0 1px 0 #fff,0 3px 0 #9AA6A0;padding:16px}
+.kn{min-height:44px;padding:0 14px;background:var(--papir);border:1px solid var(--kant);border-radius:8px;box-shadow:0 3px 0 var(--kant);font-weight:700;text-decoration:none;color:var(--blekk);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.kn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--kant)}
+.kn.gul{background:var(--fare);border-color:#A87500;box-shadow:0 3px 0 #A87500;color:#201600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="lab">
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;justify-content:space-between}
+h1{font-size:1.8rem;line-height:1.1}
+.topp{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.lcd{background:#0B1D1B;color:#7CF0D0;font-family:var(--mono);border:2px solid var(--dempet);border-radius:6px;padding:3px 10px;display:flex;flex-direction:column;line-height:1.2;font-variant-numeric:tabular-nums}
+.lcd small{font-size:.65rem;letter-spacing:.1em;color:#A9D9CC}
+.lcd b{font-size:1.15rem}
+.lcd.gul{color:#FFC94A}.lcd.gul small{color:#E6CF94}
+</style>
+<header>
+  <div class="merkevare"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke-width="2.6"><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#38D6FF"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#FF4D9D" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#FFB703" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="4.5" fill="#2EE6A6" stroke="none"/></svg><div><a class="gravert tilbake" href="../../verktoy.html">‹ Lærerverktøy på Tavleloftet</a><h1>Grunnstofflaben</h1></div></div>
+  <div class="topp">
+    <div class="lcd"><small>OPPDAGELSER</small><b><span id="antFunn">0</span>/<span id="antMaks">0</span></b></div>
+    <div class="lcd gul"><small>UHELL</small><b id="antUhell">0</b></div>
+    <nav class="meny" aria-label="Meny">
+      <button id="bibKnapp" type="button">Bibliotek</button>
+      <button id="forsokKnapp" type="button">Forsøk</button>
+      <button id="gjettKnapp" type="button">Gjett</button>
+      <a href="#oppdragPlate">Oppdrag</a>
+    </nav>
+    <button class="kn" id="lydKnapp" type="button" aria-pressed="true">Lyd på</button>
+  </div>
+</header>
+
+<style>
+.rad2{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
+.venstre{flex:999 1 520px;min-width:0;display:grid;gap:10px;align-content:start}
+.hoyre{flex:1 1 340px;min-width:0;display:grid;gap:14px;align-content:start}
+#kammerWrap{position:relative;background:var(--kammer);border-radius:14px;border:6px solid #55656B;box-shadow:inset 0 0 0 2px #0B1418,0 4px 0 var(--kant);overflow:hidden}
+#kammerWrap.over{border-color:var(--fare)}
+#cv{display:block;width:100%;height:270px}
+@media (min-width:700px){#cv{height:390px}}
+.maaler{position:absolute;bottom:8px;font:700 .95rem var(--mono);color:#7CF0D0;background:#0B1D1Bcc;border:1px solid #3a525b;border-radius:5px;padding:1px 8px;font-variant-numeric:tabular-nums}
+#visT{left:8px}#visP{right:8px;color:#FFC94A}
+#rydd{position:absolute;left:50%;bottom:8px;transform:translateX(-50%)}
+#rydd:active{transform:translateX(-50%) translateY(2px)}
+#rydd[hidden]{display:none}
+#chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:var(--panel);border:1px solid var(--kant);border-radius:999px;padding:5px 13px;min-height:38px;display:flex;gap:8px;align-items:center}
+.chip b{font-family:var(--mono)}
+.chip i{font-style:normal;color:var(--dempet)}
+.chip .x{font-weight:700;color:#9A2F12}
+#notat{background:var(--papir);border:1px solid #AEB8B2;border-radius:4px;box-shadow:0 2px 0 #9AA6A0;padding:12px 14px;min-height:6.2em;display:grid;gap:4px;align-content:start}
+#notat p{margin:0;max-width:65ch}
+#notat .merke{display:inline-block;background:var(--fare);color:#201600;font:700 .75rem var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:1px 7px;margin-right:6px}
+#sisteFunn{color:var(--funn);font-weight:700}
+.lenke{background:none;border:0;padding:0;color:var(--funn);font-weight:700;text-decoration:underline}
+.shake{animation:rist .5s linear}
+@keyframes rist{0%,100%{transform:none}15%{transform:translate(-7px,4px) rotate(-.6deg)}35%{transform:translate(6px,-5px) rotate(.5deg)}55%{transform:translate(-5px,-3px)}75%{transform:translate(4px,4px)}}
+#sprekker{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.vridere{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.vr{display:grid;gap:8px;justify-items:center;align-content:start;min-width:0}
+.vrBoks{position:relative;width:100%;max-width:200px;aspect-ratio:1}
+.vrider{position:absolute;inset:18%;border-radius:50%;touch-action:none;cursor:grab}
+.vrider svg{position:absolute;inset:0;width:100%;height:100%}
+.vrider input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.knott{position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#B9C2BE 70%,#8D9A94);border:2px solid #55656B;box-shadow:0 4px 0 #7B8882}
+.knott span{position:absolute;left:50%;top:6%;width:5px;height:32%;margin-left:-2.5px;border-radius:3px;background:#D8432A}
+#pVr .knott span{background:var(--blekk)}
+.merk{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 2px;font:700 .78rem var(--mono);color:var(--blekk);white-space:nowrap;text-decoration:underline dotted;text-underline-offset:3px}
+.vr output{background:#0B1D1B;color:#7CF0D0;font:700 1.15rem var(--mono);border:2px solid var(--dempet);border-radius:6px;padding:3px 6px;width:100%;max-width:170px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#pUt{color:#FFC94A}
+.steg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:170px}
+.steg .kn{padding:0;font-size:1.35rem;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.skille{border-top:1px solid #AEB8B2;padding-top:12px;display:grid;gap:8px}
+.luftrad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#luftKn{background:var(--blekk);color:#fff;border-color:#000;box-shadow:0 3px 0 #000}
+.verktoy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.verktoy .kn{min-height:52px}
+</style>
+<div class="rad2">
+  <section class="venstre" aria-label="Kammeret">
+    <div id="kammerWrap">
+      <canvas id="cv" role="img" aria-label="Kammer som viser partiklene i stoffene"></canvas>
+      <div class="maaler" id="visT">20 °C</div>
+      <div class="maaler" id="visP">1 atm</div>
+      <button id="rydd" class="kn gul" type="button" hidden>Rydd opp i laben</button>
+    </div>
+    <div id="chips" aria-label="Stoffer i kammeret"></div>
+    <div id="notat" aria-live="polite">
+      <div class="notatTopp"><span class="gravert">Labnotat</span><div id="visR" role="img" aria-label="Geigerteller: ingen stråling"><span>GEIGER</span><span class="seg"><i></i><i></i><i></i><i></i></span><b id="visRord">stille</b></div></div>
+      <p id="notatTekst">Kammeret er fylt med vanlig luft. Dra inn et grunnstoff fra periodesystemet, eller trykk på det.</p>
+      <p id="sisteFunn"></p>
+    </div>
+  </section>
+
+  <section class="hoyre plate" aria-label="Styring">
+    <div class="vridere">
+      <div class="vr">
+        <label class="gravert" for="tSkyv">Temperatur</label>
+        <div class="vrBoks" id="tBoks"><div class="vrider" id="tVr">
+          <svg aria-hidden="true" viewBox="0 0 160 160"><defs><linearGradient id="gT"><stop offset="0" stop-color="#2E7BD6"/><stop offset=".5" stop-color="#C9CEC8"/><stop offset="1" stop-color="#D8432A"/></linearGradient></defs>
+            <path d="M30.5 129.5 A70 70 0 1 1 129.5 129.5" fill="none" stroke="url(#gT)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M37.6 122.4 A60 60 0 1 1 122.4 122.4" fill="none" stroke="#17272D" stroke-width="7" pathLength="270" stroke-dasharray="1.6 11.9" stroke-dashoffset=".8"/></svg>
+          <input id="tSkyv" type="range" min="0" max="1000" value="340">
+          <div class="knott"><span></span></div>
+        </div></div>
+        <output id="tUt" for="tSkyv">20 °C</output>
+        <div class="steg"><button class="kn" type="button" data-steg="t" data-d="-1" aria-label="Én grad kaldere">−</button><button class="kn" type="button" data-steg="t" data-d="1" aria-label="Én grad varmere">+</button></div>
+      </div>
+      <div class="vr">
+        <label class="gravert" for="pSkyv">Trykk</label>
+        <div class="vrBoks" id="pBoks"><div class="vrider" id="pVr">
+          <svg aria-hidden="true" viewBox="0 0 160 160"><defs><linearGradient id="gP"><stop offset="0" stop-color="#C9CEC8"/><stop offset="1" stop-color="#F2A900"/></linearGradient></defs>
+            <path d="M30.5 129.5 A70 70 0 1 1 129.5 129.5" fill="none" stroke="url(#gP)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M37.6 122.4 A60 60 0 1 1 122.4 122.4" fill="none" stroke="#17272D" stroke-width="7" pathLength="270" stroke-dasharray="1.6 36.97" stroke-dashoffset=".8"/></svg>
+          <input id="pSkyv" type="range" min="0" max="700" value="200">
+          <div class="knott"><span></span></div>
+        </div></div>
+        <output id="pUt" for="pSkyv">1 atm</output>
+        <div class="steg"><button class="kn" type="button" data-steg="p" data-d="-10" aria-label="Lavere trykk">−</button><button class="kn" type="button" data-steg="p" data-d="10" aria-label="Høyere trykk">+</button></div>
+      </div>
+    </div>
+    <div class="skille luftrad">
+      <div><span class="gravert">Luftpumpe</span><br><span id="luftTekst">Kammeret er fylt med luft</span></div>
+      <button class="kn" id="luftKn" type="button" role="switch" aria-checked="true">Pump ut lufta</button>
+    </div>
+    <div class="skille">
+      <span class="gravert">Verktøy</span>
+      <div class="verktoy">
+        <button class="kn" type="button" id="vVann"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F6FC2" stroke-width="2" stroke-linejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>Hell i vann</button>
+        <button class="kn gul" type="button" id="vFyr"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#201600" stroke-width="2" stroke-linejoin="round"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></svg>Tenn fyrstikk</button>
+        <button class="kn gul" type="button" id="vStrom"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#201600" stroke-width="2" stroke-linejoin="round"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg>Slå på strøm</button>
+        <button class="kn" type="button" id="vTom"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17272D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Tøm kammeret</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+.plateTopp{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+#brett{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#brett .tom{display:none}
+.el{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;border:1px solid #55656B;border-radius:6px;box-shadow:0 2px 0 var(--kant);padding:3px 2px 4px;text-align:center;background:var(--f);line-height:1.1;min-width:0}
+.el .nr{display:block;font:500 .68rem var(--mono);text-align:left;padding-left:4px}
+.el .sy{display:block;font:700 1.3rem var(--mono)}
+.el .na{display:none;font-size:.66rem}
+.el.radio::after{content:"";position:absolute;right:3px;top:3px;width:6px;height:6px;border-radius:50%;background:var(--blekk)}
+.el.kunstig{border-style:dashed}
+.el.inne{box-shadow:0 0 0 3px var(--blekk)}
+@media (min-width:760px){#brett{grid-template-columns:repeat(18,minmax(0,1fr));gap:4px}#brett>*{grid-column:var(--k);grid-row:var(--r)}#brett .tom{display:grid;place-items:center;border:1px dashed #AEB8B2;border-radius:6px;font:500 .6rem var(--mono);color:var(--dempet)}#brett>[style*="--r:8"]{margin-top:6px}}
+.alk{--f:#FFC9B5}.jord{--f:#FFE1A6}.met{--f:#D6DDE6}.halv{--f:#B9DCE8}.ikke{--f:#CFE9C9}.hal{--f:#EEF0A8}.edel{--f:#D9D0F5}.lan{--f:#F5CFE4}.akt{--f:#E8C9A0}
+#forklaring{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.85rem;margin:0;padding:0;list-style:none}
+#forklaring li{display:flex;align-items:center;gap:5px}
+#forklaring i{width:14px;height:14px;border-radius:3px;background:var(--f);border:1px solid #55656B}
+.under{font-size:.9rem;color:var(--dempet);margin:10px 0 0}
+#spok .na{display:block}
+#spok{display:block!important;padding:4px 2px;z-index:60;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);width:64px;box-shadow:0 8px 18px #0005}
+</style>
+<section class="plate" id="brettPlate">
+  <div class="plateTopp">
+    <h2>Periodesystemet</h2>
+    <ul id="forklaring">
+      <li class="alk"><i></i>Alkalimetall</li><li class="jord"><i></i>Jordalkalimetall</li><li class="met"><i></i>Metall</li><li class="halv"><i></i>Halvmetall</li><li class="ikke"><i></i>Ikke-metall</li>
+      <li class="hal"><i></i>Halogen</li><li class="edel"><i></i>Edelgass</li><li class="lan"><i></i>Lantanoid</li><li class="akt"><i></i>Aktinoid</li><li><b aria-hidden="true">●</b>Radioaktivt</li>
+    </ul>
+  </div>
+  <div id="brett"></div>
+  <p class="under">Dra et grunnstoff opp i kammeret, eller trykk på det. Stiplet kant betyr at grunnstoffet bare er laget i laboratorier.</p>
+</section>
+
+</main>
+<div id="mer">
+<style>
+#mer{max-width:1180px;margin:0 auto;padding:0 16px 32px;display:grid;gap:16px}
+#oppdragPlate{background:var(--papir);border-radius:4px}
+#temaer{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.tema{border:1px solid #AEB8B2;border-radius:8px;padding:12px;background:#fff;display:grid;gap:8px;align-content:start}
+.temaTopp{display:flex;align-items:center;gap:10px}
+.temaTopp h3{font-size:.95rem;flex:1}
+.merkeIkon{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--dempet);color:var(--dempet);display:grid;place-items:center}
+.teller{font:700 .8rem var(--mono);color:var(--dempet);white-space:nowrap}
+.tema.ferdig{border-color:var(--funn)}
+.tema.ferdig .merkeIkon{background:var(--funn);border-color:var(--funn);color:#fff}
+.tema.ferdig .teller{color:var(--funn)}
+.oppdrag{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.oppdrag li{display:flex;gap:8px;align-items:baseline}
+.oppdrag li::before{content:"";flex:none;width:15px;height:15px;border:2px solid var(--dempet);border-radius:3px;transform:translateY(2px)}
+.oppdrag li.ok{color:var(--funn);font-weight:700}
+.oppdrag li.ok::before{background:var(--funn);border-color:var(--funn);box-shadow:inset 0 0 0 2px #fff}
+#laerer summary{font:700 1.05rem var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:44px;display:flex;align-items:center}
+#laerer details summary{font-size:.9rem}
+.laererInn{display:grid;gap:10px;margin-top:8px}
+.laererInn h3{font-size:1rem;margin-top:8px}
+.laererInn p,.laererInn li{max-width:72ch;margin:0}
+.maal,.punkt{margin:0;padding-left:1.3em;display:grid;gap:6px}
+#losninger h4{font:700 .85rem var(--mono);margin:10px 0 4px}
+#losninger dl{margin:0;display:grid;gap:4px}
+#losninger dt{font-weight:700}
+#losninger dd{margin:0 0 4px 0}
+footer{font-size:.9rem;color:var(--dempet)}
+footer p{margin:0 0 6px;max-width:70ch}
+</style>
+<section class="plate" id="oppdragPlate">
+  <div class="plateTopp"><h2>Oppdrag</h2><button class="kn" id="nullstill" type="button">Start på nytt</button></div>
+  <div id="temaer"></div>
+</section>
+<details class="plate" id="laerer">
+  <summary>For lærere</summary>
+  <div class="laererInn">
+    <h3>Kobling til læreplanen (LK20)</h3>
+    <p>Naturfag (NAT01-05, gjeldende fra 1. august 2026), kompetansemål etter 7. trinn. Målene er sitert fra udir.no.</p>
+    <ul class="maal">
+      <li><b>Sterk:</b> «utforske faseoverganger og kjemiske reaksjoner og beskrive hva som kjennetegner dem». Elevene endrer temperatur og trykk, setter i gang reaksjoner og får beskrevet hva som skjer.</li>
+      <li><b>Sterk når elevene forklarer selv:</b> «bruke partikkelmodellen til å forklare faseoverganger og egenskapene til faste stoffer, væsker og gasser». Kammeret viser partiklene. Målet nås først når eleven setter ord på det, muntlig eller skriftlig.</li>
+      <li><b>Sterk med forsøk og rapport:</b> «stille spørsmål og lage hypoteser om naturfaglige fenomener, identifisere variabler og samle data for å finne svar». Rapportmalen ber om spørsmål, hypotese og observasjoner. Rustforsøket egner seg til å snakke om variabler.</li>
+      <li><b>Sterk med forsøk og rapport:</b> «skille mellom observasjoner og slutninger, organisere data, bruke årsak-virkning-argumenter, trekke slutninger, vurdere feilkilder og presentere funn». Rapportmalen har egne felt for observasjon, slutning og feilkilder.</li>
+      <li><b>Delvis:</b> «bruke og vurdere modeller som representerer fenomener man ikke kan observere direkte, og gjøre rede for hvorfor det brukes modeller i naturfag». Simulatoren er en modell. Bruk teksten «Hvor ekte er dette?» nederst på siden som utgangspunkt for å vurdere den.</li>
+      <li><b>Delvis:</b> «gi eksempler på hvordan naturvitenskapelig kunnskap er utviklet og utvikler seg». Historiene i biblioteket gir åtte eksempler.</li>
+      <li><b>Delvis:</b> «lese og forstå faremerking og reflektere over hensikten med disse». Biblioteket har advarsler på farlige stoffer, men viser ikke de offisielle faresymbolene.</li>
+    </ul>
+    <p><a href="https://www.udir.no/lk20/nat01-05/kompetansemaal-og-vurdering/kv1077?lang=nob" target="_blank" rel="noopener">Kompetansemål etter 7. trinn på udir.no</a></p>
+    <h3>Forslag til en økt på 45 minutter</h3>
+    <ol class="punkt">
+      <li><b>5 minutter, felles på tavla:</b> Slipp natrium ned i vann. Spør: Hva skjedde, og hvordan kan vi vite at det ble laget noe nytt?</li>
+      <li><b>15 minutter, to og to:</b> Temaet «Fast, flytende og gass». Elevene løser oppdragene og følger med på partiklene i kammeret.</li>
+      <li><b>10 minutter, to og to:</b> Velg ett oppdrag og forklar for et annet par hva partiklene gjør når stoffet smelter eller koker.</li>
+      <li><b>10 minutter, felles:</b> Les «Hvor ekte er dette?». Hva viser simulatoren riktig, og hva er forenklet?</li>
+      <li><b>5 minutter, hver for seg:</b> Skriv én ting du lærte, og én ting du lurer på.</li>
+    </ol>
+    <h3>Før klassen tar laben i bruk</h3>
+    <ul class="punkt">
+      <li>Oppdagelsene lagres bare på den enheten eleven bruker. På delte nettbrett trykker neste elev «Start på nytt».</li>
+      <li>Laben har ingen innlogging og samler ikke inn opplysninger om elevene. Rapportmalen lagrer ingenting.</li>
+      <li>Forsøkene i klasserommet ligger under «Forsøk». Les sikkerhetslinjen på hvert forsøk, og følg skolens egne regler.</li>
+    </ul>
+    <details><summary>Løsning på alle oppdragene</summary><div id="losninger"></div></details>
+  </div>
+</details>
+<footer>
+  <p><b>Hvor ekte er dette?</b> Smeltepunkt og kokepunkt er ekte tall. Hvordan trykket flytter kokepunktet er en forenklet modell. Reaksjonene finnes i virkeligheten, men noen går mye raskere her. Rubidium og cesium ville egentlig tatt fyr i lufta før du rakk å helle på vann. Lufta i kammeret holder seg som gass uansett hvor kaldt det blir. Geigertelleren viser fire nivåer, ut fra hvor fort grunnstoffet brytes ned. Jo kortere levetid, jo sterkere stråling.</p>
+  <p>Forsøkene merket «Kun i simulator» er farlige på ordentlig. De skal aldri prøves hjemme.</p>
+</footer>
+</div>
+
+<style>
+#bib{position:fixed;inset:0;z-index:40;background:#0D1A20cc;display:flex;justify-content:center;align-items:flex-start;padding:12px;overflow:auto}
+#bib[hidden]{display:none}
+.bok{background:var(--papir);border-radius:10px;border:1px solid var(--kant);max-width:980px;width:100%;padding:16px;display:grid;gap:14px}
+.bokTopp{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bokInn{display:flex;flex-wrap:wrap;gap:16px}
+#bibListe{flex:1 1 300px;display:grid;gap:10px;align-content:start}
+.hylle{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:5px;max-height:26vh;overflow:auto;padding:3px}
+@media (min-width:760px){.hylle{max-height:36vh}}
+.hylle button{min-height:44px;border:1px solid #55656B;border-radius:6px;background:var(--f,#E4E9E6);font:700 1rem var(--mono);padding:0 2px}
+.hylle button[aria-current=true]{box-shadow:0 0 0 3px var(--blekk)}
+#bibArt{flex:999 1 420px;min-width:0;display:grid;gap:10px;align-content:start}
+#bibArt h3{font-size:1.6rem}
+#bibArt h3 span{display:inline-block;background:var(--f,#E4E9E6);border:1px solid #55656B;border-radius:6px;padding:0 8px;margin-left:8px;font-size:1.2rem}
+#bibArt h4{font:700 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dempet);margin:6px 0 0}
+#bibArt p{margin:0;max-width:62ch}
+.fakta{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.fakta div{background:var(--panel);border:1px solid #AEB8B2;border-radius:6px;padding:5px 10px}
+.fakta dt{font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dempet)}
+.fakta dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.rapport{display:grid;gap:4px;max-width:62ch}
+.rapport label{font-weight:700;margin-top:8px}
+.rapport input,.rapport textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--kant);border-radius:6px;padding:8px;width:100%}
+.ordliste{margin:0;display:grid;gap:10px;max-width:62ch}
+.ordliste dt{font-weight:700}
+.ordliste dd{margin:0}
+.gjValg{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px}
+.gjValg .kn:disabled{opacity:.45;cursor:default}
+#bibArt .punkt li{max-width:60ch}
+.lydspor{display:block;width:100%;max-width:62ch;margin-top:4px}
+.histBilde{display:block;width:100%;max-width:62ch;height:auto;border-radius:8px;border:1px solid #AEB8B2}
+.histListe{display:grid;gap:5px}
+.histListe button{text-align:left;min-height:44px;border:1px solid #AEB8B2;border-radius:6px;background:#fff;padding:6px 10px;display:flex;gap:10px;align-items:baseline}
+.histListe button b{font:700 .8rem var(--mono);color:var(--dempet)}
+.histListe button[aria-current=true]{box-shadow:0 0 0 3px var(--blekk)}
+.rad{display:flex;flex-wrap:wrap;gap:8px}
+.kilder{margin:0;padding-left:1.2em}.kilder a{color:var(--funn)}
+.farenote{background:#FFF1C9;border:1px solid #A87500;border-radius:6px;padding:8px 12px}
+/* Liggende nettbrett og PC: alt på én skjerm. Kammer og periodesystem til venstre, labnotat og styring til høyre. */
+@media (min-width:960px) and (orientation:landscape) and (min-height:660px){
+header a.tilbake.gravert{display:inline-block}
+main{height:100%;max-width:1500px;padding:10px 16px;gap:10px;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"topp topp" "kammer notat" "kammer panel" "brett panel"}
+header{grid-area:topp}header .gravert{display:none}h1{font-size:1.4rem}
+.rad2,.venstre{display:contents}
+#kammerWrap{grid-area:kammer;min-height:0}
+#cv{height:100%}
+#chips{grid-area:kammer;align-self:start;z-index:2;margin:26px 12px 0;pointer-events:none}
+#chips>*{pointer-events:auto}#chips .gravert{color:#A9C4CC}#chips{gap:5px}#chips .chip{min-height:30px;padding:2px 10px;font-size:.85rem}
+#notat{grid-area:notat;height:7.4em;min-height:0;overflow:auto;padding:8px 12px;font-size:.9rem;line-height:1.35}
+.hoyre{grid-area:panel;padding:12px;gap:10px;min-height:0;overflow:auto}
+.vrBoks{max-width:150px}
+.verktoy .kn{min-height:44px}
+.skille{padding-top:8px}
+#brettPlate{grid-area:brett;padding:10px}
+#brettPlate .plateTopp{margin-bottom:6px}#brettPlate h2{font-size:.85rem}.under{display:none}
+#brett{gap:3px;grid-auto-rows:31px}#forklaring{font-size:.72rem;gap:3px 9px}
+.el{padding:0;display:flex;align-items:center;justify-content:center;gap:2px}.el .sy{font-size:.95rem}.el .nr{font-size:.5rem;padding:0;align-self:flex-start}.el.radio::after{width:4px;height:4px;right:2px;top:2px}#brett>[style*="--r:8"]{margin-top:4px}
+#brett .tom{min-height:0}
+#mer{margin-top:16px}
+}
+</style>
+<style id="nattlab">
+/* Nattlab: dyp marineblå bakgrunn, lysende kammer, sterke farger på alt som kan trykkes. Mynte = funn, gult = fare, cyan og rosa = pynt. */
+:root{color-scheme:dark;--benk:#0B1130;--panel:#1B2558;--papir:#222E68;--blekk:#F2F5FF;--dempet:#B4BEEA;--kant:#3A4AA0;--kammer:#070B1C;--fare:#FFB703;--funn:#2EE6A6;
+--mono:"Fredoka","Trebuchet MS",sans-serif;--lcd:"IBM Plex Mono","Courier New",monospace}
+body{background:radial-gradient(900px 520px at 8% -8%,#4A2FB066,transparent 70%),radial-gradient(900px 560px at 100% 0%,#0E7FA855,transparent 70%),radial-gradient(700px 500px at 50% 110%,#B0257A33,transparent 70%),var(--benk);background-attachment:fixed}
+a{color:#7FD8FF}
+h1{font-weight:700;font-size:2rem;background:linear-gradient(90deg,#2EE6A6,#38D6FF 55%,#C79BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{letter-spacing:.03em;font-weight:600}
+.merkevare{display:flex;align-items:center;gap:12px}
+.tilbake{text-decoration:none;display:inline-block;padding:4px 0}.tilbake:hover{color:#fff}
+.gravert{font-weight:600;letter-spacing:.09em;color:var(--dempet)}
+.plate{background:linear-gradient(180deg,#1F2B66,#182150);border:1px solid #34439A;border-radius:18px;box-shadow:0 10px 28px #0007}
+.kn{background:#2C3A8C;color:#fff;border:0;border-radius:12px;box-shadow:0 4px 0 #141C4D;font-family:var(--mono);font-weight:600}
+.kn:active{box-shadow:0 1px 0 #141C4D}
+.kn:hover{background:#3646A6}
+.kn.gul{background:var(--fare);color:#1B1400;box-shadow:0 4px 0 #B37E00;border:0}
+.kn.gul:hover{background:#FFC73A}
+.meny{display:flex;background:#141C4D;border:1px solid #34439A;border-radius:14px;padding:4px;gap:2px}
+.meny button,.meny a{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:none;color:#fff;font:600 1rem var(--mono);text-decoration:none;display:flex;align-items:center}
+.meny button:hover,.meny a:hover{background:#2C3A8C}
+.lcd{background:#080D26;border:1px solid #34439A;border-radius:12px;color:var(--funn);font-family:var(--lcd);text-shadow:0 0 10px #2EE6A688}
+.lcd small{color:var(--dempet);font-family:var(--mono);font-weight:600}
+.lcd.gul{color:var(--fare);text-shadow:0 0 10px #FFB70388}.lcd.gul small{color:var(--dempet)}
+#kammerWrap{border:3px solid #5361D8;border-radius:22px;background:var(--kammer);box-shadow:0 0 0 6px #141C4D,0 0 34px var(--glod,#38D6FF55),inset 0 0 40px #000A;transition:box-shadow .4s}
+#kammerWrap.over{border-color:var(--fare)}
+.notatTopp{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#visR{display:flex;gap:7px;align-items:center;color:#B4BEEA;font:700 .8rem var(--lcd);white-space:nowrap;background:#080D26;border:1px solid #34439A;border-radius:8px;padding:2px 9px}
+#visR .seg{display:flex;gap:2px}
+#visR .seg i{width:8px;height:14px;border-radius:2px;background:#2C3A8C}
+#visR .seg i.pa{background:var(--gc);box-shadow:0 0 8px var(--gc)}
+#visR b{color:var(--gc,#B4BEEA);font-weight:700}
+#kammerWrap.lyser{box-shadow:0 0 0 6px #141C4D,0 0 70px 8px var(--glod),0 0 140px var(--glod),inset 0 0 40px #0006;border-color:var(--glod)}
+.maaler{font-family:var(--lcd);background:#080D26cc;border-color:#34439A;border-radius:8px;text-shadow:0 0 8px currentColor}
+.chip{background:#141C4Ddd;border-color:#4656C0;color:#fff}
+.chip i{color:var(--dempet)}.chip .x{color:#FF8FA3}
+#chips .gravert{color:#C9D2FF}
+#notat{background:linear-gradient(180deg,#263375,#1D2860);border:1px solid #4656C0;border-left:6px solid var(--funn);border-radius:14px;box-shadow:0 8px 20px #0006}
+#notat .merke{font-family:var(--mono)}
+.lenke{color:var(--funn)}
+.vrider svg path:nth-of-type(2){stroke:#C9D2FF}
+.vrider svg{filter:drop-shadow(0 0 6px #6F7CFF88)}
+.knott{background:radial-gradient(circle at 35% 28%,#5564D8,#27337F 62%,#131A49);border:2px solid #7F8CFF;box-shadow:0 5px 0 #0B1130,0 0 16px #5361D866}
+.knott span{background:#FF5A5A;box-shadow:0 0 8px #FF5A5A}
+#pVr .knott span{background:var(--fare);box-shadow:0 0 8px var(--fare)}
+.merk{color:#fff;font-weight:600}
+.vr output{font-family:var(--lcd);background:#080D26;border:1px solid #34439A;border-radius:10px;text-shadow:0 0 10px currentColor}
+.skille{border-top-color:#34439A}
+#luftKn{background:#38D6FF;color:#04283A;box-shadow:0 4px 0 #1483A8;border:0}
+#vVann{background:#38BDF8;color:#04283A;box-shadow:0 4px 0 #1483A8}
+#vVann svg{stroke:#04283A}
+#vFyr{background:#FF7A3D;color:#2A0E00;box-shadow:0 4px 0 #B8481A}
+#vStrom{background:#FFD23F;color:#2A2000;box-shadow:0 4px 0 #B8920E}
+#vTom{background:#2C3A8C;color:#fff}#vTom svg{stroke:#fff}
+.verktoy .kn{border-radius:14px;font-size:1.02rem}
+.alk{--f:#FF8F7D}.jord{--f:#FFBE5C}.met{--f:#A9BBFF}.halv{--f:#62D6EA}.ikke{--f:#7EE89A}.hal{--f:#F1EF63}.edel{--f:#CBA2FF}.lan{--f:#FF9FD2}.akt{--f:#F2A873}
+.el{color:#0B1130;border:0;border-radius:8px;box-shadow:0 3px 0 #0006;font-family:var(--mono);transition:transform .08s}
+.el:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.el .nr{font-family:var(--lcd)}
+.el.inne{box-shadow:0 0 0 3px #fff,0 0 14px #fff}
+.el.kunstig{outline:2px dashed #0B1130;outline-offset:-3px}
+.el.radio::after{background:#0B1130}
+#brett .tom{border-color:#4656C0;color:var(--dempet)}
+#forklaring i{border:0}
+#oppdragPlate{background:linear-gradient(180deg,#1F2B66,#182150);border-radius:18px}
+.tema{background:#141C4D;border-color:#34439A;border-radius:14px}
+.merkeIkon{border-color:#5361D8;color:#C9D2FF}
+.tema.ferdig{border-color:var(--funn);box-shadow:0 0 18px #2EE6A655}
+.tema.ferdig .merkeIkon{color:#04281C}
+.oppdrag li::before{border-color:#7F8CFF}
+.oppdrag li.ok::before{box-shadow:inset 0 0 0 2px #141C4D}
+footer{color:var(--dempet)}
+#bib{background:#050816dd}
+.bok{background:linear-gradient(180deg,#1F2B66,#161E4A);border-color:#4656C0;border-radius:18px}
+.hylle button{color:#0B1130;border:0;border-radius:8px;font-family:var(--mono)}
+.hylle button[aria-current=true],.histListe button[aria-current=true]{box-shadow:0 0 0 3px #fff}
+.histListe button{background:#141C4D;border-color:#34439A;color:#fff;border-radius:10px}
+.histListe button:hover{background:#2C3A8C}
+.histListe button b{color:var(--funn);font-family:var(--lcd)}
+#bibArt h3 span{color:#0B1130;border:0;border-radius:8px}
+#bibArt h4{color:var(--funn);font-weight:600}
+.fakta div{background:#141C4D;border-color:#34439A;border-radius:10px}
+.farenote{background:#FFE9A8;color:#2A1D00;border:0;border-radius:10px}
+.histBilde{border-color:#4656C0;border-radius:12px}
+.kilder a{color:#7FD8FF}
+.rapport input,.rapport textarea{background:#F2F5FF;color:#0B1130;border-color:#7F8CFF}
+#laerer summary{color:#fff}
+#toast{position:fixed;left:50%;top:14px;z-index:70;transform:translate(-50%,-140%);background:linear-gradient(90deg,#2EE6A6,#38D6FF);color:#04281C;font:700 1.1rem var(--mono);padding:12px 22px;border-radius:999px;box-shadow:0 10px 30px #000A,0 0 24px #2EE6A6AA;max-width:92vw;text-align:center;pointer-events:none;opacity:0}
+#toast.vis{animation:toastInn 3.4s ease both}
+@keyframes toastInn{0%{transform:translate(-50%,-140%) scale(.8);opacity:0}9%{transform:translate(-50%,0) scale(1.06);opacity:1}14%{transform:translate(-50%,0) scale(1)}86%{transform:translate(-50%,0);opacity:1}100%{transform:translate(-50%,-140%);opacity:0}}
+@media (prefers-reduced-motion:reduce){#toast.vis{opacity:1;transform:translate(-50%,0)}}
+@media (min-width:960px) and (orientation:landscape) and (min-height:660px){h1{font-size:1.5rem}.merkevare svg{width:34px;height:34px}}
+@media print{
+body{background:#fff!important}
+body>*:not(#bib){display:none!important}
+#bib{position:static;background:none;padding:0;display:block}
+.bok{background:#fff;border:0;box-shadow:none;color:#000;padding:0}
+.bokTopp,#bibListe,#bibArt .rad,#kopiSvar{display:none!important}
+#bibArt,#bibArt h3,#bibArt .gravert,.rapport label{color:#000}
+.rapport{max-width:none}.rapport input,.rapport textarea{border:1px solid #777;background:#fff;color:#000;min-height:3.2em}
+}
+</style>
+<div id="bib" hidden role="dialog" aria-modal="true" aria-labelledby="bibTittel">
+  <div class="bok">
+    <div class="bokTopp"><h2 id="bibTittel">Bibliotek</h2><button class="kn" id="bibLukk" type="button">Lukk</button></div>
+    <div class="bokInn">
+      <nav id="bibListe" aria-label="Velg stoff"></nav>
+      <article id="bibArt"></article>
+    </div>
+  </div>
+</div>
+<svg id="sprekker" aria-hidden="true"></svg>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="grunnstoffer.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const nb=n=>n.toLocaleString('nb-NO');
+const FARGE={H:'#bfe3ff',He:'#ffe9c4',Li:'#c9ced6',C:'#5b6166',N:'#a9c6ff',O:'#9fe0f5',Ne:'#ffc2b0',Cl:'#cfe04a',Fe:'#8e959b',Cu:'#d07a3c',Ga:'#b9c6d6',Ag:'#e3e6ea',Cs:'#dccb8e',Au:'#eab52a',F:'#e9eda0',Br:'#b8492f',I:'#6b4a8c',S:'#e9d54a',P:'#f1ecd6',B:'#6e5d4f',Si:'#7f8a96',Ar:'#d6c2ff',Kr:'#e8e6ff',Xe:'#b9d2ff',Rn:'#c9e6d0',Bi:'#d9c9d6',Os:'#aebdd0',Pb:'#7c838c',W:'#9aa0a8',Co:'#aab3c2',Se:'#8b8f99',As:'#8a8f8a'};
+const KATFARGE={alk:'#cdd2d8',jord:'#d3d6da',met:'#c4cad1',halv:'#8f98a3',ikke:'#cfd6dc',hal:'#cfe04a',edel:'#e6dcff',lan:'#d5d2c8',akt:'#9aa58f'};
+// Strålingsnivå 1–4 etter halveringstiden til den mest stabile varianten: over 100 millioner år, over 10 000 år, over 10 år, kortere.
+const RADNIVA={Tc:2,Pm:3,Po:3,At:4,Rn:4,Fr:4,Ra:3,Ac:3,Th:1,Pa:2,U:1,Np:2,Pu:2,Am:3,Cm:2,Bk:3,Cf:3};
+const RADORD=['stille','svak','middels','sterk','ekstrem'],RADFARGE=['#B4BEEA','#2EE6A6','#FFD23F','#FF7A3D','#FF4D6D'];
+const EL={};
+for(const [sy,n,navn,tm,tb,cat,k,r] of GRUNNSTOFF){
+  EL[sy]={n,navn,tm:tm==null?99999:tm,tb:tb==null?99999:tb,ukjent:tm==null,cat,k,r:r>=9?r-1:r,c:FARGE[sy]||KATFARGE[cat],radio:n===43||n===61||n>=84,rad:(n===43||n===61||n>=84)?(RADNIVA[sy]||4):0,kunstig:n>=104,...(RIK[sy]||{}),kort:KORT[sy]};
+}
+const FORB={
+vann:{sy:'H₂O',navn:'Vann',tm:0,tb:100,c:'#4aa8e8',fase:{s:'is',l:'flytende',g:'damp'},hva:'Vann er laget av hydrogen og oksygen. Det er det eneste stoffet vi møter som is, væske og damp i hverdagen.',lag:'Bland hydrogen med oksygen eller luft, og lag en gnist.'},
+salt:{sy:'NaCl',navn:'Bordsalt',tm:801,tb:1465,c:'#f4f4ee',hva:'Bordsalt heter natriumklorid. Det er laget av natrium og klor, og er det samme saltet som gjør havet salt.',lag:'Natrium og klor i samme kammer, og litt varme eller en fyrstikk.'},
+mgo:{sy:'MgO',navn:'Magnesiumoksid',tm:2825,tb:3600,c:'#f7f7f7',hva:'Magnesiumoksid er det hvite pulveret som ligger igjen når magnesium har brent.',lag:'Tenn på magnesium mens det er oksygen i kammeret.'},
+co2:{sy:'CO₂',navn:'Karbondioksid',tm:-56.6,tb:-78.5,c:'#c9d2d6',fase:{s:'tørris',l:'flytende',g:'gass'},hva:'Karbondioksid er gassen vi puster ut, og boblene i brus. Fast karbondioksid heter tørris. Tørris smelter ikke, den blir rett til gass.',lag:'Brenn karbon. Kjøl gassen ned under −79 °C for å få tørris.'},
+so2:{sy:'SO₂',navn:'Svoveldioksid',tm:-72,tb:-10,c:'#e3e0c0',hva:'Svoveldioksid er en gass med stikkende lukt. Den kommer fra vulkaner og fra svovel som brenner.',lag:'Tenn på svovel mens det er oksygen i kammeret.'},
+p4o10:{sy:'P₄O₁₀',navn:'Fosforoksid',tm:340,tb:360,c:'#ffffff',hva:'Fosforoksid er den tette, hvite røyken som dannes når fosfor brenner.',lag:'La hvitt fosfor bli varmere enn 34 °C mens det er luft i kammeret.'},
+rust:{sy:'Fe₂O₃',navn:'Rust',tm:1539,tb:99999,c:'#a5502a',hva:'Rust er jern som har reagert med oksygen og vann. Rust er sprøtt og smuldrer, og derfor males broer og skip.',lag:'Jern, vann og luft i samme kammer.'},
+dia:{sy:'C',navn:'Diamant',tm:4300,tb:3642,c:'#d9f6ff',hva:'Diamant er rent karbon som er presset sammen under enormt trykk og høy varme, dypt nede i jorda.',lag:'Karbon uten luft, over 1 500 °C og over 50 000 atm.'}
+};
+// Salter av alkalimetall og halogen: navn, smeltepunkt, kokepunkt (°C). Kontrollert mot Engineering ToolBox (NaI og KCl mot Wikipedia) 4.12.2026.
+const SALT={NaF:['Natriumfluorid',996,1704],NaBr:['Natriumbromid',747,1390],NaI:['Natriumjodid',661,1304],KF:['Kaliumfluorid',858,1502],KCl:['Kaliumklorid',770,1420],KBr:['Kaliumbromid',734,1435],KI:['Kaliumjodid',681,1323],LiF:['Litiumfluorid',848,1673],LiCl:['Litiumklorid',610,1383],RbCl:['Rubidiumklorid',724,1390],CsCl:['Cesiumklorid',646,1297]};
+const DEF={...EL,...FORB};
+for(const k in SALT)DEF[k]={sy:k,navn:SALT[k][0],tm:SALT[k][1],tb:SALT[k][2],c:'#f1f1ea'};
+for(const k in DEF){DEF[k].id=k;DEF[k].sy=DEF[k].sy||k}
+const KAT={alk:'Alkalimetall',jord:'Jordalkalimetall',met:'Metall',halv:'Halvmetall',ikke:'Ikke-metall',hal:'Halogen',edel:'Edelgass',lan:'Lantanoid',akt:'Aktinoid'};
+const grad=v=>nb(Math.abs(v)>=100?Math.round(v):v);
+
+const TEMA=[
+{navn:'Fast, flytende og gass',ikon:'M10 4a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v6',opp:[['nfly','Gjør nitrogen flytende'],['hefly','Gjør helium flytende'],['ga','Smelt et metall med håndvarme'],['hgfrys','Frys kvikksølv til fast metall'],['gull','Smelt gull'],['wolfram','Smelt wolfram, metallet som tåler mest varme']]},
+{navn:'Trykk',ikon:'M4 17a8 8 0 1 1 16 0M12 17l4-6',opp:[['press','Hold en gass flytende med bare trykk'],['kokkaldt','Kok vann uten at det er varmere enn 90 °C'],['torris','Lag tørris'],['co2fly','Lag flytende karbondioksid'],['dia','Lag en diamant']]},
+{navn:'Ild og oksygen',ikon:'M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z',opp:[['mg','Lag et blendende hvitt lys'],['bal','Brenn karbon, slik som i et bål'],['svovel','Lag en blå flamme med svovel'],['fosfor','Få et stoff til å ta fyr av seg selv'],['vakuum','Prøv å tenne en fyrstikk uten luft'],['vann','Lag vann av to gasser']]},
+{navn:'Metaller og vann',ikon:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',opp:[['lifizz','Få litium til å bruse rolig i vann'],['kalsium','Få et jordalkalimetall til å bruse'],['naboom','Slipp natrium ned i vann'],['csboom','Finn den største smellen'],['rust','Få jern til å ruste']]},
+{navn:'Lys og farger',ikon:'M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 3H9c0-1 0-2-1-3z',opp:[['neon','Tenn et neonlys'],['xenon','Få argon, krypton eller xenon til å lyse'],['gatelys','Lag gult gatelys av natriumdamp'],['gronn','Lag en grønn flamme'],['rod','Lag en rød flamme'],['lilla','Lag en lilla flamme']]},
+{navn:'Lag et nytt stoff',ikon:'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3',opp:[['salt','Lag bordsalt'],['salt2','Lag et annet salt enn bordsalt'],['elektrolyse','Del vann i to gasser med strøm']]},
+{navn:'Farlige stoffer',ikon:'M12 3 2 20h20zM12 10v5M12 17.5v.5',opp:[['uran','Hør et radioaktivt stoff knitre'],['geiger4','Få geigertelleren helt i topp'],['forsvinn','Se et grunnstoff gå i oppløsning'],['fluor','Slipp fluor og hydrogen sammen']]}
+];
+const OPPDRAG=TEMA.flatMap(t=>t.opp);
+
+let T=20,P=1,subs=[],uhell=0,lyd=true,luft=true,found=new Set();
+try{const d=JSON.parse(localStorage.getItem('grunnstofflaben-v1')||'{}');(d.found||[]).forEach(x=>found.add(x));uhell=d.uhell||0}catch(e){}
+const lagre=()=>{try{localStorage.setItem('grunnstofflaben-v1',JSON.stringify({found:[...found],uhell}))}catch(e){}};
+const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- fysikk ---------- */
+function fase(d,t,p){
+  if(d.ukjent)return 's';
+  const TK=t+273.15,f=1-Math.log(p)/10.6;
+  const tbp=(d.tb+273.15)*(f<=0.625?1.6:1/f);
+  let tm=d.tm+273.15; if(d.id==='He'&&p<25)tm=-1;
+  return TK>=tbp?'g':TK>=tm?'l':'s';
+}
+const FASER={s:'fast',l:'flytende',g:'gass'};
+const faseNavn=(s)=>(s.def.fase||FASER)[s.phase];
+const har=id=>subs.find(s=>s.id===id);
+const harO=()=>!!har('O')||luft;
+function fjern(id){subs=subs.filter(s=>s.id!==id)}
+function leggInn(id,x){
+  const d=DEF[id],parts=[];
+  for(let i=0;i<36;i++)parts.push({x:(x??cv.clientWidth/2)+(Math.random()-.5)*60,y:pistonY()+14+Math.random()*30,vx:(Math.random()-.5)*2,vy:Math.random()*2});
+  const s={id,def:d,parts,phase:fase(d,T,P),rgb:hex(d.c)};subs.push(s);return s;
+}
+
+/* ---------- tekst ---------- */
+function notat(t,fare){$('#notatTekst').innerHTML=(fare?'<span class="merke">Kun i simulator</span>':'')+t}
+function funn(id){
+  if(found.has(id))return;found.add(id);lagre();tegnOppdrag();
+  const tt=$('#toast');tt.textContent='Ny oppdagelse! '+OPPDRAG.find(o=>o[0]===id)[1];tt.classList.remove('vis');void tt.offsetWidth;tt.classList.add('vis');
+  if(!rolig){const W=cv.clientWidth,F=['#2EE6A6','#38D6FF','#FFB703','#FF4D9D','#C79BFF','#FFFFFF'];for(let i=0;i<70;i++)konfetti.push({x:Math.random()*W,y:pistonY()+Math.random()*20,vx:(Math.random()-.5)*3,vy:Math.random()*2,a:Math.random()*6,va:(Math.random()-.5)*.4,c:F[i%6],liv:110+Math.random()*60})}
+  lydPling();
+  $('#sisteFunn').textContent='Ny oppdagelse: '+OPPDRAG.find(o=>o[0]===id)[1]+'.';
+}
+function tegnOppdrag(){
+  $('#temaer').innerHTML=TEMA.map(t=>{const n=t.opp.filter(o=>found.has(o[0])).length,ferdig=n===t.opp.length;
+    return `<section class="tema${ferdig?' ferdig':''}"><div class="temaTopp"><span class="merkeIkon"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${t.ikon}"/></svg></span><h3>${t.navn}</h3><span class="teller">${ferdig?'Merke tatt':n+'/'+t.opp.length}</span></div><ul class="oppdrag">${t.opp.map(o=>`<li class="${found.has(o[0])?'ok':''}">${o[1]}</li>`).join('')}</ul></section>`}).join('');
+  $('#antFunn').textContent=String(found.size).padStart(2,'0');$('#antMaks').textContent=OPPDRAG.length;$('#antUhell').textContent=String(uhell).padStart(2,'0');
+}
+function tegnGeiger(){
+  const n=Math.max(0,...subs.map(s=>s.def.rad||0)),r=$('#visR');
+  r.style.setProperty('--gc',RADFARGE[n]);r.setAttribute('aria-label','Geigerteller: '+(n?RADORD[n]+' stråling':'ingen stråling'));
+  r.querySelectorAll('.seg i').forEach((e,i)=>e.classList.toggle('pa',i<n));$('#visRord').textContent=RADORD[n];
+  if(n===4)funn('geiger4');
+  return n;
+}
+function tegnChips(){
+  tegnGeiger();
+  $('#chips').innerHTML='<span class="gravert">I kammeret</span>'+(luft?'<span class="chip">Luft <i>nitrogen og oksygen</i></span>':'<span class="chip">Vakuum <i>ingen luft</i></span>')+
+    subs.map(s=>`<button class="chip" type="button" data-ut="${s.id}" aria-label="Ta ut ${s.def.navn}"><b>${s.def.sy}</b>${s.def.navn} <i>${faseNavn(s)}</i><span class="x">×</span></button>`).join('');
+  document.querySelectorAll('.el').forEach(b=>b.classList.toggle('inne',!!har(b.dataset.id)));
+}
+const fmtP=p=>p<1?p.toLocaleString('nb-NO',{maximumFractionDigits:2}):p<100?p.toLocaleString('nb-NO',{maximumFractionDigits:1}):nb(Math.round(p));
+function tegnMaalere(){
+  const t=nb(Math.round(T))+' °C',p=fmtP(P)+' atm';
+  $('#visT').textContent=t;$('#visP').textContent=p;$('#tUt').textContent=t;$('#pUt').textContent=p;
+  $('#kammerWrap').style.setProperty('--glod',T<0?`rgba(90,190,255,${.35+.5*Math.min(1,-T/273)})`:T>150?`rgba(255,${130-80*Math.min(1,(T-150)/2500)|0},50,${.35+.5*Math.min(1,(T-150)/2500)})`:'rgba(56,214,255,.33)');
+  $('#tVr .knott').style.transform=`rotate(${-135+tSkyv.value/1000*270}deg)`;
+  $('#pVr .knott').style.transform=`rotate(${-135+pSkyv.value/700*270}deg)`;
+}
+
+const OVERGANG={'s>l':'smelter','l>g':'koker og blir til gass','g>l':'blir flytende','l>s':'stivner','s>g':'går rett fra fast stoff til gass. Det kalles å sublimere','g>s':'blir fast stoff'};
+const FAKTA={'Ga:l':'Gallium smelter ved 30 °C. Det ville smeltet i hånda di.','N:l':'Flytende nitrogen er så kaldt at en blomst blir hard som glass.','He:l':'Flytende helium er den kaldeste væsken som finnes.','Hg:s':'Kvikksølv er det eneste metallet som er flytende i romtemperatur. Nå har du frosset det.','vann:s':'Vannet fryser til is.','vann:g':'Vannet koker og blir til damp.','co2:s':'Karbondioksid blir til tørris. Tørris smelter ikke, den blir rett til gass.','Au:l':'Gull smelter ved 1064 °C. Slik støper gullsmeden ringer.','Cs:l':'Cesium smelter allerede ved 28 °C.'};
+function oppdaterFaser(stille){
+  for(const s of subs){
+    const ny=fase(s.def,T,P);
+    if(ny!==s.phase){
+      const k=s.phase+'>'+ny;s.phase=ny;
+      if(ny==='g')s.parts.forEach(p=>{const a=Math.random()*6.28;p.vx=Math.cos(a)*2;p.vy=-Math.abs(Math.sin(a))*2});
+      if(!stille)notat(FAKTA[s.id+':'+ny]||`${s.def.navn} ${OVERGANG[k]}.`);
+    }
+    if(s.id==='N'&&s.phase==='l')funn('nfly');
+    if(s.id==='He'&&s.phase==='l')funn('hefly');
+    if(s.id==='Ga'&&s.phase==='l'&&T<=45)funn('ga');
+    if(s.id==='Au'&&s.phase==='l')funn('gull');
+    if(s.id==='co2'&&s.phase==='s')funn('torris');
+    if(s.id==='co2'&&s.phase==='l')funn('co2fly');
+    if(s.id==='Hg'&&s.phase==='s')funn('hgfrys');
+    if(s.id==='W'&&s.phase==='l')funn('wolfram');
+    if(s.id==='vann'&&s.phase==='g'&&T<90)funn('kokkaldt');
+    if(s.phase==='l'&&P>1.5&&T>s.def.tb+5){if(!found.has('press'))notat(`${s.def.navn} holder seg flytende fordi trykket er høyt. Slik virker en gassflaske og en trykkoker.`);funn('press')}
+  }
+  tegnChips();
+}
+
+/* ---------- reaksjoner ---------- */
+const VANNSMELL=[['Fr',3,'#ffb0a0',null,'Francium ville gitt den aller villeste smellen. På ordentlig finnes det aldri nok francium til å prøve.'],
+  ['Cs',3,'#9b8bff','csboom','Cesium eksploderer voldsomt i vann. Dette er det villeste alkalimetallet vi kan få tak i.'],
+  ['Rb',3,'#d18bff',null,'Rubidium eksploderer i vann, nesten like voldsomt som cesium.'],
+  ['K',2,'#c79bff',null,'Kalium freser rundt med lilla flamme og smeller.'],
+  ['Na',2,'#ffd23a','naboom','Natrium og vann lager hydrogengass og lut. Det blir så varmt at hydrogenet tar fyr.']];
+const BRUS={Ca:'Kalsium bruser jevnt i vannet og lager hydrogengass.',Sr:'Strontium bruser kraftig i vannet og lager hydrogengass.',Ba:'Barium bruser kraftig i vannet og lager hydrogengass.'};
+const FLAMME={Li:['#ff3b4e','rød'],Na:['#ffd23a','gul'],K:['#c79bff','lilla'],Rb:['#d0507f','rødfiolett'],Cs:['#8c96ff','blåfiolett'],Ca:['#ff7a3a','oransjerød'],Sr:['#ff2a2a','knallrød'],Ba:['#9be36a','eplegrønn'],Cu:['#3ddc84','grønn'],B:['#5fe07a','grønn']};
+const LYS={Ne:['#ff5a2a','oransjerødt'],He:['#ffb98f','ferskenfarget'],Ar:['#b98bff','fiolett'],Kr:['#eeeaff','hvitt'],Xe:['#9fc4ff','blåhvitt'],H:['#ff6ad5','rosa'],N:['#b57bff','fiolett'],Hg:['#7fd4ff','blåhvitt'],Na:['#ffb300','gult, som i gamle gatelys']};
+const LEDER=['alk','jord','met','lan','akt'];
+function reager(trig){
+  const v=har('vann'),vOk=v&&v.phase!=='s';
+  for(const [m,st,col,f,txt] of VANNSMELL)if(har(m)&&vOk){const x=har(m).cx;fjern(m);eksplosjon(st,col,x);notat(txt,true);if(f)funn(f);return etter()}
+  for(const m in BRUS)if(har(m)&&vOk){bobler(har(m).cx);fjern(m);lydFres();notat(BRUS[m]);funn('kalsium');return etter()}
+  if(har('Li')&&vOk){const s=har('Li');bobler(s.cx);fjern('Li');lydFres();notat('Litium bruser rolig i vannet og lager hydrogengass. Det er det snilleste alkalimetallet.');funn('lifizz');return etter()}
+  if(har('F')&&har('H')){fjern('F');fjern('H');eksplosjon(2,'#f4f7b0');notat('Fluor og hydrogen eksploderer med en gang de møtes, selv i mørke og kulde. Fluor reagerer med nesten alt.',true);funn('fluor');return etter()}
+  if(trig==='fyr'&&!harO()){notat('Fyrstikken vil ikke tenne. Uten oksygen blir det ingen flamme. Slipp inn luft eller oksygen.');funn('vakuum');return}
+  if(har('H')&&harO()&&(trig||T>=570)){fjern('H');fjern('O');eksplosjon(1,'#ffe9b0');if(!har('vann'))leggInn('vann');notat('Hydrogen og oksygen smeller sammen og blir til vann.',true);funn('vann');return etter()}
+  const a=['Li','Na','K','Rb','Cs'].find(har),h=['F','Cl','Br','I'].find(har);
+  if(a&&h){
+    const id=a+h==='NaCl'?'salt':a+h;
+    if(DEF[id]&&(trig==='fyr'||h==='F'||T>=EL[a].tm)){
+      const x=har(a).cx;fjern(a);fjern(h);flamme(x,FLAMME[a][0],90);blink(.6);leggInn(id,x);
+      if(id==='salt'){notat('Natrium brenner i klorgassen med gult lys. Et farlig metall og en giftig gass er blitt til bordsalt.',true);funn('salt')}
+      else{notat(`${EL[a].navn} og ${EL[h].navn.toLowerCase()} reagerer kraftig og blir til saltet ${DEF[id].navn.toLowerCase()}.`,true);funn('salt2')}
+      return etter();
+    }
+    if(!DEF[id]&&trig==='fyr'){notat(`${EL[a].navn} og ${EL[h].navn.toLowerCase()} danner også et salt, men akkurat det saltet er ikke lagt inn i laben ennå.`);return}
+  }
+  if(har('Mg')&&harO()&&(trig==='fyr'||T>=650)){const x=har('Mg').cx;fjern('Mg');fjern('O');flamme(x,'#ffffff',110);blink(1);leggInn('mgo',x);notat('Magnesium brenner med et blendende hvitt lys. Igjen ligger et hvitt pulver, magnesiumoksid.',true);funn('mg');return etter()}
+  if(har('P')&&harO()&&(trig==='fyr'||T>=34)){const x=har('P').cx;fjern('P');fjern('O');flamme(x,'#fff3c0',110);blink(.5);leggInn('p4o10',x);notat('Hvitt fosfor tar fyr helt av seg selv og brenner med tett, hvit røyk.',true);funn('fosfor');return etter()}
+  if(har('S')&&harO()&&(trig==='fyr'||T>=232)){const x=har('S').cx;fjern('S');fjern('O');flamme(x,'#5a7dff',120);leggInn('so2');notat('Svovel brenner med blå flamme. Gassen som dannes, svoveldioksid, har en stikkende lukt.',true);funn('svovel');return etter()}
+  if(har('C')&&harO()&&(trig==='fyr'||T>=700)){const x=har('C').cx;fjern('C');fjern('O');flamme(x,'#ff9a3a',80);leggInn('co2');notat('Karbon brenner og blir til gassen karbondioksid. Det samme skjer i et bål.');funn('bal');return etter()}
+  if(har('Fe')&&harO()&&vOk){const x=har('Fe').cx;fjern('Fe');fjern('O');leggInn('rust',x);notat('Jernet ruster. Jern, oksygen og vann blir til rust. På ordentlig tar dette dager. Her har vi spolt fram.');funn('rust');return etter()}
+  if(har('C')&&P>=50000&&T>=1500){const x=har('C').cx;fjern('C');leggInn('dia',x);blink(.4);notat('Karbonet er presset sammen til diamant. Slik lages diamanter dypt nede i jorda.');funn('dia');return etter()}
+  if(trig==='fyr'){
+    const t=subs.filter(s=>FLAMME[s.id]);
+    if(t.length){t.forEach(s=>flamme(s.cx,FLAMME[s.id][0],120));notat(t.map(s=>`${s.def.navn} farger flammen ${FLAMME[s.id][1]}`).join('. ')+'. Slik får fyrverkeri fargene sine.');
+      if(['Cu','Ba','B'].some(har))funn('gronn');if(['Li','Sr','Ca'].some(har))funn('rod');if(har('K'))funn('lilla');return}
+    notat('Fyrstikken brant ut. Ingenting her tok fyr.');
+  }
+  if(trig==='strom'){
+    lydZap();
+    if(v&&v.phase==='l'){fjern('vann');if(!har('H'))leggInn('H');if(!har('O'))leggInn('O');notat('Strømmen deler vannet i de to gassene det er laget av, hydrogen og oksygen. Det kalles elektrolyse.');funn('elektrolyse');oppdaterFaser(true);return}
+    const t=subs.filter(s=>LYS[s.id]&&s.phase==='g');
+    if(t.length){t.forEach(s=>s.glod={c:LYS[s.id][0],til:performance.now()+8000});$('#kammerWrap').style.setProperty('--glod',LYS[t[0].id][0]);$('#kammerWrap').classList.add('lyser');clearTimeout(reager.gt);reager.gt=setTimeout(()=>{$('#kammerWrap').classList.remove('lyser');tegnMaalere()},8000);
+      notat(t.map(s=>`${s.def.navn} lyser ${LYS[s.id][1]}`).join('. ')+(P>0.2?'. Skru ned trykket, så lyser det sterkere. Lysrør har veldig lavt trykk.':'.'));
+      if(t.some(s=>s.id==='Ne'))funn('neon');if(t.some(s=>['Ar','Kr','Xe'].includes(s.id)))funn('xenon');if(t.some(s=>s.id==='Na'))funn('gatelys');return}
+    const m=subs.find(s=>LEDER.includes(s.def.cat)&&s.phase!=='g');
+    notat(m?`Strømmen går rett gjennom ${m.def.navn.toLowerCase()}. Metaller leder strøm.`:'Ingenting lyser. Prøv en gass, for eksempel neon.');
+  }
+}
+function etter(){oppdaterFaser(true);setTimeout(()=>reager(null),1300);return true}
+function hint(){
+  const vann=har('vann');
+  if(['Li','Na','K','Rb','Cs'].some(har)&&['Cl','Br','I'].some(har))return ' De to ligger stille. Varm opp til metallet smelter, eller tenn en fyrstikk.';
+  if(har('H')&&harO())return ' Hydrogenet har blandet seg med oksygenet. Nå mangler bare en gnist.';
+  if(har('P')&&harO())return ' Hvitt fosfor tåler nesten ingen varme i luft. Prøv å skru opp noen få grader.';
+  if(['Mg','C','S'].some(har)&&harO())return ' Her er det oksygen. Prøv en fyrstikk.';
+  if(['Mg','C','S','P','H'].some(har)&&!harO())return ' Uten luft kan det ikke brenne. Slipp inn luft eller oksygen.';
+  if(har('Fe')&&harO()&&!vann)return ' For å ruste trenger jernet også vann.';
+  if(har('Fe')&&vann&&!harO())return ' For å ruste trenger jernet også oksygen.';
+  return '';
+}
+function settInn(id,x){
+  startLyd();
+  if(har(id)){notat(`${DEF[id].navn} er allerede i kammeret.`);return}
+  if(subs.length>=4){notat('Kammeret er fullt. Ta ut et stoff først.');return}
+  const s=leggInn(id,x),d=s.def;
+  if(id==='vann')notat('Vann i kammeret.');
+  else{
+    const tall=d.ukjent?'':d.tb<d.tm?` Blir rett til gass ved ${grad(d.tb)} °C, uten å smelte først.`:` Smelter ved ${grad(d.tm)} °C og koker ved ${grad(d.tb)} °C.`;
+    notat(`<b>${d.navn}</b> (nummer ${d.n}).${tall} `+(d.hv?`Du finner det i ${d.hv}.`:d.kort||'')+(d.kunstig?' Atomene varer bare et øyeblikk.':d.radio?` Geigertelleren viser ${RADORD[d.rad]} stråling.`:''));
+  }
+  if(d.radio)funn('uran');
+  if(d.kunstig)setTimeout(()=>{if(!har(id))return;const c=har(id).cx;fjern(id);blink(.35);for(let i=0;i<40;i++){const a=Math.random()*6.28,f=1+Math.random()*4;gnister.push({x:c??cv.clientWidth/2,y:cv.clientHeight-40,vx:Math.cos(a)*f,vy:Math.sin(a)*f-1,liv:30+Math.random()*30,c:'#bfe9ff'})}
+    notat(`${d.navn} gikk i oppløsning. Atomene er så ustabile at de går i stykker nesten med en gang de er laget.`);funn('forsvinn');tegnChips()},2600);
+  oppdaterFaser(true);
+  if(!reager(null)&&id!=='vann')$('#notatTekst').innerHTML+=hint()+` <button class="lenke" type="button" data-les="${id}">Les mer i biblioteket</button>`;
+  tegnChips();
+}
+
+/* ---------- lyd ---------- */
+let ac;
+function startLyd(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})}
+function stoy(len,frek,type,vol,slutt){
+  if(!ac||!lyd)return;const n=ac.sampleRate*len|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=b;f.type=type;
+  f.frequency.setValueAtTime(frek,t);if(slutt)f.frequency.exponentialRampToValueAtTime(slutt,t+len);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f).connect(g).connect(ac.destination);s.start();
+}
+const lydSmell=st=>stoy(.6+st*.35,700,'lowpass',.5+st*.15,50);
+const lydTikk=()=>stoy(.012,2500,'highpass',.25);
+const lydFres=()=>stoy(1.4,3500,'bandpass',.12);
+const lydZap=()=>stoy(.35,900,'bandpass',.15,3000);
+function lydPling(){if(!ac||!lyd)return;[[880,0],[1320,.09],[1760,.18]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.4)})}
+
+/* ---------- effekter ---------- */
+let gnister=[],flammer=[],bobl=[],ringer=[],konfetti=[],blinkA=0;
+function blink(a){blinkA=Math.max(blinkA,rolig?a*.3:a)}
+function flamme(x,c,liv){x=x??cv.clientWidth/2;flammer.push({x,c,liv,maks:liv})}
+function bobler(x){x=x??cv.clientWidth/2;for(let i=0;i<30;i++)bobl.push({x:x+(Math.random()-.5)*50,y:cv.clientHeight-10,v:.6+Math.random()*1.4,liv:60+Math.random()*50})}
+function eksplosjon(st,col,x){
+  const H=cv.clientHeight;x=x??cv.clientWidth/2;
+  for(let i=0;i<50*st;i++){const a=Math.random()*6.28,v=2+Math.random()*5*st;gnister.push({x,y:H-30,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,liv:40+Math.random()*40,c:Math.random()<.6?col:'#ffffff'})}
+  ringer.push({x,y:H-30,r:8,liv:28,st});blink(.95);lydSmell(st);uhell++;lagre();tegnOppdrag();
+  if(!rolig){const l=$('#lab');l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake')}
+  if(st>=2)sprekk(st);
+}
+function sprekk(st){
+  const svg=$('#sprekker'),r=cv.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.7,W=innerWidth,Hh=innerHeight;
+  const maks=Math.hypot(W,Hh)*(st>=3?1:.55);let d='';
+  const arm=(x,y,a,len,dyp)=>{d+=`M${x.toFixed(1)} ${y.toFixed(1)}`;let g=0;
+    while(g<len){const s=14+Math.random()*34;a+=(Math.random()-.5)*.7;x+=Math.cos(a)*s;y+=Math.sin(a)*s;g+=s;d+=`L${x.toFixed(1)} ${y.toFixed(1)}`;
+      if(dyp<2&&Math.random()<.22)arm(x,y,a+(Math.random()<.5?1:-1)*(.5+Math.random()*.6),len*.35,dyp+1),d+=`M${x.toFixed(1)} ${y.toFixed(1)}`}};
+  const n=6+st*3;for(let i=0;i<n;i++)arm(cx,cy,i/n*6.28+Math.random()*.4,maks*(.5+Math.random()*.5),0);
+  let ring='';for(let k=1;k<=st;k++){const rr=18*k+Math.random()*10;ring+=`M${cx+rr} ${cy}`;for(let i=1;i<=9;i++){const a=i/9*6.28,q=rr*(.8+Math.random()*.4);ring+=`L${(cx+Math.cos(a)*q).toFixed(1)} ${(cy+Math.sin(a)*q).toFixed(1)}`}}
+  svg.insertAdjacentHTML('beforeend',`<path d="${d}${ring}" fill="none" stroke="#0b1418" stroke-opacity=".55" stroke-width="3.2" transform="translate(1.5 1.5)"/><path d="${d}${ring}" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="2.2"/><circle cx="${cx}" cy="${cy}" r="${7*st}" fill="#fff" fill-opacity=".55"/>`);
+  $('#rydd').hidden=false;
+}
+$('#rydd').onclick=()=>{$('#sprekker').innerHTML='';$('#rydd').hidden=true;notat('Laben er ryddet. Ny skjerm er montert.')};
+
+/* ---------- tegning ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d');
+function hex(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16))}
+function pistonY(){const H=cv.clientHeight;return P<=1?14:14+Math.log10(P)/5*H*.5}
+const SELVLYS={Ra:[124,255,208],Ac:[110,170,255],P:[170,255,150],Po:[120,190,255]};
+const VARME=[[480,120,0,0,0],[800,255,40,0,.6],[1300,255,150,20,.8],[2200,255,230,120,.9],[3500,255,255,255,.95]];
+function varme(){
+  if(T<480)return null;if(T>=3500)return VARME[4].slice(1);
+  for(let i=0;i<4;i++){const a=VARME[i],b=VARME[i+1];if(T<b[0]){const k=(T-a[0])/(b[0]-a[0]);return [1,2,3,4].map(j=>a[j]+(b[j]-a[j])*k)}}
+}
+function farge(rgb,v,alfa){
+  let [r,g,b]=rgb;if(v){const a=v[3];r+= (v[0]-r)*a;g+=(v[1]-g)*a;b+=(v[2]-b)*a}
+  return `rgba(${r|0},${g|0},${b|0},${alfa})`;
+}
+function tilpass(){const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d}
+new ResizeObserver(tilpass).observe(cv);tilpass();
+const luftP=[];for(let i=0;i<24;i++){const a=Math.random()*6.28;luftP.push({x:Math.random()*300,y:40+Math.random()*200,vx:Math.cos(a),vy:Math.sin(a),o:i%5===0})}
+function gassSteg(p,fart,W,H,py){
+  let sp=Math.hypot(p.vx,p.vy);
+  if(sp<.05){const a=Math.random()*6.28;p.vx=Math.cos(a);p.vy=Math.sin(a);sp=1}
+  const k=1+(fart/sp-1)*.1;p.vx*=k;p.vy*=k;p.x+=p.vx;p.y+=p.vy;
+  if(p.x<5){p.x=5;p.vx=Math.abs(p.vx)}if(p.x>W-5){p.x=W-5;p.vx=-Math.abs(p.vx)}
+  if(p.y<py+5){p.y=py+5;p.vy=Math.abs(p.vy)}if(p.y>H-5){p.y=H-5;p.vy=-Math.abs(p.vy)}
+}
+
+function bilde(){
+  const d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight,py=pistonY(),TK=T+273.15,v=varme(),na=performance.now();
+  const fart=Math.max(.6,Math.min(6,1.6*Math.sqrt(TK/293)));
+  ctx.setTransform(d,0,0,d,0,0);
+  const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0A1036');bg.addColorStop(1,'#060918');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(130,150,255,.09)';ctx.lineWidth=1;ctx.beginPath();for(let x=24;x<W;x+=24){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=24;y<H;y+=24){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
+  ctx.fillStyle='#232E78';ctx.fillRect(0,0,W,py);ctx.fillStyle='#8EA0FF';ctx.fillRect(0,py-5,W,5);
+  if(T<0||T>150){const k=T<0?Math.min(1,-T/273):Math.min(1,(T-150)/2500),g=ctx.createRadialGradient(W/2,H*.55,H*.2,W/2,H*.55,Math.max(W,H)*.75);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,T<0?`rgba(90,190,255,${.38*k})`:`rgba(255,${120-70*k|0},40,${.12+.3*k})`);ctx.fillStyle=g;ctx.fillRect(0,py,W,H-py)}
+  if(luft){for(const p of luftP){gassSteg(p,fart*.8,W,H,py);ctx.fillStyle=p.o?'rgba(159,224,245,.75)':'rgba(169,198,255,.6)';ctx.beginPath();ctx.arc(p.x,p.y,3.2,0,6.29);ctx.fill()}}
+  const faste=subs.filter(s=>s.phase!=='g'),sw=W/Math.max(1,faste.length);
+  faste.forEach((s,i)=>{s.x0=i*sw;s.w=sw;s.cx=s.x0+sw/2;s.sp=Math.min(12,(sw-16)/9);s.lh=Math.max(14,Math.min(70,36*130/(sw-12)))});
+  subs.filter(s=>s.phase==='g').forEach(s=>{s.cx=W/2});
+  for(const s of subs){
+    const dd=s.def,glod=s.glod&&s.glod.til>na?s.glod:null;
+    const egen=SELVLYS[s.id],hv=s.phase!=='g'&&(v&&v[3]>0?[v[0]|0,v[1]|0,v[2]|0,.75*v[3],70+190*v[3]]:egen?[...egen,.4+.08*Math.sin(na*.004),80]:null);
+    if(hv){const hy=H-12-(s.phase==='s'?2*s.sp:s.lh/2),g=ctx.createRadialGradient(s.cx,hy,4,s.cx,hy,hv[4]);g.addColorStop(0,`rgba(${hv[0]},${hv[1]},${hv[2]},${hv[3]})`);g.addColorStop(1,`rgba(${hv[0]},${hv[1]},${hv[2]},0)`);ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.fillRect(s.cx-hv[4],hy-hv[4],hv[4]*2,hv[4]*2);ctx.globalCompositeOperation='source-over'}
+    if(s.phase==='s'){ctx.fillStyle=farge(s.rgb,v,.42);const w=9*s.sp+6,h=4*s.sp+4;ctx.beginPath();ctx.roundRect(s.cx-w/2,H-8-h,w,h,6);ctx.fill();ctx.fillStyle='rgba(255,255,255,.16)';ctx.beginPath();ctx.roundRect(s.cx-w/2+3,H-8-h+3,w-6,h*.28,4);ctx.fill()}
+    if(s.phase==='l'){const t0=H-6-s.lh-4,xa=s.x0+3,xb=s.x0+s.w-3;ctx.beginPath();ctx.moveTo(xa,H-4);for(let x=xa;x<=xb;x+=6)ctx.lineTo(x,t0+Math.sin(x*.05+na*.004)*2.6);ctx.lineTo(xb,t0);ctx.lineTo(xb,H-4);ctx.closePath();ctx.fillStyle=farge(s.rgb,v,.42);ctx.fill();ctx.beginPath();for(let x=xa;x<=xb;x+=6)ctx.lineTo(x,t0+Math.sin(x*.05+na*.004)*2.6);ctx.strokeStyle=farge(s.rgb,v,.95);ctx.lineWidth=2;ctx.stroke()}
+    if(glod){const fl=.85+.15*Math.sin(na*.03);ctx.fillStyle=glod.c;ctx.globalAlpha=(P<=.2?.34:.16)*fl;ctx.fillRect(0,py,W,H-py);ctx.globalAlpha=1;ctx.shadowColor=glod.c;ctx.shadowBlur=P<=.2?34:18}
+    ctx.fillStyle=glod?glod.c:farge(s.rgb,s.phase==='g'?null:v,s.phase==='g'?.95:1);
+    if(!glod&&s.phase==='g'){ctx.shadowColor=dd.c;ctx.shadowBlur=9}
+    ctx.beginPath();
+    s.parts.forEach((p,i)=>{
+      if(s.phase==='s'){
+        const hx=s.cx+(i%9-4)*s.sp,hy=H-10-s.sp*.5-(i/9|0)*s.sp,j=Math.min(2.2,.1+1.6*TK/(dd.tm+274));
+        p.x+=(hx-p.x)*.18+(Math.random()-.5)*j;p.y+=(hy-p.y)*.18+(Math.random()-.5)*j;p.vx=p.vy=0;
+      }else if(s.phase==='l'){
+        const top=H-6-s.lh,x0=s.x0+8,x1=s.x0+s.w-8;
+        p.vx+=(Math.random()-.5)*.4;p.vy+=(Math.random()-.5)*.25;if(p.y<top)p.vy+=.7;
+        p.vx*=.93;p.vy*=.93;p.x+=p.vx;p.y+=p.vy;
+        if(p.x<x0){p.x=x0;p.vx=Math.abs(p.vx)}if(p.x>x1){p.x=x1;p.vx=-Math.abs(p.vx)}
+        if(p.y>H-10){p.y=H-10;p.vy=-Math.abs(p.vy)*.3}
+      }else gassSteg(p,fart,W,H,py);
+      ctx.moveTo(p.x+4.5,p.y);ctx.arc(p.x,p.y,4.5,0,6.29);
+    });
+    ctx.fill();ctx.shadowBlur=0;
+    if(glod){ctx.globalCompositeOperation='lighter';ctx.fillStyle=glod.c;ctx.globalAlpha=P<=.2?.3:.16;ctx.beginPath();for(const p of s.parts){ctx.moveTo(p.x+16,p.y);ctx.arc(p.x,p.y,P<=.2?18:12,0,6.29)}ctx.fill();ctx.fillStyle='#fff';ctx.globalAlpha=.85;ctx.beginPath();for(const p of s.parts){ctx.moveTo(p.x+2,p.y);ctx.arc(p.x,p.y,2,0,6.29)}ctx.fill();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
+    if(s.id==='dia'&&Math.random()<.3){const p=s.parts[Math.random()*36|0];ctx.fillStyle='#fff';ctx.fillRect(p.x-1,p.y-6,2,12);ctx.fillRect(p.x-6,p.y-1,12,2)}
+    if(s.phase!=='g'){ctx.fillStyle='#FFFFFF';ctx.font='600 14px Fredoka,sans-serif';ctx.textAlign='center';ctx.fillText(dd.sy,s.cx,H-14-(s.phase==='s'?4*s.sp+8:s.lh+8))}
+  }
+  ringer=ringer.filter(r=>--r.liv>0);
+  for(const r of ringer){r.r+=7*r.st;ctx.strokeStyle=`rgba(255,255,255,${r.liv/28})`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,6.29);ctx.stroke()}
+  ctx.globalCompositeOperation='lighter';
+  flammer=flammer.filter(f=>--f.liv>0);
+  for(const f of flammer){const k=f.liv/f.maks,R=90+150*k,g=ctx.createRadialGradient(f.x,H-50,6,f.x,H-50,R),c=hex(f.c);g.addColorStop(0,`rgba(${c},${.6*k+.1})`);g.addColorStop(1,`rgba(${c},0)`);ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(f.x-R,H-50-R,R*2,R*2);for(let i=0;i<9;i++){const h=(45+Math.random()*80)*k+14,w=10+Math.random()*13;ctx.fillStyle=i<3?'#ffffff':f.c;ctx.globalAlpha=(i<3?.25:.4)*k+.1;ctx.beginPath();ctx.ellipse(f.x+(Math.random()-.5)*(i<3?14:36),H-28-h/2,i<3?w*.5:w,h/2,0,0,6.29);ctx.fill()}}
+  ctx.globalAlpha=1;
+  gnister=gnister.filter(g=>--g.liv>0);
+  for(const g of gnister){g.vy+=.12;g.x+=g.vx;g.y+=g.vy;ctx.fillStyle=g.c;ctx.globalAlpha=Math.min(1,g.liv/30);ctx.fillRect(g.x-2,g.y-2,4,4)}
+  ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  bobl=bobl.filter(b=>--b.liv>0&&b.y>py);
+  ctx.strokeStyle='#dff3ff';for(const b of bobl){b.y-=b.v;b.x+=(Math.random()-.5);ctx.beginPath();ctx.arc(b.x,b.y,3,0,6.29);ctx.stroke()}
+  konfetti=konfetti.filter(k=>--k.liv>0&&k.y<H+10);
+  for(const k of konfetti){k.vy+=.08;k.x+=k.vx;k.y+=k.vy;k.a+=k.va;ctx.save();ctx.translate(k.x,k.y);ctx.rotate(k.a);ctx.fillStyle=k.c;ctx.globalAlpha=Math.min(1,k.liv/25);ctx.fillRect(-4,-2.5,8,5);ctx.restore()}
+  ctx.globalAlpha=1;
+  if(blinkA>.01){ctx.fillStyle=`rgba(255,255,255,${blinkA})`;ctx.fillRect(0,0,W,H);blinkA*=.9}
+  {const rn=Math.max(0,...subs.map(s=>s.def.rad||0));if(rn&&Math.random()<[0,.03,.08,.2,.45][rn])lydTikk()}
+  requestAnimationFrame(bilde);
+}
+
+/* ---------- styring ---------- */
+const tSkyv=$('#tSkyv'),pSkyv=$('#pSkyv');
+const ANK=[[0,-273],[140,-196],[300,0],[340,20],[460,100],[620,1000],[820,3000],[1000,6000]];
+const mellom=(v,i,j)=>{for(let n=0;n<ANK.length-1;n++){const a=ANK[n],b=ANK[n+1];if(v<=b[i])return Math.round(a[j]+(v-a[i])/(b[i]-a[i])*(b[j]-a[j]))}return ANK[ANK.length-1][j]};
+const sTilT=s=>mellom(s,0,1);
+const tTilS=t=>mellom(t,1,0);
+function settT(t,fraSkyv){T=Math.max(-273,Math.min(6000,t));if(!fraSkyv)tSkyv.value=tTilS(T);endret()}
+function settP(p,fraSkyv){P=p;if(!fraSkyv)pSkyv.value=Math.round((Math.log10(p)+2)*100);endret()}
+function endret(){tegnMaalere();oppdaterFaser();reager(null)}
+tSkyv.oninput=()=>settT(sTilT(+tSkyv.value),true);
+pSkyv.oninput=()=>{const p=Math.pow(10,-2+pSkyv.value/100);settP(Math.abs(p-1)<.03?1:p,true)};
+function vrider(el,inn){
+  let aktiv=false;
+  const sett=(e,forste)=>{
+    const r=el.getBoundingClientRect();
+    let a=Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI;
+    a=Math.max(-135,Math.min(135,a));
+    const maks=+inn.max,v=Math.round((a+135)/270*maks);
+    if(!forste&&Math.abs(v-inn.value)>maks*.5)return;
+    inn.value=v;inn.oninput();
+  };
+  el.addEventListener('pointerdown',e=>{aktiv=true;try{el.setPointerCapture(e.pointerId)}catch(_){}inn.focus({preventScroll:true});sett(e,true);e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(aktiv)sett(e,false)});
+  const slutt=()=>{aktiv=false};el.addEventListener('pointerup',slutt);el.addEventListener('pointercancel',slutt);
+}
+vrider($('#tVr'),tSkyv);vrider($('#pVr'),pSkyv);
+function merker(boks,liste){
+  for(const [tekst,vinkel,gjor] of liste){
+    const b=document.createElement('button');b.type='button';b.className='merk';b.textContent=tekst;
+    const r=vinkel*Math.PI/180;b.style.left=(50+43*Math.sin(r))+'%';b.style.top=(50-43*Math.cos(r))+'%';b.onclick=gjor;boks.appendChild(b);
+  }
+}
+merker($('#tBoks'),[[-196,'−196°'],[20,'20°'],[100,'100°'],[1000,'1000°']].map(([t,n])=>[n,-135+tTilS(t)/1000*270,()=>settT(t)]));
+merker($('#pBoks'),[[.01,'0,01'],[1,'1'],[100,'100'],[100000,'maks']].map(([p,n])=>[n,-135+(Math.log10(p)+2)/7*270,()=>settP(p)]));
+function steg(b){const d=+b.dataset.d;if(b.dataset.steg==='t')settT(T+d);else{pSkyv.value=Math.max(0,Math.min(700,+pSkyv.value+d));pSkyv.oninput()}}
+document.querySelectorAll('[data-steg]').forEach(b=>{
+  let t1,t2;const stopp=()=>{clearTimeout(t1);clearInterval(t2)};
+  b.addEventListener('pointerdown',()=>{steg(b);stopp();t1=setTimeout(()=>{t2=setInterval(()=>steg(b),70)},400)});
+  ['pointerup','pointerleave','pointercancel'].forEach(n=>b.addEventListener(n,stopp));
+  b.addEventListener('click',e=>{if(e.detail===0)steg(b)});
+});
+$('#vVann').onclick=()=>settInn('vann');
+$('#vFyr').onclick=()=>{startLyd();if(harO())flamme(cv.clientWidth/2,'#ffb347',35);reager('fyr');tegnChips()};
+$('#vStrom').onclick=()=>{startLyd();reager('strom');tegnChips()};
+$('#vTom').onclick=()=>{subs=[];tegnChips();notat(luft?'Kammeret er tømt. Det er fortsatt luft der inne.':'Kammeret er tømt. Det er helt uten luft.')};
+$('#luftKn').onclick=e=>{
+  luft=!luft;e.currentTarget.textContent=luft?'Pump ut lufta':'Slipp inn luft';e.currentTarget.setAttribute('aria-checked',luft);
+  $('#luftTekst').textContent=luft?'Kammeret er fylt med luft':'Vakuum, helt uten luft';
+  notat(luft?'Lufta er sluppet inn igjen. Luft er mest nitrogen, og omtrent en femdel oksygen.':'Lufta er pumpet ut. Nå er det vakuum i kammeret, og da kan ingenting brenne.');
+  tegnChips();reager(null);
+};
+$('#chips').onclick=e=>{const b=e.target.closest('[data-ut]');if(b){fjern(b.dataset.ut);tegnChips();notat(DEF[b.dataset.ut].navn+' er tatt ut.')}};
+$('#lydKnapp').onclick=e=>{lyd=!lyd;e.currentTarget.textContent=lyd?'Lyd på':'Lyd av';e.currentTarget.setAttribute('aria-pressed',lyd)};
+
+/* ---------- bibliotek ---------- */
+let bibValgt='H',bibFra=null;
+const kildeListe=k=>k.length?`<h4>Kilder</h4><ul class="kilder">${k.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul>`:'';
+const RAPPORT=[['sporsmal','Hva lurer vi på?','Skriv spørsmålet dere vil finne svar på.'],['hypotese','Hypotese: Hva tror vi skjer, og hvorfor?','Jeg tror at … fordi …'],['utstyr','Utstyr',''],['gjorde','Slik gjorde vi',''],['saa','Observasjoner: Dette så vi','Skriv bare det dere så, hørte eller målte.'],['betyr','Slutning: Dette tror vi det betyr',''],['feil','Feilkilder: Hva kan ha gjort resultatet usikkert?',''],['laerte','Dette lærte vi','']];
+let gj=null,gjPoeng=0,gjRunder=0;
+function nyGjett(){const pool=Object.keys(RIK),mal=pool[Math.random()*pool.length|0];gj={mal,valg:[mal,...pool.filter(x=>x!==mal).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5),steg:1,feil:[],ferdig:false,fikk:0}}
+function gjHint(d,i){
+  if(i===1)return `Jeg er ${['edel','akt','lan'].includes(d.cat)?'en':'et'} ${KAT[d.cat].toLowerCase()}. Ved romtemperatur er jeg ${{s:'et fast stoff',l:'en væske',g:'en gass'}[fase(d,20,1)]}.`;
+  if(i===2)return d.hv.toLowerCase().includes(d.navn.toLowerCase())||d.tb<d.tm?`Jeg ${d.tb<d.tm?'blir til gass':'koker'} ved ${grad(d.tb)} °C.`:`Du finner meg i ${d.hv}.`;
+  return `Jeg har nummer ${d.n} i periodesystemet, og symbolet mitt begynner på ${d.id[0]}.`;
+}
+function tegnGjett(){
+  if(!gj)nyGjett();const d=EL[gj.mal];
+  $('#bibArt').className='';
+  $('#bibArt').innerHTML=`<span class="gravert">Gjettelek · ${gjPoeng} poeng på ${gjRunder} runder</span><h3>Hvilket grunnstoff er jeg?</h3>
+    <ol class="punkt">${[1,2,3].filter(i=>i<=gj.steg).map(i=>`<li>${gjHint(d,i)}</li>`).join('')}</ol>
+    <div class="gjValg">${gj.valg.map(v=>`<button class="kn${gj.ferdig&&v===gj.mal?' gul':''}" type="button" data-gj="${v}" ${gj.ferdig||gj.feil.includes(v)?'disabled':''}>${EL[v].navn}</button>`).join('')}</div>
+    <p aria-live="polite"><b>${gj.ferdig?(gj.fikk?`Riktig! Jeg er ${d.navn.toLowerCase()}. Du fikk ${gj.fikk} poeng.`:`Jeg er ${d.navn.toLowerCase()}.`):gj.feil.length?'Ikke helt. Her er et hint til.':'Tre poeng for riktig svar på første hint, to på andre og ett på tredje.'}</b></p>
+    ${gj.ferdig?`<div class="rad"><button class="kn gul" type="button" data-gjneste>Neste grunnstoff</button><button class="kn" type="button" data-bib="${d.id}">Les om ${d.navn.toLowerCase()}</button></div>`:''}`;
+}
+function ekstraSide(){
+  const art=$('#bibArt');
+  if(bibValgt.startsWith('forsok:')){
+    const f=FORSOK.find(x=>'forsok:'+x.id===bibValgt);art.className='';
+    art.innerHTML=`<span class="gravert">${f.type} · ${f.tid} · Tema: ${f.tema}</span><h3>${f.tittel}</h3>
+      <h4>Du trenger</h4><ul class="punkt">${f.utstyr.map(u=>`<li>${u}</li>`).join('')}</ul>
+      <h4>Slik gjør du</h4><ol class="punkt">${f.steg.map(u=>`<li>${u}</li>`).join('')}</ol>
+      <h4>Hva skjer?</h4><p>${f.skjer}</p><h4>Hvorfor?</h4><p>${f.hvorfor}</p>
+      <p class="farenote"><b>Sikkerhet.</b> ${f.sikkerhet}</p>
+      <h4>Prøv i laben etterpå</h4><p>${f.lab}</p>
+      <div><button class="kn gul" type="button" data-bib="rapport:${f.id}">Skriv rapport fra forsøket</button></div>${kildeListe(f.kilder)}`;
+    return true;
+  }
+  if(bibValgt.startsWith('rapport:')){
+    const f=FORSOK.find(x=>'rapport:'+x.id===bibValgt);art.className='';
+    art.innerHTML=`<span class="gravert">Rapportmal</span><h3>Rapport: ${f.tittel}</h3>
+      <div class="rapport">
+        <label for="r-navn">Navn</label><input id="r-navn" type="text" autocomplete="off">
+        <label for="r-dato">Dato</label><input id="r-dato" type="text" autocomplete="off" value="${new Date().toLocaleDateString('nb-NO')}">
+        ${RAPPORT.map(r=>`<label for="r-${r[0]}">${r[1]}</label><textarea id="r-${r[0]}" rows="3" placeholder="${r[2]}">${r[0]==='utstyr'?f.utstyr.join('\n'):''}</textarea>`).join('')}
+      </div>
+      <div class="rad"><button class="kn gul" type="button" data-skrivut>Skriv ut rapporten</button><button class="kn" type="button" data-kopier="${f.tittel}">Kopier rapporten</button><button class="kn" type="button" data-bib="forsok:${f.id}">Tilbake til forsøket</button></div>
+      <p id="kopiSvar" aria-live="polite">Ingenting lagres her. Skriv ut eller kopier rapporten før du lukker siden.</p>`;
+    return true;
+  }
+  if(bibValgt==='ord'){
+    art.className='';
+    art.innerHTML=`<span class="gravert">Ordliste</span><h3>Ord det er lurt å kunne</h3><dl class="ordliste">${ORDLISTE.map(o=>`<div><dt>${o[0]}</dt><dd>${o[1]}</dd></div>`).join('')}</dl>`;
+    return true;
+  }
+  if(bibValgt==='gjett'){tegnGjett();return true}
+  return false;
+}
+function tegnBib(){
+  try{speechSynthesis.cancel()}catch(e){}
+  tegnBib0();
+  const h=$('#bibArt h3');
+  if(h&&'speechSynthesis' in window&&bibValgt!=='gjett'&&!bibValgt.startsWith('rapport:'))h.insertAdjacentHTML('afterend','<div><button class="kn" type="button" data-les-opp>Les opp</button></div>');
+  if(h&&bibValgt!=='ord'&&bibValgt!=='gjett'&&!bibValgt.startsWith('rapport:'))$('#bibArt').insertAdjacentHTML('beforeend','<div><button class="lenke" type="button" data-bib="ord">Vanskelige ord? Åpne ordlista</button></div>');
+}
+function tegnBib0(){
+  const kn=(d)=>`<button type="button" class="${d.cat||''}" data-bib="${d.id}" aria-current="${d.id===bibValgt}" aria-label="${d.navn}">${d.sy}</button>`;
+  $('#bibListe').innerHTML=`<span class="gravert">Grunnstoffer</span><div class="hylle">${Object.values(EL).map(kn).join('')}</div><span class="gravert">Stoffer du kan lage</span><div class="hylle">${Object.values(FORB).map(kn).join('')}</div><span class="gravert">Historier om oppdagelser</span><div class="histListe">${HISTORIER.map(h=>`<button type="button" data-bib="hist:${h.id}" aria-current="${'hist:'+h.id===bibValgt}"><b>${h.aar}</b>${h.tittel}</button>`).join('')}</div><span class="gravert">Forsøk i klasserommet</span><div class="histListe">${FORSOK.map(f=>`<button type="button" data-bib="forsok:${f.id}" aria-current="${'forsok:'+f.id===bibValgt||'rapport:'+f.id===bibValgt}">${f.tittel}</button>`).join('')}</div><span class="gravert">Mer</span><div class="histListe"><button type="button" data-bib="ord" aria-current="${bibValgt==='ord'}">Ordliste</button><button type="button" data-bib="gjett" aria-current="${bibValgt==='gjett'}">Gjettelek: Hvilket grunnstoff er jeg?</button></div>`;
+  if(ekstraSide())return;
+  if(bibValgt.startsWith('hist:')){
+    const h=HISTORIER.find(x=>'hist:'+x.id===bibValgt);
+    $('#bibArt').className='';
+    $('#bibArt').innerHTML=`<span class="gravert">Historie · ${h.aar}</span><h3>${h.tittel}</h3><img class="histBilde" src="bilder/${h.id}.jpg" width="1120" height="625" alt="${HISTORIEBILDE[h.id]}">${h.tekst.map(t=>`<p>${t}</p>`).join('')}
+      <h4>Grunnstoffene i historien</h4><div class="rad">${h.el.map(e=>`<button class="kn" type="button" data-bib="${e}">${EL[e].navn}</button>`).join('')}</div>
+      <h4>Kilder</h4><ul class="kilder">${h.kilder.map(k=>`<li><a href="${k[1]}" target="_blank" rel="noopener">${k[0]}</a></li>`).join('')}</ul>`;
+    return;
+  }
+  const d=DEF[bibValgt],rom=d.ukjent?'ukjent':(d.fase||FASER)[fase(d,20,1)],sub=d.tb<d.tm;
+  const fakta=`<dl class="fakta"><div><dt>Ved romtemperatur</dt><dd>${rom}</dd></div><div><dt>Smeltepunkt</dt><dd>${d.ukjent?'ikke målt':sub?'smelter ikke ved vanlig trykk':grad(d.tm)+' °C'}</dd></div><div><dt>${sub?'Blir til gass ved':'Kokepunkt'}</dt><dd>${d.ukjent?'ikke målt':d.tb>9000?'brytes ned før det koker':grad(d.tb)+' °C'}</dd></div></dl>`;
+  const fare=d.fare||(d.radio?'Stoffet er radioaktivt.':'');
+  const topp=d.n?`<span class="gravert">Nummer ${d.n} · ${KAT[d.cat]}${d.radio?' · radioaktivt, '+RADORD[d.rad]+' stråling':''}</span>`:'<span class="gravert">Stoff du kan lage</span>';
+  const kropp=!d.n?`<h4>Hva er det?</h4><p>${d.hva}</p><h4>Slik lager du det</h4><p>${d.lag}</p>`:
+    d.hva?`<h4>Hva er det?</h4><p>${d.hva}</p><h4>Hvor brukes det?</h4><p>${d.bruk}</p><h4>Visste du?</h4><p>${d.visste}</p><h4>Prøv i laben</h4><p>${d.prov}</p>`:
+    `<h4>Hva er det?</h4><p>${d.kort}</p>${d.kunstig?`<p>${KUNSTIG}</p>`:''}`;
+  $('#bibArt').className=d.cat||'';
+  $('#bibArt').innerHTML=`${topp}<h3>${d.navn}<span>${d.sy}</span></h3>${fakta}${kropp}${fare?`<p class="farenote"><b>Farlig på ordentlig.</b> ${fare}</p>`:''}${HISTORIER.filter(h=>h.el.includes(d.id)).map(h=>`<div><button class="lenke" type="button" data-bib="hist:${h.id}">Les historien: ${h.tittel}</button></div>`).join('')}${d.n?`<div><button class="kn gul" type="button" data-legg="${d.id}">Legg ${d.navn.toLowerCase()} i kammeret</button></div>`:''}`;
+}
+function aapneBib(id){if(id)bibValgt=id;bibFra=document.activeElement;tegnBib();$('#bib').hidden=false;$('#bibLukk').focus()}
+function lukkBib(){try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('#bib audio').forEach(a=>a.pause());$('#bib').hidden=true;if(bibFra&&bibFra.focus)bibFra.focus()}
+$('#bibKnapp').onclick=()=>aapneBib();
+$('#forsokKnapp').onclick=()=>aapneBib('forsok:sproyte');
+$('#gjettKnapp').onclick=()=>aapneBib('gjett');
+$('#bib').addEventListener('click',e=>{
+  const g=e.target.closest('[data-gj]');
+  if(g&&!gj.ferdig){const v=g.dataset.gj;if(v===gj.mal){gj.ferdig=true;gj.fikk=4-gj.steg;gjPoeng+=gj.fikk;gjRunder++}else{gj.feil.push(v);if(gj.steg<3)gj.steg++;else{gj.ferdig=true;gjRunder++}}tegnGjett();return}
+  if(e.target.closest('[data-gjneste]')){nyGjett();tegnGjett();return}
+  if(e.target.closest('[data-skrivut]')){document.querySelectorAll('.rapport textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+6)+'px'});window.print();return}
+  const k=e.target.closest('[data-kopier]');
+  if(k){const v=id=>($('#r-'+id).value||'').trim();
+    const t=`RAPPORT: ${k.dataset.kopier}\nNavn: ${v('navn')}\nDato: ${v('dato')}\n\n`+RAPPORT.map(r=>`${r[1]}\n${v(r[0])||'–'}`).join('\n\n');
+    const ok=()=>{$('#kopiSvar').textContent='Rapporten er kopiert. Lim den inn der du skal levere.'},nei=()=>{$('#kopiSvar').textContent='Kopieringen virket ikke her. Marker teksten i feltene og kopier for hånd.'};
+    try{navigator.clipboard.writeText(t).then(ok,nei)}catch(_){nei()}return}
+  const l=e.target.closest('[data-les-opp]');
+  if(l){
+    if(speechSynthesis.speaking){speechSynthesis.cancel();l.textContent='Les opp';return}
+    const tekst=[...document.querySelectorAll('#bibArt h3,#bibArt h4,#bibArt p,#bibArt .punkt li,#bibArt dt,#bibArt dd')].filter(n=>!n.closest('.kilder')&&!n.querySelector('button')).map(n=>n.textContent.trim().replace(/[.:?!]*$/,'.')).join(' ');
+    const u=new SpeechSynthesisUtterance(tekst);u.lang='nb-NO';u.rate=.95;
+    const st=speechSynthesis.getVoices().find(x=>/^(nb|no)/i.test(x.lang));if(st)u.voice=st;
+    u.onend=u.onerror=()=>{l.textContent='Les opp'};l.textContent='Stopp opplesingen';speechSynthesis.speak(u);return}
+  if(e.target.closest('#bibListe [data-bib]')&&innerWidth<760)$('#bibArt').scrollIntoView({block:'start'});
+});
+let nullKlar=0;
+$('#nullstill').onclick=e=>{
+  const b=e.currentTarget;
+  if(nullKlar){nullKlar=0;found.clear();uhell=0;lagre();subs=[];$('#sprekker').innerHTML='';$('#rydd').hidden=true;$('#sisteFunn').textContent='';tegnOppdrag();tegnChips();b.textContent='Start på nytt';notat('Alt er nullstilt. Laben er klar for en ny forsker.');return}
+  nullKlar=1;b.textContent='Trykk en gang til for å slette alle oppdagelser';setTimeout(()=>{if(nullKlar){nullKlar=0;b.textContent='Start på nytt'}},5000);
+};
+$('#losninger').innerHTML=TEMA.map(t=>`<h4>${t.navn}</h4><dl>${t.opp.map(o=>`<dt>${o[1]}</dt><dd>${LOSNING[o[0]]}</dd>`).join('')}</dl>`).join('');
+$('#bibLukk').onclick=lukkBib;
+$('#bib').addEventListener('click',e=>{
+  if(e.target.id==='bib')return lukkBib();
+  const b=e.target.closest('[data-bib]');if(b){bibValgt=b.dataset.bib;tegnBib();const n=$(`[data-bib="${bibValgt}"]`);if(n)n.focus();return}
+  const l=e.target.closest('[data-legg]');if(l){lukkBib();settInn(l.dataset.legg);$('#kammerWrap').scrollIntoView({block:'nearest'})}
+});
+$('#bib').addEventListener('keydown',e=>{if(e.key==='Escape')lukkBib()});
+$('#notat').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(b)aapneBib(b.dataset.les)});
+
+/* ---------- periodesystem med dra-og-slipp ---------- */
+(function(){
+  let h='';
+  for(const d of Object.values(EL))h+=`<button type="button" class="el ${d.cat}${d.radio?' radio':''}${d.kunstig?' kunstig':''}${d.r>=8?' f':''}" style="--k:${d.k};--r:${d.r}" data-id="${d.id}" title="${d.navn}" aria-label="${d.navn}, legg i kammeret"><span class="nr">${d.n}</span><span class="sy">${d.id}</span><span class="na">${d.navn}</span></button>`;
+  h+='<span class="tom" style="--k:3;--r:6" aria-hidden="true">57–71</span><span class="tom" style="--k:3;--r:7" aria-hidden="true">89–103</span>';
+  $('#brett').innerHTML=h;
+})();
+let drag=null;
+document.querySelectorAll('.el').forEach(b=>{
+  b.addEventListener('pointerdown',e=>{drag={id:b.dataset.id,x:e.clientX,y:e.clientY,b,spok:null};try{b.setPointerCapture(e.pointerId)}catch(_){}} );
+  b.addEventListener('pointermove',e=>{
+    if(!drag||drag.b!==b)return;
+    if(!drag.spok&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.spok=b.cloneNode(true);drag.spok.id='spok';drag.spok.removeAttribute('data-id');drag.spok.removeAttribute('style');document.body.appendChild(drag.spok)}
+    if(drag.spok){drag.spok.style.left=e.clientX+'px';drag.spok.style.top=e.clientY+'px';const r=cv.getBoundingClientRect();
+      $('#kammerWrap').classList.toggle('over',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}
+  });
+  const slipp=e=>{
+    if(!drag||drag.b!==b)return;const d=drag;drag=null;$('#kammerWrap').classList.remove('over');
+    if(d.spok){d.spok.remove();const r=cv.getBoundingClientRect();
+      if(e.type==='pointerup'&&e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)settInn(d.id,e.clientX-r.left);
+    }else if(e.type==='pointerup')settInn(d.id);
+  };
+  b.addEventListener('pointerup',slipp);b.addEventListener('pointercancel',slipp);
+  b.addEventListener('click',e=>{if(e.detail===0)settInn(b.dataset.id)});
+});
+
+tegnOppdrag();tegnChips();tegnMaalere();requestAnimationFrame(bilde);
+</script>
+</body>
+</html>
