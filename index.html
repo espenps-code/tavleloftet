@@ -117,6 +117,22 @@
 .paa-vei{margin:0;font-size:16px;line-height:1.55;color:var(--dempet)}
 @media (max-width:960px){.sted{padding:52px 20px}.sted.stor{padding:24px 14px}.sted.snudd .sted-bilde{order:0}.reisefliser{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 </style>
+<style>
+/* Nytt på loftet: de siste tingene som er lagt ut. Lista ligger i js/nyheter.js. */
+.nytt{padding:44px 24px 8px;scroll-margin-top:60px}
+.nytt-topp{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:18px}
+.nytt-topp h2{margin:0;font-size:clamp(26px,3vw,34px);line-height:1.1;color:var(--papir)}
+.nytt-rad{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--linje) transparent}
+.nytt-kort{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;background:var(--kort);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--lys);transition:transform .25s,box-shadow .25s}
+.nytt-kort:hover{transform:translateY(-5px);box-shadow:0 16px 28px rgba(0,0,0,.4);color:var(--lys)}
+.nytt-kort img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.nytt-kort div{display:flex;flex-direction:column;gap:4px;padding:13px 16px 16px}
+.nytt-kort small{font-size:13px;font-weight:800;letter-spacing:.4px;color:var(--lys-dempet)}
+.nytt-kort strong{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.15;color:var(--papir)}
+.nytt-kort span{font-size:15px;line-height:1.45;color:#DCE4E0}
+.nytt-ny{position:absolute;left:12px;top:12px;background:var(--rav);color:var(--blekk);font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:4px 11px;border-radius:999px;box-shadow:0 3px 0 var(--rav-skygge)}
+@media (max-width:960px){.nytt{padding:32px 20px 0}.nytt-rad{grid-auto-columns:78%}}
+</style>
 </head>
 <body>
 
@@ -172,6 +188,16 @@
   <a href="#skreddersydd" data-sted="skreddersydd" style="--f:#9BDB78"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.3 6.9.800-5.1 4.7 1.4 6.800L12 17.200l-6.1 3.4 1.4-6.800L2.2 9.100l6.9-.800z"/></svg>Skreddersydd</a>
   <a href="#nabolaget" data-sted="nabolaget" style="--f:#F58F70"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path fill="currentColor" d="M7 3h13l-3.5 4.500L20 12H7z"/></svg>Erobre nabolaget</a>
 </div></nav>
+
+<section class="nytt" id="nytt" aria-labelledby="nytt-tittel" hidden>
+  <div class="wrap">
+    <div class="nytt-topp">
+      <p class="eyebrow">Nytt på loftet</p>
+      <h2 id="nytt-tittel">Sist lagt ut</h2>
+    </div>
+    <div class="nytt-rad" id="nytt-rad"></div>
+  </div>
+</section>
 
 <section class="sted stor" id="myntland" style="--farge:#0F6E63;--farge-lys:#5FD3BE" aria-labelledby="myntland-tittel">
   <div class="wrap sted-indre">
@@ -414,6 +440,27 @@
   document.querySelectorAll('.sted').forEach(function (s) { obs.observe(s); });
   var hero = document.querySelector('.hero');
   if (hero) new IntersectionObserver(function (t) { if (t[0].isIntersecting) sett(''); }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+})();
+</script>
+<script src="js/nyheter.js"></script>
+<script>
+// Nytt på loftet: tegner de seks nyeste fra js/nyheter.js
+(function () {
+  var liste = (window.TL_NYHETER || []).slice().sort(function (a, b) { return a.dato < b.dato ? 1 : a.dato > b.dato ? -1 : 0; }).slice(0, 6);
+  var rad = document.getElementById('nytt-rad');
+  if (!rad || !liste.length) return;
+  var mnd = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+  var naa = Date.now();
+  liste.forEach(function (n) {
+    var d = n.dato.split('-'), a = document.createElement('a'), ny = (naa - new Date(n.dato + 'T12:00:00').getTime()) < 7 * 864e5;
+    a.className = 'nytt-kort'; a.href = n.lenke;
+    var img = document.createElement('img'); img.src = n.bilde; img.alt = ''; img.loading = 'lazy'; a.appendChild(img);
+    if (ny) { var m = document.createElement('b'); m.className = 'nytt-ny'; m.textContent = 'Ny'; a.appendChild(m); }
+    var boks = document.createElement('div');
+    [['small', (+d[2]) + '. ' + mnd[+d[1] - 1] + ' · ' + n.hvor], ['strong', n.tittel], ['span', n.tekst]].forEach(function (x) { var e = document.createElement(x[0]); e.textContent = x[1]; boks.appendChild(e); });
+    a.appendChild(boks); rad.appendChild(a);
+  });
+  document.getElementById('nytt').hidden = false;
 })();
 </script>
 <script src="js/tavleloftet.js"></script>
