@@ -5,6 +5,7 @@ Dette er selve nettsiden til Tavleloftet. Alt ligger i denne mappa, og ingenting
 
 ## Hva er hva
 - `index.html` – forsiden
+- «Nytt på loftet» på forsiden (lagt ut 4.12.2026): stripa rett under stedslinja viser de seks nyeste tingene. Lista ligger i `js/nyheter.js`. Ny ting ut = én ny linje øverst der (dato, tittel, én setning, lenke, ekte skjermbilde, hvilken del av loftet). Merket «Ny» står i sju dager. Stilen og skriptet som tegner kortene, står i `index.html`.
 - `spill.html` – spillrommet (lenker til spillene i `spill/`)
 - `spill/vaskemester.html` – Vaskemester (26.11.2026): renholdsspill i 3D førsteperson, hybel → leilighet → enebolig. Kopi fra Mykje Spill (hadde ingen Mykje-referanser). Lyd (Bobla) i `spill/vaskemester/lyd/`, skrifter (Atkinson Hyperlegible, Baloo 2) i `spill/vaskemester/fonts/`. Lagrer i nettleseren (`vaskemester-v1`), ingen Firebase.
 - `spill/sjakkloftet.html` – Sjakkloftet (24.11.2026): sjakk mot bot, mot en medelev, sjakknøtter (fra Lichess sin åpne base, CC0), minispill, springerløype og elevdelen av turnering.
