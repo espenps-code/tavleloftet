@@ -146,3 +146,24 @@ select{background:var(--card);color:var(--cream);border:2px solid var(--line);bo
 .feed{display:flex;flex-direction:column;gap:6px;min-height:84px;max-height:30vh;overflow:hidden}
 .hend{background:var(--card);border-left:5px solid var(--line);border-radius:10px;padding:7px 12px;font-size:17px;animation:inn .35s both}
 .h-stige{border-color:#7fcf9a}.h-sklie{border-color:#b497e8}
+
+/* Erobringen: eleven velger rute selv, og duell om andres ruter */
+.minikart{width:100%;max-width:560px;touch-action:manipulation;user-select:none}
+.minikart g.kan{cursor:pointer}
+.minikart g.kan:active polygon,.minikart g.valgt polygon{filter:brightness(1.35);stroke:#fbf5ea;stroke-width:5}
+.minikart g.ny polygon{animation:nyrute .8s ease-in-out 4}
+@keyframes nyrute{50%{filter:brightness(1.7)}}
+.ssp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.ssp button{background:var(--bg3);color:var(--cream);border:3px solid var(--line);border-radius:20px;padding:16px 6px;font:800 20px "Nunito","Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.ssp button span{font-size:64px;line-height:1}
+.ssp button:active{transform:scale(.95);border-color:var(--a2)}
+.sspvis{display:flex;align-items:center;justify-content:center;gap:18px;font-size:76px;line-height:1}
+.sspvis small{font-size:20px;color:var(--muted);font-weight:800}
+.varsel{background:var(--card);border-left:5px solid var(--a);border-radius:12px;padding:10px 14px;text-align:left;width:100%;font-weight:700;box-sizing:border-box}
+.bekreft{background:var(--card);border:3px solid var(--a);border-radius:20px;padding:16px;width:100%;box-sizing:border-box}
+.forsvar{background:var(--card);border:3px solid var(--no);border-radius:22px;padding:18px;width:100%;box-sizing:border-box;animation:forsvar 1s ease-in-out infinite alternate}
+@keyframes forsvar{to{box-shadow:0 0 0 6px rgba(238,125,107,.35)}}
+.erostatus{background:var(--bg3);border-radius:10px;padding:8px 12px;font-weight:800;margin:0 0 10px;font-size:17px}
+.duellrute{animation:duellrute .7s ease-in-out infinite alternate}
+@keyframes duellrute{to{stroke:#ee7d6b}}
+@media (prefers-reduced-motion:reduce){.forsvar,.duellrute,.minikart g.ny polygon{animation:none}}

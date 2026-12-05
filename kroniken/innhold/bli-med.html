@@ -46,6 +46,68 @@ function kast(){
     setTimeout(()=>{kastet[nr]=1;if(V&&V.fase==='fasit'&&V.nr===nr)tegn();},1300);},90);
 }
 
+/* ---------- Erobringen på elevens skjerm ----------
+   Riktig svar: velg en rute på kartet. Ledig rute blir din. En annens rute gir duell (regelen står på tavla).
+   Blir du utfordret til stein, saks, papir, kommer forsvaret først. Tavla avgjør alt; her sendes bare valgene. */
+const HEX=[];for(let q=-4;q<=4;q++)for(let r=Math.max(-4,-q-4);r<=Math.min(4,-q+4);r++)HEX.push([q,r]);
+const SSP={stein:'✊',saks:'✌️',papir:'✋'},SSPN={stein:'Stein',saks:'Saks',papir:'Papir'};
+const VELGTID=15000;
+let krevd={},sspValg={},velgT0={},utfordre=null,sekv=0;
+function miniKart(klikk){
+  const K=V.kart||[],Rr=26,w=Math.sqrt(3)*Rr,ny=R.eo&&R.eo.st==='ferdig'?R.eo.rute:null;
+  let s=`<svg class="minikart" viewBox="-250 -225 500 450" role="img" aria-label="Kartet">`;
+  HEX.forEach(([q,r],i)=>{const x=w*(q+r/2),y=1.5*Rr*r,e=K[i],mine=e&&e[0]===R.i,kan=klikk&&!mine;
+    const pts=[...Array(6).keys()].map(k=>{const a=Math.PI/180*(60*k-30);return (x+(Rr-2)*Math.cos(a)).toFixed(1)+','+(y+(Rr-2)*Math.sin(a)).toFixed(1);}).join(' ');
+    s+=`<g data-r="${i}" class="${kan?'kan':''}${i===ny?' ny':''}${utfordre===i?' valgt':''}"><polygon points="${pts}" fill="${e?KQ_FARGE(e[0]):'#2a4441'}" stroke="${mine?'#fbf5ea':kan&&!e?'#7fcf9a':'#162222'}" stroke-width="${mine?5:kan&&!e?2.5:2}"/>${e?`<text x="${x}" y="${y+8}" text-anchor="middle" font-size="22">${KQ_IKON(e[1])}</text>`:''}</g>`;});
+  return s+'</svg>';
+}
+const sspKnapper=did=>`<div class="ssp">${Object.keys(SSP).map(k=>`<button data-ssp="${k}" data-d="${did}"><span>${SSP[k]}</span>${SSPN[k]}</button>`).join('')}</div>`;
+function sspKoble(){app.querySelectorAll('[data-ssp]').forEach(b=>b.onclick=()=>{const d=b.dataset.d;if(sspValg[d])return;sspValg[d]=b.dataset.ssp;net.set('x/'+V.nr+'/'+d+'/'+id,b.dataset.ssp);try{navigator.vibrate&&navigator.vibrate(40);}catch(e){}tegn();});}
+function erobSkjerm(){
+  const eo=R.eo,fd=R.fd,nr=V.nr,regel=V.duell==='ssp'?'stein, saks, papir':'raskest svar';
+  const vars=(R.varsel||[]).slice(0,3).map(t=>`<div class="varsel">${esc(t)}</div>`).join('');
+  const topp=`<div class="stor ${R.ok?'ok':'no'}" style="font-size:40px">${R.ok?'Riktig!':R.svart?'Feil':'Ikke svart'}</div>${R.ok?'':`<p class="muted" style="margin:0">Riktig svar: <b style="color:var(--cream)">${esc(V.a[V.r])}</b></p>`}`;
+  const antall=`<p class="muted" style="margin:0">Du har ${R.ruter||0} ${R.ruter===1?'rute':'ruter'} · ${R.plass}. plass</p>`;
+  /* 1. Forsvar kommer først */
+  if(fd&&fd.d){
+    const valgt=sspValg[fd.d];
+    app.innerHTML=hode()+`<div class="midt"><div class="forsvar"><div class="stor no" style="font-size:36px">⚔️ ${esc(fd.mot)} vil ta en rute fra deg!</div>
+      ${valgt?`<div class="sspvis"><span>${SSP[valgt]}</span></div><p class="muted">Du valgte ${SSPN[valgt].toLowerCase()}. Venter på ${esc(fd.mot)} …</p>`:`<p style="font-size:22px;font-weight:800;margin:6px 0 14px">Forsvar ruta di. Velg raskt!</p>${sspKnapper(fd.d)}`}</div>${vars}</div>`;
+    return sspKoble();
+  }
+  /* 2. Velge rute */
+  const venter=krevd[nr]&&(!eo||(eo.n||0)<krevd[nr].n);
+  if(eo&&eo.st==='velg'&&!venter){
+    if(!velgT0[nr])velgT0[nr]=Date.now();
+    const K=V.kart||[];
+    if(utfordre!=null&&!(K[utfordre]&&K[utfordre][0]!==R.i))utfordre=null;
+    const panel=utfordre!=null?`<div class="bekreft"><p style="font-size:22px;font-weight:800;margin:0 0 6px">Utfordre ${KQ_IKON(K[utfordre][1])} ${esc(K[utfordre][1])}?</p><p class="muted" style="margin:0 0 12px">${V.duell==='ssp'?'Dere spiller stein, saks, papir. Uavgjort betyr at eieren beholder ruta.':'Svarte du raskere enn eieren på dette spørsmålet, tar du ruta. Hvis ikke, får du ingenting denne gangen.'}</p><div style="display:flex;gap:10px;justify-content:center"><button class="knapp" id="ja">⚔️ Utfordre</button><button class="knapp sek" id="nei">Avbryt</button></div></div>`
+      :`<p class="muted" style="margin:0;font-size:16px">Grønn kant = ledig rute. Trykk på en annens rute for å utfordre (${regel}).</p>`;
+    app.innerHTML=hode()+`<div class="tid"><i id="vt"></i></div><div class="midt" style="gap:10px"><div class="stor ok" style="font-size:36px">Riktig! Velg en rute</div>${eo.msg?`<div class="varsel">${esc(eo.msg)}</div>`:''}${vars}${miniKart(true)}${panel}</div>`;
+    const send=r=>{sekv=Math.max(sekv+1,Date.now()%1e9);krevd[nr]={n:sekv,r};utfordre=null;net.set('e/'+nr+'/'+id,{r,n:sekv});try{navigator.vibrate&&navigator.vibrate(40);}catch(e){}tegn();};
+    app.querySelectorAll('.minikart g.kan').forEach(g=>g.onclick=()=>{const r=+g.dataset.r;if(K[r])utfordre=r,tegn();else send(r);});
+    if($('#ja'))$('#ja').onclick=()=>send(utfordre);
+    if($('#nei'))$('#nei').onclick=()=>{utfordre=null;tegn();};
+    const oppd=()=>{const igjen=1-(Date.now()-velgT0[nr])/VELGTID,e=$('#vt');if(e)e.style.width=Math.max(0,igjen*100)+'%';if(igjen<=0)clearInterval(tikk);};
+    oppd();tikk=setInterval(oppd,200);return;
+  }
+  if(venter)return void(app.innerHTML=hode()+`<div class="midt"><div class="stor">${V.kart&&V.kart[krevd[nr].r]?'⚔️ Utfordrer …':'🚩 Tar ruta …'}</div>${miniKart(false)}</div>`);
+  /* 3. Stein, saks, papir som utfordrer */
+  if(eo&&eo.st==='duell'){
+    const valgt=sspValg[eo.d];
+    app.innerHTML=hode()+`<div class="midt"><div class="stor" style="font-size:36px">⚔️ Duell mot ${KQ_IKON(eo.mot)} ${esc(eo.mot)}</div>
+      ${valgt?`<div class="sspvis"><span>${SSP[valgt]}</span></div><p class="muted">Du valgte ${SSPN[valgt].toLowerCase()}. Venter på ${esc(eo.mot)} …</p>`:`<p style="font-size:22px;font-weight:800;margin:0">Stein, saks eller papir?</p>${sspKnapper(eo.d)}`}${vars}</div>`;
+    return sspKoble();
+  }
+  /* 4. Ferdig, eller feil svar */
+  let res='';
+  if(eo&&eo.st==='ferdig'){
+    res=(eo.ssp?`<div class="sspvis"><span>${SSP[eo.ssp[0]]}</span><small>mot</small><span>${SSP[eo.ssp[1]]}</span></div>`:'')+
+      `<div class="stor ${eo.vant?'ok':eo.tapt?'no':''}" style="font-size:34px">${esc(eo.txt)}</div>`+(eo.forkl?`<p class="muted" style="margin:0">${esc(eo.forkl)}</p>`:'')+(eo.auto?'<p class="muted" style="margin:0">Tiden gikk ut, så det ble valgt for deg.</p>':'');
+  }else res=topp;
+  app.innerHTML=hode()+`<div class="midt" style="gap:12px">${res}${vars}${miniKart(false)}${antall}</div>`;
+}
+
 function midt(html){app.innerHTML=`<div class="midt">${html}</div>`;}
 function kodeside(feil){
   midt(`<p class="kicker">Krøniken · quiz</p><h1>Skriv koden fra tavla</h1><input id="k" maxlength="4" autocomplete="off" autocapitalize="characters" aria-label="Spillkode"><p class="no" style="min-height:1.4em;font-weight:800">${esc(feil||'')}</p><button class="knapp" id="ok">Videre</button>`);
@@ -92,6 +154,7 @@ function tegn(){
   if(V.fase==='fasit'){
     if(!R||R.nr!==V.nr)return void(app.innerHTML=hode()+`<div class="midt"><p class="muted">Riktig svar: <b style="color:var(--cream)">${esc(V.a[V.r])}</b></p><p class="muted">Du blir med fra neste spørsmål.</p></div>`);
     let ekstra='';const m=V.modus;
+    if(m==='erobring')return erobSkjerm();
     if(m==='stige'&&R.ok&&R.kast&&kastet[V.nr]!==1){
       if(kastet[V.nr]==='ruller'&&$('#tern'))return;
       kastet[V.nr]=0;
@@ -100,7 +163,6 @@ function tegn(){
     }
     if(m==='sistemann')ekstra=R.ute?'<p class="muted">Du er ute, men kan fortsatt svare for moro skyld.</p>':`<div class="liv no">${'♥'.repeat(R.liv)}</div>${R.mistet?'<p class="muted">Du mistet ett liv.</p>':''}`;
     if(m==='stige')ekstra=R.ok?`${terning(R.kast,'liten')}<p style="font-size:24px;font-weight:800">Du kastet ${R.kast}${R.hopp==='stige'?' og fant en stige!':R.hopp==='sklie'?' og havnet på en sklie.':'.'}</p>${R.maal?'<p style="font-size:24px;font-weight:800">🏆 Du kom i mål! Du får en stjerne og starter på en ny runde.</p>':`<p class="muted">Du står på rute ${R.pos} av 48. Følg med på brettet!</p>`}`:`<p class="muted">Ingen terningkast. Du står på rute ${R.pos}.</p>`;
-    if(m==='erobring')ekstra=(R.ok?`<p style="font-size:24px;font-weight:800">${R.tok?'Du tok en rute fra '+esc(R.tok)+'!':'Du fikk en ny rute!'}</p>`:'')+(R.mistet?`<p class="muted">Du mistet ${R.mistet} ${R.mistet===1?'rute':'ruter'}.</p>`:'')+`<p class="muted">Du har ${R.ruter} ${R.ruter===1?'rute':'ruter'}.</p>`;
     if(m==='lag'&&R.lag!=null)ekstra=`<p class="muted">${LAG[R.lag].n} lag ligger på ${R.lagPlass}. plass med ${R.lagP} poeng.</p>`;
     app.innerHTML=hode()+`<div class="midt"><div class="stor ${R.ok?'ok':'no'}">${R.ok?'Riktig!':R.svart?'Feil':'Ikke svart'}</div>${R.ok?`<p style="font-size:26px;font-weight:800;margin:0">+${R.d} poeng</p>`:`<p class="muted" style="margin:0">Riktig svar: <b style="color:var(--cream)">${esc(V.a[V.r])}</b></p>`}${ekstra}${m==='lag'?'':`<p class="muted">Du ligger på ${R.plass}. plass.</p>`}</div>`;return;
   }

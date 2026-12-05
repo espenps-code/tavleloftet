@@ -37,8 +37,11 @@ const MODUS={
   lag:{n:'Lagkamp',om:'Klassen deles i lag. Snittet på laget teller, så alle svar betyr noe.'},
   sistemann:{n:'Sistemann står',om:'Alle har tre liv. Feil svar koster ett liv.'},
   stige:{n:'Stigespillet',om:'Riktig svar gir et terningkast. Eleven kaster selv på sin egen skjerm.'},
-  erobring:{n:'Erobringen',om:'Riktig svar gir en tilfeldig rute på kartet. Du kan ta andres ruter.'}};
+  erobring:{n:'Erobringen',om:'Riktig svar lar deg velge en rute på kartet. Vil du ha en annens rute, blir det duell.'}};
 const LAG=[{n:'Rød',f:'#e98554'},{n:'Blå',f:'#5fb0d9'},{n:'Gul',f:'#f3d27a'},{n:'Grønn',f:'#8fd0a8'}];
+const DUELL={
+  raskest:{n:'Raskest svar',om:'Den som svarte raskest på spørsmålet, får ruta. Svarte eieren feil, tar utfordreren den. Avgjøres med en gang.'},
+  ssp:{n:'Stein, saks, papir',om:'Begge velger stein, saks eller papir på skjermen sin. Uavgjort betyr at eieren beholder ruta.'}};
 const KOL=8,RAD=6,MAAL=48,STIGER={2:18,5:22,9:26,17:34,27:42,29:45},SKLIER={19:4,23:7,37:21,41:25,46:30,47:32};   /* halvparten rett opp/ned, halvparten på skrå. Ingen krysser hverandre. */
 const HEX=[];for(let q=-4;q<=4;q++)for(let r=Math.max(-4,-q-4);r<=Math.min(4,-q+4);r++)HEX.push([q,r]);
 
@@ -69,6 +72,7 @@ function oppsett(){
     <div class="stegh"><span class="nr">2</span><h2>Velg spillmodus</h2></div>
     <div class="modusg" id="modus">${Object.entries(MODUS).map(([k,m],i)=>`<label><input type="radio" name="modus" value="${k}"${i===0?' checked':''}>${ikon(k)}<b>${m.n}</b><small>${m.om}</small></label>`).join('')}</div>
     <div class="inl" id="lagvalg" hidden><h3>Antall lag</h3><div class="valg rad">${rad('lag',[2,3,4],0,' lag')}</div></div>
+    <div class="inl" id="duellvalg" hidden><h3>Når noen vil ta en annens rute</h3><div class="valg rad">${Object.entries(DUELL).map(([k,d],i)=>`<label title="${esc(d.om)}"><input type="radio" name="duell" value="${k}"${i===0?' checked':''}>${d.n}</label>`).join('')}</div><p class="muted" id="duellom" style="margin:8px 0 0;font-size:16px"></p></div>
   </section>
   <section class="steg">
     <div class="stegh"><span class="nr">3</span><h2>Hvor lang skal den være?</h2></div>
@@ -81,8 +85,8 @@ function oppsett(){
   const oppsum=()=>{
     const n=temaer().filter(i=>i.checked).length,alle=temaer().every(i=>i.checked);
     $('#alle').textContent=alle?'Fjern alle':'Velg alle';$('#feil').textContent='';
-    $('#lagvalg').hidden=v('modus')!=='lag';
-    $('#oppsum').textContent=[KRONIKEN[$('#ls').value].navn,n+(n===1?' tema':' temaer'),v('ant')+' spørsmål',v('tid')+' s per spørsmål',MODUS[v('modus')].n+(v('modus')==='lag'?' ('+v('lag')+' lag)':'')].join(' · ');
+    $('#lagvalg').hidden=v('modus')!=='lag';$('#duellvalg').hidden=v('modus')!=='erobring';$('#duellom').textContent=DUELL[v('duell')].om;
+    $('#oppsum').textContent=[KRONIKEN[$('#ls').value].navn,n+(n===1?' tema':' temaer'),v('ant')+' spørsmål',v('tid')+' s per spørsmål',MODUS[v('modus')].n+(v('modus')==='lag'?' ('+v('lag')+' lag)':v('modus')==='erobring'?' ('+DUELL[v('duell')].n.toLowerCase()+')':'')].join(' · ');
   };
   const tema=()=>{$('#tema').innerHTML=KRONIKEN[$('#ls').value].tema.map((t,i)=>`<label><input type="checkbox" value="${t.id}"${i===0?' checked':''}><span class="tn">${i+1}</span><span><b>${esc(t.tittel)}</b><small>${esc(t.om)}</small></span></label>`).join('');};
   $('#ls').onchange=()=>{tema();oppsum();};
@@ -101,7 +105,7 @@ function oppsett(){
     if(!alle.length){$('#feil').textContent='Fant ingen spørsmål.';$('#lag').disabled=false;return;}
     const sp=stokk(alle).slice(0,+v('ant')).map(q=>{const a=stokk(q.a.map((t,k)=>[t,k===q.r]));return{q:q.q,a:a.map(x=>x[0]),r:a.findIndex(x=>x[1])};});
     app.onchange=null;
-    start({modus:v('modus'),tid:+v('tid'),antLag:+v('lag'),sp,tittel:KRONIKEN[ls].navn});
+    start({modus:v('modus'),tid:+v('tid'),antLag:+v('lag'),duell:v('duell'),sp,tittel:KRONIKEN[ls].navn});
   };
 }
 
@@ -118,7 +122,7 @@ async function start(o){
 function adresse(){const u=new URL('bli-med.html',location.href);u.search=(DEMO?'demo=1&':'')+'k='+G.kode;return u.href;}
 function lobby(){
   const sp=G.rek.map(id=>G.spillere[id]);
-  if(!$('#lobby')){app.innerHTML=`<div id="lobby" style="display:contents"><div class="topp"><div><p class="kicker">${esc(G.tittel)} · ${MODUS[G.modus].n} · ${G.sp.length} spørsmål</p><h1>Bli med i quizen</h1></div></div>
+  if(!$('#lobby')){app.innerHTML=`<div id="lobby" style="display:contents"><div class="topp"><div><p class="kicker">${esc(G.tittel)} · ${MODUS[G.modus].n}${G.modus==='erobring'?' ('+DUELL[G.duell].n.toLowerCase()+')':''} · ${G.sp.length} spørsmål</p><h1>Bli med i quizen</h1></div></div>
     <div class="delt" style="align-items:center;margin-top:10px"><div><p class="muted" style="font-size:24px;margin:0">Åpne <b style="color:var(--cream)">bli-med.html</b> og skriv koden</p><div class="kode">${G.kode}</div><p class="muted" id="adr" style="word-break:break-all;font-size:15px"></p></div>
     <div style="text-align:center"><div id="qr" style="display:inline-block;background:#fff;padding:14px;border-radius:18px"></div></div></div>
     <h2 style="margin-top:20px"><span id="ant">0</span> er med</h2><div class="chips" id="chips"></div>
@@ -135,6 +139,7 @@ function lobby(){
 function aktive(){return G.rek.filter(id=>G.modus!=='sistemann'||G.spillere[id].ute==null);}
 async function sporsmal(){
   if(G.nr<0&&G.modus==='lag'){stokk(G.rek).forEach((id,i)=>G.spillere[id].lag=i%G.antLag);}
+  if(G.ero)erobStopp();
   G.nr++;G.fase='sporsmal';G.svar={};const q=G.sp[G.nr];G.t0=Date.now();
   if(G.av)G.av();if(G.kv){G.kv();G.kv=null;}
   G.av=net.on('a/'+G.nr,a=>{if(G.fase!=='sporsmal')return;G.svar=a||{};const n=Object.keys(G.svar).length;const e=$('#svart');if(e)e.textContent=n;if(n>=G.rek.length&&n>0)avslor();});
@@ -168,36 +173,129 @@ async function avslor(){
     h.ok=ok;h.svart=!!a;h.d=d;s.p+=d;
     if(m==='lag'&&s.lag!=null){lagSum[s.lag]+=d;lagAnt[s.lag]++;}
     if(m==='sistemann'&&s.ute==null&&!ok){s.liv--;h.mistet=1;if(s.liv<=0){s.ute=G.nr;}}
+    if(m==='erobring'){h.eo=ok?{st:'velg',n:0}:null;h.fd=null;h.varsel=null;}
     if(m==='stige'){h.fra=s.pos;if(ok){const k=1+rand(6);let p=Math.min(MAAL,s.pos+k);h.kast=k;h.mellom=p;if(STIGER[p]){h.hopp='stige';p=STIGER[p];}else if(SKLIER[p]){h.hopp='sklie';p=SKLIER[p];}h.til=p;if(p>=MAAL){h.maal=true;s.runder++;s.pos=1;}else s.pos=p;}}   /* i mål: én stjerne, og så starter spilleren på en ny runde */
   });
-  if(m==='erobring'){stokk(G.rek).forEach(id=>{if(!hendelser[id].ok)return;const r=rand(HEX.length),f=G.eier[r];if(f&&f!==id){hendelser[id].tok=G.spillere[f].n;hendelser[f].mistet=(hendelser[f].mistet||0)+1;}hendelser[id].rute=1;G.eier[r]=id;});}
   if(m==='lag')for(let i=0;i<G.antLag;i++)if(lagAnt[i])G.lagP[i]+=Math.round(lagSum[i]/lagAnt[i]);
   const sort=plasser();
   const lagRek=[...Array(G.antLag).keys()].sort((a,b)=>G.lagP[b]-G.lagP[a]);
   const igjen=m==='sistemann'?G.rek.filter(id=>G.spillere[id].ute==null).length:99;
   G.ferdig=G.nr>=G.sp.length-1||(m==='sistemann'&&G.rek.length>1&&igjen<=1)||(m==='sistemann'&&igjen===0);
-  const opp={};G.rek.forEach(id=>{const s=G.spillere[id],h=hendelser[id];opp['r/'+id]=Object.assign({nr:G.nr,p:s.p,plass:s.plass,liv:s.liv,ute:s.ute!=null,pos:s.pos,runder:s.runder,ruter:s.ruter,lag:s.lag,lagP:s.lag!=null?G.lagP[s.lag]:null,lagPlass:s.lag!=null?lagRek.indexOf(s.lag)+1:null},h);});
+  const opp={};G.rek.forEach(id=>{const s=G.spillere[id],h=hendelser[id];opp['r/'+id]=Object.assign({nr:G.nr,i:s.i,p:s.p,plass:s.plass,liv:s.liv,ute:s.ute!=null,pos:s.pos,runder:s.runder,ruter:s.ruter,lag:s.lag,lagP:s.lag!=null?G.lagP[s.lag]:null,lagPlass:s.lag!=null?lagRek.indexOf(s.lag)+1:null},h);});
   opp.v={fase:'fasit',modus:m,ant:G.sp.length,nr:G.nr,q:q.q,a:q.a,r:q.r,siste:G.ferdig,ts:Date.now()};
+  if(m==='erobring'){opp.v.kart=kartData();opp.v.duell=G.duell;}
   await net.update('',opp);
   const ant=fordeling.reduce((a,b)=>a+b,0),knapper=`<div class="bunn"><button class="knapp" id="neste">${G.ferdig?'Se resultatet':'Neste spørsmål'}</button><button class="knapp sek" id="avbryt">Avslutt</button></div>`;
   const hode=`<div class="topp"><p class="kicker" style="margin:0">Spørsmål ${G.nr+1} av ${G.sp.length} · ${MODUS[m].n}</p><div class="t">${ant} av ${G.rek.length} svarte</div></div>`;
   if(m==='stige'||m==='erobring'){
     const topp=sort.slice(0,5);
     app.innerHTML=hode+`<div class="fasitstripe"><span>${esc(q.q)}</span><b style="--f:${KQ_SVAR[q.r].f}">${esc(q.a[q.r])}</b><em>${fordeling[q.r]} av ${G.rek.length} riktig</em></div>
-     <div class="storbrett"><div>${m==='stige'?brettHTML():kart()}</div>
-     <div><h2 style="font-size:24px;margin-bottom:8px">${m==='stige'?'Dette skjedde':'Erobringer'}</h2><div id="feed" class="feed">${m==='erobring'?erobringsFeed(hendelser):''}</div>
+     <div class="storbrett"><div>${m==='stige'?brettHTML():`<div id="kartboks">${kart()}</div>`}</div>
+     <div><h2 style="font-size:24px;margin-bottom:8px">${m==='stige'?'Dette skjedde':'Erobringer'}</h2>${m==='erobring'?`<p class="erostatus" id="erostatus"></p>`:''}<div id="feed" class="feed">${m==='erobring'?`<div class="hend">${fordeling[q.r]} svarte riktig og velger rute på skjermen sin.</div>`:''}</div>
      <h2 style="font-size:24px;margin:16px 0 8px">I ledelsen</h2><div class="liste" id="leder">${topp.map(s=>rad(s,m==='stige'?stigeVerdi(s):s.ruter+(s.ruter===1?' rute':' ruter'))).join('')}</div></div></div>`+knapper;
     if(m==='stige')animerStige(hendelser);
+    if(m==='erobring'){const ok={};G.rek.forEach(id=>{if(hendelser[id].ok)ok[id]=1;});erobStart(ok);}
   }else{
     app.innerHTML=hode+`<div class="delt"><div><p class="sp" style="font-size:clamp(24px,2.6vw,40px)">${esc(q.q)}</p>
      <div class="svarg" style="grid-template-columns:1fr">${q.a.map((a,i)=>`<div class="sv ${i===q.r?'rett':'feil'}" style="--f:${KQ_SVAR[i].f};min-height:64px;padding:12px 18px"><b>${KQ_SVAR[i].t}</b>${esc(a)}<em>${fordeling[i]}</em></div>`).join('')}</div></div>
      <div id="stilling">${stilling(sort,lagRek,hendelser)}</div></div>`+knapper;
   }
-  $('#neste').onclick=()=>{G.anim=(G.anim||0)+1;G.ferdig?slutt():sporsmal();};$('#avbryt').onclick=()=>{G.anim=(G.anim||0)+1;slutt();};
+  $('#neste').onclick=async()=>{G.anim=(G.anim||0)+1;if(G.ero)await erobFullfor();G.ferdig?slutt():sporsmal();};$('#avbryt').onclick=async()=>{G.anim=(G.anim||0)+1;if(G.ero)await erobFullfor();slutt();};
 }
-function erobringsFeed(h){
-  const tok=G.rek.filter(id=>h[id].tok),nye=G.rek.filter(id=>h[id].rute&&!h[id].tok).length;
-  return (tok.length?tok.slice(0,6).map(id=>`<div class="hend h-sklie">⚔️ <b>${KQ_IKON(G.spillere[id].n)} ${esc(G.spillere[id].n)}</b> tok en rute fra ${esc(h[id].tok)}</div>`).join(''):'')+`<div class="hend">${nye} ${nye===1?'ny rute':'nye ruter'} på kartet.</div>`;
+/* ---------- Erobringen: eleven velger rute selv ----------
+   Riktig svar → eleven velger en rute på sin egen skjerm. En ledig rute blir din med en gang.
+   Velger du en annens rute, blir det duell etter regelen læreren valgte i oppsettet:
+   «raskest» = den som svarte raskest på spørsmålet vinner (svarte eieren feil, vinner utfordreren),
+   «ssp» = stein, saks, papir på skjermene; uavgjort = eieren beholder ruta.
+   Tavla bestemmer alt. Elevene sender bare valgene sine: e/<nr>/<id> = {r,n} og x/<nr>/<duell>/<id> = 'stein'|'saks'|'papir'. */
+const SSP={stein:'✊',saks:'✌️',papir:'✋'},SLAR={stein:'saks',saks:'papir',papir:'stein'};
+const VELGTID=15000,DUELLTID=12000;   /* velger du ikke rute innen 15 s, får du en tilfeldig ledig rute. Velger du ikke i duellen innen 12 s, velges det for deg. */
+const hvem=id=>`<b>${KQ_IKON(G.spillere[id].n)} ${esc(G.spillere[id].n)}</b>`;
+const sek1=ms=>(Math.max(0,+ms||0)/1000).toFixed(1).replace('.',',')+' s';
+function kartData(){return HEX.map((_,i)=>{const e=G.eier[i];return e?[G.spillere[e].i,G.spillere[e].n]:0;});}
+function ledige(){return HEX.map((_,i)=>i).filter(i=>!G.eier[i]);}
+function feedInn(html){const f=$('#feed');if(!f)return;f.insertAdjacentHTML('afterbegin',html);while(f.children.length>8)f.lastElementChild.remove();}
+function status(id,o){return net.set('r/'+id+'/eo',o);}
+function varsle(id,txt){const E=G.ero,l=E.varsel[id]=(E.varsel[id]||[]);l.unshift(txt);return net.set('r/'+id+'/varsel',l.slice(0,4));}
+function erobStart(ok){
+  const E=G.ero={nr:G.nr,ok,venter:{},sist:{},laast:{},iDuell:{},dueller:{},varsel:{},xv:{},teller:0,av:[],tid:[]};
+  G.rek.forEach(id=>{if(ok[id])E.venter[id]=1;});
+  E.av.push(net.on('e/'+G.nr,e=>{if(G.ero!==E)return;Object.entries(e||{}).forEach(([id,x])=>{if(!x||!(x.n>(E.sist[id]||0)))return;E.sist[id]=x.n;krav(id,+x.r,x.n);});}));
+  E.av.push(net.on('x/'+G.nr,x=>{if(G.ero!==E)return;E.xv=x||{};Object.entries(E.xv).forEach(([did,v])=>{const d=E.dueller[did];if(d&&!d.ferdig&&v&&SSP[v[d.a]]&&SSP[v[d.f]])avgjor(did);});}));
+  E.tid.push(setTimeout(()=>{if(G.ero===E)tidUte();},VELGTID));
+  erobStatus();
+}
+function krav(id,r,n){
+  const E=G.ero;if(!E||!E.venter[id]||!(r>=0&&r<HEX.length)||!G.spillere[id])return;
+  const e=G.eier[r],meg=G.spillere[id].n;
+  if(e===id)return status(id,{st:'velg',n,msg:'Den ruta har du allerede. Velg en annen.'});
+  if(!e){G.eier[r]=id;delete E.venter[id];status(id,{st:'ferdig',n,rute:r,vant:1,txt:'Ruta er din!'});
+    feedInn(`<div class="hend">🚩 ${hvem(id)} tok en ledig rute</div>`);return erobOppdater();}
+  const deg=G.spillere[e].n;
+  if(E.laast[r]!=null||E.iDuell[e])return status(id,{st:'velg',n,msg:deg+' er opptatt i en annen duell. Velg en annen rute.'});
+  delete E.venter[id];
+  if(G.duell==='ssp'){
+    const did='d'+(++E.teller);E.dueller[did]={a:id,f:e,r,n};E.laast[r]=did;E.iDuell[e]=did;
+    status(id,{st:'duell',n,d:did,mot:deg});
+    net.set('r/'+e+'/fd',{d:did,mot:meg});
+    feedInn(`<div class="hend">⚔️ ${hvem(id)} utfordrer ${hvem(e)} til stein, saks, papir …</div>`);
+    E.tid.push(setTimeout(()=>{if(G.ero===E)avgjor(did);},DUELLTID));
+    return erobOppdater();
+  }
+  /* Raskest svar: tidene fra dette spørsmålet avgjør. Svarte eieren feil eller ikke, vinner utfordreren. Helt lik tid: eieren beholder. */
+  const ta=+(G.svar[id]||{}).t||0,fOk=!!E.ok[e],tf=fOk?(+(G.svar[e]||{}).t||0):null,vant=!fOk||ta<tf;
+  const forkl=fOk?`Du svarte på ${sek1(ta)}, ${deg} på ${sek1(tf)}.`:`${deg} svarte ikke riktig på dette spørsmålet.`;
+  if(vant){G.eier[r]=id;
+    status(id,{st:'ferdig',n,rute:r,vant:1,txt:'Du tok ruta fra '+deg+'!',forkl});
+    varsle(e,`⚡ ${meg} tok en rute fra deg. `+(fOk?`${meg} svarte raskere (${sek1(ta)} mot ${sek1(tf)}).`:'Du svarte ikke riktig denne gangen.'));
+    feedInn(`<div class="hend h-sklie">⚡ ${hvem(id)} tok en rute fra ${hvem(e)} <small class="muted">(${fOk?sek1(ta)+' mot '+sek1(tf):deg.split(' ')[0]+' svarte feil'})</small></div>`);
+  }else{
+    status(id,{st:'ferdig',n,tapt:1,txt:deg+' var raskere og beholder ruta.',forkl});
+    varsle(e,`🛡️ Du forsvarte en rute mot ${meg}! Du svarte raskere (${sek1(tf)} mot ${sek1(ta)}).`);
+    feedInn(`<div class="hend h-stige">🛡️ ${hvem(e)} forsvarte ruta mot ${hvem(id)} <small class="muted">(${sek1(tf)} mot ${sek1(ta)})</small></div>`);
+  }
+  erobOppdater();
+}
+function avgjor(did){
+  const E=G.ero,d=E&&E.dueller[did];if(!d||d.ferdig)return;d.ferdig=1;
+  const v=E.xv[did]||{},valg=Object.keys(SSP),va=SSP[v[d.a]]?v[d.a]:valg[rand(3)],vf=SSP[v[d.f]]?v[d.f]:valg[rand(3)];
+  const autoA=!SSP[v[d.a]],autoF=!SSP[v[d.f]];
+  delete E.laast[d.r];delete E.iDuell[d.f];
+  const A=G.spillere[d.a].n,F=G.spillere[d.f].n,vinner=va===vf?null:SLAR[va]===vf?'a':'f';
+  if(vinner==='a')G.eier[d.r]=d.a;
+  status(d.a,{st:'ferdig',n:d.n,ssp:[va,vf],mot:F,auto:autoA?1:0,rute:vinner==='a'?d.r:null,vant:vinner==='a'?1:0,tapt:vinner==='f'?1:0,
+    txt:vinner==='a'?'Du vant! Ruta er din.':vinner==='f'?F+' vant og beholder ruta.':'Uavgjort! '+F+' beholder ruta.'});
+  net.set('r/'+d.f+'/fd',null);
+  varsle(d.f,`${SSP[vf]} mot ${SSP[va]} · `+(vinner==='f'?`Du vant duellen mot ${A} og beholder ruta!`:vinner==='a'?`${A} vant duellen og tok en rute fra deg.`:`Uavgjort mot ${A}, så du beholder ruta.`)+(autoF?' (Tiden gikk ut, så det ble valgt for deg.)':''));
+  feedInn(`<div class="hend ${vinner==='a'?'h-sklie':'h-stige'}">${SSP[va]} ${hvem(d.a)} mot ${hvem(d.f)} ${SSP[vf]} · ${vinner==='a'?esc(A)+' tok ruta':vinner==='f'?esc(F)+' forsvarte ruta':'uavgjort, '+esc(F)+' beholder'}</div>`);
+  erobOppdater();
+}
+function tidUte(){
+  const E=G.ero;if(!E)return;let n=0;
+  Object.keys(E.venter).forEach(id=>{const fri=ledige();delete E.venter[id];
+    if(fri.length){const r=fri[rand(fri.length)];G.eier[r]=id;n++;status(id,{st:'ferdig',n:9e9,rute:r,vant:1,txt:'Tiden gikk ut, så du fikk en tilfeldig ledig rute.'});}
+    else status(id,{st:'ferdig',n:9e9,tapt:1,txt:'Tiden gikk ut, og det var ingen ledige ruter igjen.'});});
+  if(n)feedInn(`<div class="hend">⏱️ ${n} ${n===1?'elev':'elever'} fikk en tilfeldig ledig rute.</div>`);
+  erobOppdater();
+}
+function erobStatus(){
+  const E=G.ero,el=$('#erostatus');if(!E||!el)return;
+  const v=Object.keys(E.venter).length,d=Object.values(E.dueller).filter(x=>!x.ferdig).length;
+  el.innerHTML=v||d?[v?`👆 ${v} velger rute`:'',d?`⚔️ ${d} ${d===1?'duell pågår':'dueller pågår'}`:''].filter(Boolean).join(' · '):'✔ Alle erobringer er ferdige';
+}
+function erobOppdater(){
+  const sort=plasser(),opp={'v/kart':kartData()};
+  G.rek.forEach(id=>{const s=G.spillere[id];opp['r/'+id+'/ruter']=s.ruter;opp['r/'+id+'/plass']=s.plass;});
+  net.update('',opp);
+  const k=$('#kartboks');if(k)k.innerHTML=kart();
+  const l=$('#leder');if(l)l.innerHTML=sort.slice(0,5).map(s=>rad(s,s.ruter+(s.ruter===1?' rute':' ruter'))).join('');
+  erobStatus();
+}
+function erobStopp(){const E=G.ero;if(!E)return;E.tid.forEach(clearTimeout);E.av.forEach(f=>f());G.ero=null;}
+async function erobFullfor(){
+  /* Læreren går videre: de som ikke har valgt, får tilfeldig ledig rute, og dueller uten valg avgjøres tilfeldig. */
+  const E=G.ero;if(!E)return;
+  Object.keys(E.dueller).forEach(avgjor);tidUte();erobStopp();
 }
 function stigeVerdi(s){return (s.runder?'★'.repeat(Math.min(s.runder,5))+' ':'')+'rute '+s.pos;}
 function brk(s){return `<span class="brk fast" style="background:${KQ_FARGE(s.i)}">${KQ_IKON(s.n)}</span>`;}
@@ -267,7 +365,8 @@ async function animerStige(h){
 function kart(){
   const R=26,w=Math.sqrt(3)*R;let s='<svg viewBox="-250 -225 500 450" style="width:100%;max-height:64vh">';
   HEX.forEach(([q,r],i)=>{const x=w*(q+r/2),y=1.5*R*r,e=G.eier[i],pts=[...Array(6).keys()].map(k=>{const a=Math.PI/180*(60*k-30);return (x+(R-2)*Math.cos(a)).toFixed(1)+','+(y+(R-2)*Math.sin(a)).toFixed(1);}).join(' ');
-    s+=`<polygon points="${pts}" fill="${e?KQ_FARGE(G.spillere[e].i):'#2a4441'}"/>`;if(e)s+=`<text x="${x}" y="${y+8}" text-anchor="middle" font-size="22">${KQ_IKON(G.spillere[e].n)}</text>`;});
+    const duell=G.ero&&G.ero.laast[i]!=null;
+    s+=`<polygon points="${pts}" fill="${e?KQ_FARGE(G.spillere[e].i):'#2a4441'}"${duell?' class="duellrute" stroke="#fbf5ea" stroke-width="4"':''}/>`;if(e)s+=`<text x="${x}" y="${y+8}" text-anchor="middle" font-size="22">${KQ_IKON(G.spillere[e].n)}</text>`;});
   return s+'</svg>';
 }
 
@@ -288,7 +387,7 @@ async function slutt(){
    <div class="bunn"><button class="knapp" id="ny">Ny quiz</button><span class="muted">Spillet slettes fra nettet når du trykker «Ny quiz» eller lukker med «Avslutt».</span><button class="knapp sek" id="avbryt">Avslutt</button></div>`;
   $('#ny').onclick=async()=>{await net.remove('');G=null;oppsett();};$('#avbryt').onclick=avslutt;
 }
-async function avslutt(){clearInterval(tikk);if(net)await net.remove('');G=null;oppsett();}
+async function avslutt(){clearInterval(tikk);if(G&&G.ero)erobStopp();if(net)await net.remove('');G=null;oppsett();}
 window.addEventListener('beforeunload',e=>{if(G&&G.fase!=='slutt'){e.preventDefault();e.returnValue='';}});
 window.KQ_TEST=()=>G;
 oppsett();
