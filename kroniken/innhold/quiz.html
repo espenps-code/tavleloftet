@@ -183,6 +183,7 @@ async function avslor(){
   G.ferdig=G.nr>=G.sp.length-1||(m==='sistemann'&&G.rek.length>1&&igjen<=1)||(m==='sistemann'&&igjen===0);
   const opp={};G.rek.forEach(id=>{const s=G.spillere[id],h=hendelser[id];opp['r/'+id]=Object.assign({nr:G.nr,i:s.i,p:s.p,plass:s.plass,liv:s.liv,ute:s.ute!=null,pos:s.pos,runder:s.runder,ruter:s.ruter,lag:s.lag,lagP:s.lag!=null?G.lagP[s.lag]:null,lagPlass:s.lag!=null?lagRek.indexOf(s.lag)+1:null},h);});
   opp.v={fase:'fasit',modus:m,ant:G.sp.length,nr:G.nr,q:q.q,a:q.a,r:q.r,siste:G.ferdig,ts:Date.now()};
+  if(m==='stige')opp.v.brk=G.rek.map(id=>{const s=G.spillere[id];return[s.i,s.pos,s.n];});   /* alle brikkene, så eleven kan se brettet på sin egen skjerm */
   if(m==='erobring'){opp.v.kart=kartData();opp.v.duell=G.duell;}
   await net.update('',opp);
   const ant=fordeling.reduce((a,b)=>a+b,0),knapper=`<div class="bunn"><button class="knapp" id="neste">${G.ferdig?'Se resultatet':'Neste spørsmål'}</button><button class="knapp sek" id="avbryt">Avslutt</button></div>`;
@@ -349,13 +350,14 @@ async function animerStige(h){
     if(gjort[id]||G.anim!==mitt||!h[id]||!h[id].kast)return;gjort[id]=1;
     const s=G.spillere[id],el=document.querySelector(`.brk[data-id="${id}"]`),hvem=`<b>${KQ_IKON(s.n)} ${esc(s.n)}</b>`;
     const igjen=kast.length-Object.keys(gjort).length,v=$('#venter b');if(v)v.textContent=igjen;
-    if(el)el.dataset.k=h[id].kast;si(`<div class="hend">🎲 ${hvem} kastet ${h[id].kast}</div>`);
+    if(el){el.dataset.k=h[id].kast;el.classList.add('aktiv');}si(`<div class="hend">🎲 ${hvem} kastet ${h[id].kast}</div>`);
     while(pos[id]<h[id].mellom){await vent(300);if(G.anim!==mitt)return;pos[id]++;plasserBrikker(pos);tone(520+(pos[id]%6)*40,0,.07,.05);}
     if(el)delete el.dataset.k;
     if(h[id].hopp){const type=h[id].hopp;await vent(450);if(G.anim!==mitt)return;pos[id]=h[id].til;
       si(`<div class="hend h-${type}">${type==='stige'?'🪜':'🛝'} ${hvem} ${type==='stige'?'klatret':'skled'} fra ${h[id].mellom} til ${h[id].til}</div>`);
       type==='stige'?tone(400,900,.4):tone(700,220,.45);plasserBrikker(pos);await vent(500);if(G.anim!==mitt)return;}
     if(h[id].maal){si(`<div class="hend h-stige">🏆 ${hvem} kom i mål, får en stjerne og starter på en ny runde.</div>`);tone(523,1046,.6);}
+    if(el)setTimeout(()=>el.classList.remove('aktiv'),700);
     if(++ferdige>=kast.length&&leder)leder.innerHTML=lederHTML;
   };
   if(G.kv)G.kv();

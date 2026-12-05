@@ -46,6 +46,37 @@ function kast(){
     setTimeout(()=>{kastet[nr]=1;if(V&&V.fase==='fasit'&&V.nr===nr)tegn();},1300);},90);
 }
 
+/* ---------- Stigebrettet på elevens skjerm ----------
+   Samme brett som på tavla (stiger og sklier må holdes like som i quiz.html), bare i lite format.
+   De andre brikkene er små og dempet. Din egen er stor med lysende ring og hopper fram til ruta di. */
+const KOL=8,RAD=6,MAAL=48,STIGER={2:18,5:22,9:26,17:34,27:42,29:45},SKLIER={19:4,23:7,37:21,41:25,46:30,47:32};
+const rxy=n=>{const k=Math.min(n,MAAL)-1,r=Math.floor(k/KOL),i=k%KOL,kol=r%2?KOL-1-i:i;return[(kol+.5)*100,(RAD-1-r+.5)*100];};
+let stigeAnim=-1;
+function miniStige(){
+  const kastOk=R.ok&&R.kast,slutt=kastOk?Math.min(R.til,MAAL):R.pos,start=kastOk&&stigeAnim!==V.nr?R.fra:slutt;
+  let s=`<svg class="ministige" viewBox="0 0 800 600" role="img" aria-label="Stigebrettet. Den store brikken er deg.">`;
+  for(let n=1;n<=MAAL;n++){const[x,y]=rxy(n),maal=n===MAAL;
+    s+=`<rect x="${x-46}" y="${y-46}" width="92" height="92" rx="13" fill="${maal?'#e98554':n===1?'#34524e':STIGER[n]?'#23483a':SKLIER[n]?'#4a2c27':(n%2?'#1f3231':'#263d3b')}"/><text x="${x-37}" y="${y-24}" font-size="19" font-weight="800" fill="${maal?'#2a1206':'#adc0ba'}">${maal?'MÅL':n===1?'START':n}</text>`;}
+  Object.entries(STIGER).forEach(([a,b])=>{const[x1,y1]=rxy(+a),[x2,y2]=rxy(b);s+=`<path d="M${x1} ${y1+20}L${x2} ${y2-10}" stroke="#7fcf9a" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" opacity=".9"/><circle cx="${x2}" cy="${y2-10}" r="7" fill="#7fcf9a"/>`;});
+  Object.entries(SKLIER).forEach(([a,b])=>{const[x1,y1]=rxy(+a),[x2,y2]=rxy(b),mx=(x1+x2)/2+40,my=(y1+y2)/2;s+=`<path d="M${x1} ${y1-18}Q${mx} ${my} ${x2} ${y2+12}" fill="none" stroke="#ee7d6b" stroke-width="7" stroke-linecap="round" opacity=".85"/><circle cx="${x2}" cy="${y2+12}" r="7" fill="#ee7d6b"/>`;});
+  const pr={};(V.brk||[]).filter(b=>b[0]!==R.i).forEach(b=>(pr[b[1]]=pr[b[1]]||[]).push(b));
+  Object.entries(pr).forEach(([n,l])=>{const[x,y]=rxy(+n);
+    l.slice(0,6).forEach((b,k)=>{const bx=x-26+(k%3)*26,by=y+6+(k<3?0:26);s+=`<g opacity=".7"><circle cx="${bx}" cy="${by}" r="12" fill="${KQ_FARGE(b[0])}" stroke="#0d1616" stroke-width="2"/><text x="${bx}" y="${by+5}" font-size="14" text-anchor="middle">${KQ_IKON(b[2])}</text></g>`;});
+    if(l.length>6)s+=`<text x="${x+42}" y="${y-28}" text-anchor="end" font-size="17" font-weight="800" fill="#fbf5ea">+${l.length-6}</text>`;});
+  const[sx,sy]=rxy(start);
+  s+=`<g id="meg" class="meg" style="transform:translate(${sx}px,${sy}px)"><circle class="glod" r="44" fill="none" stroke="#ffd93d" stroke-width="6"/><circle r="33" fill="${KQ_FARGE(R.i)}" stroke="#fbf5ea" stroke-width="5"/><text y="12" font-size="34" text-anchor="middle">${KQ_IKON(navn)}</text></g>`;
+  return s+'</svg>';
+}
+function stigeKoble(){
+  if(!$('#meg')||!(R.ok&&R.kast)||stigeAnim===V.nr)return;
+  stigeAnim=V.nr;const nr=V.nr,r=R;let p=r.fra;
+  const sett=n=>{const g=$('#meg');if(!g)return false;const[x,y]=rxy(n);g.style.transform=`translate(${x}px,${y}px)`;return true;};
+  const steg=()=>{if(!V||V.nr!==nr)return;
+    if(p<r.mellom){p++;if(sett(p))setTimeout(steg,300);}
+    else if(r.hopp)setTimeout(()=>sett(Math.min(r.til,MAAL)),450);};
+  setTimeout(steg,500);
+}
+
 /* ---------- Erobringen på elevens skjerm ----------
    Riktig svar: velg en rute på kartet. Ledig rute blir din. En annens rute gir duell (regelen står på tavla).
    Blir du utfordret til stein, saks, papir, kommer forsvaret først. Tavla avgjør alt; her sendes bare valgene. */
@@ -162,7 +193,11 @@ function tegn(){
       $('#tern').onclick=kast;return;
     }
     if(m==='sistemann')ekstra=R.ute?'<p class="muted">Du er ute, men kan fortsatt svare for moro skyld.</p>':`<div class="liv no">${'♥'.repeat(R.liv)}</div>${R.mistet?'<p class="muted">Du mistet ett liv.</p>':''}`;
-    if(m==='stige')ekstra=R.ok?`${terning(R.kast,'liten')}<p style="font-size:24px;font-weight:800">Du kastet ${R.kast}${R.hopp==='stige'?' og fant en stige!':R.hopp==='sklie'?' og havnet på en sklie.':'.'}</p>${R.maal?'<p style="font-size:24px;font-weight:800">🏆 Du kom i mål! Du får en stjerne og starter på en ny runde.</p>':`<p class="muted">Du står på rute ${R.pos} av 48. Følg med på brettet!</p>`}`:`<p class="muted">Ingen terningkast. Du står på rute ${R.pos}.</p>`;
+    if(m==='stige')ekstra=R.ok?`${terning(R.kast,'liten')}<p style="font-size:24px;font-weight:800">Du kastet ${R.kast}${R.hopp==='stige'?' og fant en stige!':R.hopp==='sklie'?' og havnet på en sklie.':'.'}</p>${R.maal?'<p style="font-size:24px;font-weight:800">🏆 Du kom i mål! Du får en stjerne og starter på en ny runde.</p>':`<p class="muted" style="margin:0">Du står på rute ${R.pos} av 48. Den store brikken er deg.</p>`}`:`<p class="muted" style="margin:0">Ingen terningkast. Du står på rute ${R.pos}.</p>`;
+    if(m==='stige'){   /* tekst til venstre og brettet til høyre, så alt får plass på iPad */
+      app.innerHTML=hode()+`<div class="midt"><div class="stigeres"><div class="stigeinfo"><div class="stor ${R.ok?'ok':'no'}">${R.ok?'Riktig!':R.svart?'Feil':'Ikke svart'}</div>${R.ok?`<p style="font-size:22px;font-weight:800;margin:0">+${R.d} poeng</p>`:`<p class="muted" style="margin:0">Riktig svar: <b style="color:var(--cream)">${esc(V.a[V.r])}</b></p>`}${ekstra}<p class="muted" style="margin:0">Du ligger på ${R.plass}. plass.</p></div>${miniStige()}</div></div>`;
+      return stigeKoble();
+    }
     if(m==='lag'&&R.lag!=null)ekstra=`<p class="muted">${LAG[R.lag].n} lag ligger på ${R.lagPlass}. plass med ${R.lagP} poeng.</p>`;
     app.innerHTML=hode()+`<div class="midt"><div class="stor ${R.ok?'ok':'no'}">${R.ok?'Riktig!':R.svart?'Feil':'Ikke svart'}</div>${R.ok?`<p style="font-size:26px;font-weight:800;margin:0">+${R.d} poeng</p>`:`<p class="muted" style="margin:0">Riktig svar: <b style="color:var(--cream)">${esc(V.a[V.r])}</b></p>`}${ekstra}${m==='lag'?'':`<p class="muted">Du ligger på ${R.plass}. plass.</p>`}</div>`;return;
   }
