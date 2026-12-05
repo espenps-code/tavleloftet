@@ -2,6 +2,7 @@
 // Ny ting ut? Legg en linje ØVERST i lista. Forsiden viser de seks nyeste, og merket «Ny» står i 7 dager.
 // dato: åååå-mm-dd · tittel · tekst (én kort setning) · lenke · bilde (ekte skjermbilde, helst 16:10) · hvor (hvilken del av loftet)
 window.TL_NYHETER = [
+  { dato: '2026-12-06', tittel: 'Nisseverkstedet', tekst: 'Julespill: lag gaver, pakk dem inn og fyll nissens sekk. Alene eller med opptil tre venner.', lenke: 'spill/nisseverkstedet.html', bilde: 'img/spill-nisseverkstedet.webp', hvor: 'Spillrommet' },
   { dato: '2026-12-04', tittel: 'Åtte bøker om oppdagelser', tekst: 'Historiene om hvordan helium, fosfor, thorium og fem andre grunnstoffer ble funnet. Korte bøker med spørsmål til slutt.', lenke: 'verktoy/lesebiblioteket/?verden=grunnstofflaben', bilde: 'verktoy/lesebiblioteket/bilder/stoff-04-1.webp', hvor: 'Lesebiblioteket' },
   { dato: '2026-12-04', tittel: 'Grunnstofflaben', tekst: 'Simulator for periodesystemet. Dra grunnstoffer inn i kammeret, vri på temperatur og trykk, og se hva som skjer.', lenke: 'verktoy/grunnstofflaben/', bilde: 'img/verktoy-grunnstofflaben.webp', hvor: 'Lærerverktøy' },
   { dato: '2026-12-02', tittel: 'Lesebiblioteket', tekst: '128 lesetekster i tre nivåer, med illustrasjoner, opplesing og spørsmål.', lenke: 'verktoy/lesebiblioteket/', bilde: 'img/verktoy-lesebiblioteket.webp', hvor: 'Lærerverktøy' },
