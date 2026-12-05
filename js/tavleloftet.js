@@ -56,3 +56,19 @@
   }
 
 })();
+
+// Toppmeny: nedtrekk og hamburger
+(function(){
+  var grupper=[].slice.call(document.querySelectorAll('.meny-gruppe'));
+  function lukkAlle(unntak){grupper.forEach(function(g){if(g!==unntak){g.classList.remove('apen');g.querySelector('.meny-knapp').setAttribute('aria-expanded','false');}});}
+  grupper.forEach(function(g){
+    var k=g.querySelector('.meny-knapp');
+    k.addEventListener('click',function(e){e.stopPropagation();var apen=!g.classList.contains('apen');lukkAlle(g);g.classList.toggle('apen',apen);k.setAttribute('aria-expanded',apen);});
+  });
+  document.addEventListener('click',function(e){if(!e.target.closest('.meny-gruppe'))lukkAlle();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lukkAlle();});
+  var h=document.querySelector('.hamburger'),nav=document.getElementById('hovedmeny');
+  if(!h||!nav)return;
+  h.addEventListener('click',function(){var apen=!nav.classList.contains('apen');nav.classList.toggle('apen',apen);h.setAttribute('aria-expanded',apen);h.setAttribute('aria-label',apen?'Lukk menyen':'Åpne menyen');});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('apen');h.setAttribute('aria-expanded','false');lukkAlle();});});
+})();

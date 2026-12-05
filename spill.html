@@ -29,17 +29,22 @@
         <img src="icon-192.png" width="44" height="44" alt="" aria-hidden="true" style="border-radius:10px;display:block">
         <span>Tavleloftet</span>
       </a>
-    <nav class="nav" aria-label="Hovedmeny">
-      <a href="index.html">Forside</a>
-      <a href="index.html#prosjekter">Prosjekter</a>
-      <a href="spill.html" aria-current="page">Spill</a>
-      <a href="skreddersydd.html">Skreddersydd</a>
-      <a href="tingbase.html">Tingbasen</a>
-      <a href="verktoy.html">Lærerverktøy</a>
-      <a href="utskrift.html">Til utskrift</a>
-      <a href="index.html#slik">Slik er det laget</a>
-      <a href="elev/">Elevinnlogging</a>
-      <a class="btn btn-amber btn-liten" href="https://myntland.no">Myntland</a>
+    <button type="button" class="hamburger" aria-expanded="false" aria-controls="hovedmeny" aria-label="Åpne menyen"><span></span><span></span><span></span></button>
+      <nav class="nav ny-nav" id="hovedmeny" aria-label="Hovedmeny">
+      <div class="meny-gruppe aktiv">
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="m-ressurser">Ressurser<svg class="pil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <ul class="meny-liste" id="m-ressurser"><li><a href="spill.html" aria-current="page"><strong>Spill</strong><span>12 spill for klassen</span></a></li><li><a href="verktoy.html"><strong>Lærerverktøy</strong><span>Verktøy til timen</span></a></li><li><a href="utskrift.html"><strong>Til utskrift</strong><span>Ark og materiell å skrive ut</span></a></li><li><span class="meny-snart"><strong>Minecraft-verdener</strong><span>Ferdige verdener for Minecraft Education</span><small>Kommer</small></span></li></ul>
+      </div>
+      <div class="meny-gruppe">
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="m-tjenester">Tjenester<svg class="pil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <ul class="meny-liste" id="m-tjenester"><li><a href="skreddersydd.html"><strong>Skreddersydd</strong><span>En læringsverden laget for én elev</span></a></li><li><a href="tingbase.html"><strong>Tingbasen</strong><span>Utstyrsoversikt for skolen deres</span></a></li></ul>
+      </div>
+      <div class="meny-gruppe">
+        <button type="button" class="meny-knapp" aria-expanded="false" aria-controls="m-om">Om<svg class="pil" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <ul class="meny-liste" id="m-om"><li><a href="index.html#slik"><strong>Slik er det laget</strong><span>Laget av en lærer, med KI som verktøy</span></a></li><li><a href="om.html"><strong>Om Tavleloftet</strong><span>Hvem står bak</span></a></li><li><a href="skreddersydd.html?om=annet#henvendelse"><strong>Kontakt</strong><span>Send oss en henvendelse</span></a></li></ul>
+      </div>
+      <a class="ny-myntland" href="https://myntland.no">Myntland</a>
+      <a class="btn btn-amber btn-liten" href="elev/">Elevinnlogging</a>
     </nav>
   </div>
 </header>

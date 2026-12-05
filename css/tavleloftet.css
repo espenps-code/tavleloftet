@@ -256,3 +256,38 @@ a.hylle:hover img{transform:translateY(-10px) rotate(-6deg) scale(1.08)}
 .nyhetsbrev-melding.feil{color:#FFB4A8}
 .nyhetsbrev-melding.ok{color:var(--lys);background:rgba(15,110,99,.35);border-radius:14px;padding:14px 16px}
 .nyhetsbrev-liten{margin:0;font-size:14px;color:var(--lys-dempet)}
+
+/* Toppmeny med nedtrekk (Ressurser / Tjenester / Om) og hamburger på mobil */
+.meny-gruppe.aktiv .meny-knapp{color:var(--rav);border-bottom-color:var(--rav)}
+.meny-liste a[aria-current="page"] strong{color:var(--rav)}
+.ny-nav{gap:4px 22px}
+.meny-gruppe{position:relative}
+.meny-knapp{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--lys);font:inherit;font-weight:700;font-size:16px;padding:12px 4px;cursor:pointer;border-bottom:3px solid transparent}
+.meny-knapp:hover,.meny-knapp[aria-expanded="true"]{color:var(--rav);border-bottom-color:var(--rav)}
+.meny-knapp .pil{transition:transform .2s}
+.meny-knapp[aria-expanded="true"] .pil{transform:rotate(180deg)}
+.meny-liste{display:none;position:absolute;top:calc(100% + 8px);left:-14px;min-width:290px;margin:0;padding:8px;list-style:none;background:var(--kort);border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:20}
+.meny-gruppe.apen .meny-liste{display:block}
+.meny-liste a,.meny-snart{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:12px;text-decoration:none;color:var(--lys);border:none!important}
+.meny-liste a:hover{background:rgba(244,185,66,.14);color:var(--lys)}
+.meny-liste strong{font-family:var(--display);font-weight:600;font-size:18px;color:var(--papir)}
+.meny-liste span span,.meny-liste a span{font-size:14px;color:var(--lys-dempet);font-weight:600}
+.meny-snart{opacity:.7;cursor:default}
+.meny-snart small{align-self:flex-start;margin-top:4px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--blekk);background:var(--rav);padding:1px 8px;border-radius:999px}
+.ny-nav .ny-myntland{color:var(--lys)}
+.ny-nav a.btn{margin-left:6px}
+.hamburger{display:none;width:48px;height:48px;border:none;border-radius:12px;background:rgba(255,255,255,.08);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.hamburger span{display:block;width:24px;height:3px;border-radius:2px;background:var(--lys);transition:transform .2s,opacity .2s}
+.hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media (max-width:900px){
+  .topp-indre{flex-wrap:nowrap}
+  .hamburger{display:flex}
+  .ny-nav{display:none;position:absolute;left:12px;right:12px;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:10px;background:var(--tavle-mork);border-radius:20px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:30}
+  .ny-nav.apen{display:flex}
+  .meny-knapp{width:100%;justify-content:space-between;font-size:18px;padding:14px 10px;border-bottom:1px solid var(--linje)}
+  .meny-liste{position:static;min-width:0;box-shadow:none;background:transparent;padding:0 0 8px 8px}
+  .ny-nav .ny-myntland{padding:14px 10px;font-size:18px;border-bottom:1px solid var(--linje)}
+  .ny-nav a.btn{margin:14px 0 4px}
+}
