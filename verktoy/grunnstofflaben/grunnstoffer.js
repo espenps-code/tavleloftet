@@ -385,10 +385,26 @@ const ORDLISTE=[
 ];
 const LOSNING={
 nfly:'Nitrogen. Trykk på −196° ved temperaturvrideren.',hefly:'Helium. Vri temperaturen ned til −269 °C eller lavere.',ga:'Gallium. Hold pluss inne til 30 °C.',hgfrys:'Kvikksølv. Vri temperaturen under −39 °C.',gull:'Gull. Vri temperaturen over 1 064 °C.',wolfram:'Wolfram. Vri temperaturen over 3 422 °C.',
-press:'For eksempel klor ved 20 °C. Vri trykket opp til omtrent 7 atm.',kokkaldt:'Hell i vann, sett 60 °C og vri trykket under 0,3 atm.',torris:'Karbon og fyrstikk gir karbondioksid. Kjøl gassen under −79 °C.',co2fly:'Lag karbondioksid, sett omtrent −50 °C og 10 atm.',dia:'Pump ut lufta. Karbon, over 1 500 °C og over 50 000 atm.',
+press:'For eksempel klor ved 20 °C. Vri trykket opp til omtrent 10 atm.',kokkaldt:'Hell i vann, sett 60 °C og vri trykket ned til 0,1 atm.',torris:'Karbon og fyrstikk gir karbondioksid. Kjøl gassen under −79 °C.',co2fly:'Lag karbondioksid, sett omtrent −50 °C og 10 atm.',dia:'Pump ut lufta. Karbon, over 1 500 °C og over 50 000 atm.',
 mg:'Magnesium og fyrstikk, med luft i kammeret.',bal:'Karbon og fyrstikk, med luft i kammeret.',svovel:'Svovel og fyrstikk, med luft i kammeret.',fosfor:'Fosfor i luft. Vri temperaturen opp til 34 °C.',vakuum:'Pump ut lufta og tenn en fyrstikk.',vann:'Hydrogen i luft, og så strøm eller fyrstikk.',
-lifizz:'Litium og vann.',kalsium:'Kalsium, strontium eller barium, og vann.',naboom:'Natrium og vann.',csboom:'Cesium og vann.',rust:'Jern og vann, med luft i kammeret.',
+lifizz:'Litium og vann.',kalsium:'Kalsium, strontium eller barium, og vann.',naboom:'Natrium og vann.',csboom:'Pump ut lufta først. Legg så inn cesium og hell i vann.',rust:'Jern og vann, med luft i kammeret.',
 neon:'Neon og strøm.',xenon:'Argon, krypton eller xenon, og strøm.',gatelys:'Natrium. Vri temperaturen over 883 °C og slå på strømmen.',gronn:'Kobber, barium eller bor, og fyrstikk.',rod:'Litium, strontium eller kalsium, og fyrstikk.',lilla:'Kalium og fyrstikk.',
-salt:'Natrium, klor og fyrstikk.',salt2:'For eksempel kalium, brom og fyrstikk.',elektrolyse:'Hell i vann og slå på strømmen.',
+salt:'Natrium, klor og fyrstikk.',salt2:'For eksempel kalium og brom. De reagerer med en gang de møtes.',elektrolyse:'Hell i vann og slå på strømmen.',
 uran:'Legg inn et grunnstoff med prikk, for eksempel uran.',geiger4:'Legg inn et grunnstoff med svært kort levetid, for eksempel radon eller francium.',forsvinn:'Legg inn et av grunnstoffene 104–118 og vent et par sekunder.',fluor:'Fluor og hydrogen.'
 };
+
+/* ---------- ekte tall for trykk og kokepunkt ----------
+   Hvert grunnstoff: [fordampningsvarme i kJ/mol, kritisk temperatur i K, kritisk trykk i atm].
+   Fordampningsvarme: «use»-verdiene i Wikipedia, Heats of vaporization of the elements (data page), hentet 5.12.2026
+   (CRC Handbook, Lange's Handbook og Zhang m.fl. 2011). Fosfor er regnet om til per mol P4 (4 x 12,4).
+   Kritisk punkt: Wikipedia, Critical points of the elements (data page), hentet 5.12.2026 (CRC Handbook 85. utg.).
+   Li, Na, K og Rb er ekstrapolerte verdier i kilden. Stoffer uten tall her bruker et anslag (se index.html). */
+const FYSIKK={H:[.904,32.97,12.76],He:[.0829,5.19,2.24],Li:[136,3223,661],Be:[292],B:[508],N:[5.57,126.21,33.46],O:[6.82,154.59,49.77],F:[6.62,144.13,51.04],Ne:[1.71,44.4,27.24],
+Na:[97.42,2573,345],Mg:[128],Al:[284],Si:[359],P:[49.6,994],S:[45,1314,204.3],Cl:[20.41,416.9,78.87],Ar:[6.53,150.87,48.34],K:[76.9,2223,158],Ca:[154.7],Sc:[332.7],Ti:[425],V:[444],Cr:[339.5],Mn:[221],Fe:[340],Co:[377],Ni:[379],Cu:[300.4],Zn:[115],Ga:[256],Ge:[334],
+Se:[95.48,1766,268.4],Br:[29.96,588,102],Kr:[9.08,209.41,54.28],Rb:[75.77,2093,158],Sr:[141],Y:[390],Zr:[573],Nb:[689.9],Mo:[617],Tc:[585.2],Ru:[619],Rh:[494],Pd:[358],Ag:[254],Cd:[99.87],In:[231.8],Sn:[296.1],Sb:[193.43],Te:[114.1],
+I:[41.57,819,115.5],Xe:[12.64,289.77,57.65],Cs:[63.9,1938,92.8],Ba:[140.3],La:[400],Ce:[398],Pr:[331],Nd:[289],Pm:[289],Sm:[192],Eu:[176],Gd:[301.3],Tb:[391],Dy:[280],Ho:[251],Er:[280],Tm:[191],Yb:[129],Lu:[414],
+Hf:[648],Ta:[732.8],W:[806.7],Re:[704],Os:[678],Ir:[564],Pt:[510],Au:[342],Hg:[59.11,1750,1697.5],Tl:[165],Pb:[179.5],Bi:[179],Po:[102.91],At:[54.39],Rn:[18.1,377,61.98],Fr:[65],Ra:[113],Ac:[400],Th:[514],Pa:[481],U:[417.1],Np:[336],Pu:[333.5]};
+/* Stoffer som går rett fra fast stoff til gass ved vanlig trykk: trippelpunktets trykk i atm (og kritisk punkt der det er målt).
+   Karbondioksid: trippelpunkt -56,6 °C og 5,11 atm, kritisk punkt 31,0 °C og 72,8 atm. Arsen: trippelpunkt 817 °C og ca. 36 atm.
+   Karbon: trippelpunktet er usikkert, rundt 100 atm. Vann: fordampningsvarme 40,65 kJ/mol, kritisk punkt 374 °C og 217,7 atm. */
+const FYSIKK2={C:{ptp:107},dia:{ptp:107},As:{ptp:35.8,Tc:1673},co2:{ptp:5.11,Tc:304.13,Pc:72.8},vann:{dH:40.65,Tc:647.1,Pc:217.75}};

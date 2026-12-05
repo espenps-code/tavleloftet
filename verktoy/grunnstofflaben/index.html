@@ -283,7 +283,7 @@ footer p{margin:0 0 6px;max-width:70ch}
   </div>
 </details>
 <footer>
-  <p><b>Hvor ekte er dette?</b> Smeltepunkt og kokepunkt er ekte tall. Hvordan trykket flytter kokepunktet er en forenklet modell. Reaksjonene finnes i virkeligheten, men noen går mye raskere her. Rubidium og cesium ville egentlig tatt fyr i lufta før du rakk å helle på vann. Lufta i kammeret holder seg som gass uansett hvor kaldt det blir. Geigertelleren viser fire nivåer, ut fra hvor fort grunnstoffet brytes ned. Jo kortere levetid, jo sterkere stråling.</p>
+  <p><b>Hvor ekte er dette?</b> Smeltepunkt og kokepunkt er ekte tall. Hvordan trykket flytter kokepunktet er regnet ut med ekte tall for hvert grunnstoff, og gassene blir superkritiske over sitt kritiske punkt. For metaller ved svært høyt trykk er tallene anslag, for der finnes det få målinger. Smeltepunktet er satt likt ved alle trykk, selv om det egentlig flytter seg litt. Reaksjonene finnes i virkeligheten, men noen går mye raskere her. Rubidium og cesium tar fyr av seg selv i luft, akkurat som på ordentlig, så de må inn i et kammer uten luft. Lufta i kammeret blir flytende ved omtrent −194 °C, slik ekte luft gjør. Geigertelleren viser fire nivåer, ut fra hvor fort grunnstoffet brytes ned. Jo kortere levetid, jo sterkere stråling.</p>
   <p>Forsøkene merket «Kun i simulator» er farlige på ordentlig. De skal aldri prøves hjemme.</p>
 </footer>
 </div>
@@ -514,15 +514,54 @@ const lagre=()=>{try{localStorage.setItem('grunnstofflaben-v1',JSON.stringify({f
 const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- fysikk ---------- */
+/* Trykk og kokepunkt regnes med Clausius-Clapeyron-likningen og ekte tall (FYSIKK i grunnstoffer.js).
+   Over 1 atm følger kurven en rett linje (ln p mot 1/T) fra kokepunktet til det kritiske punktet der det er målt.
+   Under trippelpunktets trykk finnes ingen væske: stoffet sublimerer. Smeltepunktet regnes som likt ved alle trykk. */
+const GASSK=8.314;
+function fys(d){
+  if(d._f)return d._f;
+  const a=(typeof FYSIKK!=='undefined'&&FYSIKK[d.id])||[],b=(typeof FYSIKK2!=='undefined'&&FYSIKK2[d.id])||{};
+  const Tb=d.tb+273.15,Tm=d.tm+273.15,f={Tb,Tm,Tc:b.Tc||a[1]||0,Pc:b.Pc||a[2]||0,ptp:b.ptp||0};
+  f.dH=((b.dH||a[0])*1000)||92*Tb;            // uten målt verdi: Troutons regel, et anslag
+  f.maalt=!!(b.dH||a[0]||b.ptp);
+  if(!f.ptp)f.ptp=Math.exp(-f.dH/GASSK*(1/Tm-1/Tb));   // damptrykket ved smeltepunktet
+  return d._f=f;
+}
+// temperaturen (K) der væske blir til gass ved trykket p. Uendelig lavt p gir lav temperatur.
+function kokK(d,p){
+  const f=fys(d),lp=Math.log(p);
+  if(d.tb<d.tm){ // sublimerer ved 1 atm: væske finnes bare over trippelpunktets trykk
+    const k=(1/f.Tb-1/f.Tm)/Math.log(f.ptp);
+    if(f.Tc&&f.Pc)return p>=f.Pc?f.Tc:1/(1/f.Tm-(1/f.Tm-1/f.Tc)*Math.log(p/f.ptp)/Math.log(f.Pc/f.ptp));
+    const tak=f.Tc||2.1*f.Tm,inv=1/f.Tm-.85*k*Math.log(p/f.ptp);return inv<=1/tak?tak:1/inv;
+  }
+  if(p>1&&f.Tc&&f.Pc)return p>=f.Pc?f.Tc:1/(1/f.Tb-(1/f.Tb-1/f.Tc)*lp/Math.log(f.Pc));
+  const tak=f.Tc||2.1*f.Tb,inv=1/f.Tb-GASSK*lp/f.dH;
+  return inv<=1/tak?tak:1/inv;
+}
+// temperaturen (K) der fast stoff blir rett til gass, når trykket er under trippelpunktet
+function sublK(d,p){
+  const f=fys(d);
+  if(d.tb<d.tm)return 1/(1/f.Tb-(1/f.Tb-1/f.Tm)*Math.log(p)/Math.log(f.ptp));
+  return 1/(1/f.Tm-GASSK*Math.log(p/f.ptp)/(f.dH+9*f.Tm));
+}
 function fase(d,t,p){
   if(d.ukjent)return 's';
-  const TK=t+273.15,f=1-Math.log(p)/10.6;
-  const tbp=(d.tb+273.15)*(f<=0.625?1.6:1/f);
-  let tm=d.tm+273.15; if(d.id==='He'&&p<25)tm=-1;
-  return TK>=tbp?'g':TK>=tm?'l':'s';
+  const TK=t+273.15,f=fys(d);
+  if(d.id==='He')return TK>=kokK(d,p)?'g':(p>=25&&TK<1.5)?'s':'l';   // helium fryser bare under trykk
+  if(p<f.ptp)return TK>=sublK(d,p)?'g':'s';
+  return TK>=kokK(d,p)?'g':TK>=f.Tm?'l':'s';
 }
+const superkritisk=(d,t,p)=>{if(d.ukjent)return false;const f=fys(d);return !!(f.Tc&&f.Pc&&p>=f.Pc&&t+273.15>=f.Tc)};
+const kokC=(d,p)=>Math.round((p<fys(d).ptp?sublK(d,p):kokK(d,p))-273.15);
+// lufta i kammeret: koker ved ca. -194 °C, kritisk punkt -140,6 °C og 37,2 atm, fryser rundt -214 °C
+const LUFTDEF={id:'luft',tm:-214,tb:-194.3};
+function luftFase(){const TK=T+273.15,Tb=78.85,Tc=132.5,Pc=37.2;
+  const kok=P>=Pc?Tc:P>1?1/(1/Tb-(1/Tb-1/Tc)*Math.log(P)/Math.log(Pc)):1/(1/Tb-GASSK*Math.log(P)/5900);
+  return TK>=kok?'g':TK>=59?'l':'s'}
+let luftF='g';
 const FASER={s:'fast',l:'flytende',g:'gass'};
-const faseNavn=(s)=>(s.def.fase||FASER)[s.phase];
+const faseNavn=(s)=>s.phase==='g'&&superkritisk(s.def,T,P)?'superkritisk':(s.def.fase||FASER)[s.phase];
 const har=id=>subs.find(s=>s.id===id);
 const harO=()=>!!har('O')||luft;
 function fjern(id){subs=subs.filter(s=>s.id!==id)}
@@ -555,7 +594,7 @@ function tegnGeiger(){
 }
 function tegnChips(){
   tegnGeiger();
-  $('#chips').innerHTML='<span class="gravert">I kammeret</span>'+(luft?'<span class="chip">Luft <i>nitrogen og oksygen</i></span>':'<span class="chip">Vakuum <i>ingen luft</i></span>')+
+  $('#chips').innerHTML='<span class="gravert">I kammeret</span>'+(luft?`<span class="chip">Luft <i>${luftF==='g'?'nitrogen og oksygen':luftF==='l'?'flytende':'frosset'}</i></span>`:'<span class="chip">Vakuum <i>ingen luft</i></span>')+
     subs.map(s=>`<button class="chip" type="button" data-ut="${s.id}" aria-label="Ta ut ${s.def.navn}"><b>${s.def.sy}</b>${s.def.navn} <i>${faseNavn(s)}</i><span class="x">×</span></button>`).join('');
   document.querySelectorAll('.el').forEach(b=>b.classList.toggle('inne',!!har(b.dataset.id)));
 }
@@ -578,6 +617,9 @@ function oppdaterFaser(stille){
       if(ny==='g')s.parts.forEach(p=>{const a=Math.random()*6.28;p.vx=Math.cos(a)*2;p.vy=-Math.abs(Math.sin(a))*2});
       if(!stille)notat(FAKTA[s.id+':'+ny]||`${s.def.navn} ${OVERGANG[k]}.`);
     }
+    const sk=s.phase==='g'&&superkritisk(s.def,T,P);
+    if(sk&&!s.sk&&!stille)notat(`${s.def.navn} er nå superkritisk. Det er så varmt og så høyt trykk at væske og gass ikke lenger kan skilles fra hverandre.`);
+    s.sk=sk;
     if(s.id==='N'&&s.phase==='l')funn('nfly');
     if(s.id==='He'&&s.phase==='l')funn('hefly');
     if(s.id==='Ga'&&s.phase==='l'&&T<=45)funn('ga');
@@ -587,8 +629,11 @@ function oppdaterFaser(stille){
     if(s.id==='Hg'&&s.phase==='s')funn('hgfrys');
     if(s.id==='W'&&s.phase==='l')funn('wolfram');
     if(s.id==='vann'&&s.phase==='g'&&T<90)funn('kokkaldt');
-    if(s.phase==='l'&&P>1.5&&T>s.def.tb+5){if(!found.has('press'))notat(`${s.def.navn} holder seg flytende fordi trykket er høyt. Slik virker en gassflaske og en trykkoker.`);funn('press')}
+    if(s.phase==='l'&&P>1.5&&T>s.def.tb+5&&s.def.tb>s.def.tm){if(!found.has('press'))notat(`${s.def.navn} holder seg flytende fordi trykket er høyt. Slik virker en gassflaske og en trykkoker.`);funn('press')}
   }
+  if(luft){const lf=luftFase();
+    if(lf!==luftF&&!stille)notat(lf==='l'?(luftF==='g'?'Lufta i kammeret er blitt flytende! Flytende luft er en blek, blå væske. Slik lager fabrikker flytende nitrogen og oksygen.':'Den frosne lufta smelter.'):lf==='s'?'Nå er lufta frosset til fast stoff.':'Den flytende lufta koker og blir til gass igjen.');
+    luftF=lf}
   tegnChips();
 }
 
@@ -609,11 +654,14 @@ function reager(trig){
   if(har('Li')&&vOk){const s=har('Li');bobler(s.cx);fjern('Li');lydFres();notat('Litium bruser rolig i vannet og lager hydrogengass. Det er det snilleste alkalimetallet.');funn('lifizz');return etter()}
   if(har('F')&&har('H')){fjern('F');fjern('H');eksplosjon(2,'#f4f7b0');notat('Fluor og hydrogen eksploderer med en gang de møtes, selv i mørke og kulde. Fluor reagerer med nesten alt.',true);funn('fluor');return etter()}
   if(trig==='fyr'&&!harO()){notat('Fyrstikken vil ikke tenne. Uten oksygen blir det ingen flamme. Slipp inn luft eller oksygen.');funn('vakuum');return}
-  if(har('H')&&harO()&&(trig||T>=570)){fjern('H');fjern('O');eksplosjon(1,'#ffe9b0');if(!har('vann'))leggInn('vann');notat('Hydrogen og oksygen smeller sammen og blir til vann.',true);funn('vann');return etter()}
+  // Cesium og rubidium tar fyr av seg selv i luft ved romtemperatur (Stanford EHS, NOAA CAMEO Chemicals)
+  for(const m of ['Cs','Rb'])if(har(m)&&harO()){const x=har(m).cx;fjern(m);fjern('O');flamme(x,FLAMME[m][0],110);blink(.5);
+    notat(`${EL[m].navn} tar fyr av seg selv med en gang det møter luft, og brenner med ${FLAMME[m][1]} flamme. Derfor oppbevares det i lukkede glassrør uten luft. Pump ut lufta før du legger det inn.`,true);return etter()}
+  if(har('H')&&harO()&&(trig||T>=535)){fjern('H');fjern('O');eksplosjon(1,'#ffe9b0');if(!har('vann'))leggInn('vann');notat('Hydrogen og oksygen smeller sammen og blir til vann.',true);funn('vann');return etter()}
   const a=['Li','Na','K','Rb','Cs'].find(har),h=['F','Cl','Br','I'].find(har);
   if(a&&h){
     const id=a+h==='NaCl'?'salt':a+h;
-    if(DEF[id]&&(trig==='fyr'||h==='F'||T>=EL[a].tm)){
+    if(DEF[id]&&(trig==='fyr'||h==='F'||a==='Rb'||a==='Cs'||(a==='K'&&h==='Br')||T>=EL[a].tm)){  // de tyngste alkalimetallene reagerer uten hjelp, og kalium gjør det med brom
       const x=har(a).cx;fjern(a);fjern(h);flamme(x,FLAMME[a][0],90);blink(.6);leggInn(id,x);
       if(id==='salt'){notat('Natrium brenner i klorgassen med gult lys. Et farlig metall og en giftig gass er blitt til bordsalt.',true);funn('salt')}
       else{notat(`${EL[a].navn} og ${EL[h].navn.toLowerCase()} reagerer kraftig og blir til saltet ${DEF[id].navn.toLowerCase()}.`,true);funn('salt2')}
@@ -621,7 +669,7 @@ function reager(trig){
     }
     if(!DEF[id]&&trig==='fyr'){notat(`${EL[a].navn} og ${EL[h].navn.toLowerCase()} danner også et salt, men akkurat det saltet er ikke lagt inn i laben ennå.`);return}
   }
-  if(har('Mg')&&harO()&&(trig==='fyr'||T>=650)){const x=har('Mg').cx;fjern('Mg');fjern('O');flamme(x,'#ffffff',110);blink(1);leggInn('mgo',x);notat('Magnesium brenner med et blendende hvitt lys. Igjen ligger et hvitt pulver, magnesiumoksid.',true);funn('mg');return etter()}
+  if(har('Mg')&&harO()&&(trig==='fyr'||T>=635)){const x=har('Mg').cx;fjern('Mg');fjern('O');flamme(x,'#ffffff',110);blink(1);leggInn('mgo',x);notat('Magnesium brenner med et blendende hvitt lys. Igjen ligger et hvitt pulver, magnesiumoksid.',true);funn('mg');return etter()}
   if(har('P')&&harO()&&(trig==='fyr'||T>=34)){const x=har('P').cx;fjern('P');fjern('O');flamme(x,'#fff3c0',110);blink(.5);leggInn('p4o10',x);notat('Hvitt fosfor tar fyr helt av seg selv og brenner med tett, hvit røyk.',true);funn('fosfor');return etter()}
   if(har('S')&&harO()&&(trig==='fyr'||T>=232)){const x=har('S').cx;fjern('S');fjern('O');flamme(x,'#5a7dff',120);leggInn('so2');notat('Svovel brenner med blå flamme. Gassen som dannes, svoveldioksid, har en stikkende lukt.',true);funn('svovel');return etter()}
   if(har('C')&&harO()&&(trig==='fyr'||T>=700)){const x=har('C').cx;fjern('C');fjern('O');flamme(x,'#ff9a3a',80);leggInn('co2');notat('Karbon brenner og blir til gassen karbondioksid. Det samme skjer i et bål.');funn('bal');return etter()}
@@ -749,7 +797,12 @@ function bilde(){
   ctx.fillStyle='#232E78';ctx.fillRect(0,0,W,py);ctx.fillStyle='#8EA0FF';ctx.fillRect(0,py-5,W,5);
   if(T<0||T>150){const k=T<0?Math.min(1,-T/273):Math.min(1,(T-150)/2500),g=ctx.createRadialGradient(W/2,H*.55,H*.2,W/2,H*.55,Math.max(W,H)*.75);
     g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,T<0?`rgba(90,190,255,${.38*k})`:`rgba(255,${120-70*k|0},40,${.12+.3*k})`);ctx.fillStyle=g;ctx.fillRect(0,py,W,H-py)}
-  if(luft){for(const p of luftP){gassSteg(p,fart*.8,W,H,py);ctx.fillStyle=p.o?'rgba(159,224,245,.75)':'rgba(169,198,255,.6)';ctx.beginPath();ctx.arc(p.x,p.y,3.2,0,6.29);ctx.fill()}}
+  if(luft&&luftF==='g'){for(const p of luftP){gassSteg(p,fart*.8,W,H,py);ctx.fillStyle=p.o?'rgba(159,224,245,.75)':'rgba(169,198,255,.6)';ctx.beginPath();ctx.arc(p.x,p.y,3.2,0,6.29);ctx.fill()}}
+  if(luft&&luftF!=='g'){const lh=18,t0=H-4-lh,fl=luftF==='l';   // flytende eller frossen luft ligger som et tynt lag i bunnen
+    ctx.beginPath();ctx.moveTo(3,H-4);for(let x=3;x<=W-3;x+=6)ctx.lineTo(x,t0+(fl?Math.sin(x*.06+na*.003)*1.8:0));ctx.lineTo(W-3,H-4);ctx.closePath();
+    ctx.fillStyle=fl?'rgba(140,200,255,.30)':'rgba(215,235,255,.42)';ctx.fill();
+    luftP.forEach((p,i)=>{const x=6+(i+.5)*(W-12)/luftP.length+(fl?Math.sin(na*.002+i)*3:0),y=H-8-(i%2)*7+(fl?Math.cos(na*.003+i*2)*1.5:0);p.x=x;p.y=y;
+      ctx.fillStyle=p.o?'rgba(159,224,245,.9)':'rgba(169,198,255,.8)';ctx.beginPath();ctx.arc(x,y,3.2,0,6.29);ctx.fill()})}
   const faste=subs.filter(s=>s.phase!=='g'),sw=W/Math.max(1,faste.length);
   faste.forEach((s,i)=>{s.x0=i*sw;s.w=sw;s.cx=s.x0+sw/2;s.sp=Math.min(12,(sw-16)/9);s.lh=Math.max(14,Math.min(70,36*130/(sw-12)))});
   subs.filter(s=>s.phase==='g').forEach(s=>{s.cx=W/2});
@@ -846,7 +899,7 @@ $('#vFyr').onclick=()=>{startLyd();if(harO())flamme(cv.clientWidth/2,'#ffb347',3
 $('#vStrom').onclick=()=>{startLyd();reager('strom');tegnChips()};
 $('#vTom').onclick=()=>{subs=[];tegnChips();notat(luft?'Kammeret er tømt. Det er fortsatt luft der inne.':'Kammeret er tømt. Det er helt uten luft.')};
 $('#luftKn').onclick=e=>{
-  luft=!luft;e.currentTarget.textContent=luft?'Pump ut lufta':'Slipp inn luft';e.currentTarget.setAttribute('aria-checked',luft);
+  luft=!luft;luftF=luft?luftFase():'g';e.currentTarget.textContent=luft?'Pump ut lufta':'Slipp inn luft';e.currentTarget.setAttribute('aria-checked',luft);
   $('#luftTekst').textContent=luft?'Kammeret er fylt med luft':'Vakuum, helt uten luft';
   notat(luft?'Lufta er sluppet inn igjen. Luft er mest nitrogen, og omtrent en femdel oksygen.':'Lufta er pumpet ut. Nå er det vakuum i kammeret, og da kan ingenting brenne.');
   tegnChips();reager(null);
