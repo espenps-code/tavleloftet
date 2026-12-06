@@ -957,19 +957,19 @@ function forklarUttale(boks,b,lyd){
 const UTTALE = {
   lyd(){
     const b=pick(PAKKE.uttale);
-    return { ...MYK, tekst:'Hør lyden – og si den etterpå.', si:[k('ut-hoer-og-herm'),{pause:250},{bokstav:b},{pause:500},k('ut-din-tur')],
+    return { ...MYK, tekst:'Hør lyden – og si den etterpå.', si:[k('ut-hoer-og-herm'),{pause:150},{bokstav:b}],
       tegn(boks,svar){ boks.innerHTML=`<div class="do-midt"><span class="do-kjempe">${b}</span></div>`; hørknapp(boks,'Hør lyden',{bokstav:b}); voksenknapper(boks,svar); },
       forklar(boks){ forklarUttale(boks,b,[{bokstav:b},{pause:500},{bokstav:b}]); } };
   },
   ord(){
     const b=pick(PAKKE.uttale), o=pick(medLyd(b));
-    return { ...MYK, tekst:`Hør ordet – og si det etterpå: <b class="do-lesord">${ulikBokstav(o.ord[0],'')}${o.ord.slice(1).toUpperCase()}</b>`, si:[k('ut-hoer-og-herm'),{pause:250},ordLyd(o),{pause:500},k('ut-din-tur')],
+    return { ...MYK, tekst:`Hør ordet – og si det etterpå: <b class="do-lesord">${ulikBokstav(o.ord[0],'')}${o.ord.slice(1).toUpperCase()}</b>`, si:[k('ut-hoer-og-herm'),{pause:150},ordLyd(o)],
       tegn(boks,svar){ boks.innerHTML=`<div class="do-midt">${imgFor(o.fil)}</div>`; hørknapp(boks,'Hør ordet',ordLyd(o)); voksenknapper(boks,svar); },
       forklar(boks){ forklarUttale(boks,b,[{bokstav:b},{pause:400},ordLyd(o)]); } };
   },
   setning(){
     const b=pick(PAKKE.uttale), i=rnd(SISETN[b].length), kl=k(`ut-${b.toLowerCase()}-${i+1}`);
-    return { ...MYK, tekst:'Hør setningen – og si den etterpå.', si:[k('ut-hoer-og-herm'),{pause:250},kl,{pause:500},k('ut-din-tur')],
+    return { ...MYK, tekst:'Hør setningen – og si den etterpå.', si:[k('ut-hoer-og-herm'),{pause:150},kl],
       tegn(boks,svar){ boks.innerHTML=`<div class="do-midt"><p class="do-sisetning">${SISETN[b][i]}</p></div>`; hørknapp(boks,'Hør setningen',kl); voksenknapper(boks,svar); },
       forklar(boks){ forklarUttale(boks,b,[{bokstav:b},{pause:400},kl]); } };
   },
