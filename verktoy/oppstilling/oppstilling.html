@@ -107,6 +107,13 @@ body.menu #menu{display:flex;flex-direction:column;min-height:100vh;max-width:12
 .mles[aria-pressed=true]{background:var(--tavle);border-color:var(--tavle);color:var(--paper)}
 #demoPick .dg button[hidden]{display:none}
 .mset>div[hidden]{display:none!important}
+.harw{position:absolute;z-index:40;pointer-events:none;display:grid;place-items:center}
+.harw svg{width:80%;height:100%;display:block;filter:drop-shadow(0 2px 0 rgba(27,43,39,.25));animation:harwB 1s ease-in-out infinite}
+.harw path{fill:#F4B942;stroke:#1B2B27;stroke-width:2.6;stroke-linejoin:round}
+.harw[data-d=e]{transform:rotate(90deg)}.harw[data-d=w]{transform:rotate(-90deg)}.harw[data-d=s]{transform:rotate(180deg)}
+@keyframes harwB{0%,100%{transform:translateY(-4px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.harw svg{animation:none}}
+body.demo .harw,body.menu .harw{display:none}
 </style>
 <header class="top">
   <button class="btn tback" id="menuB"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Meny</button>
@@ -535,6 +542,7 @@ const TALE=[
 ['# klosser i haugen.','Klossene ligger i haugen.'],
 ['# ~ klikker sammen til # ~. Det er like mye!','Ti {1pl} klikker sammen til én {2b}. Det er like mye!'],
 ['# ~ med # i hver ~ er # til sammen. Det er # ~ og # ~.','Tell tierstengene og enerne. Da vet du hvor mange det er til sammen.'],
+['# ~ med # i hver ~ er # til sammen.','Tell klossene. Da vet du hvor mange det er til sammen.'],
 ['# grupper med # i hver.','Alle gruppene har like mange klosser.'],
 ['# ~ skal deles på # grupper. Hvor mange ~ får hver gruppe? Skriv det i svaret, i ~-ruta.','Del {1dp} likt på gruppene. Hvor mange {1pl} får hver gruppe? Skriv det i svaret.'],
 ['# · # = # og # · # = #. Til sammen blir det #. Trykk «Ny oppgave» for en til!','Bra jobbet! Trykk «Ny oppgave» for en til!'],
@@ -630,6 +638,8 @@ const TALE=[
 ['Skriv # i ruta etter deletegnet.','Skriv tallet vi deler på, i ruta etter deletegnet.'],
 ['Skriv # på første linje og # på linja under.','Skriv det første tallet på første linje, og det andre tallet på linja under.'],
 ['Skriv # på første linje.','Skriv det første tallet på første linje.'],['Skriv # på andre linje.','Skriv det andre tallet på andre linje.'],
+['Skriv # på første linje, der ~ viser.','Skriv det første tallet på første linje, der {1} viser.'],['Skriv # på andre linje, der ~ viser.','Skriv det andre tallet på andre linje, der {1} viser.'],
+['Bra! Skriv # på linja under, der ~ viser.','Bra! Skriv det andre tallet på linja under, der {1} viser.'],
 ['Skriv # rett ned i svaret under ~.','Skriv minnetallet rett ned i svaret under {1}.'],
 ['Skriv # under #.','Skriv det under.'],
 ['Skriv # · # i rutene.','Skriv gangestykket i rutene.'],
@@ -670,14 +680,45 @@ function talen(line){const k=line.trim().replace(/\d+/g,'#');if(!/#/.test(k))ret
   let t=v.replace(/\{(\d)(pl|dp|d|b)?\}/g,(_,i,f)=>{const w=m[+i]||'',b=tBase(w);return!f?(w.length===1?w:w.toLowerCase()):f==='pl'?b+'e':f==='dp'?b+'ne':f==='b'?b:(/e$/.test(w.toLowerCase())?b+'ne':b+'en')});
   return t.replace(/(^|[.!?] )([a-zæøå])/g,(_,a,c)=>a+c.toUpperCase())}return null}
 function tHash(s){let h=0x811c9dc5;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)}
-const TA=new Audio();let tQ=[],tG=0;
-function taleSay(lines){if(!S.voice||S.demo||document.body.classList.contains('menu'))return;tG++;const g=tG;try{TA.pause()}catch(e){}if('speechSynthesis'in window)speechSynthesis.cancel();
-  tQ=[].concat(lines).map(l=>{const t=talen(l);return t===null?{tts:l}:t===''?null:{t}}).filter(Boolean);
-  const next=()=>{if(g!==tG)return;const it=tQ.shift();if(!it)return;
-    const tts=x=>{if(!('speechSynthesis'in window)){next();return}const u=new SpeechSynthesisUtterance(x);u.lang='nb-NO';const v=speechSynthesis.getVoices().find(v=>/^(nb|no)/i.test(v.lang));if(v)u.voice=v;u.rate=.92;u.onend=next;u.onerror=next;speechSynthesis.speak(u)};
-    if(it.tts){tts(it.tts);return}TA.onended=next;TA.onerror=()=>tts(it.t);TA.src='lyd/'+tHash(it.t)+'.mp3';const p=TA.play();if(p&&p.catch)p.catch(()=>tts(it.t))};next()}
-function say(lines,keep){if(S.demo&&!S.demoSay)return;if(window.__slOn)(window.__sl||(window.__sl=[])).push(...[].concat(lines));const b=$('bub');b.classList.remove('win');if(!keep)b.innerHTML='';for(const l of[].concat(lines)){const p=document.createElement('p');p.textContent=l;b.append(p)}
-  taleSay(lines)}
+const TA=new Audio();TA.preload='auto';let tQ=[],tG=0,tBusy=false,tUnl=false,tWD=0;
+const TSIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAA/oAR0dHR0dHR0dHR0dHYmJiYmJiYmJiYmJifHx8fHx8fHx8fHx8fJaWlpaWlpaWlpaWlrGxsbGxsbGxsbGxsbHLy8vLy8vLy8vLy8vl5eXl5eXl5eXl5eXl////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQC1AAAAAAAAAP6yysejgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
+function tStop(){tG++;tBusy=false;clearTimeout(tWD);try{TA.pause()}catch(e){}if('speechSynthesis'in window)speechSynthesis.cancel()}
+// iPad: lyd må «låses opp» av et trykk før den kan spilles senere uten trykk
+document.addEventListener('pointerdown',()=>{if(tUnl||tBusy||!S.voice)return;try{TA.onended=TA.onerror=TA.onloadedmetadata=null;TA.src=TSIL;const p=TA.play();if(p&&p.then)p.then(()=>{tUnl=true}).catch(()=>{})}catch(e){}},true);
+function taleSay(lines){if(!S.voice||S.demo||document.body.classList.contains('menu'))return;tStop();const g=tG;
+  tQ=[].concat(lines).map(l=>{const t=talen(l);return t===null?{tts:l}:t===''?null:{t}}).filter(Boolean);tBusy=tQ.length>0;
+  const wd=ms=>{clearTimeout(tWD);tWD=setTimeout(()=>{if(g===tG)next()},ms)};
+  const next=()=>{if(g!==tG)return;clearTimeout(tWD);const it=tQ.shift();if(!it){tBusy=false;return}
+    const tts=x=>{if(g!==tG)return;try{TA.pause()}catch(e){}if(!('speechSynthesis'in window)){next();return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='nb-NO';const v=speechSynthesis.getVoices().find(v=>/^(nb|no)/i.test(v.lang));if(v)u.voice=v;u.rate=.92;u.onend=u.onerror=()=>{if(g===tG)next()};wd(1500+x.length*90);speechSynthesis.speak(u)};
+    if(it.tts){tts(it.tts);return}
+    let fell=false;const fb=()=>{if(fell||g!==tG)return;fell=true;tts(it.t)};
+    TA.onended=()=>{if(g===tG){tUnl=true;next()}};TA.onerror=fb;TA.onloadedmetadata=()=>{if(g===tG&&isFinite(TA.duration))wd(TA.duration*1000+1500)};
+    wd(8000);TA.src='lyd/'+tHash(it.t)+'.mp3';const p=TA.play();if(p&&p.catch)p.catch(fb)};
+  next()}
+// Vent til opplesingen av det som nettopp ble sagt er ferdig (høyst 15 s). Brukes i stedet for faste pauser.
+async function sleepT(ms){const g=tG;await sleep(ms);if(!S.voice||S.demo)return;const t0=Date.now();while(tBusy&&tG===g&&Date.now()-t0<15000)await sleep(100);if(tG===g&&S.voice&&!S.demo)await sleep(250)}
+
+// ---------- HJELPEPILER: peker på ruta eller feltet dialogen snakker om ----------
+// Pila står over målet hvis det er ledig der, ellers til høyre, til venstre eller under – så den ikke dekker et tall.
+const ARW=new Map();let arwRaf=0,arwT=0;
+function arrowOn(c){const el=c&&(c.el||c);if(!el||ARW.has(el)||!el.isConnected)return;const a=document.createElement('div');a.className='harw';a.setAttribute('aria-hidden','true');
+  a.innerHTML='<svg viewBox="0 0 40 50"><path d="M20 47 3 27h10V3h14v24h10z"/></svg>';document.body.append(a);ARW.set(el,{a,d:null});arwT=0;arrowLoop()}
+function arrowsOff(el){for(const[k,o]of[...ARW])if(!el||k===el||!k.isConnected){o.a.remove();ARW.delete(k)}}
+function arwObst(){const o=[];for(const e of document.querySelectorAll('main *, #gm *, #mat *')){if(e.closest('.harw'))continue;
+    if(e.matches('.has,.blk,button,.pill,.tbp')||(!e.children.length&&e.textContent.trim()!=='')){const r=e.getBoundingClientRect();if(r.width&&r.height)o.push(r)}}
+  for(const k of ARW.keys()){const r=k.getBoundingClientRect();o.push(r)}return o}
+function arwFree(x,y,S,el,ob){if(x-S/2<2||y-S/2<2||x+S/2>innerWidth-2||y+S/2>innerHeight-2)return false;const m=S*.18,L=x-S/2+m,R=x+S/2-m,T=y-S/2+m,B=y+S/2-m,me=el.getBoundingClientRect();
+  for(const r of ob){if(r.left===me.left&&r.top===me.top&&r.width===me.width)continue;if(L<r.right&&R>r.left&&T<r.bottom&&B>r.top)return false}return true}
+function arrowPos(){const now=performance.now(),re=now-arwT>400;if(re)arwT=now;
+  for(const[el,o]of[...ARW]){const a=o.a;if(!el.isConnected){a.remove();ARW.delete(el);continue}const r=el.getBoundingClientRect();
+    if(!r.width||!r.height){a.style.visibility='hidden';continue}a.style.visibility='';
+    const w=Math.max(22,Math.min(36,Math.min(r.width,r.height)*.5)),S=w*1.25,cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const C={n:[cx,r.top-S/2+4],e:[r.right+S/2-4,cy],w:[r.left-S/2+4,cy],s:[cx,r.bottom+S/2-4]};
+    if(re||!o.d){const ob=arwObst();o.d=['n','s','e','w'].find(k=>arwFree(C[k][0],C[k][1],S,el,ob))||'n'}
+    const[x,y]=C[o.d];a.dataset.d=o.d;a.style.width=a.style.height=S+'px';a.style.left=(x+scrollX-S/2)+'px';a.style.top=(y+scrollY-S/2)+'px'}}
+function arrowLoop(){if(arwRaf)return;const f=()=>{arrowPos();arwRaf=ARW.size?requestAnimationFrame(f):0};arwRaf=requestAnimationFrame(f)}
+function say(lines,keep){if(S.demo&&!S.demoSay)return;if(window.__slOn)(window.__sl||(window.__sl=[])).push(...[].concat(lines));const b=$('bub');const prevL=[...b.querySelectorAll('p')].map(x=>x.textContent);b.classList.remove('win');if(!keep){b.innerHTML='';arrowsOff()}for(const l of[].concat(lines)){const p=document.createElement('p');p.textContent=l;b.append(p)}
+  const nyL=[].concat(lines).filter(l=>!prevL.includes(l));taleSay(nyL.length?nyL:lines)}
 
 // ---------- blekk (tegning) ----------
 function inkColor(){return getComputedStyle(document.body).color}
@@ -739,15 +780,15 @@ function setup(a,b,fly){S.gen=(S.gen||0)+1;S.busy=false;document.querySelectorAl
   S.mat=matFor(a,b,S.mcols);
   S.phase=S.mode==='S'?'solve':'setup';buildSheet();
   const tk=$('task');tk.hidden=S.mode==='S';tk.innerHTML=`<span class="pill big"><span class="ta">${a}</span> ${S.op==='-'?'−':'+'} <span class="tb">${b}</span></span><span class="pill sm">Skriv stykket opp i rutene. Enerne under enerne!</span>`;
-  if(S.phase==='setup'){S.mcols=S.cols;S.mat=matFor(0,0,S.cols);renderMat();say(['Skriv '+a+' på første linje og '+b+' på linja under.','Husk: enerne skal stå under hverandre, helt til høyre.'])}
-  else{renderMat();say(S.op==='-'?['Klossene viser '+a+'. Vi skal ta bort '+b+'.','Begynn med enerne: har vi nok enere til å ta bort?']:['Klossene viser '+a+' og '+b+'.','Begynn med enerne helt til høyre: hvor mange enere blir det til sammen?'])}if(S.phase==='solve')addCatchers();requestAnimationFrame(alignGrid);if(fly)fly()}
+  if(S.phase==='setup'){S.mcols=S.cols;S.mat=matFor(0,0,S.cols);renderMat();say(['Skriv '+a+' på første linje, der '+(String(a).length>1?'pilene':'pila')+' viser.','Husk: enerne skal stå under hverandre, helt til høyre.']);for(let p=0;p<String(a).length;p++)pulse(S.cells.A[p])}
+  else{renderMat();say(S.op==='-'?['Klossene viser '+a+'. Vi skal ta bort '+b+'.','Begynn med enerne: har vi nok enere til å ta bort?']:['Klossene viser '+a+' og '+b+'.','Begynn med enerne helt til høyre: hvor mange enere blir det til sammen?']);pulse(S.cells.ans[0])}if(S.phase==='solve')addCatchers();requestAnimationFrame(alignGrid);if(fly)fly()}
 function flyFrom(c,p,z){const r=c.el.getBoundingClientRect(),bl=[...$('mc'+p).querySelectorAll(`[data-z=${z}] .blk`)];
   bl.forEach((b,i)=>{b.classList.add('hide');const d=b.getBoundingClientRect(),f=mk(b.className.replace('hide','')+' clone');place(f,r.left+r.width/2-d.width/4,r.top+r.height/2-d.height/4,d.width/2,d.height/2);
     setTimeout(()=>{place(f,d.left,d.top,d.width,d.height)},40+i*70);setTimeout(()=>{f.remove();b.classList.remove('hide')},520+i*70)})}
 function startFree(){S.gen=(S.gen||0)+1;S.busy=false;document.querySelectorAll('.clone,.ghost,.cnt,.flyd').forEach(e=>e.remove());
   S.free=true;S.a=S.b=0;S.n=3;S.cols=S.op==='-'?3:4;S.mcols=S.cols;S.done=[];S.won=false;S.hintKey='';S.pairN=0;S.pairC={};S.got={};S.uStruck={};S.waitQ=null;S.waitRes=null;S.tapP=null;S.tapRes=null;
   S.phase='setup';$('task').hidden=true;buildSheet();S.mat=matFor(0,0,S.cols);renderMat();$('goB').hidden=false;requestAnimationFrame(alignGrid);
-  say(['Skriv stykket fra boka i rutene: det første tallet øverst og det andre under.','Enerne helt til høyre. Trykk «Regn ut» når du er klar.'])}
+  say(['Skriv stykket fra boka i rutene: det første tallet øverst og det andre under.','Enerne helt til høyre. Trykk «Regn ut» når du er klar.']);pulse(S.cells.A[0]);pulse(S.cells.B[0])}
 function readRow(r){const cs=S.cells[r];let top=-1;for(let p=S.cols-1;p>=0;p--)if(cs[p].value!==null){top=p;break}
   if(top<0)return{err:'tom'};if(cs[0].value===null)return{err:'plass'};let v=0;for(let p=top;p>=0;p--){if(cs[p].value===null)return{err:'hull'};v=v*10+cs[p].value}
   if(cs[top].value===0&&top>0)return{err:'null'};return{v}}
@@ -763,9 +804,10 @@ function checkSetup(){if(S.free)return;let hint=null,both=true;
     if(!st.ok&&!hint){let rd='';for(let p=S.cols-1;p>=0;p--)rd+=cs[p].value===null?' ':cs[p].value;
       hint=rd.trim()===String(st.v)?['al'+r+rd,`Tallet ${st.v} er riktig, men det står på feil plass. Enerne skal stå helt til høyre${r==='B'?', under enerne i tallet over':', i E-ruta'}.`]:['wr'+r+rd,`Se på oppgaven igjen. På ${r==='A'?'første':'andre'} linje skal det stå ${st.v}.`]}}
   if(hint&&hint[0]!==S.hintKey){S.hintKey=hint[0];say(hint[1])}
+  if(!hint&&!both&&rowState('A').ok&&rowState('B').filled===0&&S.hintKey!=='nb'){S.hintKey='nb';const L=String(S.b).length;say('Bra! Skriv '+S.b+' på linja under, der '+(L>1?'pilene':'pila')+' viser.');for(let p=0;p<L;p++)pulse(S.cells.B[p])}
   if(both){S.phase='solve';S.hintKey='';$('sheet').classList.remove('locked');for(const r of['A','B'])for(let p=0;p<S.cols;p++)S.cells[r][p].el.classList.remove('ok','bad');
     S.mcols=S.op==='-'?S.n:S.a+S.b>=10**S.n?S.n+1:S.n;S.mat=matFor(S.a,S.b,S.mcols);renderMat();addCatchers();
-    say(['Flott oppstilt! Enerne står under enerne, og tierne under tierne.',S.op==='-'?'Begynn med enerne: har vi nok enere til å ta bort '+dig(S.b,0)+'?':'Begynn med enerne: hvor mange enere blir det til sammen?'])}}
+    say(['Flott oppstilt! Enerne står under enerne, og tierne under tierne.',S.op==='-'?'Begynn med enerne: har vi nok enere til å ta bort '+dig(S.b,0)+'?':'Begynn med enerne: hvor mange enere blir det til sammen?']);pulse(S.cells.ans[0])}}
 function buildSheet(){const sh=$('sheet'),n=S.n,C=S.cols;sh.innerHTML='';sh.style.gridTemplateColumns=`repeat(${C+1},var(--cs))`;sh.classList.toggle('selv',S.mode==='S');
   S.cells={carry:{},A:{},B:{},ans:{}};const add=e=>sh.append(e),blank=()=>{const d=document.createElement('div');add(d)},
     txt=(t,c)=>{const d=document.createElement('div');d.className=c;d.textContent=t;add(d)};
@@ -803,11 +845,11 @@ function hl(p){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('h
 
 // ---------- ett steg: legg sammen én kolonne og veksle ----------
 async function step(p){if(S.busy||S.done[p]||p>=S.mcols)return;if(S.op==='-')return stepSub(p);S.busy=true;hl(p);const st=S.mat[p],tot=st.c+st.a+st.b;
-  if(p>=S.n){st.m=tot;renderCol(p,'pop');say([`${HD[p]}: Det ligger ${tot} ${wd(tot,p)} fra vekslingen.`,`Skriv ${tot} rett ned i svaret under ${def(p)}.`]);pulse(S.cells.ans[p]);await sleep(600)}
+  if(p>=S.n){st.m=tot;renderCol(p,'pop');say([`${HD[p]}: Det ligger ${tot} ${wd(tot,p)} fra vekslingen.`,S.cells.ans[p].value===tot?'Det har du allerede skrevet i svaret. Riktig!':`Skriv ${tot} rett ned i svaret under ${def(p)}.`]);pulse(S.cells.ans[p]);await sleepT(600)}
   else{const lead=`${HD[p]}: ${st.a} + ${st.b}${st.c?` + ${st.c} i minne`:''} = ${tot} ${wd(tot,p)}.`;
-    st.m=tot;renderCol(p,'pop');say(lead);await sleep(1300);
+    st.m=tot;renderCol(p,'pop');say(lead);await sleepT(1300);
     if(tot>=10)await exchange(p,lead,tot);
-    say([`Det ligger igjen ${tot%10} ${wd(tot%10,p)}.`,`Skriv ${tot%10} i svaret under ${def(p)}.`],true);pulse(S.cells.ans[p])}
+    say([`Det ligger igjen ${tot%10} ${wd(tot%10,p)}.`,S.cells.ans[p].value===tot%10?'Det har du allerede skrevet i svaret. Riktig!':`Skriv ${tot%10} i svaret under ${def(p)}.`],true);pulse(S.cells.ans[p]);await sleepT(400)}
   S.done[p]=true;S.busy=false;evaluate();
   queueNext()}
 function queueNext(){const q=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(q!==undefined&&(S.cells.ans[q]?.value!=null||S.cells.carry[S.op==='-'?q:q+1]?.value!=null))setTimeout(()=>step(q),400)}
@@ -823,66 +865,66 @@ function userStrike(q){if(S.uStruck[q]||S.got[q]&&S.cells.carry[q]?.el.querySele
   if(S.waitQ!==null&&S.waitRes){if(q===S.waitQ){const r=S.waitRes;S.waitRes=null;S.waitQ=null;r()}else{say(`Prøv å stryke over sifferet hos ${def(S.waitQ)}.`);S.uStruck[q]=false;S.cells.A[q].el.querySelector('.strike')?.remove()}return}
   if(!S.busy){const f=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(f!==undefined)step(f)}}
 function waitStrike(q){S.waitQ=q;S.cells.A[q]?.el.classList.add('wantS');return new Promise(r=>{S.waitRes=r})}
-function takeAway(p,lead){const st=S.mat[p],col=$('mc'+p);col.classList.add('tapme');tagUpd(p);const lz=p>0&&p>=String(S.a-S.b).length;say([lead,`Trykk på ${st.s} ${wd(st.s,p)} for å ta dem bort.`,lz?'Det blir ingen igjen her, så vi skriver ikke noe i svaret.':'Eller skriv svaret hvis du vet det!']);
-  return new Promise(res=>{S.tapP=p;S.tapRes=()=>{S.tapP=null;S.tapRes=null;col.classList.remove('tapme');res()};const v=S.cells.ans[p]?.value;if(v!=null&&p<String(S.a-S.b).length&&v===dig(S.a-S.b,p))setTimeout(()=>autoTake(p),600)})}
+function takeAway(p,lead){const st=S.mat[p],col=$('mc'+p);col.classList.add('tapme');tagUpd(p);setTimeout(()=>arrowOn(col),60);const lz=p>0&&p>=String(S.a-S.b).length,pv=S.cells.ans[p]?.value,pre=pv!=null&&!lz&&pv===dig(S.a-S.b,p);say(pre?[lead,'Du har allerede skrevet svaret, så vi tar dem bort.']:[lead,`Trykk på ${st.s} ${wd(st.s,p)} for å ta dem bort.`,lz?'Det blir ingen igjen her, så vi skriver ikke noe i svaret.':'Eller skriv svaret hvis du vet det!']);
+  return new Promise(res=>{S.tapP=p;S.tapRes=()=>{S.tapP=null;S.tapRes=null;col.classList.remove('tapme');res()};const v=S.cells.ans[p]?.value;if(v!=null&&p<String(S.a-S.b).length&&v===dig(S.a-S.b,p))sleepT(600).then(()=>{if(S.tapP===p)autoTake(p)})})}
 function tagUpd(p){const st=S.mat[p],t=$('mc'+p)?.querySelector('.tbp');if(t)t.textContent=`tatt bort ${st.r} av ${st.s}`}
 async function autoTake(p){const st=S.mat[p],els=[...$('mc'+p).querySelectorAll('[data-z=a] .blk:not(.took)')].reverse();for(const b of els){if(st.r>=st.s)break;b.classList.add('took');st.r++;tagUpd(p);await sleep(170)}await sleep(250);S.tapRes&&S.tapRes()}
 $('mat').addEventListener('pointerdown',e=>{const p=S.tapP;if(p==null)return;const col=$('mc'+p),z=col&&col.querySelector('[data-z=a]');if(!z||!z.contains(e.target))return;e.preventDefault();const st=S.mat[p];if(st.r>=st.s)return;
   let b=e.target.closest('.blk:not(.took)');if(!b){let best=1e9;for(const x of z.querySelectorAll('.blk:not(.took)')){const r=x.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<best){best=d;b=x}}}
   if(!b)return;b.classList.add('took');st.r++;tagUpd(p);if(st.r>=st.s)setTimeout(()=>S.tapRes&&S.tapRes(),400)});
 async function stepSub(p){S.busy=true;hl(p);const st=S.mat[p],have=()=>st.t+st.g-st.r;
-  let lead=`${HD[p]}: Vi har ${have()} ${wd(have(),p)} og skal ta bort ${st.s}.`;say(lead);await sleep(1300);
+  let lead=`${HD[p]}: Vi har ${have()} ${wd(have(),p)} og skal ta bort ${st.s}.`;say(lead);await sleepT(1300);
   if(have()<st.s){const q=p+1;let ask=!S.uStruck[q];for(let k=q;k<S.n;k++)if(S.uStruck[k])ask=false;
-    if(ask){let k=q;while(k<S.n-1&&S.mat[k].t+S.mat[k].g-S.mat[k].r<=0)k++;say([lead,`Det er for få! Vi må veksle 1 ${one(q)} om til 10 ${many(p)}.`,(k>q?`Men det er ingen ${many(q)} å veksle. `:'')+`Tegn en strek over sifferet hos ${def(k)}, fra øverst til venstre og ned mot høyre.`]);await waitStrike(k);S.cells.A[k]?.el.classList.remove('wantS')}
-    else{say([lead,`Det er for få! Vi må veksle 1 ${one(q)} om til 10 ${many(p)}.`]);await sleep(1500)}
+    if(ask){let k=q;while(k<S.n-1&&S.mat[k].t+S.mat[k].g-S.mat[k].r<=0)k++;say([lead,`Det er for få! Vi må veksle 1 ${one(q)} om til 10 ${many(p)}.`,(k>q?`Men det er ingen ${many(q)} å veksle. `:'')+`Tegn en strek over sifferet hos ${def(k)}, fra øverst til venstre og ned mot høyre.`]);arrowOn(S.cells.A[k]);await waitStrike(k);arrowsOff(S.cells.A[k].el);S.cells.A[k]?.el.classList.remove('wantS')}
+    else{say([lead,`Det er for få! Vi må veksle 1 ${one(q)} om til 10 ${many(p)}.`]);await sleepT(1500)}
     await borrow(q,p);hl(p);lead=`${HD[p]}: Nå har vi ${have()} ${many(p)} og skal ta bort ${st.s}.`}
   if(st.s>0){await takeAway(p,lead);renderCol(p);await sleep(300)}
   const left=have(),top=p===S.n-1&&p>0&&left===0;
-  say([lead,`${st.s?`Vi tok bort ${st.s}. `:''}Det ligger igjen ${left} ${wd(left,p)}.`,top?`Da trenger vi ikke skrive noe foran svaret.`:`Skriv ${left} i svaret under ${def(p)}.`]);if(!top)pulse(S.cells.ans[p]);
-  S.done[p]=true;S.busy=false;evaluate();const nq=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(nq!==undefined&&!S.demo)setTimeout(()=>{if(!S.busy&&!S.done[nq])step(nq)},900)}
+  say([lead,`${st.s?`Vi tok bort ${st.s}. `:''}Det ligger igjen ${left} ${wd(left,p)}.`,top?`Da trenger vi ikke skrive noe foran svaret.`:S.cells.ans[p].value===left?'Det har du allerede skrevet i svaret. Riktig!':`Skriv ${left} i svaret under ${def(p)}.`]);if(!top)pulse(S.cells.ans[p]);
+  S.done[p]=true;S.busy=false;evaluate();const nq=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(nq!==undefined&&!S.demo){const g0=S.gen;sleepT(900).then(()=>{if(S.gen===g0&&!S.busy&&!S.done[nq]&&!S.demo)step(nq)})}}
 async function borrow(q,p){/*lånemetoden*/const sq=S.mat[q];
-  if(sq.t+sq.g-sq.r<=0){say([`Men det er ingen ${many(q)} å veksle! Da må vi først veksle 1 ${one(q+1)} om til 10 ${many(q)}.`]);await sleep(1800);await borrow(q+1,q);await sleep(300)}
+  if(sq.t+sq.g-sq.r<=0){say([`Men det er ingen ${many(q)} å veksle! Da må vi først veksle 1 ${one(q+1)} om til 10 ${many(q)}.`]);await sleepT(1800);await borrow(q+1,q);await sleep(300)}
   hl(q);const colQ=$('mc'+q),colP=$('mc'+p),src=[...colQ.querySelectorAll('[data-z=a] .blk:not(.took)')].pop();
   const U=parseFloat(getComputedStyle($('mat')).getPropertyValue('--u'))||17,s0=[{w:.83*U,h:5.3*U},{w:2.45*U,h:2.45*U}][Math.min(q,2)-1],K=1.7,w=s0.w*K,h=s0.h*K;
   const qr=colQ.getBoundingClientRect(),pr=colP.getBoundingClientRect(),tx=(qr.right+pr.left)/2-w/2,ty=Math.max(pr.top+70,pr.top+pr.height*.45-h/2);
   const sr=src.getBoundingClientRect(),big=mk(src.className+' clone');place(big,sr.left,sr.top,sr.width,sr.height);src.classList.add('hide');
   const ghost=mk('ghost');place(ghost,tx-5,ty-5,w+10,h+10);const cnt=mk('cnt');cnt.style.left=(tx+w/2)+'px';cnt.style.top=(ty-14)+'px';cnt.textContent='1 '+one(q);
   say([`Vi veksler 1 ${one(q)} om til 10 ${many(p)}.`]);await sleep(60);big.classList.add('slow');place(big,tx,ty,w,h);big.style.backgroundImage=segBg(q,w,h);
-  await sleep(1000);big.classList.add('snap');if(sq.g>0)sq.g--;else sq.t--;renderCol(q);
+  await sleepT(1000);big.classList.add('snap');if(sq.g>0)sq.g--;else sq.t--;renderCol(q);
   const col=PAIR[S.pairN++%PAIR.length];S.pairC[p]=col;const giv=S.got[q]?S.cells.carry[q]:S.cells.A[q];if(giv)strikeOn(giv,col);
-  say([`Vi veksler 1 ${one(q)} om til 10 ${many(p)}.`,`Vi stryker over ${S.got[q]?'10-tallet':'sifferet'} hos ${def(q)}.`]);await sleep(1100);
+  say([`Vi veksler 1 ${one(q)} om til 10 ${many(p)}.`,`Vi stryker over ${S.got[q]?'10-tallet':'sifferet'} hos ${def(q)}.`]);await sleepT(1100);
   const pieces=[];for(let k=0;k<10;k++){const e=mk(`blk p${Math.min(p,3)} cc clone`);if(p===1)place(e,tx+k*w/10,ty,w/10,h);else place(e,tx,ty+k*h/10,w,h/10);e.style.borderRadius='1px';pieces.push(e)}
-  big.remove();ghost.remove();cnt.textContent='= 10 '+many(p);say([`1 ${one(q)} er like mye som 10 ${many(p)}. Vi deler den opp og teller …`]);await sleep(1000);
+  big.remove();ghost.remove();cnt.textContent='= 10 '+many(p);say([`1 ${one(q)} er like mye som 10 ${many(p)}. Vi deler den opp og teller …`]);await sleepT(1000);
   S.mat[p].g+=10;renderCol(p);const dest=[...$('mc'+p).querySelectorAll('[data-z=a] .blk.cc')].slice(-10);dest.forEach(d=>d.classList.add('hide'));
   for(let k=0;k<10;k++){const r=dest[k].getBoundingClientRect();place(pieces[k],r.left,r.top,r.width,r.height);pieces[k].style.borderRadius='';cnt.textContent=k+1;cnt.classList.remove('tick');void cnt.offsetWidth;cnt.classList.add('tick');await sleep(300)}
   await sleep(450);pieces.forEach(e=>e.remove());dest.forEach(d=>{d.classList.remove('hide');d.classList.add('pop')});cnt.remove();
   S.got[p]=true;const target=S.cells.carry[p];
   if(target){if(target.value!==null)target.tx.style.color=col;const one1=mk('flyd hint1'),fs=34;one1.textContent='10';one1.style.color=col;one1.style.fontSize=fs+'px';const sx=tx+w/2-fs*.6,sy=ty-fs*1.4;one1.style.left=sx+'px';one1.style.top=sy+'px';one1.style.width=one1.style.height=fs*1.2+'px';
     await sleep(200);const r=target.el.getBoundingClientRect();one1.style.transform=`translate(${r.left+r.width/2-sx-fs*.6}px,${r.top+r.height/2-sy-fs*.6}px)`;setTimeout(()=>{one1.style.opacity=0;setTimeout(()=>one1.remove(),700)},1000);pulse(target)}
-  say([`1 ${one(q)} ble til 10 ${many(p)}.`,`Skriv 10 i ruta over ${def(p)}. Den har samme farge som streken, så vi ser at de hører sammen.`]);await sleep(2400)}
+  say([`1 ${one(q)} ble til 10 ${many(p)}.`,`Skriv 10 i ruta over ${def(p)}. Den har samme farge som streken, så vi ser at de hører sammen.`]);await sleepT(2400)}
 const SHAPE=[{w:15,h:96,dx:0,dy:9.6},{w:44,h:44,dx:4.4,dy:0},{w:50,h:50,dx:0,dy:5}];
 function segBg(p,w,h){const L='rgba(255,255,255,.55)';if(p===1){const g=h/10;return `repeating-linear-gradient(to bottom,transparent 0 ${g-1}px,${L} ${g-1}px ${g}px)`}if(p===2){const g=w/10;return `repeating-linear-gradient(to bottom,transparent 0 ${g-1}px,${L} ${g-1}px ${g}px),repeating-linear-gradient(to right,transparent 0 ${g-1}px,${L} ${g-1}px ${g}px)`}return 'none'}
 function place(e,x,y,w,h){e.style.left=x+'px';e.style.top=y+'px';e.style.width=w+'px';e.style.height=h+'px'}
 function mk(cl,parent){const e=document.createElement('div');e.className=cl;(parent||document.body).append(e);return e}
 async function exchange(p,lead,tot){const col=$('mc'+p),nx=$('mc'+(p+1)),bl=[...col.querySelectorAll('.blk')].slice(0,10),U=parseFloat(getComputedStyle($('mat')).getPropertyValue('--u'))||17,s0=[{w:.83*U,h:5.3*U,dx:0,dy:.53*U},{w:2.45*U,h:2.45*U,dx:.245*U,dy:0},{w:2.8*U,h:2.8*U,dx:0,dy:.28*U}][Math.min(p,2)],K=1.7,sh={w:s0.w*K,h:s0.h*K,dx:s0.dx*K,dy:s0.dy*K};
   const cr=col.getBoundingClientRect(),nr=nx.getBoundingClientRect(),tx=(nr.right+cr.left)/2-sh.w/2,ty=Math.max(cr.top+70,cr.top+cr.height*.45-sh.h/2);
-  bl.forEach(b=>b.classList.add('grp'));say([lead,`Vi har ${tot} ${many(p)}. Det er nok til å veksle! Vi teller 10 ${many(p)} …`]);await sleep(1400);bl.forEach(b=>b.classList.remove('grp'));
+  bl.forEach(b=>b.classList.add('grp'));say([lead,`Vi har ${tot} ${many(p)}. Det er nok til å veksle! Vi teller 10 ${many(p)} …`]);await sleepT(1400);bl.forEach(b=>b.classList.remove('grp'));
   const ghost=mk('ghost'),cnt=mk('cnt');place(ghost,tx-5,ty-5,sh.w+10,sh.h+10);cnt.style.left=(tx+sh.w/2)+'px';cnt.style.top=(ty-14)+'px';cnt.textContent='0';
   const cl=bl.map(b=>{const r=b.getBoundingClientRect(),c=mk(b.className+' clone');place(c,r.left,r.top,r.width,r.height);b.classList.add('hide');return c});
   await sleep(300);
   for(let k=0;k<10;k++){const c=cl[k];place(c,tx+k*sh.dx,ty+k*sh.dy,sh.dx||sh.w,sh.dy||sh.h);c.style.borderRadius='1px';cnt.textContent=k+1;cnt.classList.remove('tick');void cnt.offsetWidth;cnt.classList.add('tick');await sleep(420)}
   await sleep(500);
   const big=mk(`blk p${Math.min(p+1,3)} cc clone snap`);place(big,tx,ty,sh.w,sh.h);big.style.backgroundImage=segBg(p+1,sh.w,sh.h);cl.forEach(c=>c.remove());ghost.remove();cnt.textContent='= 1 '+one(p+1);
-  say([lead,`10 ${many(p)} klikker sammen til 1 ${one(p+1)}. Det er like mye!`]);await sleep(1700);
+  say([lead,`10 ${many(p)} klikker sammen til 1 ${one(p+1)}. Det er like mye!`]);await sleepT(1700);
   S.mat[p+1].c+=1;renderCol(p+1);const dz=$('mc'+(p+1)).querySelector('[data-z=c] .blk:last-child');dz.classList.add('hide');const dr=dz.getBoundingClientRect();
   big.classList.add('slow');big.style.backgroundImage=segBg(p+1,dr.width,dr.height);place(big,dr.left,dr.top,dr.width,dr.height);cnt.remove();
   const target=S.cells.carry[p+1]||S.cells.ans[p+1],one1=mk('flyd hint1');one1.textContent='1';const fs=36;one1.style.fontSize=fs+'px';
   const sx=tx+sh.w/2-fs*.6,sy=ty-fs*1.4;one1.style.left=sx+'px';one1.style.top=sy+'px';one1.style.width=one1.style.height=fs*1.2+'px';
-  say([lead,`Den nye ${ds(p+1)} flytter over til ${def(p+1)}.`,`Det er minnetallet! Skriv 1 i den grønne ruta over ${def(p+1)}.`]);
+  say([lead,`Den nye ${ds(p+1)} flytter over til ${def(p+1)}.`,target&&target.value===1?'Det er minnetallet! Det har du allerede skrevet.':`Det er minnetallet! Skriv 1 i den grønne ruta over ${def(p+1)}.`]);
   await sleep(250);if(target){const r=target.el.getBoundingClientRect();one1.style.transform=`translate(${r.left+r.width/2-sx-fs*.6}px,${r.top+r.height/2-sy-fs*.6}px)`}
-  await sleep(1000);big.remove();dz.classList.remove('hide');dz.classList.add('pop');one1.style.opacity=0;setTimeout(()=>one1.remove(),700);pulse(target);
-  S.mat[p].m=tot-10;renderCol(p);await sleep(1500)}
-function pulse(c){if(!c||c.value!==null)return;c.el.classList.remove('todo');void c.el.offsetWidth;c.el.classList.add('todo')}
+  await sleepT(1000);big.remove();dz.classList.remove('hide');dz.classList.add('pop');one1.style.opacity=0;setTimeout(()=>one1.remove(),700);pulse(target);
+  S.mat[p].m=tot-10;renderCol(p);await sleepT(1500)}
+function pulse(c){if(!c||c.value!==null)return;arrowOn(c);c.el.classList.remove('todo');void c.el.offsetWidth;c.el.classList.add('todo')}
 
 // ---------- sjekk ----------
 const carryOut=p=>Math.floor((dig(S.a,p)+dig(S.b,p)+(p?carryOut(p-1):0))/10);
@@ -899,10 +941,19 @@ function evaluate(){const sum=S.op==='-'?S.a-S.b:S.a+S.b,len=String(sum).length;
     const exp=carryOut(p-1);
     if(c.value===exp||(exp===0&&c.value===0))c.el.classList.add('ok');else{c.el.classList.add('bad');hint=hint||['c'+p+c.value,exp?`Vi vekslet 10 ${many(p-1)} til 1 ${one(p)}. Minnetallet skal være 1.`:`Ble det 10 eller flere ${many(p-1)}? Hvis ikke, trenger vi ikke noe minnetall her.`]}}
   if(hint&&hint[0]!==S.hintKey){S.hintKey=hint[0];say(hint[1])}
+  if(!hint&&!all&&S.op!=='-'&&!S.busy&&!S.demo){const g0=S.gen;sleepT(350).then(()=>{if(S.gen===g0)plussNext()})}
   if(all&&!S.won&&S.done.filter(Boolean).length>=S.n){S.won=true;$('sheet').classList.add('won');if(S.op==='-')S.mat.forEach((m,i)=>{if(!m.clean){m.clean=true;renderCol(i)}});hl(-1);const b=$('bub');say(S.op==='-'?[`Hurra! ${S.a} − ${S.b} = ${sum}.`,(subInfo(S.a,S.b).bo.some(Boolean)?'Du vekslet og tok bort akkurat som klossene viste.':'Her var det nok i hver kolonne, så vi trengte ikke å veksle!')+' Trykk «'+$('newB').textContent+'» for en til!']:[`Hurra! ${S.a} + ${S.b} = ${sum}.`,(addCarries(S.a,S.b).some(Boolean)?'Du brukte minnetall akkurat som klossene viste.':'Her ble det aldri 10 eller flere, så vi trengte ikke minnetall!')+' Trykk «'+$('newB').textContent+'» for en til!']);b.classList.add('win');$('mat').querySelectorAll('.blk').forEach(x=>x.classList.add('pop'))}}
 
+function plussNext(){if(S.busy||S.won||S.demo||S.phase!=='solve'||S.op==='-')return;const q=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(q===undefined||q===0)return;
+  for(let p=0;p<q;p++){const c=S.cells.ans[p];if(!c||!c.el.classList.contains('ok'))return}
+  const cc=S.cells.carry[q],need=carryOut(q-1);
+  if(need&&cc&&cc.value===null){if(S.hintKey!=='mc'+q){S.hintKey='mc'+q;say(`Husk minnetallet! Skriv det i den grønne ruta over ${def(q)}.`);pulse(cc)}return}
+  if(cc&&cc.value!==null&&!cc.el.classList.contains('ok'))return;
+  if(S.cells.ans[q]&&S.cells.ans[q].value!==null)return;
+  if(S.hintKey==='nx'+q)return;S.hintKey='nx'+q;hl(q);
+  say(q>=S.n?`Nå tar vi ${def(q)}. Minnetallet går rett ned i svaret.`:`Nå tar vi ${def(q)}. Hvor mange ${many(q)} blir det til sammen?`);pulse(S.cells.ans[q])}
 // ---------- når eleven har skrevet noe ----------
-function changed(c){if(c.kind==='vin'||c.kind==='vst'){dvChanged(c);return}if(c.kind==='din'||c.kind==='dans'){dChanged(c);return}if(c.kind[0]==='q'){g2Changed(c);return}if(c.kind==='oin'||c.kind==='oans'||c.kind==='ocar'){goChanged(c);return}if(c.kind==='gans'||c.kind==='gin'){gChanged(c);return}if(c.kind==='ans')setTimeout(()=>updTally(c.place));if(c.kind==='in'){const p=c.place,z=S.cells.A[p]===c?'a':'b';if(S.op==='-')S.mat[p][z==='a'?'t':'s']=c.value||0;else S.mat[p][z]=c.value||0;renderCol(p);flyFrom(c,p,z);checkSetup();return}if(S.phase==='setup')return;
+function changed(c){if(c&&c.el&&c.value!==null)arrowsOff(c.el);if(c.kind==='vin'||c.kind==='vst'){dvChanged(c);return}if(c.kind==='din'||c.kind==='dans'){dChanged(c);return}if(c.kind[0]==='q'){g2Changed(c);return}if(c.kind==='oin'||c.kind==='oans'||c.kind==='ocar'){goChanged(c);return}if(c.kind==='gans'||c.kind==='gin'){gChanged(c);return}if(c.kind==='ans')setTimeout(()=>updTally(c.place));if(c.kind==='in'){const p=c.place,z=S.cells.A[p]===c?'a':'b';if(S.op==='-')S.mat[p][z==='a'?'t':'s']=c.value||0;else S.mat[p][z]=c.value||0;renderCol(p);flyFrom(c,p,z);checkSetup();return}if(S.phase==='setup')return;
   if(S.tapP!=null&&c.kind==='ans'&&c.place===S.tapP&&c.value!=null){const L=String(S.a-S.b).length;if(c.place>=L){c.el.classList.add('bad');say(c.value===0?'Vi skriver ikke 0 foran svaret. Visk det ut, og trykk bort klossene.':'Her skal det ikke stå noe tall.');return}if(c.value===dig(S.a-S.b,c.place))autoTake(c.place);else{c.el.classList.add('bad');say('Ikke helt. Trykk bort klossene, så ser du hvor mange som blir igjen.')}return}
   if(S.busy)return;if(S.won&&c.kind!=='given'){S.won=false;$('sheet').classList.remove('won')}
   const firstOpen=S.done.length?[...Array(S.mcols).keys()].find(p=>!S.done[p]):0;
@@ -913,6 +964,7 @@ function changed(c){if(c.kind==='vin'||c.kind==='vst'){dvChanged(c);return}if(c.
 
 // ---------- Skriv selv: skrivefelt og «rette opp» ----------
 const strips=[$('s1'),$('s2')].map(el=>{const o={el,cv:el.querySelector('canvas'),strokes:[]};ink(o.cv,o,5);return o});
+strips[0].cv.addEventListener('pointerdown',()=>{if(ARW.has(strips[0].el)){arrowsOff(strips[0].el);if(!strips[1].strokes.length)arrowOn(strips[1].el)}});strips[1].cv.addEventListener('pointerdown',()=>arrowsOff(strips[1].el));
 function segment(strokes){const bb=s=>{let a=1e9,b=-1e9;for(const[x]of s){a=Math.min(a,x);b=Math.max(b,x)}return[a,b]};
   const gs=[];for(const s of[...strokes].sort((p,q)=>bb(p)[0]-bb(q)[0])){const[a,b]=bb(s),g=gs[gs.length-1];
     if(g){const ov=Math.min(g.b,b)-Math.max(g.a,a);if(ov>.25*Math.min(g.b-g.a||1,b-a||1)||b-a<6&&a<g.b+6){g.s.push(s);g.a=Math.min(g.a,a);g.b=Math.max(g.b,b);continue}}
@@ -930,7 +982,7 @@ $('clrS').onclick=()=>strips.forEach(o=>{o.strokes=[];redraw(o.cv,[],1)});
 
 // ---------- knapper ----------
 function mode(m){if(S.op===':'){if(S.demo)stopDemo(true);dNew();return}if(S.op==='x'){if(S.demo)stopDemo(true);gNew();return}if(S.demo)stopDemo(true);S.mode=m;for(const[id,v]of[['m2','2'],['m3','3'],['mS','S']])$(id).setAttribute('aria-pressed',v===m);
-  if(m==='S'){S.gen=(S.gen||0)+1;S.busy=false;S.free=false;S.mat=[];$('goB').hidden=true;$('task').hidden=true;$('write').hidden=false;$('sheet').innerHTML='';$('mat').innerHTML='';strips.forEach(o=>{o.strokes=[];redraw(o.cv,[],1)});$('newB').textContent='Nytt stykke';$('sheetT').textContent='Skriv stykket fra boka';say('Skriv det første tallet fra boka i det øverste feltet og det andre tallet under. Trykk «Sett opp stykket».')}
+  if(m==='S'){S.gen=(S.gen||0)+1;S.busy=false;S.free=false;S.mat=[];$('goB').hidden=true;$('task').hidden=true;$('write').hidden=false;$('sheet').innerHTML='';$('mat').innerHTML='';strips.forEach(o=>{o.strokes=[];redraw(o.cv,[],1)});$('newB').textContent='Nytt stykke';$('sheetT').textContent='Skriv stykket fra boka';say('Skriv det første tallet fra boka i det øverste feltet og det andre tallet under. Trykk «Sett opp stykket».');setTimeout(()=>{if(!strips[0].strokes.length)arrowOn(strips[0].el)},80)}
   else{$('write').hidden=true;$('goB').hidden=true;S.free=false;$('newB').textContent='Ny oppgave';$('sheetT').textContent='Regnestykket';S.n=+m;newTask()}}
 function setOp(o){S.op=o;$('opP').setAttribute('aria-pressed',o==='+');$('opM').setAttribute('aria-pressed',o==='-');$('opG').setAttribute('aria-pressed',o==='x');$('opD').setAttribute('aria-pressed',o===':');document.body.classList.remove('del','dv','drest','dvlong');if(o===':'){if(S.demo)stopDemo(true);dNew();return}if(o==='x'){if(S.demo)stopDemo(true);gView(true);gNew();return}gView(false);$('s2l').textContent=(o==='-'?'− ':'+ ')+'Andre tall';
   $('keyB').textContent=o==='-'?'tas bort':'andre tall';$('keyC').textContent=o==='-'?'vekslet ned':'minne (vekslet)';mode(S.mode)}
@@ -938,9 +990,9 @@ $('opP').onclick=()=>setOp('+');$('opM').onclick=()=>setOp('-');$('opG').onclick
 $('m2').onclick=()=>mode('2');$('m3').onclick=()=>mode('3');$('mS').onclick=()=>mode('S');
 $('newB').onclick=()=>mode(S.mode);
 $('hintB').onclick=()=>{if(S.op===':'){dHint();return}if(S.op==='x'){gHint();return}if(S.free){say(['Skriv det første tallet øverst og det andre under, med enerne helt til høyre.','Trykk så «Regn ut».']);return}if(!S.mat.length)return;if(S.tapP!=null){autoTake(S.tapP);return}if(S.waitRes){const q=S.waitQ,r=S.waitRes;S.waitRes=null;S.waitQ=null;S.uStruck[q]=true;r();return}if(S.phase==='setup'){const r=['A','B'].find(r=>!rowState(r).ok),v=r==='A'?S.a:S.b,L=String(v).length,ps=[...Array(L).keys()].reverse();
-  say([`Skriv ${v} på ${r==='A'?'første':'andre'} linje.`,ps.map(p=>`${dig(v,p)} i ${LB[p]}-ruta`).join(', ')+'.',`(${ps.map(p=>dig(v,p)+' '+wd(dig(v,p),p)).join(' og ')})`]);
-  for(const p of ps)pulse(S.cells[r][p]);return}const p=[...Array(S.mcols).keys()].find(q=>!S.done[q]);if(p===undefined){say(S.won?'Du er ferdig! Trykk «Ny oppgave».':'Klossene har vist alt. Se på matta og skriv svaret.');return}step(p)};
-$('voiceB').onclick=e=>{S.voice=!S.voice;e.currentTarget.setAttribute('aria-pressed',S.voice);if(S.voice)say($('bub').innerText.split('\n').filter(Boolean))};
+  say([`Skriv ${v} på ${r==='A'?'første':'andre'} linje, der ${L>1?'pilene':'pila'} viser.`,ps.map(p=>`${dig(v,p)} i ${LB[p]}-ruta`).join(', ')+'.',`(${ps.map(p=>dig(v,p)+' '+wd(dig(v,p),p)).join(' og ')})`]);
+  for(const p of ps){pulse(S.cells[r][p]);arrowOn(S.cells[r][p])}return}const p=[...Array(S.mcols).keys()].find(q=>!S.done[q]);if(p===undefined){say(S.won?'Du er ferdig! Trykk «Ny oppgave».':'Klossene har vist alt. Se på matta og skriv svaret.');return}step(p)};
+$('voiceB').onclick=e=>{S.voice=!S.voice;e.currentTarget.setAttribute('aria-pressed',S.voice);if(S.voice)taleSay($('bub').innerText.split('\n').filter(Boolean));else tStop()};
 function alignGrid(){const bk=document.querySelector('.book'),B=document.body.classList,c=B.contains('dv')?DV.cells.B:B.contains('del')?DL.cells&&DL.cells.E:B.contains('g22')?G2.cells.su&&G2.cells.su[0]:B.contains('go')?GO.cells.ans[0]:B.contains('gange')?G.cells&&G.cells.E:S.cells.ans&&S.cells.ans[0];if(!c||!c.el.isConnected){bk.style.backgroundPosition='';return}
   const br=bk.getBoundingClientRect(),cr=c.el.getBoundingClientRect(),cs=cr.width,m=v=>((v%cs)+cs)%cs;bk.style.backgroundPosition=`${m(cr.left-br.left-1.5)}px ${m(cr.top-br.top-1.5)}px`}
 const gridRO=new ResizeObserver(()=>alignGrid());gridRO.observe(document.querySelector('.book'));gridRO.observe($('sheet'));gridRO.observe($('gosheet'));gridRO.observe($('g2sheet'));gridRO.observe($('gq'));gridRO.observe($('dq'));gridRO.observe($('dvsheet'));new ResizeObserver(()=>{if(document.body.classList.contains('g22'))g2ArrowDraw()}).observe($('g2sheet'));new ResizeObserver(()=>{if(document.body.classList.contains('go'))goArrow()}).observe($('gosheet'));
@@ -988,7 +1040,7 @@ async function gSync(){const m=$('gm'),g=++G.sg,A=G.A||0,R=A?(G.B||1):0;G.busy=t
     if(add){shown=Math.max(shown,r+1);$('gadd').innerHTML=gAddTxt(shown);await new Promise(z=>setTimeout(z,260));if(g!==G.sg)return}}
   $('gadd').innerHTML=gAddTxt(R);G.busy=false;if(G.ph==='solve')gMerge()}
 async function gMerge(){if(G.merged)return;G.merged=true;G.busy=true;const A=G.A,R=G.B;await sleep(400);
-  say([`${R} ${gW(R,'gruppe','grupper')} med ${A} i hver.`,R>1?'Nå skyver vi gruppene sammen. Hver gruppe blir én rad.':'Nå legger vi gruppa som én rad.']);await sleep(1400);
+  say([`${R} ${gW(R,'gruppe','grupper')} med ${A} i hver.`,R>1?'Nå skyver vi gruppene sammen. Hver gruppe blir én rad.':'Nå legger vi gruppa som én rad.']);await sleepT(1400);
   G.pl.forEach(p=>p.classList.remove('on'));G.bl.forEach(o=>{o.wh='r';gPut(o)});await sleep(850);gLabels();await sleep(400);G.busy=false;gAfterRows()}
 function gChanged(c){if(c.kind==='gans'){gEval();return}if(G.ph!=='setup')return;
   const v=x=>x.value===null||x.value===0?null:x.value;G.A=v(G.cells.A);G.B=v(G.cells.B);gSync();gCheck()}
@@ -1093,7 +1145,7 @@ function dCheck(c){const{H,T,E,B}=DL.cells;clearTimeout(DL.tm);for(const x of[H,
     if(Math.floor(N/dv)>9){dGoDV(N,dv);return}
     DL.n=N;DL.d=dv}
   DL.ph='solve';DL.k=0;for(const x of[T,E,B])x.el.classList.add('fixed');$('dq').classList.remove('locked');dBtn();dLabels();
-  const n=DL.n,d=DL.d;say([`Vi skal dele ${n} ${dKl(n)} likt på ${d} ${dGr(d)}.`,'Trykk «Del ut én til hver gruppe».'+(DL.rest?(d>1?' Del ut så lenge det er nok til alle gruppene.':''):d>1?' Hvor mange får hver gruppe når haugen er tom?':' Hvor mange får gruppa når haugen er tom?')]);
+  const n=DL.n,d=DL.d;say([`Vi skal dele ${n} ${dKl(n)} likt på ${d} ${dGr(d)}.`,'Trykk «Del ut én til hver gruppe».'+(DL.rest?(d>1?' Del ut så lenge det er nok til alle gruppene.':''):d>1?' Hvor mange får hver gruppe når haugen er tom?':' Hvor mange får gruppa når haugen er tom?')]);setTimeout(()=>{const db=$('dDealB');if(db&&!db.hidden)arrowOn(db)},80);
   if(DL.cells.Q.value!==null)dEval()}
 async function dRound(fast){const d=DL.d,j=DL.k,u=DL.L.u;DL.busy=true;dBtn();
   for(let k=0;k<d;k++){const e=DL.pile.pop();if(!e)break;DL.grp[k].push(e);const p=dSlot(k,j);setB(e,p.x,p.y,u,u);dLabels();await sleep(fast?45:120)}
@@ -1102,7 +1154,7 @@ async function dDeal(){if(DL.busy||DL.ph!=='solve'||DL.won||DL.pile.length<DL.d)
   dMark();if(DL.cells.Q.value!==null||(DL.cells.R&&DL.cells.R.value!==null)){dEval();return}dAfter()}
 function dMark(){if(DL.pile.length<DL.d)DL.pile.forEach(e=>e.classList.add('sel'))}
 function dAfter(){const n=DL.pile.length,k=DL.k,d=DL.d;
-  if(n>=d)say([d>1?`Nå har hver gruppe ${k}.`:`Nå har gruppa ${k}.`,`Det er ${n} igjen i haugen. `+(DL.rest&&d>1?'Det er nok til alle gruppene. Del ut en gang til.':'Del ut en gang til.')]);
+  if(n>=d)say([d>1?`Nå har hver gruppe ${k}.`:`Nå har gruppa ${k}.`,`Det er ${n} igjen i haugen. `+(DL.rest&&d>1?'Det er nok til alle gruppene. Del ut en gang til.':'Del ut en gang til.')]),setTimeout(()=>{const db=$('dDealB');if(db&&!db.hidden)arrowOn(db)},80);
   else if(n){say([`Det er ${n} igjen. Det er ikke nok til alle de ${d} gruppene.`,`${n} blir til overs. Det kaller vi rest.`,'Skriv hvor mange det er i hver gruppe, og resten i rest-ruta.']);pulse(DL.cells.Q)}
   else{say(['Haugen er tom.'+(d>1?` Alle de ${d} gruppene har fått like mange.`:'')+(DL.rest?' Ingenting ble til overs.':''),'Tell klossene i én gruppe, og skriv svaret i '+(DL.rest?'ruta etter likhetstegnet.':'den siste ruta.')]);pulse(DL.cells.Q)}}
 function dEval(){const c=DL.cells.Q,R=DL.cells.R,n=DL.n,d=DL.d,q=Math.floor(n/d),r=n%d;
@@ -1113,11 +1165,11 @@ function dEval(){const c=DL.cells.Q,R=DL.cells.R,n=DL.n,d=DL.d,q=Math.floor(n/d)
   if(c.value===q){c.el.classList.add('ok');if(rv===null||left){dRest();return}R.el.classList.add('bad');say(['Ikke helt.',r?'Tell klossene som ble til overs i haugen.':'Haugen er tom. Da er resten 0.']);return}
   if(rv!==null&&c.value<q&&c.value*d+rv===n){c.el.classList.add('bad');R.el.classList.add('bad');say([`${c.value} i hver gruppe og ${rv} til overs blir ${n}, men resten er for stor.`,`${rv} klosser er nok til å gi alle de ${d} gruppene én til. Resten må være mindre enn ${d}.`]);return}
   c.el.classList.add('bad');say(['Ikke helt.',left?'Del ut klossene, og tell hvor mange det blir i hver gruppe.':'Tell klossene i én gruppe en gang til.'])}
-async function dRest(){const d=DL.d,q=Math.floor(DL.n/d);if(DL.pile.length>=d){say(['Riktig!','Se hvorfor: vi deler ut klossene.']);while(DL.pile.length>=d)await dRound(true)}dMark();dLabels();
+async function dRest(){const d=DL.d,q=Math.floor(DL.n/d);if(DL.pile.length>=d){say(['Riktig!','Se hvorfor: vi deler ut klossene.']);while(DL.pile.length>=d)await dRound(true);await sleepT(200)}dMark();dLabels();
   if(DL.cells.R.value!==null||DL.cells.Q.value!==q){dEval();return}
   say([`Riktig, det blir ${q} i hver gruppe.`,'Hvor mange klosser ble til overs? Skriv det i rest-ruta.']);pulse(DL.cells.R)}
 async function dWin(){DL.won=true;const c=DL.cells.Q,R=DL.cells.R,n=DL.n,d=DL.d,q=Math.floor(n/d),r=n%d;c.el.classList.remove('bad');c.el.classList.add('ok');if(R&&R.value!==null)R.el.classList.add('ok');dBtn();
-  if(DL.pile.length>=d){say(['Riktig!','Se hvorfor: vi deler ut resten av klossene.']);while(DL.pile.length>=d)await dRound(true)}dMark();dLabels();
+  if(DL.pile.length>=d){say(['Riktig!','Se hvorfor: vi deler ut resten av klossene.']);while(DL.pile.length>=d)await dRound(true);await sleepT(200)}dMark();dLabels();
   $('dsheet').classList.add('won');$('dadd').innerHTML=`Sjekk: <span>${q}</span> · ${d}${r?' + '+r:''} = <b>${n}</b>`;
   DL.pl.forEach(p=>{const s=document.createElement('span');s.className='dn';s.textContent=q;p.append(s)});
   say([`Hurra! ${n} : ${d} = ${q}${r?' rest '+r:''}.`,r?`${n} delt på ${d} ${dGr(d)} blir ${q} i hver, og ${r} til overs.`:`${n} delt på ${d} ${dGr(d)} blir ${q} i hver.`+(DL.rest?' Det går opp, så det blir ingen rest.':''),`Trykk «${$('newB').textContent}» for en til!`]);
@@ -1329,22 +1381,22 @@ function goSizeM(){const m=$('gmat');if(!m||!m.children.length||!m.clientWidth)r
   const fits=u=>cols.every(c=>{const p=+c.id.slice(2),w=c.clientWidth-12-10,n=p<3?b*dig(a,p):0,k=goCi(p),iw=FAC[Math.min(p,3)]*u+3,ih=HF[Math.min(p,3)]*u+3,per=Math.max(1,Math.floor((w+3)/iw)),rows=x=>Math.ceil(x/per);return 34+44+12+20+Math.max(rows(k)*ih,26)+rows(n)*ih<=c.clientHeight});
   let u=28;while(u>4&&!fits(u))u-=.5;m.style.setProperty('--u',u+'px')}
 async function goGather(){GO.busy=true;const{a,b}=GO;await sleep(500+b*260);
-  say([`${b} ${gW(b,'gruppe','grupper')} med ${a} i hver.`,'Nå sorterer vi klossene. Like klosser legges sammen.']);await sleep(1300);
+  say([`${b} ${gW(b,'gruppe','grupper')} med ${a} i hver.`,'Nå sorterer vi klossene. Like klosser legges sammen.']);await sleepT(1300);
   const m=$('gmat');m.classList.add('bare');goMat();
   const src={0:[],1:[],2:[]};$('ggrp').querySelectorAll('.blk').forEach(x=>src[x.classList.contains('p2')?2:x.classList.contains('p1')?1:0].push(x));
   $('ggrp').classList.add('noplate');
   $('goadd').classList.add('fade');const jobs=[];for(const p of[0,1,2]){const tg=[...document.querySelectorAll(`#gc${p} .zm .blk`)];src[p].forEach((s0,i)=>{const t=tg[i];if(!t)return;const r=s0.getBoundingClientRect(),q=t.getBoundingClientRect(),cl=s0.cloneNode();cl.classList.add('clone','slow','gcl');place(cl,r.left,r.top,r.width,r.height);document.body.append(cl);s0.style.visibility='hidden';jobs.push([cl,q])})}
   await new Promise(z=>requestAnimationFrame(()=>requestAnimationFrame(z)));jobs.forEach(([cl,q])=>place(cl,q.left,q.top,q.width,q.height));
-  await sleep(1150);document.querySelectorAll('#gmat .blk.hide').forEach(e=>e.classList.remove('hide'));document.querySelectorAll('.gcl').forEach(e=>e.remove());await sleep(250)
+  await sleepT(1150);document.querySelectorAll('#gmat .blk.hide').forEach(e=>e.classList.remove('hide'));document.querySelectorAll('.gcl').forEach(e=>e.remove());await sleep(250)
   $('ggrp').classList.add('off');await sleep(300);
-  say(['Nå legger vi klossene i en tabell: hundrere, tiere og enere.']);m.classList.remove('bare');await sleep(1100);
+  say(['Nå legger vi klossene i en tabell: hundrere, tiere og enere.']);m.classList.remove('bare');await sleepT(1100);
   GO.busy=false;goNext()}
 function goHl(p){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));if(p<0)return;$('gc'+p)?.classList.add('hl');for(const r of['car','A','B','ans'])GO.cells[r][p]?.el.classList.add('hl')}
 function goPrompt(p){const{a,b}=GO,d=p<3?dig(a,p):0,ci=goCi(p),has=p<String(a).length;goHl(p);goArrow(has?p:-1);
   say(has?[`${HD[p]}: ${b} ${gW(b,'gruppe','grupper')} med ${d} ${wd(d,p)} i hver.`+(ci?` Husk ${ci} i minne.`:''),`Regn ut, og skriv det siste sifferet i den gule svarruta. Eller trykk «Vis meg neste steg».`]
     :[`${HD[p]}: Her har vi bare minnetallet, ${ci} ${wd(ci,p)}.`,`Skriv svaret i den gule svarruta.`]);pulse(GO.cells.ans[p])}
 async function goStep(p){if(GO.busy||GO.done[p])return;GO.busy=true;goHl(p);goArrow(p<String(GO.a).length?p:-1);const{a,b}=GO,d=p<3?dig(a,p):0,n=b*d,ci=goCi(p),tot=n+ci;
-  const has=p<String(a).length;say([`${HD[p]}: `+(has?`${b} · ${d} = ${n} ${wd(n,p)}`+(ci?`, pluss ${ci} i minne, blir ${tot}.`:'.'):`${ci} ${wd(ci,p)} fra minne.`)]);await sleep(1600);
+  const has=p<String(a).length;say([`${HD[p]}: `+(has?`${b} · ${d} = ${n} ${wd(n,p)}`+(ci?`, pluss ${ci} i minne, blir ${tot}.`:'.'):`${ci} ${wd(ci,p)} fra minne.`)]);await sleepT(1600);
   const k=Math.floor(tot/10);if(k){say([`${tot} er 10 eller flere.`,`Vi veksler ti og ti ${many(p)} til én ${one(p+1)}.`]);for(let i=0;i<k;i++)await goEx(p,i);await sleep(300);
     const cc=GO.cells.car[p+1];say([`Vi vekslet ${k} ${gW(k,'gang','ganger')} og fikk ${k} ${wd(k,p+1)}. Det ligger igjen ${tot%10} ${wd(tot%10,p)}.`,cc?`Skriv svaret, og skriv minnetallet i ruta over ${dig(a,p+1)}-tallet.`:'Minnetallet går rett ned i svaret.']);if(cc)pulse(cc)}
   else if(has)say([`${tot} er mindre enn 10, så vi trenger ikke å veksle.`]);
@@ -1729,7 +1781,7 @@ function mPillSub(){if(!mLvl)return;const dv=document.body.classList.contains('d
 function mGo(o,n,id){if(S.demo)stopDemo(true);document.body.classList.remove('menu');mLvl=[o,n];$(o.op).click();$(id).click();mPill(o,o.name+' · '+n);mPillSub();scrollTo(0,0);
   requestAnimationFrame(()=>{alignGrid();gReflow&&gReflow()})}
 function mDemo(o){const pk=$('demoPick');pk.querySelectorAll('.dg button').forEach(b=>b.hidden=!o.demo.includes(b.dataset.k));pk.hidden=false}
-function mShow(){if(S.demo)stopDemo(true);$('demoPick').hidden=true;if('speechSynthesis'in window)speechSynthesis.cancel();try{TA.pause()}catch(e){}
+function mShow(){if(S.demo)stopDemo(true);$('demoPick').hidden=true;if('speechSynthesis'in window)speechSynthesis.cancel();tStop()
   if(mLvl)mCur=mLvl[0];mRender();document.body.classList.add('menu');scrollTo(0,0)}
 $('menuB').onclick=mShow;
 $('mV').onclick=()=>{setSide(true,true);mSync()};$('mH').onclick=()=>{setSide(false,true);mSync()};
