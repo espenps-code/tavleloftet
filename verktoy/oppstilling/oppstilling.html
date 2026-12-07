@@ -21,7 +21,7 @@ button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
  .top{padding:10px 24px 6px;align-items:center}.top h1{font-size:28px}.top p{display:none}
  .main{grid-template-columns:minmax(0,1fr) max-content!important;padding:6px 24px 16px;gap:16px}
  body.skrivV .main{grid-template-columns:max-content minmax(0,1fr)!important}
- .book{--cs:clamp(54px,8.6vh,74px)!important;padding:12px 16px}
+ .book{--cs:clamp(68px,11.2vh,96px)!important;padding:12px 16px}
  .card{padding:12px}.matc{gap:8px}.bub{min-height:0;padding:10px 14px;font-size:18px}
  .mat{min-height:0}
 }
@@ -159,7 +159,7 @@ body.demo .harw,body.menu .harw{display:none}
  body.skrivV .main{grid-template-columns:minmax(380px,.85fr) minmax(0,1.15fr)}body.skrivV .book{order:0}}
 @media(max-width:979.9px){#sideB{display:none}}
 .card{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 2px 0 var(--line)}
-.book{--cs:clamp(56px,14vw,78px);background-color:var(--paper);background-image:linear-gradient(var(--gridS) 1px,transparent 1px),linear-gradient(90deg,var(--gridS) 1px,transparent 1px);background-size:var(--cs) var(--cs);display:flex;flex-direction:column;align-items:center;gap:8px}
+.book{--cs:clamp(64px,14vw,100px);background-color:var(--paper);background-image:linear-gradient(var(--gridS) 1px,transparent 1px),linear-gradient(90deg,var(--gridS) 1px,transparent 1px);background-size:var(--cs) var(--cs);display:flex;flex-direction:column;align-items:center;gap:8px}
 .book>*{max-width:100%}
 .pill{display:inline-block;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:5px 16px;box-shadow:0 2px 0 var(--line)}
 .ttl{font-weight:700;font-size:15px;color:var(--mut);margin:0 0 8px}
@@ -249,7 +249,7 @@ body.demo .harw,body.menu .harw{display:none}
   <div id="g2w"><p class="task" id="g2task"></p><div class="sheet g2sheet locked" id="g2sheet"></div></div>
   <div id="gosheetw"><p class="task" id="gotask"></p><div class="sheet gosheet locked" id="gosheet"></div><p class="gadd" id="goadd"></p></div>
   <button class="btn go" id="goB" hidden>Regn ut</button>
-  <p class="note pill">Trykk på et tall for å rette det hvis maskinen leste feil. Tall med prikket ramme er maskinen usikker på.</p>
+  <p class="note pill">Hold fingeren på en rute for å skrive stort. Trykk på et tall for å rette det hvis maskinen leste feil.</p>
 </section>
 
 <style>
@@ -416,10 +416,10 @@ body:not(.del) #dsheet,body:not(.del) #dseg,body.del #gsheet,body.del #gosheetw,
 body:not(.dv) #dvfseg,body:not(.dv) #dvw0,body.dv #dsheet,body:not(.dv) .gkey .kvx{display:none!important}
 #dvw0{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
 #dvadd{font-size:22px}
-body.dv .book{--cs:clamp(40px,8vw,58px)}
-@media (min-width:980px) and (orientation:landscape){body.dv .book{--cs:clamp(44px,6.4vh,58px)!important}}
-body.dv.dvlong .book{--cs:clamp(36px,7vw,50px)}
-@media (min-width:980px) and (orientation:landscape){body.dv.dvlong .book{--cs:clamp(38px,5.4vh,50px)!important}}
+body.dv .book{--cs:clamp(44px,8.6vw,66px)}
+@media (min-width:980px) and (orientation:landscape){body.dv .book{--cs:clamp(48px,7.4vh,66px)!important}}
+body.dv.dvlong .book{--cs:clamp(38px,7.6vw,56px)}
+@media (min-width:980px) and (orientation:landscape){body.dv.dvlong .book{--cs:clamp(40px,6vh,56px)!important}}
 .dvsheet .sign{font-size:calc(var(--cs)*.62)}
 .dvsheet .va .typed{color:var(--b)}.dvsheet .vb .typed{color:var(--a)}
 .dvsheet .void{visibility:hidden}
@@ -458,7 +458,7 @@ body.del.dv #gm{height:clamp(340px,56vh,560px)}
 #dq.h3{grid-template-columns:repeat(9,var(--cs))}
 #dq.h3 .g2{grid-area:3/7/4/10}
 .dvsheet .sign.dvr{font-size:calc(var(--cs)*.36);color:var(--mut)}
-@media (min-width:980px) and (orientation:landscape){body.del.drest .book{--cs:clamp(48px,7vh,62px)!important}}
+@media (min-width:980px) and (orientation:landscape){body.del.drest .book{--cs:clamp(56px,9vh,80px)!important}}
 .gq .gs.dr{font-size:calc(var(--cs)*.36);color:var(--mut)}
 #dseg button{padding:8px 10px}
 .gq.locked .cell.dans{opacity:.3;pointer-events:none}
@@ -476,6 +476,8 @@ body.del .gk{z-index:1}
 #sideB[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 </style>
 <div id="pick" hidden></div>
+<div id="padW" hidden><div class="padBox" role="dialog" aria-label="Stor skriveflate"><div class="padTop"><b>Skriv sifferet her</b><span id="padL"></span></div><canvas id="padC"></canvas><div class="padR"><button class="btn" id="padX" type="button">Visk ut</button><button class="btn" id="padClose" type="button">Lukk</button></div></div></div>
+
 <div id="demoPick" hidden><div class="dbox" role="dialog" aria-label="Velg demo"><p class="dt">Se hvordan man gjør det</p>
 <div class="dg"><button data-k="p1"><b>Pluss</b>uten minnetall<small>23 + 45</small></button><button data-k="p2"><b>Pluss</b>med minnetall<small>47 + 38</small></button>
 <button data-k="m1"><b>Minus</b>uten veksling<small>68 − 25</small></button><button data-k="m2"><b>Minus</b>med veksling<small>52 − 27</small></button>
@@ -484,6 +486,15 @@ body.del .gk{z-index:1}
 <button data-k="d2"><b>Deling</b>med rest<small>58 : 8</small></button><button data-k="d3"><b>Deling</b>stilt opp<small>372 : 3</small></button></div>
 <button class="btn" data-x>Lukk</button></div></div>
 <style>
+#padW{position:fixed;inset:0;z-index:60;background:rgba(16,34,36,.35);display:grid;place-items:center;padding:16px}
+#padW[hidden]{display:none}
+.padBox{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:12px;align-items:center}
+.padTop{display:flex;flex-direction:column;align-items:center;gap:2px}.padTop b{font:600 22px 'Fredoka',sans-serif}.padTop span{color:var(--mut);font-size:15px}
+#padC{width:min(62vmin,380px);height:min(62vmin,380px);border-radius:16px;background:#fff;border:2px dashed var(--line);touch-action:none}
+.padR{display:flex;gap:10px}.padR .btn{min-height:48px}
+.cell.padT{outline:4px solid var(--rav,#F4B942);outline-offset:-2px;z-index:2}
+#pick .btn.big{background:var(--rav,#F4B942);border-color:var(--ravS,#B9861F)}
+
 #pick{position:fixed;z-index:40;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:12px;width:286px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #pick p{margin:0 0 6px;font-size:14px;color:var(--mut)}
 #pick .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
@@ -729,9 +740,10 @@ function redraw(cv,strokes,lw){const x=cv.getContext('2d'),d=devicePixelRatio||1
   for(const s of strokes){x.beginPath();if(s.length===1){x.arc(s[0][0],s[0][1],lw/2,0,7);x.fill();continue}x.moveTo(s[0][0],s[0][1]);for(const p of s)x.lineTo(p[0],p[1]);x.stroke()}}
 function ink(cv,obj,lw,onEnd){let cur=null,id=null;
   cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')penSeen=true;else if(penSeen&&e.pointerType==='touch')return;if(cur)return;e.preventDefault();
-    if(fit(cv))redraw(cv,obj.strokes,lw);clearTimeout(obj.timer);id=e.pointerId;cv.setPointerCapture(id);const r=cv.getBoundingClientRect();cur=[[e.clientX-r.left,e.clientY-r.top]];obj.strokes.push(cur);redraw(cv,obj.strokes,lw)});
-  cv.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==id)return;const r=cv.getBoundingClientRect();for(const ev of(e.getCoalescedEvents?e.getCoalescedEvents():[e]))cur.push([ev.clientX-r.left,ev.clientY-r.top]);redraw(cv,obj.strokes,lw)});
-  const up=e=>{if(!cur||e.pointerId!==id)return;cur=null;onEnd&&onEnd()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+    if(fit(cv))redraw(cv,obj.strokes,lw);clearTimeout(obj.timer);id=e.pointerId;cv.setPointerCapture(id);const r=cv.getBoundingClientRect();cur=[[e.clientX-r.left,e.clientY-r.top]];obj.strokes.push(cur);redraw(cv,obj.strokes,lw);
+    if(obj.onHold){const x0=e.clientX,y0=e.clientY;clearTimeout(obj.hold);obj.hx=[x0,y0];obj.hold=setTimeout(()=>{if(!cur)return;const s=cur;cur=null;obj.strokes=obj.strokes.filter(t=>t!==s);try{cv.releasePointerCapture(id)}catch(_){}redraw(cv,obj.strokes,lw);obj.onHold()},600)}});
+  cv.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==id)return;if(obj.hold&&obj.hx&&Math.hypot(e.clientX-obj.hx[0],e.clientY-obj.hx[1])>10){clearTimeout(obj.hold);obj.hold=0}const r=cv.getBoundingClientRect();for(const ev of(e.getCoalescedEvents?e.getCoalescedEvents():[e]))cur.push([ev.clientX-r.left,ev.clientY-r.top]);redraw(cv,obj.strokes,lw)});
+  const up=e=>{clearTimeout(obj.hold);obj.hold=0;if(!cur||e.pointerId!==id)return;cur=null;onEnd&&onEnd()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
 
 // ---------- fra strøk til 28×28-bilde (samme format som treningsdataene) ----------
 const R=document.createElement('canvas');R.width=R.height=112;const rc=R.getContext('2d',{willReadFrequently:true});
@@ -750,7 +762,7 @@ function makeCell(kind,place,cls){const el=document.createElement('div');el.clas
   const c={el,cv,tx,kind,place,strokes:[],value:null,alts:null,timer:0};
   el.setAttribute('aria-label',(kind==='carry'?'Minnetall over ':kind==='ans'?'Svar, ':'')+many(place));
   if(kind==='given'){cv.remove();el.classList.add('given');tx.onclick=()=>{if(S.mode==='S')openPick(c)}}
-  else{ink(cv,c,kind==='carry'?3.5:4.5,()=>{c.timer=setTimeout(()=>recog(c),800)});tx.onclick=()=>openPick(c)}
+  else{ink(cv,c,kind==='carry'?3.5:4.5,()=>{c.timer=setTimeout(()=>recog(c),800)});tx.onclick=()=>openPick(c);c.onHold=()=>openPad(c)}
   return c}
 function recog(c){if(!c.strokes.length)return;if(c.kind==='carry'&&S.op==='-'){const gs=segment(c.strokes);if(gs.length>=2){const v=+gs.slice(0,2).map(g=>predict(toImg(g.s))[0].d).join('');c.strokes=[];redraw(c.cv,[],1);setVal(c,v,null);return}}const r=predict(toImg(c.strokes));c.strokes=[];redraw(c.cv,[],1);setVal(c,r[0].d,r)}
 function setVal(c,v,alts){c.value=v;c.alts=alts||null;c.el.classList.remove('ok','bad','todo','unsure');
@@ -761,11 +773,24 @@ function setVal(c,v,alts){c.value=v;c.alts=alts||null;c.el.classList.remove('ok'
 function openPick(c){const pk=$('pick'),alts=(c.alts||[]).slice(0,3).filter(a=>a.p>.05);
   pk.innerHTML=(alts.length>1?'<p>Mente du …</p><div class="g alt">'+alts.map(a=>`<button data-v="${a.d}">${a.d}</button>`).join('')+'</div>':'')+
     '<p>Velg riktig tall</p><div class="g">'+(c.kind==='carry'&&S.op==='-'?[10,1,2,3,4,5,6,7,8,9,0]:[1,2,3,4,5,6,7,8,9,0]).map(d=>`<button data-v="${d}">${d}</button>`).join('')+'</div>'+
-    `<div class="r">${c.kind==='given'?'':'<button class="btn" data-v="x">Visk ut</button>'}<button class="btn" data-v="c">Lukk</button></div>`;
+    `<div class="r">${c.kind==='given'?'':'<button class="btn big" data-v="p">Skriv stort</button><button class="btn" data-v="x">Visk ut</button>'}<button class="btn" data-v="c">Lukk</button></div>`;
   pk.hidden=false;const r=c.el.getBoundingClientRect(),pw=pk.offsetWidth,ph=pk.offsetHeight;
   pk.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left+r.width/2-pw/2))+'px';pk.style.top=(r.bottom+ph+12<innerHeight?r.bottom+8:Math.max(8,r.top-ph-8))+'px';
-  pk.onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;pk.hidden=true;if(v==='c')return;if(c.kind==='given'){c.value=+v;c.tx.textContent=v;fromGiven();return}setVal(c,v==='x'?null:+v,null)}}
+  pk.onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;pk.hidden=true;if(v==='c')return;if(v==='p'){openPad(c);return}if(c.kind==='given'){c.value=+v;c.tx.textContent=v;fromGiven();return}setVal(c,v==='x'?null:+v,null)}}
 document.addEventListener('pointerdown',e=>{const pk=$('pick');if(!pk.hidden&&!pk.contains(e.target)&&!e.target.classList.contains('typed'))pk.hidden=true},true);
+
+// ---------- STOR SKRIVEFLATE: hold fingeren på en rute, så åpnes en stor flate å skrive i ----------
+const PAD={c:null,o:{strokes:[],timer:0}};
+function openPad(c){if(!c||!c.el.isConnected||S.demo)return;$('pick').hidden=true;PAD.c=c;const o=PAD.o;clearTimeout(o.timer);o.strokes=[];
+  $('padL').textContent=padLabel(c);const w=$('padW');w.hidden=false;const cv=$('padC');fit(cv);redraw(cv,[],12);
+  c.el.classList.add('padT')}
+function padLabel(c){const pl=many(c.place);let rw='';try{if(S.cells.A&&S.cells.A.includes(c))rw='Første tall';else if(S.cells.B&&S.cells.B.includes(c))rw='Andre tall';else if(S.cells.ans&&S.cells.ans.includes(c))rw='Svaret';else if(S.cells.carry&&S.cells.carry.includes(c))return 'Minnetall over '+def(c.place)}catch(e){}
+  return rw?rw+' · '+pl:(c.el.getAttribute('aria-label')||'')}
+function closePad(){const w=$('padW');if(w.hidden)return;w.hidden=true;clearTimeout(PAD.o.timer);PAD.o.strokes=[];if(PAD.c)PAD.c.el.classList.remove('padT');PAD.c=null}
+function padDone(){const c=PAD.c,st=PAD.o.strokes.slice();if(!c||!st.length)return;closePad();c.strokes=st;recog(c)}
+{const cv=$('padC');ink(cv,PAD.o,12,()=>{PAD.o.timer=setTimeout(padDone,900)});
+ $('padX').onclick=()=>{clearTimeout(PAD.o.timer);PAD.o.strokes=[];redraw(cv,[],12)};$('padClose').onclick=closePad;
+ $('padW').addEventListener('pointerdown',e=>{if(e.target.id==='padW')closePad()})}
 
 // ---------- bygg stykket ----------
 function subInfo(a,b){const n=String(a).length,bi=[0],eff=[],bo=[];for(let p=0;p<n;p++){const e=dig(a,p)-bi[p];eff[p]=e;bo[p]=e<dig(b,p)?1:0;bi[p+1]=bo[p]}return{bi,eff,bo}}
