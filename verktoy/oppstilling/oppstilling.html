@@ -699,7 +699,9 @@ function taleSay(lines){if(!S.voice||S.demo||document.body.classList.contains('m
 async function sleepT(ms){const g=tG;await sleep(ms);if(!S.voice||S.demo)return;const t0=Date.now();while(tBusy&&tG===g&&Date.now()-t0<15000)await sleep(100);if(tG===g&&S.voice&&!S.demo)await sleep(250)}
 
 // ---------- HJELPEPILER: peker på ruta eller feltet dialogen snakker om ----------
+// Pilene vises bare når «Les opp» er på (dialogen er aktiv).
 // Pila står over målet hvis det er ledig der, ellers til høyre, til venstre eller under – så den ikke dekker et tall.
+function arwVis(){try{return !!S.voice}catch(e){return false}}
 const ARW=new Map();let arwRaf=0,arwT=0;
 function arrowOn(c){const el=c&&(c.el||c);if(!el||ARW.has(el)||!el.isConnected)return;const a=document.createElement('div');a.className='harw';a.setAttribute('aria-hidden','true');
   a.innerHTML='<svg viewBox="0 0 40 50"><path d="M20 47 3 27h10V3h14v24h10z"/></svg>';document.body.append(a);ARW.set(el,{a,d:null});arwT=0;arrowLoop()}
@@ -711,12 +713,12 @@ function arwFree(x,y,S,el,ob){if(x-S/2<2||y-S/2<2||x+S/2>innerWidth-2||y+S/2>inn
   for(const r of ob){if(r.left===me.left&&r.top===me.top&&r.width===me.width)continue;if(L<r.right&&R>r.left&&T<r.bottom&&B>r.top)return false}return true}
 function arrowPos(){const now=performance.now(),re=now-arwT>400;if(re)arwT=now;
   for(const[el,o]of[...ARW]){const a=o.a;if(!el.isConnected){a.remove();ARW.delete(el);continue}const r=el.getBoundingClientRect();
-    if(!r.width||!r.height){a.style.visibility='hidden';continue}a.style.visibility='';
+    if(!arwVis()||!r.width||!r.height){a.style.visibility='hidden';continue}a.style.visibility='';
     const w=Math.max(22,Math.min(36,Math.min(r.width,r.height)*.5)),S=w*1.25,cx=r.left+r.width/2,cy=r.top+r.height/2;
     const C={n:[cx,r.top-S/2+4],e:[r.right+S/2-4,cy],w:[r.left-S/2+4,cy],s:[cx,r.bottom+S/2-4]};
     if(re||!o.d){const ob=arwObst();o.d=['n','s','e','w'].find(k=>arwFree(C[k][0],C[k][1],S,el,ob))||'n'}
     const[x,y]=C[o.d];a.dataset.d=o.d;a.style.width=a.style.height=S+'px';a.style.left=(x+scrollX-S/2)+'px';a.style.top=(y+scrollY-S/2)+'px'}}
-function arrowLoop(){if(arwRaf)return;const f=()=>{arrowPos();arwRaf=ARW.size?requestAnimationFrame(f):0};arwRaf=requestAnimationFrame(f)}
+function arrowLoop(){if(arwRaf)return;const f=()=>{try{arrowPos()}catch(e){}arwRaf=ARW.size?requestAnimationFrame(f):0};arwRaf=requestAnimationFrame(f)}
 function say(lines,keep){if(S.demo&&!S.demoSay)return;if(window.__slOn)(window.__sl||(window.__sl=[])).push(...[].concat(lines));const b=$('bub');const prevL=[...b.querySelectorAll('p')].map(x=>x.textContent);b.classList.remove('win');if(!keep){b.innerHTML='';arrowsOff()}for(const l of[].concat(lines)){const p=document.createElement('p');p.textContent=l;b.append(p)}
   const nyL=[].concat(lines).filter(l=>!prevL.includes(l));taleSay(nyL.length?nyL:lines)}
 
