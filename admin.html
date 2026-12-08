@@ -112,6 +112,30 @@ code{background:#0f2a2b;padding:2px 6px;border-radius:6px;font-size:.92em;word-b
 .henv .knapper button,.henv .knapper a{padding:8px 12px;font-size:.88rem}
 .merke.ny{background:var(--rav);color:var(--blekk);border-color:var(--rav)}
 .henv.arkivert{opacity:.55}
+/* Oversikt over henvendelser: filter, sortering og julegave */
+.verktoylinje{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:14px 0 10px}
+@media (max-width:760px){.verktoylinje{grid-template-columns:1fr 1fr}}
+.verktoylinje label{margin:0 0 4px;font-size:.78rem}
+.verktoylinje input,.verktoylinje select{padding:9px 12px;font-size:.95rem}
+.brikker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.brikke{font:700 .85rem 'Nunito',system-ui,sans-serif;padding:6px 12px;border-radius:99px;border:2px solid var(--linje);background:transparent;color:var(--lys);cursor:pointer}
+.brikke[aria-pressed="true"]{background:#B33A3A;border-color:#B33A3A;color:#fff}
+.oppsum{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--dempet);padding:8px 0 4px}
+.oppsum b{color:var(--lys)}
+.julrad{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#2a2222;border:1px solid #6b3a36;border-radius:14px;padding:10px 12px;margin:6px 0 4px}
+.julrad .liten{flex:1 1 220px}
+.julrad button{padding:8px 12px;font-size:.88rem}
+.merke.jul{background:#B33A3A;border-color:#B33A3A;color:#fff}
+.merke.vinner{background:#2e8b57;border-color:#2e8b57;color:#fff}
+.merke.reserve{background:#3b5b8a;border-color:#3b5b8a;color:#fff}
+.merke.tilbud{background:var(--rav);border-color:var(--rav);color:var(--blekk)}
+.merke.ikke{opacity:.7}
+.henv .stjerne{background:transparent;border:0;color:var(--dempet);font-size:1.4rem;line-height:1;padding:0 4px;cursor:pointer}
+.henv .stjerne.pa{color:var(--rav)}
+.henv.trukket{outline:3px solid var(--rav);outline-offset:6px;border-radius:6px}
+.henv .notat{width:100%;min-height:54px;margin:8px 0;font:400 .95rem 'Nunito',system-ui,sans-serif;padding:8px 10px;border-radius:10px;border:2px solid var(--linje);background:#0f2a2b;color:var(--lys);resize:vertical}
+.henv .notat:focus{outline:none;border-color:var(--rav)}
+.henv .knapper select{width:auto;padding:7px 10px;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -179,7 +203,22 @@ code{background:#0f2a2b;padding:2px 6px;border-radius:6px;font-size:.92em;word-b
     <section class="boks" id="henvBoks" hidden>
       <h2>Henvendelser <span class="merke ny" id="henvAntall" hidden></span></h2>
       <p class="liten" style="margin-top:-6px">Fra skjemaet på Skreddersydd-siden. Bare du ser dem. Slett henvendelser senest 12 måneder etter siste kontakt.</p>
-      <label class="liten" style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="visArkiv" style="width:auto"> Vis arkiverte</label>
+      <div class="verktoylinje">
+        <div><label for="hSok">Søk</label><input id="hSok" type="search" placeholder="Navn, e-post, skole, tema …"></div>
+        <div><label for="hStatus">Status</label><select id="hStatus"><option value="aktive">Alle aktive</option><option value="ny">Nye</option><option value="besvart">Besvart</option><option value="arkivert">Arkiverte</option><option value="alle">Alle, også arkiv</option></select></div>
+        <div><label for="hType">Type</label><select id="hType"><option value="">Alle typer</option><option value="niva1">Nivå 1</option><option value="niva2">Nivå 2</option><option value="kurs">Kurs</option><option value="tingbase">Tingbasen</option><option value="annet">Noe annet</option></select></div>
+        <div><label for="hSort">Sorter</label><select id="hSort"><option value="nyest">Nyest først</option><option value="eldst">Eldst først</option><option value="stjerne">Stjernemerket først</option><option value="merke">Vinnere først</option><option value="trinn">Trinn</option><option value="type">Type</option><option value="navn">Navn A–Å</option></select></div>
+      </div>
+      <div class="brikker">
+        <button type="button" class="brikke" id="hBareJul" aria-pressed="false">Bare julegaven</button>
+        <button type="button" class="brikke" id="hBareStjerne" aria-pressed="false">Bare stjernemerket</button>
+        <button type="button" class="brikke" id="hKopier">Kopier e-postene som vises</button>
+      </div>
+      <div class="julrad" id="julRad" hidden>
+        <span class="liten" id="julTekst"></span>
+        <button type="button" class="hoved" id="julTrekk">Trekk en vinner</button>
+      </div>
+      <div class="oppsum" id="hOppsum"></div>
       <div id="henvListe"><p class="tom">Laster …</p></div>
     </section>
   </div>
@@ -395,29 +434,127 @@ function lastHenv(){
     henvData = s.val() || {}; tegnHenv();
   }).catch(function(){ $('henvListe').innerHTML = '<p class="tom">Fikk ikke lest henvendelsene. Er databasereglene oppdatert?</p>'; });
 }
+var JUL_ANTALL = 4, trukket = null;
+var MERKE_TEKST = { vinner: 'Vinner', reserve: 'Reserve', tilbud: 'Tilbud sendt', ikke: 'Ikke aktuell' };
+var MERKE_REKKE = { vinner: 0, reserve: 1, tilbud: 2, '': 3, ikke: 4 };
+function trinnNr(t){ var m = /^(\d+)/.exec(t || ''); return m ? +m[1] : 99; }
+function henvTreff(h, sok){
+  if (!sok) return true;
+  return [h.navn, h.epost, h.skole, h.rolle, h.liker, h.ove, h.melding, h.notat, h.trinn].join(' ').toLowerCase().indexOf(sok) !== -1;
+}
+function synlige(){
+  var st = $('hStatus').value, ty = $('hType').value, sok = $('hSok').value.trim().toLowerCase();
+  var bareJul = $('hBareJul').getAttribute('aria-pressed') === 'true', bareStj = $('hBareStjerne').getAttribute('aria-pressed') === 'true';
+  var ider = Object.keys(henvData).filter(function(id){
+    var h = henvData[id];
+    if (st === 'aktive' && h.status === 'arkivert') return false;
+    if (st !== 'aktive' && st !== 'alle' && h.status !== st) return false;
+    if (ty && h.type !== ty) return false;
+    if (bareJul && h.kampanje !== 'jul2026') return false;
+    if (bareStj && !h.stjerne) return false;
+    return henvTreff(h, sok);
+  });
+  var s = $('hSort').value, tid = function(id){ return henvData[id].tid || 0; };
+  ider.sort(function(a, b){
+    var A = henvData[a], B = henvData[b], r = 0;
+    if (s === 'eldst') return tid(a) - tid(b);
+    if (s === 'stjerne') r = (B.stjerne ? 1 : 0) - (A.stjerne ? 1 : 0);
+    else if (s === 'merke') r = MERKE_REKKE[A.merke || ''] - MERKE_REKKE[B.merke || ''];
+    else if (s === 'trinn') r = trinnNr(A.trinn) - trinnNr(B.trinn);
+    else if (s === 'type') r = String(A.type).localeCompare(String(B.type), 'nb');
+    else if (s === 'navn') r = String(A.navn || '').localeCompare(String(B.navn || ''), 'nb');
+    return r || tid(b) - tid(a);
+  });
+  return ider;
+}
 function tegnHenv(){
-  var visArkiv = $('visArkiv').checked;
-  var ider = Object.keys(henvData).sort(function(a, b){ return (henvData[b].tid || 0) - (henvData[a].tid || 0); });
-  var nye = ider.filter(function(id){ return henvData[id].status === 'ny'; }).length;
+  var alle = Object.keys(henvData);
+  var nye = alle.filter(function(id){ return henvData[id].status === 'ny'; }).length;
   $('henvAntall').hidden = !nye; $('henvAntall').textContent = nye + ' ny' + (nye === 1 ? '' : 'e');
-  var vises = ider.filter(function(id){ return visArkiv || henvData[id].status !== 'arkivert'; });
-  if (!vises.length) { $('henvListe').innerHTML = '<p class="tom">Ingen henvendelser ennå.</p>'; return; }
+  // Julegaven
+  var jul = alle.filter(function(id){ return henvData[id].kampanje === 'jul2026' && henvData[id].status !== 'arkivert'; });
+  var vinnere = jul.filter(function(id){ return henvData[id].merke === 'vinner'; }).length;
+  $('julRad').hidden = !jul.length;
+  $('julTekst').innerHTML = '<b>Julegaven:</b> ' + jul.length + ' påmeldt · ' + vinnere + ' av ' + JUL_ANTALL + ' vinnere trukket';
+  var vises = synlige();
+  var tell = {}; vises.forEach(function(id){ var t = henvData[id].type; tell[t] = (tell[t] || 0) + 1; });
+  $('hOppsum').innerHTML = '<span>Viser <b>' + vises.length + '</b> av ' + alle.length + '</span>'
+    + Object.keys(tell).map(function(t){ return '<span>' + esc(HENV_TYPE[t] || t) + ': <b>' + tell[t] + '</b></span>'; }).join('');
+  if (!vises.length) { $('henvListe').innerHTML = '<p class="tom">' + (alle.length ? 'Ingen henvendelser passer med filteret.' : 'Ingen henvendelser ennå.') + '</p>'; return; }
   $('henvListe').innerHTML = vises.map(function(id){
     var h = henvData[id], dato = h.tid ? new Date(h.tid).toLocaleString('nb-NO', { dateStyle: 'medium', timeStyle: 'short' }) : '';
     var felt = [['Trinn', h.trinn], ['Eleven elsker', h.liker], ['Skal øve på', h.ove], ['Rolle', h.rolle], ['Skole', h.skole], ['Melding', h.melding]]
       .filter(function(f){ return f[1]; }).map(function(f){ return '<dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd>'; }).join('');
-    var emne = encodeURIComponent('Sv: Henvendelse til Tavleloftet (' + (HENV_TYPE[h.type] || h.type) + ')');
-    return '<div class="henv ' + esc(h.status) + '"><div class="topp"><span class="hvem">' + esc(h.navn) + ' · <a href="mailto:' + esc(h.epost) + '?subject=' + emne + '">' + esc(h.epost) + '</a></span>'
-      + '<span><span class="merke' + (h.status === 'ny' ? ' ny' : '') + '">' + esc(h.status) + '</span> <span class="liten">' + esc(dato) + '</span></span></div>'
+    var emne = encodeURIComponent((h.kampanje === 'jul2026' ? 'Julegaven fra Tavleloftet' : 'Sv: Henvendelse til Tavleloftet (' + (HENV_TYPE[h.type] || h.type) + ')'));
+    var merker = (h.kampanje === 'jul2026' ? '<span class="merke jul">Julegaven</span> ' : '')
+      + (h.merke ? '<span class="merke ' + esc(h.merke) + '">' + esc(MERKE_TEKST[h.merke] || h.merke) + '</span> ' : '')
+      + '<span class="merke' + (h.status === 'ny' ? ' ny' : '') + '">' + esc(h.status) + '</span>';
+    var valg = '<select data-merke="' + id + '" aria-label="Merke"><option value="">Merke …</option>'
+      + Object.keys(MERKE_TEKST).map(function(m){ return '<option value="' + m + '"' + (h.merke === m ? ' selected' : '') + '>' + MERKE_TEKST[m] + '</option>'; }).join('')
+      + (h.merke ? '<option value="-">Fjern merke</option>' : '') + '</select>';
+    return '<div class="henv ' + esc(h.status) + (trukket === id ? ' trukket' : '') + '" id="henv-' + id + '"><div class="topp"><span class="hvem">'
+      + '<button class="stjerne' + (h.stjerne ? ' pa' : '') + '" data-stjerne="' + id + '" aria-label="' + (h.stjerne ? 'Fjern stjerne' : 'Stjernemerk') + '" title="Stjernemerk">' + (h.stjerne ? '★' : '☆') + '</button>'
+      + esc(h.navn) + ' · <a href="mailto:' + esc(h.epost) + '?subject=' + emne + '">' + esc(h.epost) + '</a></span>'
+      + '<span>' + merker + ' <span class="liten">' + esc(dato) + '</span></span></div>'
       + '<p class="liten" style="margin:4px 0 0"><b>' + esc(HENV_TYPE[h.type] || h.type) + '</b></p><dl>' + felt + '</dl>'
-      + '<div class="knapper"><a class="rapportlenke" href="mailto:' + esc(h.epost) + '?subject=' + emne + '">Svar på e-post</a>'
+      + '<textarea class="notat" data-notat="' + id + '" maxlength="1000" placeholder="Eget notat (bare du ser det) – lagres når du klikker utenfor">' + esc(h.notat || '') + '</textarea>'
+      + '<div class="knapper"><a class="rapportlenke" href="mailto:' + esc(h.epost) + '?subject=' + emne + '">Svar på e-post</a>' + valg
       + (h.status !== 'besvart' ? '<button class="sek" data-henv="besvart" data-id="' + id + '">Merk som besvart</button>' : '')
       + (h.status !== 'arkivert' ? '<button class="sek" data-henv="arkivert" data-id="' + id + '">Arkiver</button>' : '<button class="sek" data-henv="ny" data-id="' + id + '">Hent fra arkiv</button>')
       + '<button class="fare" data-henv="slett" data-id="' + id + '">Slett</button></div></div>';
   }).join('');
 }
-$('visArkiv').addEventListener('change', tegnHenv);
+function lagre(id, felt, verdi){
+  if (verdi === null || verdi === '' || verdi === false) delete henvData[id][felt]; else henvData[id][felt] = verdi;
+  return db.ref('henvendelser/' + id + '/' + felt).set(verdi === '' || verdi === false ? null : verdi)
+    .then(tegnHenv).catch(function(){ alert('Fikk ikke lagret. Er databasereglene oppdatert?'); lastHenv(); });
+}
+['hStatus', 'hType', 'hSort'].forEach(function(k){ $(k).addEventListener('change', tegnHenv); });
+$('hSok').addEventListener('input', tegnHenv);
+['hBareJul', 'hBareStjerne'].forEach(function(k){ $(k).addEventListener('click', function(){
+  this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); tegnHenv();
+}); });
+$('hKopier').addEventListener('click', function(){
+  var ep = synlige().map(function(id){ return henvData[id].epost; }).filter(function(e, i, a){ return e && a.indexOf(e) === i; });
+  if (!ep.length) return;
+  var b = this, ok = function(){ b.textContent = ep.length + ' e-poster kopiert'; setTimeout(function(){ b.textContent = 'Kopier e-postene som vises'; }, 2500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(ep.join('; ')).then(ok, function(){ prompt('Kopier:', ep.join('; ')); });
+  else prompt('Kopier:', ep.join('; '));
+});
+$('julTrekk').addEventListener('click', function(){
+  var kandidater = Object.keys(henvData).filter(function(id){
+    var h = henvData[id]; return h.kampanje === 'jul2026' && h.status !== 'arkivert' && !h.merke;
+  });
+  var vinnere = Object.keys(henvData).filter(function(id){ return henvData[id].kampanje === 'jul2026' && henvData[id].merke === 'vinner'; }).length;
+  if (!kandidater.length) { alert('Ingen igjen å trekke blant. (Påmeldte med et merke er tatt ut av trekningen.)'); return; }
+  if (vinnere >= JUL_ANTALL && !confirm('Du har allerede ' + vinnere + ' vinnere. Trekke en til likevel?')) return;
+  var buf = new Uint32Array(1); crypto.getRandomValues(buf);
+  var id = kandidater[buf[0] % kandidater.length], h = henvData[id];
+  trukket = id;
+  $('hBareJul').setAttribute('aria-pressed', 'true'); $('hStatus').value = 'aktive'; $('hType').value = ''; $('hSok').value = '';
+  tegnHenv();
+  var el = $('henv-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(function(){
+    var hva = prompt('Trukket blant ' + kandidater.length + ': ' + h.navn + (h.skole ? ' (' + h.skole + ')' : '') + '\n\nSkriv «vinner» eller «reserve» for å merke, eller la feltet stå tomt for å la være.', vinnere < JUL_ANTALL ? 'vinner' : 'reserve');
+    if (hva === null) return;
+    hva = hva.trim().toLowerCase();
+    if (hva === 'vinner' || hva === 'reserve') lagre(id, 'merke', hva);
+  }, 400);
+});
+$('henvListe').addEventListener('change', function(e){
+  var s = e.target.closest('select[data-merke]'); if (!s) return;
+  lagre(s.dataset.merke, 'merke', s.value === '-' ? null : (s.value || null));
+});
+$('henvListe').addEventListener('focusout', function(e){
+  var t = e.target.closest('textarea[data-notat]'); if (!t) return;
+  var id = t.dataset.notat, v = t.value.trim();
+  if (v === (henvData[id].notat || '')) return;
+  if (v) henvData[id].notat = v; else delete henvData[id].notat;
+  db.ref('henvendelser/' + id + '/notat').set(v || null).catch(function(){ alert('Fikk ikke lagret notatet. Er databasereglene oppdatert?'); });
+});
 $('henvListe').addEventListener('click', function(e){
+  var st = e.target.closest('button[data-stjerne]');
+  if (st) { var sid = st.dataset.stjerne; lagre(sid, 'stjerne', henvData[sid].stjerne ? null : true); return; }
   var b = e.target.closest('button[data-henv]'); if (!b) return;
   var id = b.dataset.id, h = b.dataset.henv;
   if (h === 'slett') {

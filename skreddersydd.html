@@ -7,9 +7,10 @@
 <link rel="canonical" href="https://tavleloftet.no/skreddersydd.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tavleloftet.no/skreddersydd.html">
-<meta property="og:title" content="En verden for én elev – Tavleloftet">
-<meta property="og:description" content="En egen læringsverden bygget rundt det eleven elsker, med oppgaver som treffer akkurat det eleven skal øve på.">
-<meta property="og:image" content="https://tavleloftet.no/img/deling/skreddersydd.jpg">
+<!-- JULEGAVE 2026: bytt tilbake til skreddersydd.jpg og den vanlige teksten etter 21. desember -->
+<meta property="og:title" content="Julegave fra loftet: Jeg gir bort 4 læringsverdener – Tavleloftet">
+<meta property="og:description" content="Skreddersydde læringsverdener for elever som trenger litt ekstra motivasjon. Gratis første skoleår. Frist 20. desember.">
+<meta property="og:image" content="https://tavleloftet.no/img/deling/julegave.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="nb_NO">
@@ -52,6 +53,22 @@
 .henv-takk{text-align:center;padding:24px 8px}
 .henv-takk h3{font-family:var(--display);font-size:28px;margin:0 0 8px}
 .henv-takk p{margin:0;color:var(--dempet);font-size:17px}
+/* Julegave 2026 */
+.jul{padding:56px 0 8px}
+.jul-kort{background:var(--papir);color:var(--blekk);border-radius:28px;padding:36px;display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;border:3px solid #B33A3A;position:relative;overflow:hidden}
+@media (max-width:860px){.jul-kort{grid-template-columns:1fr;padding:26px}}
+.jul-merke{display:inline-flex;gap:8px;align-items:center;background:#B33A3A;color:#fff;font-family:var(--display);font-weight:700;font-size:16px;padding:8px 18px;border-radius:99px}
+.jul-kort h2{margin:16px 0 12px;font-size:clamp(30px,3.8vw,46px);line-height:1.06;color:var(--gronn)}
+.jul-kort h2 span{color:#B33A3A}
+.jul-kort p{margin:0 0 14px;font-size:18px;line-height:1.55;color:var(--dempet)}
+.jul-kort ul{margin:0 0 20px;padding-left:1.2em;line-height:1.6;color:var(--blekk)}
+.jul-kort li{margin-bottom:6px}
+.jul-kort small{display:block;color:var(--dempet);font-size:14px;margin-top:14px}
+.jul-bilder{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jul-bilder img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 8px 18px rgba(27,43,39,.15);display:block}
+.henv-jul{background:#FBEDEA;border:2px solid #E7B9B1;border-radius:16px;padding:14px 16px}
+.henv-jul .henv-samtykke{color:var(--blekk)}
+.henv-jul .henv-samtykke input{accent-color:#B33A3A}
 </style>
 <!-- Anonym besøkstelling (Cloudflare Web Analytics, uten informasjonskapsler) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "531751e8e88240ec9c846275fdb5f9da"}'></script>
@@ -97,6 +114,32 @@
 </section>
 
 <main>
+<!-- JULEGAVE 2026: skjules automatisk fra 21. desember (js/henvendelse.js). Kan slettes etterpå. -->
+<section class="jul" id="julegave" aria-labelledby="jul-tittel">
+  <div class="wrap">
+    <div class="jul-kort">
+      <div>
+        <span class="jul-merke"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" fill="#FFE08A"/></svg>Julegave fra loftet</span>
+        <h2 id="jul-tittel">Jeg gir bort <span>fire læringsverdener</span></h2>
+        <p>Kjenner du en elev som trenger litt ekstra motivasjon? Nå i jula gir jeg bort fire tilpassede verdener (nivå 1, verdi 2 990 kr). Eleven får en verden som finnes fra før, med oppgaver tilpasset det eleven skal øve på – klar til skolestart i januar.</p>
+        <ul>
+          <li><strong>Gratis hele første skoleår.</strong> Ingen binding – dere bestemmer selv om dere vil fortsette etterpå.</li>
+          <li><strong>Slik er du med:</strong> fortell om eleven i skjemaet under og kryss av for julegaven. Frist søndag 20. desember.</li>
+          <li><strong>Trekning 21. desember.</strong> Vinnerne får beskjed på e-post.</li>
+          <li><strong>Det eneste jeg ber om:</strong> en kort, ærlig tilbakemelding etter noen uker om hvordan verdenen fungerte. Den vil jeg gjerne bruke på Tavleloftet og i sosiale medier – med eller uten navnet ditt, du velger selv. Ingenting om eleven blir delt.</li>
+          <li>Er du med og ikke vinner, får du et eget tilbud fra meg.</li>
+        </ul>
+        <div class="knapperad"><a class="btn btn-amber" href="#henvendelse" id="julMeldPa">Meld på en elev</a><a class="btn btn-ghost" href="prov.html" style="color:var(--blekk);border-color:#D9D0BA">Prøv en verden først</a></div>
+        <small>Én påmelding per elev. Kampanjen er ikke tilknyttet Facebook. Du trenger ikke å melde deg på nyhetsbrevet for å være med.</small>
+      </div>
+      <div class="jul-bilder" aria-hidden="true">
+        <img src="img/dinoparken.webp" alt="" loading="lazy"><img src="img/lyslaget-basen.webp" alt="" loading="lazy">
+        <img src="img/prov-sakuradalen.webp" alt="" loading="lazy"><img src="img/prov-dinodalen.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="seksjon" id="slik-fungerer" aria-labelledby="slik-tittel">
   <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
     <div class="seksjon-topp">
@@ -207,6 +250,9 @@
             <select id="h-trinn"><option value="">Velg</option><option>1. trinn</option><option>2. trinn</option><option>3. trinn</option><option>4. trinn</option><option>5. trinn</option><option>6. trinn</option><option>7. trinn</option><option>Annet</option></select></div>
           <div class="henv-felt"><label for="h-liker">Hva elsker eleven?</label><textarea id="h-liker" maxlength="500" placeholder="For eksempel tog, hester, fotball, verdensrommet …"></textarea></div>
           <div class="henv-felt"><label for="h-ove">Hva skal eleven øve på?</label><textarea id="h-ove" maxlength="500" placeholder="For eksempel klokka, tiervenner, lyder i ord …"></textarea></div>
+          <div class="henv-jul" id="henvJul">
+            <label class="henv-samtykke"><input type="checkbox" id="h-jul"><span><strong>Ja, jeg vil være med i trekningen av julegaven</strong> (frist 20. desember). Vinner jeg, gir jeg en kort, ærlig tilbakemelding etter noen uker som Tavleloftet kan bruke – med eller uten navnet mitt.</span></label>
+          </div>
         </fieldset>
         <fieldset>
           <legend>Om deg</legend>
@@ -229,6 +275,7 @@
       <div class="henv-takk" id="henvTakk" hidden tabindex="-1">
         <h3>Takk!</h3>
         <p>Henvendelsen er sendt. Du får en bekreftelse på e-post nå, og jeg svarer så snart jeg kan.</p>
+        <p id="henvTakkJul" hidden style="margin-top:12px;color:#B33A3A;font-weight:800">Du er med i trekningen av julegaven 21. desember. Lykke til!</p>
       </div>
     </div>
   </div>

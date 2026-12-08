@@ -35,6 +35,22 @@
   var om = new URLSearchParams(location.search).get('om');
   var valgt = om && skjema.querySelector('input[name="type"][value="' + om.replace(/[^a-z0-9]/g, '') + '"]');
   if (valgt) valgt.checked = true;
+
+  // Julegave 2026: banner og avkrysning vises fram til fristen (20. desember kl. 23.59)
+  var JUL_SLUTT = new Date('2026-12-21T00:00:00+01:00').getTime();
+  var julAktiv = Date.now() < JUL_SLUTT;
+  var julBanner = $('julegave'), julBoks = $('henvJul');
+  if (!julAktiv) { if (julBanner) julBanner.hidden = true; if (julBoks) julBoks.remove(); }
+  function velgJul(){
+    var n1 = skjema.querySelector('input[name="type"][value="niva1"]');
+    if (n1) n1.checked = true;
+    if ($('h-jul')) $('h-jul').checked = true;
+    oppdaterType();
+  }
+  if (julAktiv) {
+    if (new URLSearchParams(location.search).get('kampanje') === 'jul') velgJul();
+    var julKnapp = $('julMeldPa'); if (julKnapp) julKnapp.addEventListener('click', velgJul);
+  }
   oppdaterType();
 
   skjema.addEventListener('submit', function(e){
@@ -49,6 +65,7 @@
       status: 'ny'
     };
     if (verden) { data.trinn = $('h-trinn').value; data.liker = $('h-liker').value.trim(); data.ove = $('h-ove').value.trim(); }
+    if (verden && $('h-jul') && $('h-jul').checked && Date.now() < JUL_SLUTT) data.kampanje = 'jul2026';
     Object.keys(data).forEach(function(k){ if (data[k] === '') delete data[k]; });
     var knapp = $('henvSend'); knapp.disabled = true; mld('Sender …');
     firebaseKlar().then(function(db){
@@ -62,6 +79,7 @@
           body: JSON.stringify({ id: ref && ref.key, type: data.type, epost: data.epost || '' })
         }).catch(function(){});
       } catch (e) {}
+      if ($('henvTakkJul')) $('henvTakkJul').hidden = !data.kampanje;
       skjema.reset(); oppdaterType(); skjema.hidden = true; $('henvTakk').hidden = false;
       $('henvTakk').focus();
     }).catch(function(){
