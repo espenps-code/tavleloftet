@@ -267,6 +267,7 @@
           </div>
           <div class="henv-felt"><label for="h-melding" id="h-meldingLbl">Noe mer du vil fortelle? (valgfritt)</label><textarea id="h-melding" maxlength="2000"></textarea></div>
           <div class="henv-skjult" aria-hidden="true"><label for="h-nettside">Ikke fyll ut dette feltet</label><input id="h-nettside" tabindex="-1" autocomplete="off"></div>
+          <label class="henv-samtykke"><input type="checkbox" id="h-nyhetsbrev"><span><strong>Ja, jeg vil gjerne ha nyhetsbrevet</strong> fra Tavleloftet når det kommer nye verktøy, verdener og lesebøker. Du får en egen e-post der du bekrefter påmeldingen, og kan melde deg av når som helst. (Valgfritt)</span></label>
           <label class="henv-samtykke"><input type="checkbox" id="h-samtykke" required><span>Jeg har ikke skrevet elevens navn eller helseopplysninger. Jeg godtar at Tavleloftet lagrer det jeg har skrevet for å svare meg, og at det slettes senest 12 måneder etter siste kontakt. <a href="personvern.html" style="color:var(--gronn)">Les om personvern</a>.</span></label>
           <button class="btn btn-amber" id="henvSend" type="submit" style="align-self:flex-start">Send henvendelse</button>
           <p class="henv-mld" id="henvMld" role="status"></p>
@@ -275,6 +276,7 @@
       <div class="henv-takk" id="henvTakk" hidden tabindex="-1">
         <h3>Takk!</h3>
         <p>Henvendelsen er sendt. Du får en bekreftelse på e-post nå, og jeg svarer så snart jeg kan.</p>
+        <p id="henvTakkNyhet" hidden style="margin-top:12px;color:var(--gronn);font-weight:800">Sjekk også e-posten din og trykk på lenken for å bekrefte påmeldingen til nyhetsbrevet.</p>
         <p id="henvTakkJul" hidden style="margin-top:12px;color:#B33A3A;font-weight:800">Du er med i trekningen av julegaven 21. desember. Lykke til!</p>
       </div>
     </div>
@@ -299,6 +301,6 @@
 </footer>
 <script src="js/tavleloftet.js"></script>
 <script src="js/tavleloftet-firebase.js"></script>
-<script src="js/henvendelse.js?v=20261208"></script>
+<script src="js/henvendelse.js?v=20261208b"></script>
 </body>
 </html>

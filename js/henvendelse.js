@@ -53,6 +53,21 @@
   }
   oppdaterType();
 
+  // Nyhetsbrev (valgfritt): samme Brevo-skjema som på forsiden, sendt i en skjult ramme.
+  // Brevo sender selv en bekreftelses-e-post (dobbel bekreftelse), så ingen blir meldt på uten å bekrefte.
+  var BREVO_URL = 'https://b0969130.sibforms.com/serve/MUIFAIcssprLOngsdt2nv-LV59ws1sYEoTJeKbXCtCx7RO9SlMcumcsFvY2WrniU3u4CJfCqJbtynsX1QvZUqplfM1KnXBxFDteRRxFgbrv7V-f3q-GsxWvtRTnlTDRes6zB_RGRBeML2xNzLr5txBX-kMIicsJn2LlVgX8l-nntuiL83s871KSH8PW8MjOKzpZRnW7m34UnYhxmkQ==';
+  function meldPaNyhetsbrev(epost){
+    try {
+      var ramme = document.createElement('iframe'); ramme.name = 'nyhetsbrev-svar-henv'; ramme.hidden = true; ramme.title = 'Nyhetsbrev';
+      document.body.appendChild(ramme);
+      var f = document.createElement('form'); f.method = 'POST'; f.action = BREVO_URL; f.target = ramme.name; f.hidden = true;
+      [['EMAIL', epost], ['email_address_check', ''], ['locale', 'en'], ['html_type', 'simple']].forEach(function(p){
+        var i = document.createElement('input'); i.type = 'hidden'; i.name = p[0]; i.value = p[1]; f.appendChild(i);
+      });
+      document.body.appendChild(f); f.submit();
+    } catch (e) {}
+  }
+
   skjema.addEventListener('submit', function(e){
     e.preventDefault();
     if ($('h-nettside').value) { mld('Takk! Henvendelsen er sendt.', 'ok'); skjema.reset(); return; } // honningkrukke mot roboter
@@ -80,6 +95,9 @@
         }).catch(function(){});
       } catch (e) {}
       if ($('henvTakkJul')) $('henvTakkJul').hidden = !data.kampanje;
+      var vilHaBrev = $('h-nyhetsbrev') && $('h-nyhetsbrev').checked;
+      if (vilHaBrev) meldPaNyhetsbrev(data.epost);
+      if ($('henvTakkNyhet')) $('henvTakkNyhet').hidden = !vilHaBrev;
       skjema.reset(); oppdaterType(); skjema.hidden = true; $('henvTakk').hidden = false;
       $('henvTakk').focus();
     }).catch(function(){
