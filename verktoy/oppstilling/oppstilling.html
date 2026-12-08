@@ -500,6 +500,10 @@ body.del .gk{z-index:1}
 .cell.padT{outline:4px solid var(--rav,#F4B942);outline-offset:-2px;z-index:2}
 #pick .btn.big{background:var(--rav,#F4B942);border-color:var(--ravS,#B9861F)}
 
+html,body{touch-action:manipulation}
+.book,.sheet,.cell,.gq,#padW,#padC{touch-action:manipulation}
+.cell canvas,.strip canvas,#padC{touch-action:none}
+
 #pick{position:fixed;z-index:40;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:12px;width:286px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #pick p{margin:0 0 6px;font-size:14px;color:var(--mut)}
 #pick .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
@@ -796,6 +800,10 @@ function padDone(){const c=PAD.c,st=PAD.o.strokes.slice();if(!c||!st.length)retu
 {const cv=$('padC');ink(cv,PAD.o,12,()=>{PAD.o.timer=setTimeout(padDone,900)});
  $('padX').onclick=()=>{clearTimeout(PAD.o.timer);PAD.o.strokes=[];redraw(cv,[],12)};$('padClose').onclick=closePad;
  $('padW').addEventListener('pointerdown',e=>{if(e.target.id==='padW')closePad()})}
+
+// iPad: hindre dobbelttrykk-zoom når eleven løfter fingeren midt i et siffer (f.eks. 5 og 4)
+{let last=0;document.addEventListener('touchend',e=>{const t=e.target;if(!(t.closest&&t.closest('.book,#padW,.strip')))return;if(t.closest('button,a,input,select,textarea'))return;const n=Date.now();if(n-last<400)e.preventDefault();last=n},{passive:false});
+ document.addEventListener('dblclick',e=>{if(e.target.closest&&e.target.closest('.book,#padW,.strip'))e.preventDefault()},{passive:false})}
 
 // ---------- bygg stykket ----------
 function subInfo(a,b){const n=String(a).length,bi=[0],eff=[],bo=[];for(let p=0;p<n;p++){const e=dig(a,p)-bi[p];eff[p]=e;bo[p]=e<dig(b,p)?1:0;bi[p+1]=bo[p]}return{bi,eff,bo}}
