@@ -315,6 +315,7 @@ body.demo .harw,body.menu .harw{display:none}
   <div id="gm"></div>
   <div class="gkey"><span><i class="pl"></i>gruppe</span><span><i style="background:var(--b)"></i>én kloss (1)</span><span class="kst"><i style="background:var(--c)"></i>tierstang (10)</span><span class="kvx"><i style="background:var(--c)"></i>vekslet</span></div>
   <div class="key"><span><i style="background:var(--a)"></i>første tall</span><span><i style="background:var(--b)"></i><span id="keyB">andre tall</span></span><span><i style="background:var(--c)"></i><span id="keyC">minne (vekslet)</span></span></div>
+  <div class="xrow" id="xrow" hidden><button class="btn" id="xchB" type="button" disabled><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3-3"/><path d="M20 15H7l3 3"/></svg><span id="xchT">Det blir 10 eller mer – veksle</span></button></div>
   <div class="bub" id="bub" aria-live="polite"><p>Hei! Begynn med enerne helt til høyre. Skriv svaret i ruta under streken.</p></div>
 </section>
 </main>
@@ -504,6 +505,12 @@ html,body{touch-action:manipulation}
 .book,.sheet,.cell,.gq,#padW,#padC{touch-action:manipulation}
 .cell canvas,.strip canvas,#padC{touch-action:none}
 
+.xrow{display:flex;justify-content:center;margin:10px 0 2px}.xrow[hidden]{display:none}
+#xchB{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px;border-radius:14px;border:2px solid var(--c);background:#E3F4F1;color:#0B5A51;font:600 20px 'Fredoka','Atkinson Hyperlegible',sans-serif;box-shadow:0 3px 0 #9FD3C8;cursor:pointer}
+#xchB:active{transform:translateY(2px);box-shadow:none}
+#xchB:disabled{opacity:.4;cursor:default;box-shadow:none}
+#xchB svg{flex:none}
+
 #pick{position:fixed;z-index:40;background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:12px;width:286px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #pick p{margin:0 0 6px;font-size:14px;color:var(--mut)}
 #pick .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
@@ -563,6 +570,7 @@ const TALE=[
 ['# ~ klikker sammen til # ~. Det er like mye!','Ti {1pl} klikker sammen til én {2b}. Det er like mye!'],
 ['# ~ med # i hver ~ er # til sammen. Det er # ~ og # ~.','Tell tierstengene og enerne. Da vet du hvor mange det er til sammen.'],
 ['# ~ med # i hver ~ er # til sammen.','Tell klossene. Da vet du hvor mange det er til sammen.'],
+['Blir det # eller mer, trykker du på den grønne knappen.','Blir det ti eller mer, trykker du på den grønne knappen.'],['Nei, det blir bare # ~.','Nei, det blir ikke ti eller mer.'],['Det er mindre enn #, så vi trenger ikke å veksle.','Det er mindre enn ti, så vi trenger ikke å veksle.'],
 ['# grupper med # i hver.','Alle gruppene har like mange klosser.'],
 ['# ~ skal deles på # grupper. Hvor mange ~ får hver gruppe? Skriv det i svaret, i ~-ruta.','Del {1dp} likt på gruppene. Hvor mange {1pl} får hver gruppe? Skriv det i svaret.'],
 ['# · # = # og # · # = #. Til sammen blir det #. Trykk «Ny oppgave» for en til!','Bra jobbet! Trykk «Ny oppgave» for en til!'],
@@ -821,7 +829,7 @@ function setup(a,b,fly){S.gen=(S.gen||0)+1;S.busy=false;document.querySelectorAl
   S.phase=S.mode==='S'?'solve':'setup';buildSheet();
   const tk=$('task');tk.hidden=S.mode==='S';tk.innerHTML=`<span class="pill big"><span class="ta">${a}</span> ${S.op==='-'?'−':'+'} <span class="tb">${b}</span></span><span class="pill sm">Skriv stykket opp i rutene. Enerne under enerne!</span>`;
   if(S.phase==='setup'){S.mcols=S.cols;S.mat=matFor(0,0,S.cols);renderMat();say(['Skriv '+a+' på første linje, der '+(String(a).length>1?'pilene':'pila')+' viser.','Husk: enerne skal stå under hverandre, helt til høyre.']);for(let p=0;p<String(a).length;p++)pulse(S.cells.A[p])}
-  else{renderMat();say(S.op==='-'?['Klossene viser '+a+'. Vi skal ta bort '+b+'.','Begynn med enerne: har vi nok enere til å ta bort?']:['Klossene viser '+a+' og '+b+'.','Begynn med enerne helt til høyre: hvor mange enere blir det til sammen?']);pulse(S.cells.ans[0])}if(S.phase==='solve')addCatchers();requestAnimationFrame(alignGrid);if(fly)fly()}
+  else{renderMat();say(S.op==='-'?['Klossene viser '+a+'. Vi skal ta bort '+b+'.','Begynn med enerne: har vi nok enere til å ta bort?']:['Klossene viser '+a+' og '+b+'.','Begynn med enerne helt til høyre: hvor mange enere blir det til sammen?'].concat(S.op==='-'?['Er det ikke nok, trykker du på den grønne knappen.']:['Blir det 10 eller mer, trykker du på den grønne knappen.']));pulse(S.cells.ans[0])}if(S.phase==='solve')addCatchers();requestAnimationFrame(alignGrid);if(fly)fly()}
 function flyFrom(c,p,z){const r=c.el.getBoundingClientRect(),bl=[...$('mc'+p).querySelectorAll(`[data-z=${z}] .blk`)];
   bl.forEach((b,i)=>{b.classList.add('hide');const d=b.getBoundingClientRect(),f=mk(b.className.replace('hide','')+' clone');place(f,r.left+r.width/2-d.width/4,r.top+r.height/2-d.height/4,d.width/2,d.height/2);
     setTimeout(()=>{place(f,d.left,d.top,d.width,d.height)},40+i*70);setTimeout(()=>{f.remove();b.classList.remove('hide')},520+i*70)})}
@@ -847,7 +855,7 @@ function checkSetup(){if(S.free)return;let hint=null,both=true;
   if(!hint&&!both&&rowState('A').ok&&rowState('B').filled===0&&S.hintKey!=='nb'){S.hintKey='nb';const L=String(S.b).length;say('Bra! Skriv '+S.b+' på linja under, der '+(L>1?'pilene':'pila')+' viser.');for(let p=0;p<L;p++)pulse(S.cells.B[p])}
   if(both){S.phase='solve';S.hintKey='';$('sheet').classList.remove('locked');for(const r of['A','B'])for(let p=0;p<S.cols;p++)S.cells[r][p].el.classList.remove('ok','bad');
     S.mcols=S.op==='-'?S.n:S.a+S.b>=10**S.n?S.n+1:S.n;S.mat=matFor(S.a,S.b,S.mcols);renderMat();addCatchers();
-    say(['Flott oppstilt! Enerne står under enerne, og tierne under tierne.',S.op==='-'?'Begynn med enerne: har vi nok enere til å ta bort '+dig(S.b,0)+'?':'Begynn med enerne: hvor mange enere blir det til sammen?']);pulse(S.cells.ans[0])}}
+    say(['Flott oppstilt! Enerne står under enerne, og tierne under tierne.',S.op==='-'?'Begynn med enerne: har vi nok enere til å ta bort '+dig(S.b,0)+'?':'Begynn med enerne: hvor mange enere blir det til sammen?'].concat(S.op==='-'?['Er det ikke nok, trykker du på den grønne knappen.']:['Blir det 10 eller mer, trykker du på den grønne knappen.']));pulse(S.cells.ans[0])}}
 function buildSheet(){const sh=$('sheet'),n=S.n,C=S.cols;sh.innerHTML='';sh.style.gridTemplateColumns=`repeat(${C+1},var(--cs))`;sh.classList.toggle('selv',S.mode==='S');
   S.cells={carry:{},A:{},B:{},ans:{}};const add=e=>sh.append(e),blank=()=>{const d=document.createElement('div');add(d)},
     txt=(t,c)=>{const d=document.createElement('div');d.className=c;d.textContent=t;add(d)};
@@ -872,7 +880,7 @@ function updTally(p){const t=$('mc'+p)?.querySelector('.tally');if(t)t.innerHTML
 const WT=[.9,1.3,1.35,.55],FAC=[1,.83,2.45,2.8],HF=[1,5.3,2.45,2.8],LAY=[[5,10,4,1],[4,8,3,1],[4,7,3,1],[3,5,2,1],[2,4,1,1]];
 function sizeMat(){const m=$('mat'),cols=[...m.querySelectorAll('.mcol')];if(!cols.length)return;
   const land=matchMedia('(min-width:980px) and (orientation:landscape)').matches,top=m.getBoundingClientRect().top+scrollY;
-  const Hmax=land?Math.max(300,innerHeight-top-215):Math.max(380,innerHeight*.6);let ok=null,low=null;
+  const Hmax=land?Math.max(300,innerHeight-top-285):Math.max(380,innerHeight*.6);let ok=null,low=null;
   for(const L of LAY){let u=24,H=0;for(const c of cols){const p=Math.min(+c.id.slice(2),3),W=c.clientWidth-22;u=Math.min(u,((W+3)/L[p]-3)/FAC[p])}
     for(const c of cols){const p=Math.min(+c.id.slice(2),3),rows=n=>Math.ceil(n/L[p]);H=Math.max(H,(p<3?[1,9,9]:[1]).reduce((t,n)=>t+rows(n)*(HF[p]*u+3)+12,0)+70)}
     if(H>Hmax){const k=(Hmax-70-36)/(H-70-36);u*=Math.max(.3,k);H=Hmax}
@@ -921,7 +929,7 @@ async function stepSub(p){S.busy=true;hl(p);const st=S.mat[p],have=()=>st.t+st.g
   if(st.s>0){await takeAway(p,lead);renderCol(p);await sleep(300)}
   const left=have(),top=p===S.n-1&&p>0&&left===0;
   say([lead,`${st.s?`Vi tok bort ${st.s}. `:''}Det ligger igjen ${left} ${wd(left,p)}.`,top?`Da trenger vi ikke skrive noe foran svaret.`:S.cells.ans[p].value===left?'Det har du allerede skrevet i svaret. Riktig!':`Skriv ${left} i svaret under ${def(p)}.`]);if(!top)pulse(S.cells.ans[p]);
-  S.done[p]=true;S.busy=false;evaluate();const nq=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(nq!==undefined&&!S.demo){const g0=S.gen;sleepT(900).then(()=>{if(S.gen===g0&&!S.busy&&!S.done[nq]&&!S.demo)step(nq)})}}
+  S.done[p]=true;S.busy=false;evaluate();const nq=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(nq!==undefined&&!S.demo){const g0=S.gen;sleepT(900).then(()=>{if(S.gen!==g0||S.busy||S.done[nq]||S.demo)return;if(!S.mat[nq].s||S.cells.ans[nq]?.value!=null){step(nq);return}hl(nq);say([`Nå tar vi ${def(nq)}. Har vi nok ${many(nq)} til å ta bort?`,'Er det ikke nok, trykker du på den grønne knappen.']);pulse(S.cells.ans[nq])})}}
 async function borrow(q,p){/*lånemetoden*/const sq=S.mat[q];
   if(sq.t+sq.g-sq.r<=0){say([`Men det er ingen ${many(q)} å veksle! Da må vi først veksle 1 ${one(q+1)} om til 10 ${many(q)}.`]);await sleepT(1800);await borrow(q+1,q);await sleep(300)}
   hl(q);const colQ=$('mc'+q),colP=$('mc'+p),src=[...colQ.querySelectorAll('[data-z=a] .blk:not(.took)')].pop();
@@ -991,7 +999,7 @@ function plussNext(){if(S.busy||S.won||S.demo||S.phase!=='solve'||S.op==='-')ret
   if(cc&&cc.value!==null&&!cc.el.classList.contains('ok'))return;
   if(S.cells.ans[q]&&S.cells.ans[q].value!==null)return;
   if(S.hintKey==='nx'+q)return;S.hintKey='nx'+q;hl(q);
-  say(q>=S.n?`Nå tar vi ${def(q)}. Minnetallet går rett ned i svaret.`:`Nå tar vi ${def(q)}. Hvor mange ${many(q)} blir det til sammen?`);pulse(S.cells.ans[q])}
+  say(q>=S.n?`Nå tar vi ${def(q)}. Minnetallet går rett ned i svaret.`:[`Nå tar vi ${def(q)}. Hvor mange ${many(q)} blir det til sammen?`,'Blir det 10 eller mer, trykker du på den grønne knappen.']);pulse(S.cells.ans[q])}
 // ---------- når eleven har skrevet noe ----------
 function changed(c){if(c&&c.el&&c.value!==null)arrowsOff(c.el);if(c.kind==='vin'||c.kind==='vst'){dvChanged(c);return}if(c.kind==='din'||c.kind==='dans'){dChanged(c);return}if(c.kind[0]==='q'){g2Changed(c);return}if(c.kind==='oin'||c.kind==='oans'||c.kind==='ocar'){goChanged(c);return}if(c.kind==='gans'||c.kind==='gin'){gChanged(c);return}if(c.kind==='ans')setTimeout(()=>updTally(c.place));if(c.kind==='in'){const p=c.place,z=S.cells.A[p]===c?'a':'b';if(S.op==='-')S.mat[p][z==='a'?'t':'s']=c.value||0;else S.mat[p][z]=c.value||0;renderCol(p);flyFrom(c,p,z);checkSetup();return}if(S.phase==='setup')return;
   if(S.tapP!=null&&c.kind==='ans'&&c.place===S.tapP&&c.value!=null){const L=String(S.a-S.b).length;if(c.place>=L){c.el.classList.add('bad');say(c.value===0?'Vi skriver ikke 0 foran svaret. Visk det ut, og trykk bort klossene.':'Her skal det ikke stå noe tall.');return}if(c.value===dig(S.a-S.b,c.place))autoTake(c.place);else{c.el.classList.add('bad');say('Ikke helt. Trykk bort klossene, så ser du hvor mange som blir igjen.')}return}
@@ -1433,7 +1441,7 @@ async function goGather(){GO.busy=true;const{a,b}=GO;await sleep(500+b*260);
   GO.busy=false;goNext()}
 function goHl(p){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));if(p<0)return;$('gc'+p)?.classList.add('hl');for(const r of['car','A','B','ans'])GO.cells[r][p]?.el.classList.add('hl')}
 function goPrompt(p){const{a,b}=GO,d=p<3?dig(a,p):0,ci=goCi(p),has=p<String(a).length;goHl(p);goArrow(has?p:-1);
-  say(has?[`${HD[p]}: ${b} ${gW(b,'gruppe','grupper')} med ${d} ${wd(d,p)} i hver.`+(ci?` Husk ${ci} i minne.`:''),`Regn ut, og skriv det siste sifferet i den gule svarruta. Eller trykk «Vis meg neste steg».`]
+  say(has?[`${HD[p]}: ${b} ${gW(b,'gruppe','grupper')} med ${d} ${wd(d,p)} i hver.`+(ci?` Husk ${ci} i minne.`:''),`Regn ut, og skriv det siste sifferet i den gule svarruta. Eller trykk «Vis meg neste steg».`,'Blir det 10 eller mer, trykker du på den grønne knappen.']
     :[`${HD[p]}: Her har vi bare minnetallet, ${ci} ${wd(ci,p)}.`,`Skriv svaret i den gule svarruta.`]);pulse(GO.cells.ans[p])}
 async function goStep(p){if(GO.busy||GO.done[p])return;GO.busy=true;goHl(p);goArrow(p<String(GO.a).length?p:-1);const{a,b}=GO,d=p<3?dig(a,p):0,n=b*d,ci=goCi(p),tot=n+ci;
   const has=p<String(a).length;say([`${HD[p]}: `+(has?`${b} · ${d} = ${n} ${wd(n,p)}`+(ci?`, pluss ${ci} i minne, blir ${tot}.`:'.'):`${ci} ${wd(ci,p)} fra minne.`)]);await sleepT(1600);
@@ -1832,6 +1840,22 @@ $('mLes').onclick=()=>{$('voiceB').click();mSync()};
 {const dm=dvMeth;dvMeth=function(v,save){const r=dm(v,save);mPillSub();return r}}
 {const hh={pluss:0,minus:1,gange:2,deling:3}[location.hash.slice(1)];if(hh!=null)mCur=MOPS[hh]}
 document.body.classList.add('menu');mRender();
+// ---------- VEKSLEKNAPPEN: eleven bestemmer selv om det må veksles ----------
+const XB=$('xchB');
+function xchMode(){const b=document.body.classList;if(S.demo||b.contains('menu'))return null;if(b.contains('go'))return 'go';if(b.contains('gange')||b.contains('del'))return null;return S.op==='-'?'-':'+'}
+function xchSync(){const m=xchMode(),row=$('xrow');row.hidden=!m;if(!m)return;
+  $('xchT').textContent=m==='-'?'Ikke nok – vi må veksle':'Det blir 10 eller mer – veksle';
+  let on=false;if(m==='go')on=GO.ph==='solve'&&!GO.won&&!GO.busy&&[...Array(GO.mcols||0).keys()].some(i=>!GO.done[i]);
+  else on=S.phase==='solve'&&!S.won&&!S.busy&&!S.free&&[...Array(S.mcols||0).keys()].some(i=>!S.done[i]);XB.disabled=!on}
+setInterval(xchSync,250);
+XB.onclick=()=>{const m=xchMode();if(!m||XB.disabled)return;XB.disabled=true;arrowsOff();
+  if(m==='go'){const p=[...Array(GO.mcols).keys()].find(i=>!GO.done[i]);if(p!==undefined)goStep(p);return}
+  const p=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(p===undefined)return;const st=S.mat[p];
+  if(m==='-'){const have=st.t+st.g-st.r;if(have<st.s){stepSub(p);return}
+    say([`Nei, vi har nok ${many(p)}.`,'Da trenger vi ikke å veksle.']);sleepT(400).then(()=>{if(!S.busy&&!S.done[p])stepSub(p)});return}
+  if(p>=S.n){say('Her er det bare minnetallet. Det går rett ned i svaret.');sleepT(300).then(()=>{if(!S.busy&&!S.done[p])step(p)});return}
+  const tot=st.c+st.a+st.b;if(tot>=10){step(p);return}
+  say([`Nei, det blir bare ${tot} ${wd(tot,p)}.`,'Det er mindre enn 10, så vi trenger ikke å veksle.']);sleepT(400).then(()=>{if(!S.busy&&!S.done[p])step(p)})};
 window.__t={mGo,mShow,MOPS,talen,tHash,DV,dvSetup,dvPlan,dvPlanFull,dvMeth,DL,dSetup,dDeal,dHint,G2,g2Setup,GO,goSetup,G,gSetup,gHint,gEval,DEMOS,runDemo,stopDemo,S,predict,toImg,setVal,step,segment,setup};
 }
 </script>
