@@ -872,12 +872,12 @@ function updTally(p){const t=$('mc'+p)?.querySelector('.tally');if(t)t.innerHTML
 const WT=[.9,1.3,1.35,.55],FAC=[1,.83,2.45,2.8],HF=[1,5.3,2.45,2.8],LAY=[[5,10,4,1],[4,8,3,1],[4,7,3,1],[3,5,2,1],[2,4,1,1]];
 function sizeMat(){const m=$('mat'),cols=[...m.querySelectorAll('.mcol')];if(!cols.length)return;
   const land=matchMedia('(min-width:980px) and (orientation:landscape)').matches,top=m.getBoundingClientRect().top+scrollY;
-  const Hmax=land?Math.max(300,innerHeight-top-145):Math.max(380,innerHeight*.6);let ok=null,low=null;
+  const Hmax=land?Math.max(300,innerHeight-top-215):Math.max(380,innerHeight*.6);let ok=null,low=null;
   for(const L of LAY){let u=24,H=0;for(const c of cols){const p=Math.min(+c.id.slice(2),3),W=c.clientWidth-22;u=Math.min(u,((W+3)/L[p]-3)/FAC[p])}
     for(const c of cols){const p=Math.min(+c.id.slice(2),3),rows=n=>Math.ceil(n/L[p]);H=Math.max(H,(p<3?[1,9,9]:[1]).reduce((t,n)=>t+rows(n)*(HF[p]*u+3)+12,0)+70)}
     if(H>Hmax){const k=(Hmax-70-36)/(H-70-36);u*=Math.max(.3,k);H=Hmax}
     if(!ok||u>ok.u)ok={u,H}}
-  m.style.setProperty('--u',Math.max(5,Math.floor(ok.u*10)/10)+'px')}
+  m.style.setProperty('--u',Math.max(5,Math.floor(ok.u*10)/10)+'px');m.style.minHeight=Math.round(ok.H)+'px'}
 function renderMat(){const m=$('mat');m.innerHTML='';for(let p=S.mcols-1;p>=0;p--){const d=document.createElement('div');d.className='mcol';d.id='mc'+p;d.style.setProperty('--w',WT[Math.min(p,3)]);d.innerHTML=colHTML(p);m.append(d)}sizeMat()}
 const matRO=new ResizeObserver(()=>sizeMat());matRO.observe($('mat'));
 function renderCol(p,anim){const d=$('mc'+p);d.innerHTML=colHTML(p);if(anim)d.querySelectorAll('.blk').forEach(b=>b.classList.add(anim))}
@@ -1022,7 +1022,7 @@ $('clrS').onclick=()=>strips.forEach(o=>{o.strokes=[];redraw(o.cv,[],1)});
 
 // ---------- knapper ----------
 function mode(m){if(S.op===':'){if(S.demo)stopDemo(true);dNew();return}if(S.op==='x'){if(S.demo)stopDemo(true);gNew();return}if(S.demo)stopDemo(true);S.mode=m;for(const[id,v]of[['m2','2'],['m3','3'],['mS','S']])$(id).setAttribute('aria-pressed',v===m);
-  if(m==='S'){S.gen=(S.gen||0)+1;S.busy=false;S.free=false;S.mat=[];$('goB').hidden=true;$('task').hidden=true;$('write').hidden=false;$('sheet').innerHTML='';$('mat').innerHTML='';strips.forEach(o=>{o.strokes=[];redraw(o.cv,[],1)});$('newB').textContent='Nytt stykke';$('sheetT').textContent='Skriv stykket fra boka';say('Skriv det første tallet fra boka i det øverste feltet og det andre tallet under. Trykk «Sett opp stykket».');setTimeout(()=>{if(!strips[0].strokes.length)arrowOn(strips[0].el)},80)}
+  if(m==='S'){S.gen=(S.gen||0)+1;S.busy=false;S.free=false;S.mat=[];$('goB').hidden=true;$('task').hidden=true;$('write').hidden=false;$('sheet').innerHTML='';$('mat').innerHTML='';$('mat').style.minHeight='';strips.forEach(o=>{o.strokes=[];redraw(o.cv,[],1)});$('newB').textContent='Nytt stykke';$('sheetT').textContent='Skriv stykket fra boka';say('Skriv det første tallet fra boka i det øverste feltet og det andre tallet under. Trykk «Sett opp stykket».');setTimeout(()=>{if(!strips[0].strokes.length)arrowOn(strips[0].el)},80)}
   else{$('write').hidden=true;$('goB').hidden=true;S.free=false;$('newB').textContent='Ny oppgave';$('sheetT').textContent='Regnestykket';S.n=+m;newTask()}}
 function setOp(o){S.op=o;$('opP').setAttribute('aria-pressed',o==='+');$('opM').setAttribute('aria-pressed',o==='-');$('opG').setAttribute('aria-pressed',o==='x');$('opD').setAttribute('aria-pressed',o===':');document.body.classList.remove('del','dv','drest','dvlong');if(o===':'){if(S.demo)stopDemo(true);dNew();return}if(o==='x'){if(S.demo)stopDemo(true);gView(true);gNew();return}gView(false);$('s2l').textContent=(o==='-'?'− ':'+ ')+'Andre tall';
   $('keyB').textContent=o==='-'?'tas bort':'andre tall';$('keyC').textContent=o==='-'?'vekslet ned':'minne (vekslet)';mode(S.mode)}
