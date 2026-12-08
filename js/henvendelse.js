@@ -91,7 +91,7 @@
       try {
         fetch('https://varsel.tavleloftet.no/index.php', {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-          body: JSON.stringify({ id: ref && ref.key, type: data.type, epost: data.epost || '' })
+          body: JSON.stringify({ id: ref && ref.key, type: data.type, epost: data.epost || '', kampanje: data.kampanje || '' })
         }).catch(function(){});
       } catch (e) {}
       if ($('henvTakkJul')) $('henvTakkJul').hidden = !data.kampanje;
