@@ -98,7 +98,7 @@
 .sr .sb i{display:block;height:100%;min-width:4px;border-radius:10px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .sr em{font-style:normal;font-family:"Fredoka";color:var(--a2);min-width:70px;text-align:right}
 .spillflate .pall{margin:10px 0 18px}.spillflate .pall div{min-width:170px}
-.spillflate .pall .p1{height:225px}.spillflate .pall .p2{height:195px}.spillflate .pall .p3{height:170px}
+.spillflate .pall .p1{min-height:235px}.spillflate .pall .p2{min-height:205px}.spillflate .pall .p3{min-height:178px}
 
 /* ---- Eleven: kort, tårn og hjul ---- */
 .kortlag{position:fixed;inset:0;z-index:50;background:rgba(13,22,22,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:20px;animation:inn .25s both}

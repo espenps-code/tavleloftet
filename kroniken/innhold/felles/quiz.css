@@ -55,7 +55,7 @@ select{background:var(--card);color:var(--cream);border:2px solid var(--line);bo
 .stolpe{height:44px;border-radius:10px;background:var(--f);min-width:6px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .pall{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:26px 0}
 .pall div{background:var(--card);border:2px solid var(--line);border-radius:18px 18px 0 0;padding:18px 26px;text-align:center;min-width:220px;animation:opp .8s both}
-.pall .p1{height:240px;border-color:var(--a);animation-delay:.8s}.pall .p2{height:180px;animation-delay:.4s}.pall .p3{height:140px}
+.pall .p1{min-height:260px;border-color:var(--a);animation-delay:.8s}.pall .p2{min-height:210px;animation-delay:.4s}.pall .p3{min-height:175px}
 .pall b{display:block;font-family:"Fredoka";font-size:54px;color:var(--a2)}.pall strong{font-size:24px;display:block}
 @keyframes opp{from{opacity:0;transform:translateY(80px)}}
 .bunn{margin-top:auto;padding-top:20px;display:flex;gap:14px;align-items:center}
