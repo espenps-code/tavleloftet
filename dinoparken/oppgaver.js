@@ -796,6 +796,7 @@ function open(id, {enc=1, onClose=null}={}){
   // lærerrapporten: stjerner eleven hadde fra før, blir med som nådde mål
   if(window.TLFramgang) for(const s of STASJONER) for(const n of L.tema[s.id].mestret) TLFramgang.merkNaadd(s.id+'-'+n, true);
   const nivå=Math.min(t.nivå,BYGDE[id]);
+  if(window.TLStier && !TLStier.kanStarte(id+'-'+nivå)) return;   // dagsgrense: stien hviler → kort med forslag til noe annet
   // én oppgave fra et tidligere nivå når eleven er på nivå 2 eller høyere
   const nivåer=Array(LÆRING.rundeLengde).fill(nivå);
   if(nivå>1) nivåer[1+rnd(LÆRING.rundeLengde-1)]=1+rnd(nivå-1);
@@ -1118,5 +1119,7 @@ const ROS = ['Riktig!','Kjempebra!','Supert!','Ja, sånn!','Du fikk det til!'];
 }
 function klippListe(){ return KLIPPGRUPPER.map(g=>({navn:g.navn, ingress:g.ingress, klipp:g.klipp.map(x=>({...x, fins:g.fins?g.fins(x.navn):false}))})); }
 
+/* Dagens oppdrag (tavleloftet-stier.js): bonusen går i parkkassa */
+if(window.TLStier) TLStier.koble({ gi:n=>{ gimynter(n); if(window.DinoParkHUD) window.DinoParkHUD(); } });
 window.DinoOppgaver = { open, status, voksen, klippListe, STASJONER, NIVÅNAVN, lesPark, KULISSE, _test:{ LAG, KULISSE, klokkeOrd, myntForslag } };
 })();

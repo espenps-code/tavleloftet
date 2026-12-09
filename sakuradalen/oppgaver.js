@@ -369,10 +369,10 @@ function situasjon(q, niv){return {sp:q.sp, bilde:'<span class="stor-e">'+q.e+'<
 
 /* ---------- Velg tema og lag en oppgave som ikke er lik den forrige ---------- */
 var forrige = {}, teller = {};
-function lag(stasjonId, niv){
+function lag(stasjonId, niv, tvunget){
   var temaer = STASJON_TEMA[stasjonId] || STASJON_TEMA.dyst;
   teller[stasjonId] = (teller[stasjonId]||rnd(temaer.length)) + 1;
-  var tema = stasjonId==='dyst' ? en(temaer) : temaer[teller[stasjonId] % temaer.length], o, f = 0;
+  var tema = tvunget || (stasjonId==='dyst' ? en(temaer) : temaer[teller[stasjonId] % temaer.length]), o, f = 0;
   var nokkel = function(o){var r = o.valg && o.valg.filter(function(v){return v.ok})[0]; return o.sp+'|'+[o.maal,o.svar,o.ord].join('|')+(r?r.t:'')+(o.steg?o.steg.join():'')};
   do { o = LAG[tema](niv) } while(nokkel(o) === forrige[tema] && f++<8);
   forrige[tema] = nokkel(o); o.tema = tema; o.niv = niv; window.OPPGAVER.siste = o; return o;
@@ -597,6 +597,18 @@ st.textContent = '.oppg .spm{font-size:1.25rem;font-weight:700;margin:4px 0 10px
 document.head.appendChild(st);
 
 /* ---------- Koblingen til spillet ---------- */
-window.startOppgave = function(stasjon, ferdig, feil, niv){ vis(lag(stasjon.id, klem(niv||1,1,3)), stasjon, ferdig, feil) };
+window.startOppgave = function(stasjon, ferdig, feil, niv){
+  niv = klem(niv||1,1,3);
+  var tvunget = null, temaer = STASJON_TEMA[stasjon.id];
+  /* Stier (tavleloftet-stier.js): i dojoen hviler et fag når dagsgrensen er nådd. Har stasjonen to fag (utholdenhet),
+     brukes det andre – og faget i dagens oppdrag velges først. Fangst og dyst stoppes aldri. */
+  if(window.TLStier && temaer && stasjon.id!=='fangst' && stasjon.id!=='dyst'){
+    var ledige = temaer.filter(function(t){ return !TLStier.status(t+'-'+niv).hviler });
+    if(!ledige.length){ TLStier.kanStarte(temaer[0]+'-'+niv); return }
+    var pri = TLStier.velg(ledige.map(function(t){ return t+'-'+niv }));
+    tvunget = pri ? pri.split('-')[0] : (ledige.length < temaer.length ? ledige[0] : null);
+  }
+  vis(lag(stasjon.id, niv, tvunget), stasjon, ferdig, feil)
+};
 window.OPPGAVER = {ORD:ORD, SETNINGER:SETNINGER, TEMA:TEMA, STASJON_TEMA:STASJON_TEMA, LAG:LAG, lag:lag, vis:vis, klipp:klipp, FEILMELD:FEILMELD};   // til testing og til rapporten
 })();

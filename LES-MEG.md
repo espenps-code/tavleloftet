@@ -103,3 +103,12 @@ Dobbeltklikk `index.html`, så åpnes den i nettleseren.
 - Galoppen gård og malene for fotball, fiske og klosser: bøkene finnes, legg inn skriptet og en knapp når verdenen tas i bruk.
 - Krever regelen `lesenivaa` under `elever/$kode/innst` i database-regler.json (publiseres i Firebase-konsollen).
 
+
+## Stier: dagsgrense, «neste sti» og dagens oppdrag (9.12.2026)
+Felles for alle læringsverdenene: `js/tavleloftet-stier.js` (legges etter målfila og `tavleloftet-framgang.js`).
+- **Dagsgrense per mål:** 50 oppgaver om dagen før målet er nådd, 15 etter (vedlikehold). Når grensen er nådd, «hviler» målet til i morgen, og eleven får et kort med forslag til noe annet (uløst punkt i oppdraget → mål i gang → nytt emne). En runde som er i gang får bli ferdig. Godkjennes-av-voksen-oppgaver («Jeg ser», «Si lyden») og fangst/dyst i Sakuradalen, Utrykning og Spors klokkekurs har ingen grense.
+- **Dagens oppdrag:** tre konkrete punkter (emne + nivå, 1 runde/5 oppgaver). Emnene går på rundgang med stokket rekkefølge (seed = elevkode + øvingsdag nr.), så alle emner brukes før noe gjentas. Emner der alle mål er nådd, kommer bare med når det ikke finnes nok andre. Fast bonus (≈ 5 oppgaver) i verdenens valuta – ingen kister/tilfeldighet. Oppdraget lagres i framgangsloggen (`st`) og følger elevkoden.
+- **Telling:** framgangsloggen lagrer nå per mål `dd`/`dn` (oppgaver i dag) og `en` (oppgaver etter nådd mål – telles fra 9.12.2026). Rapporten viser «⚠️ Mye øving på mål som allerede er nådd» fra 30 oppgaver.
+- **Innstillinger:** rapportsiden (kortet «Dagsgrense per mål») og voksenmenyen i dinoparkene. Lagres i `elever/<kode>/innst/grenseFoer` og `grenseEtter` (0 = ingen grense) – krever reglene i `database-regler.json`.
+- **Per verden** står oppsettet i målfila under `stier` (bonus, valuta, hvilke grupper som er med, hvordan ▶ starter en stasjon). Verdenskoden har én sperre (`TLStier.kanStarte(maalId)`) før en runde/oppgave og `TLStier.koble({ gi })` der bonusen deles ut.
+- Sikkerhetskopi av alt før endringen: `_backups/stier-20261209`.

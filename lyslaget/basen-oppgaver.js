@@ -205,7 +205,9 @@
   }
   function nyVenn() {
     if (!NA) return;
-    var V = venn(), o = LAG[velg(TYPER[V.niva])](V), niva = V.niva;
+    var V = venn();
+    if (window.TLStier && TLStier.status('venn-' + V.niva).hviler) { NA = null; if (window.lukk) window.lukk(); TLStier.kanStarte('venn-' + V.niva); return; }   // dagsgrensen (tavleloftet-stier.js)
+    var o = LAG[velg(TYPER[V.niva])](V), niva = V.niva;
     $('loUnder').innerHTML = nivaKnapper(V);
     $('loTekst').innerHTML = o.tekst;
     $('loFot').innerHTML = '';
@@ -795,6 +797,11 @@
     if (!NA) return;
     if (NA.rydd) { NA.rydd(); NA.rydd = null; }
     var st = NA.st, tema = NA.tema, T = adlT(tema), niv = T.niva, o, f = 0;
+    if (window.TLStier && TLStier.status('adl-' + tema + '-' + niv).hviler) {                    // dagsgrensen: prøv det andre temaet på stasjonen først
+      var annet = st.tema.filter(function (t) { return t !== tema && !TLStier.status('adl-' + t + '-' + adlT(t).niva).hviler; })[0];
+      if (annet) { NA.tema = adlSist[st.id] = annet; return nyAdl(); }
+      NA = null; if (window.lukk) window.lukk(); TLStier.kanStarte('adl-' + tema + '-' + niv); return;
+    }
     do { o = ADL_LAG[tema](niv); } while (adlNokkel(o) === adlForrige[tema] && f++ < 8);
     adlForrige[tema] = adlNokkel(o); adlKlargjor(o);
     var feilet = false, lost = false, paa = [], lagt = [], dratt = false, kropp = '';
@@ -912,8 +919,8 @@
     };
     lesAlt();
   }
-  function startAdl(st, omrId) {
-    NA = { st: st, omr: omrId, si: null, tema: (NA && NA.st === st && NA.tema) || adlSist[st.id] || st.tema[0] };
+  function startAdl(st, omrId, tema) {
+    NA = { st: st, omr: omrId, si: null, tema: (tema && st.tema.indexOf(tema) >= 0 && tema) || (NA && NA.st === st && NA.tema) || adlSist[st.id] || st.tema[0] };
     ramme(st.navn, st.ik, st.tema.indexOf('rekkefolge') >= 0 || st.tema.indexOf('klaer') >= 0);
     var el = $('loBoks').closest('.dialog');
     el.addEventListener('click', function (e) {
@@ -954,7 +961,7 @@
   /* ---------- Det basen.html bruker ---------- */
   window.LysOppgaver = {
     har: function (st) { return st.oppg === 'venner' || st.oppg === 'jegser' || (st.oppg === 'adl' && !!st.tema); },
-    start: function (st, omrId) { if (st.oppg === 'adl') startAdl(st, omrId); else if (st.oppg === 'jegser') startJegSer(st, omrId); else startVenner(st, omrId); },
+    start: function (st, omrId, tema) { if (st.oppg === 'adl') startAdl(st, omrId, tema); else if (st.oppg === 'jegser') startJegSer(st, omrId); else startVenner(st, omrId); },
     /* Liten tekst under stasjonsknappen */
     under: function (st) {
       if (st.oppg === 'jegser') { var j = jsStatus(); return j.venter ? '⏳ Venter på en voksen' : j.godkjent + ' av ' + j.av + ' bilder ferdig'; }

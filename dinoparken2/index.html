@@ -6,6 +6,9 @@
 <script src="../js/tavleloftet-firebase.js"></script>
 <script src="../js/tavleloftet-elev.js" data-verden="dinoparken2"></script>
 <script src="../js/tavleloftet-apningstid.js"></script>
+<script src="../js/maal-dinoparken2.js"></script>
+<script src="../js/tavleloftet-framgang.js" data-verden="dinoparken2"></script>
+<script src="../js/tavleloftet-stier.js" data-verden="dinoparken2"></script>
 <script src="../js/tavleloftet-historier.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dinoparken</title>
@@ -1304,7 +1307,7 @@ function voksenkodeOk(skrevet){
 function tryPin(){
   $('pinFb').textContent='Sjekker …';
   voksenkodeOk($('pinIn').value).then(ok=>{
-    if(ok){ $('pinFb').textContent=''; $('aCoins').textContent=state.coins; $('aOwned').textContent=state.owned.length; if(window.TLTid) TLTid.panel($('aTid')); adultView('aMenu'); }
+    if(ok){ $('pinFb').textContent=''; $('aCoins').textContent=state.coins; $('aOwned').textContent=state.owned.length; if(window.TLTid) TLTid.panel($('aTid')); if(window.TLStier){ let g=$('aGrense'); if(!g){ g=document.createElement('div'); g.id='aGrense'; $('aTid').after(g); } TLStier.innstPanel(g); } adultView('aMenu'); }
     else { $('pinFb').textContent='Feil kode'; $('pinIn').select(); }
   });
 }

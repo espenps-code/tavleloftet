@@ -55,6 +55,32 @@
     navn: 'Lyslaget',
     nokkel: 'rv-framgang-v1',                  // må starte med et av verdenens prefikser (kl-, rv-, ru-)
     standard: { oppgaver: 10, andel: 0.8, dager: 1 },
+    /* Stier (tavleloftet-stier.js): dagsgrense, «neste sti» og dagens oppdrag.
+       Med i oppdraget er det eleven faktisk har tilgang til: Klokka (når Spor har flyttet inn), Verkstedet og
+       Utrykning på nivået den voksne har valgt, Vennekroken og hverdagstreningen i Bits dronereir (når Bit har
+       flyttet inn). «Jeg ser» godkjennes av en voksen og er ikke med. Utrykning og Spors klokkekurs har ingen
+       dagsgrense (de er faste løyper som skal kunne gjøres ferdig), men teller i oppdraget. */
+    stier: {
+      runde: 5, rundeTekst: '5 oppgaver', bonus: 25, valuta: 'skruer', valutaIkon: '🔩',   // 5 skruer per oppgave → bonus = 5 oppgaver
+      utelat: ['jegser'],
+      ikon: '🤖💤', sliten: 'Robotene trenger en pause fra akkurat denne jobben.',
+      hint: { klokka: 'Rutetavla hos Spor', venner: 'Vennekroken i hovedkvarteret' },
+      opptatt: function () { return !!document.querySelector('#lag .overlegg, #side.apen'); },
+      tilgjengelig: function (g) {
+        var S = {}, niv = 'middels';
+        try { S = JSON.parse(localStorage.getItem('lysbase-spill')) || {}; } catch (e) {}
+        try { var n = JSON.parse(localStorage.getItem('rv-nivaa')); if (n) niv = n; } catch (e) { niv = localStorage.getItem('rv-nivaa') || niv; }
+        var eier = function (id) { return id === 'hk' || ((S.omr || {})[id] || 0) >= 1; };
+        if (/^verksted-/.test(g)) return g === 'verksted-' + niv;
+        if (/^utrykning-fag-/.test(g)) return false;                     // Brum, Sky og Spor: tas med når oppdraget kan sende eleven dit
+        if (/^utrykning-/.test(g)) return g === 'utrykning-' + niv && eier('pil');
+        if (g === 'klokka') return eier('spor');
+        if (/^adl-/.test(g)) return eier('bit');
+        return true;
+      },
+      // ▶ i oppdraget: basen åpner riktig stasjon (også når eleven står inne på en side i basen)
+      start: function (g) { var w = window; try { if (window.top.LysStierStart) w = window.top; } catch (e) {} if (w.LysStierStart) w.LysStierStart(g); }
+    },
     grupper: grupper
   };
 })();

@@ -13,6 +13,23 @@
   navn: 'Dinodalen',
   nokkel: 'dinodalen-framgang-v1',           // må starte med verdenens prefiks («dinodalen-»)
   standard: { oppgaver: 10, andel: 0.8, dager: 1 },
+  /* Stier (tavleloftet-stier.js): dagsgrense, «neste sti» og dagens oppdrag.
+     En runde i en stasjon er 5 oppgaver. Bonusen ≈ det 5 riktige oppgaver gir (2 mynter hver). */
+  stier: {
+    runde: 5, bonus: 10, valuta: 'mynter', valutaIkon: '🪙',
+    utelat: ['jegser'],
+    ikon: '🦕💤', sliten: 'Dinoene på denne stasjonen er slitne og skal hvile.',
+    opptatt: function () { return document.body.classList.contains('do-åpen'); },
+    // stasjonen spiller elevens nåværende nivå (lagret i læringsfremgangen)
+    nivaa: function (g) { var L = {}; try { L = JSON.parse(localStorage.getItem('dinodalen-laering-v1')) || {}; } catch (e) {} var t = (L.tema || {})[g]; return g + '-' + ((t && t.nivå) || 1); },
+    // ▶ i oppdraget: i en innhegning åpnes stasjonen rett, ellers går vi til første innhegning eleven eier
+    start: function (g) {
+      if (window.TLStierStart) return window.TLStierStart(g);
+      var s = {}; try { s = JSON.parse(localStorage.getItem('dinodalen-v1')) || {}; } catch (e) {}
+      var sider = { 1:'trompetenga.html', 2:'panserhaugen.html', 3:'urfugl-lunden.html', 4:'spinosaurus-bukta.html', 5:'kloskogen.html', 6:'kjempesletta.html' }, eid = (s.owned || [1])[0];
+      location.href = (sider[eid] || sider[1]) + '?stasjon=' + encodeURIComponent(g);
+    }
+  },
   grupper: [
     { id: 'klokke', navn: 'Klokka', ikon: '🕒', maal: [
       { id: 'klokke-1', navn: 'Hele timer' }, { id: 'klokke-2', navn: 'Halv' },

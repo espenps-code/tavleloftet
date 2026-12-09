@@ -8,6 +8,7 @@
 <script src="../js/tavleloftet-apningstid.js"></script>
 <script src="../js/maal-lyslaget.js"></script>
 <script src="../js/tavleloftet-framgang.js" data-verden="lyslaget"></script>
+<script src="../js/tavleloftet-stier.js" data-verden="lyslaget"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Robotverkstedet: matteoppgaver 0–20 med nye jobber hver uke.">
 <meta name="theme-color" content="#133a6b">
@@ -910,6 +911,7 @@ function hjem() {
 
 function oppgave(si, ti) {
   const s = STASJONER[si], o = s.oppgaver[ti]; const ferdigFra = !!ferdig[key(si, ti)];
+  if (!ferdigFra && window.TLStier && !TLStier.kanStarte('v-' + s.id + '-' + nivaa)) return;   // dagsgrensen (tavleloftet-stier.js)
   visning = { navn: 'oppgave', si, ti };
   app.innerHTML = `
   <div class="stasjonstopp"><button class="tilbake" id="tilbake">← Verkstedet</button><h2>${s.tittel}</h2>

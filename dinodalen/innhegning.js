@@ -490,6 +490,9 @@ for(const st of DinoOppgaver.STASJONER){
   b.onclick=()=>DinoOppgaver.open(st.id,{enc:ENC_ID,onClose:()=>{ refreshLabels(); spawnDinos(); window.DinoParkHUD(); }});
   labels.appendChild(b); tags[st.id]=b;
 }
+/* Stier: ▶ i dagens oppdrag / «prøv dette i stedet» åpner stasjonen her. Kommer vi fra parken med ?stasjon=…, åpnes den med en gang. */
+window.TLStierStart = id => { if(DinoOppgaver.STASJONER.some(s=>s.id===id)) DinoOppgaver.open(id,{enc:ENC_ID,onClose:()=>{ refreshLabels(); spawnDinos(); window.DinoParkHUD(); }}); };
+{ const q=new URLSearchParams(location.search).get('stasjon'); if(q){ history.replaceState(null,'',location.pathname); setTimeout(()=>window.TLStierStart(q),700); } }
 /* Port-knappen: barna kan sjekke at porten er låst */
 let portRist=0;
 { const b=document.createElement('button'); b.className='st'; b.style.setProperty('--c','#f6ecd0');

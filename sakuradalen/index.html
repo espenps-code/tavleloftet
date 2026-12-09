@@ -7,6 +7,7 @@
 <script src="../js/tavleloftet-elev.js" data-verden="sakuradalen"></script>
 <script src="../js/maal-sakuradalen.js"></script>
 <script src="../js/tavleloftet-framgang.js" data-verden="sakuradalen"></script>
+<script src="../js/tavleloftet-stier.js" data-verden="sakuradalen"></script>
 <script src="../js/tavleloftet-apningstid.js"></script>
 <script src="../js/tavleloftet-historier.js"></script>
 <meta name="description" content="Sakuradalen: eleven fanger og trener monstre i en japansk dal, og kommer videre ved å løse oppgaver.">
@@ -783,6 +784,9 @@ if(typeof document !== 'undefined'){
   document.addEventListener('click', klikk);
   S = hent();
   if(S) tegn(); else oppsettDialog(true);
+  /* Stier (tavleloftet-stier.js): ▶ i dagens oppdrag åpner dojoen, og bonusen for fullført oppdrag går i myntkassa */
+  window.SakuraApne = function(id){ if(!S) return; D = null; document.getElementById('lag').innerHTML=''; apne(id) };
+  if(window.TLStier) TLStier.koble({ gi: function(n){ if(!S) return; S.mynter += n; lagre(); tegnTopp() } });
 }
 </script>
 <!-- De ekte oppgavene (oppgaver.js) og lista over lydklipp (lyd/klipp.js). Fjern oppgaver.js-linja for å få tilbake prøveoppgaven. -->

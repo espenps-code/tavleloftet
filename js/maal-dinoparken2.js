@@ -15,6 +15,29 @@
   pakkeNokkel: 'dp2-pakke',
   standardPakke: 'lyd-venner-klosser',
   standard: { oppgaver: 10, andel: 0.8, dager: 1 },
+  /* Stier (tavleloftet-stier.js): dagsgrense, «neste sti» og dagens oppdrag.
+     En runde i en stasjon er 5 oppgaver. Bonusen ≈ det 5 riktige oppgaver gir (2 mynter hver). */
+  stier: {
+    runde: 5, bonus: 10, valuta: 'mynter', valutaIkon: '🪙',
+    utelat: ['uttale'],
+    ikon: '🦕💤', sliten: 'Dinoene på denne stasjonen er slitne og skal hvile.',
+    opptatt: function () { return document.body.classList.contains('do-åpen'); },
+    // Oppgavepakker: bare emnene i elevens egen pakke kommer med i oppdraget
+    tilgjengelig: function (g) {
+      var V = window.TL_MAAL.dinoparken2, p = null; try { p = localStorage.getItem(V.pakkeNokkel); p = JSON.parse(p); } catch (e) {}
+      p = p || V.standardPakke; for (var i = 0; i < V.grupper.length; i++) if (V.grupper[i].id === g) return V.grupper[i].pakke === p;
+      return false;
+    },
+    // stasjonen spiller elevens nåværende nivå (lagret i læringsfremgangen)
+    nivaa: function (g) { var L = {}; try { L = JSON.parse(localStorage.getItem('dp2-laering-v1')) || {}; } catch (e) {} var t = (L.tema || {})[g]; return g + '-' + ((t && t.nivå) || 1); },
+    // ▶ i oppdraget: i en innhegning åpnes stasjonen rett, ellers går vi til første innhegning eleven eier
+    start: function (g) {
+      if (window.TLStierStart) return window.TLStierStart(g);
+      var s = {}; try { s = JSON.parse(localStorage.getItem('dp2-v8')) || {}; } catch (e) {}
+      var sider = { 1:'triceratops-enga.html', 2:'langhalsskogen.html', 3:'t-rex-klofta.html', 4:'raptorreiret.html', 5:'flygeogle-kuppelen.html', 6:'stegosaurus-sumpen.html' }, eid = (s.owned || [1])[0];
+      location.href = (sider[eid] || sider[1]) + '?stasjon=' + encodeURIComponent(g);
+    }
+  },
   grupper: [
     { id: 'lytte', pakke: 'lyd-venner-klosser', navn: 'Høre forskjell (P/B og T/D)', ikon: '👂', maal: [
       { id: 'lytte-1', navn: 'Hvilket ord hører du?' }, { id: 'lytte-2', navn: 'Hvilken lyd kommer først?' },

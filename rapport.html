@@ -164,6 +164,8 @@ function mld(t){ $('mld').textContent = t || ''; }
 
 /* Åpningstid: valgene må stå før «Start», for eksempelvisningen tegner rapporten med en gang. */
 var TID_STANDARD = 30, TID_VALG = [10, 15, 20, 30, 45, 60, 90, 0];
+/* Dagsgrense per mål (tavleloftet-stier.js): samme standard og valg som i verdenen */
+var GRENSE_FOER = 50, GRENSE_ETTER = 15, VALG_FOER = [20, 30, 50, 80, 0], VALG_ETTER = [5, 10, 15, 20, 30, 0], OVEROVING = 30;
 /* Lesenivå i historiebøkene (samme grunn: må stå før «Start») */
 var LES_NAVN = { 1: 'Nivå 1 · 1.–2. trinn', 2: 'Nivå 2 · 3.–4. trinn', 3: 'Nivå 3 · 5.–7. trinn' };
 /* ================= Start ================= */
@@ -268,6 +270,7 @@ function tegn(){
        '<div><b>' + dager.length + '</b><span>dager med øving</span></div></div>';
 
   h += tidKort(el);
+  h += grenseKort(el);
   h += lesKort(el);
 
   /* --- Oppsummering i klartekst --- */
@@ -283,6 +286,10 @@ function tegn(){
     }
     var naer = vei.slice().sort(function(a, b){ return b.v.andel - a.v.andel; }).slice(0, 2);
     if (naer.length) h += '<li><b>Nærmest neste mål:</b> ' + naer.map(function(r){ return esc(r.gruppe.navn) + ' – ' + esc(r.maal.navn) + ' (' + mangler(r) + ')'; }).join('; ') + '.</li>';
+    /* Mye øving på mål som allerede er nådd (telles fra 9.12.2026, da dagsgrensen kom) */
+    var over = S.filter(function(r){ var m = logg.m[r.maal.id]; return r.type === 'naadd' && m && (m.en || 0) >= OVEROVING; })
+      .sort(function(a, b){ return logg.m[b.maal.id].en - logg.m[a.maal.id].en; });
+    if (over.length) h += '<li><b>⚠️ Mye øving på mål som allerede er nådd:</b> ' + over.map(function(r){ return esc(r.gruppe.navn) + ' – ' + esc(r.maal.navn) + ' (' + logg.m[r.maal.id].en + ' oppgaver etter at målet ble nådd)'; }).join('; ') + '. Dagsgrensen sender eleven videre til andre mål.</li>';
     var strev = S.filter(function(r){ return r.repeter || (r.type === 'vei' && r.v.avSiste >= 10 && r.v.riktigeSiste / r.v.avSiste < 0.7); });
     if (strev.length) h += '<li><b>Trenger mer øving:</b> ' + strev.map(function(r){ return esc(r.gruppe.navn) + ' – ' + esc(r.maal.navn) + ' (' + r.v.riktigeSiste + ' av de ' + r.v.avSiste + ' siste riktige)'; }).join('; ') + '.</li>';
   }
@@ -303,7 +310,8 @@ function tegn(){
     if (r.gruppe !== forrige) { forrige = r.gruppe; h += '<tr class="gruppe"><td colspan="4">' + (r.gruppe.ikon ? r.gruppe.ikon + ' ' : '') + esc(r.gruppe.navn) + '</td></tr>'; }
     var merke = r.type === 'naadd' ? '<span class="merke m-naadd">✓ Nådd</span>' : r.type === 'vei' ? '<span class="merke m-vei">På vei</span>' : '<span class="merke m-ikke">Ikke startet</span>';
     if (r.repeter) merke += ' <span class="merke m-rep">Bør repeteres</span>';
-    var detalj = r.v.antall ? r.v.antall + ' oppg. · ' + r.v.riktigeSiste + '/' + r.v.avSiste + ' siste riktige · ' + r.v.dager + (r.v.dager === 1 ? ' dag' : ' dager') : r.type === 'naadd' ? 'Nådd før rapporten ble koblet på' : 'Krav: ' + r.krav.riktige + ' riktige av de ' + r.krav.oppgaver + ' siste' + (r.krav.dager > 1 ? ', ' + r.krav.dager + ' dager' : '');
+    var mm = logg.m[r.maal.id] || {};
+    var detalj = r.v.antall ? r.v.antall + ' oppg. · ' + r.v.riktigeSiste + '/' + r.v.avSiste + ' siste riktige · ' + r.v.dager + (r.v.dager === 1 ? ' dag' : ' dager') + (mm.en ? ' · ' + mm.en + ' etter nådd' : '') : r.type === 'naadd' ? 'Nådd før rapporten ble koblet på' : 'Krav: ' + r.krav.riktige + ' riktige av de ' + r.krav.oppgaver + ' siste' + (r.krav.dager > 1 ? ', ' + r.krav.dager + ' dager' : '');
     h += '<tr data-maal="' + esc(r.maal.id) + '"><td>' + esc(r.maal.navn) + '</td><td>' + merke + '</td>' +
          '<td class="dato">' + (r.naadd ? dato(r.naadd) + (r.manuelt ? ' <span class="detalj">(godkjent av voksen)</span>' : r.senest ? ' <span class="detalj">(eller tidligere)</span>' : '') : r.opphevet ? '<span class="detalj">opphevet av voksen</span>' : '') + '</td>' +
          '<td class="skjul"><div class="stolpe"><i style="width:' + Math.round((r.type === 'naadd' ? 1 : r.v.andel) * 100) + '%"></i></div><div class="detalj">' + detalj + '</div></td>' +
@@ -313,7 +321,7 @@ function tegn(){
 
   h += '<div class="blokk"><h2>Kommentar</h2><textarea id="kommentar" placeholder="Skriv en kommentar som blir med på utskriften. Den lagres ikke."></textarea></div>';
   var kk = F.krav(el.verden, '');
-  h += '<div class="fot">Et mål regnes som nådd når eleven har løst minst ' + kk.oppgaver + ' oppgaver i målet og hatt minst ' + kk.riktige + ' riktige av de ' + kk.oppgaver + ' siste på første forsøk' + (kk.dager > 1 ? ', fordelt på minst ' + kk.dager + ' ulike dager' : '') + '. Datoen viser første gang kravet ble oppfylt. «Bør repeteres» betyr at eleven har bommet mye på målet i det siste. En voksen kan godkjenne eller oppheve mål manuelt. ' +
+  h += '<div class="fot">Et mål regnes som nådd når eleven har løst minst ' + kk.oppgaver + ' oppgaver i målet og hatt minst ' + kk.riktige + ' riktige av de ' + kk.oppgaver + ' siste på første forsøk' + (kk.dager > 1 ? ', fordelt på minst ' + kk.dager + ' ulike dager' : '') + '. Datoen viser første gang kravet ble oppfylt. «Bør repeteres» betyr at eleven har bommet mye på målet i det siste. En voksen kan godkjenne eller oppheve mål manuelt. Hvert mål har en dagsgrense: når den er nådd, hviler målet til neste dag, og eleven får forslag til andre mål. ' +
        'Elevkode ' + fmtKode(el.kode) + ' · tavleloftet.no</div>';
   ark.innerHTML = h;
   document.title = 'Framgangsrapport – ' + (el.navn || 'elev') + ' – ' + F.idag();
@@ -357,6 +365,18 @@ $('ark').addEventListener('click', function(e){
   if (e.target.id !== 'tidEkstra') return;
   var t = tidNaa(elever[valgt]), mangler = Math.max(0, t.brukt - (t.tid + t.ekstra));     // er tiden brukt opp, gir knappen 10 hele minutter
   tidLagre({ ekstraDag: F.idag(), ekstraMin: t.ekstra + mangler + 10 }, '10 minutter lagt til. Verdenen åpner igjen innen ett minutt.');
+});
+
+/* ================= Dagsgrense per mål (virker i verdenen neste gang eleven åpner den) ================= */
+function grenseKort(el){
+  var i = el.innst || {}, foer = typeof i.grenseFoer === 'number' ? i.grenseFoer : GRENSE_FOER, etter = typeof i.grenseEtter === 'number' ? i.grenseEtter : GRENSE_ETTER;
+  var opt = function(liste, v){ if (liste.indexOf(v) < 0) liste = liste.concat([v]); return liste.map(function(x){ return '<option value="' + x + '"' + (x === v ? ' selected' : '') + '>' + (x ? x + ' oppgaver' : 'Ingen grense') + '</option>'; }).join(''); };
+  return '<div class="tid ikkeprint"><h3>Dagsgrense per mål</h3><div>Når eleven har gjort så mange oppgaver i ett mål på én dag, hviler målet til i morgen. Eleven får da forslag til andre mål, og dagens oppdrag (tre konkrete oppgaver hver dag, med en liten bonus) sprer øvingen på alle emnene.</div>' +
+    '<div class="linje"><label>Før målet er nådd: <select id="grenseFoer"' + (demo ? ' disabled' : '') + '>' + opt(VALG_FOER, foer) + '</select></label>' +
+    '<label>Etter at målet er nådd: <select id="grenseEtter"' + (demo ? ' disabled' : '') + '>' + opt(VALG_ETTER, etter) + '</select></label><span class="ok" id="grenseMld"></span></div></div>';
+}
+$('ark').addEventListener('change', function(e){
+  if (e.target.id === 'grenseFoer' || e.target.id === 'grenseEtter') { var x = {}; x[e.target.id] = +e.target.value; tidLagre(x, 'Lagret. Gjelder neste gang eleven åpner verdenen.', 'grenseMld'); }
 });
 
 /* ================= Lesenivå i historiebiblioteket (bøkene i verdenen) ================= */

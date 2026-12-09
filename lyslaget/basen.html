@@ -7,6 +7,7 @@
 <script src="../js/tavleloftet-elev.js" data-verden="lyslaget"></script>
 <script src="../js/maal-lyslaget.js"></script>
 <script src="../js/tavleloftet-framgang.js" data-verden="lyslaget"></script>
+<script src="../js/tavleloftet-stier.js" data-verden="lyslaget"></script>
 <script src="../js/tavleloftet-apningstid.js"></script>
 <script src="../js/tavleloftet-historier.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -661,6 +662,22 @@ if(typeof document !== 'undefined'){
   var dm = /[?&]demo(?:=(\d))?/.exec(location.search);
   if(dm) demoSpill(+dm[1]||5); else S = hent();
   if(S){sjekkJobber(); tegn()} else velkommen();
+  /* Stier (tavleloftet-stier.js): ▶ i dagens oppdrag og «prøv dette i stedet» åpner riktig stasjon.
+     Har roboten ikke flyttet inn ennå, vises området (der eleven ser hva som trengs). */
+  window.LysStierStart = function(g){
+    if(!S) return;
+    var STI = { klokka:['spor','rute'], venner:['hk','plan'], 'adl-hender':['bit','vask'], 'adl-rekkefolge':['bit','gard'], 'adl-klaer':['bit','gard'],
+                'adl-lek':['bit','lekepl'], 'adl-hjelp':['bit','lekepl'], 'adl-hverdag':['bit','lurt'] };
+    var mal = STI[g] || (/^verksted-/.test(g) ? ['hk','benk'] : /^utrykning-/.test(g) ? ['pil','start'] : null); if(!mal) return;
+    if(document.getElementById('side').className) lukkSide();
+    document.getElementById('lag').innerHTML = '';
+    if(!eier(mal[0])) return apne(mal[0]);
+    var st = STASJONER[mal[0]].filter(function(s){return s.id===mal[1]})[0]; if(!st) return apne(mal[0]);
+    apne(mal[0]);
+    if(st.side && SIDER) return apneSide(st.side, st.navn);
+    if(st.oppg && window.LysOppgaver && LysOppgaver.har(st)) return LysOppgaver.start(st, mal[0], /^adl-/.test(g) ? g.slice(4) : null);
+  };
+  if(window.TLStier) TLStier.koble({ gi: function(n){ if(!S) return; S.skruer += n; lagre(); tegnTopp() } });
 }
 </script>
 <script src="basen-oppgaver.js"></script>

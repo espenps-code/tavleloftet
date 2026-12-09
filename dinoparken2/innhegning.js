@@ -356,6 +356,9 @@ for(const st of DinoOppgaver.STASJONER){
   b.onclick=()=>DinoOppgaver.open(st.id,{enc:ENC_ID,onClose:()=>{ refreshLabels(); spawnDinos(); window.DinoParkHUD(); }});
   labels.appendChild(b); tags[st.id]=b;
 }
+/* Stier: ▶ i dagens oppdrag / «prøv dette i stedet» åpner stasjonen her. Kommer vi fra parken med ?stasjon=…, åpnes den med en gang. */
+window.TLStierStart = id => { if(DinoOppgaver.STASJONER.some(s=>s.id===id)) DinoOppgaver.open(id,{enc:ENC_ID,onClose:()=>{ refreshLabels(); spawnDinos(); window.DinoParkHUD(); }}); };
+{ const q=new URLSearchParams(location.search).get('stasjon'); if(q){ history.replaceState(null,'',location.pathname); setTimeout(()=>window.TLStierStart(q),700); } }
 /* Oppgavepakker: en stasjon kan låne plassen (bygget) til en av de fem faste stasjonene */
 for(const st of DinoOppgaver.STASJONER) if(st.plass && anchors[st.plass]) anchors[st.id]=anchors[st.plass].clone();
 for(const id of Object.keys(anchors)) if(!tags[id]) delete anchors[id];

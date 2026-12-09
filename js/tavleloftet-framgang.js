@@ -24,6 +24,9 @@
    Har verdenen sin egen regel for når noe er mestret, kan den også si rett ut:
        TLFramgang.merkNaadd('klokke-1');
    Datoen målet først ble nådd, blir stående selv om eleven bommer senere.
+
+   Per mål lagres også:  dd/dn = dato og antall oppgaver i dag (dagsgrensen),
+   en = antall oppgaver etter at målet ble nådd (telles fra 9.12.2026).
    ========================================================================= */
 (function () {
   'use strict';
@@ -68,7 +71,10 @@
     dato = dato || idag();
     logg = logg && logg.v === 1 ? logg : ny();
     var m = logg.m[maalId] = logg.m[maalId] || { n: 0, r: 0, s: '', d: [], f: dato };
+    var varNaadd = !!m.nd;                                                  // målet var nådd før dette svaret
     m.n++; if (riktig) m.r++;
+    if (m.dd !== dato) { m.dd = dato; m.dn = 0; } m.dn++;                  // oppgaver i målet i dag (dagsgrensen i tavleloftet-stier.js)
+    if (varNaadd) m.en = (m.en || 0) + 1;                                   // oppgaver etter at målet ble nådd (rapporten)
     m.s = (m.s + (riktig ? '1' : '0')).slice(-MAKS_SVAR);
     if (m.d.indexOf(dato) < 0) { m.d.push(dato); if (m.d.length > MAKS_DAGER) m.d.shift(); }
     m.l = dato;
