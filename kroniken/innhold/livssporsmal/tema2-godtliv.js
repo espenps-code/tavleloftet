@@ -53,16 +53,16 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Skriv tre ting du mener må være med i et godt liv.'}],
 begreper:[['Lykke','Å ha det godt med livet sitt over tid.'],['Glede','En god følelse som kommer og går.'],['Levekår','Forholdene mennesker lever under.'],['Levesett','Måten man velger å leve på.'],['Mening','Å kjenne at livet betyr noe.'],['Begjær','Et sterkt ønske om å få mer.']],
 quiz:[
-{q:'Hva er levekår?',a:['Forholdene mennesker lever under','Reglene i et land','Et slags yrke','En høytid'],r:0},
-{q:'Hva er forskjellen på glede og lykke?',a:['Det er ingen forskjell','Glede kommer og går, lykke varer lenger','Lykke er bare for voksne','Glede er alltid bedre'],r:1},
-{q:'Hva er blant det viktigste for gode levekår?',a:['Dyre klær','Berømmelse','Mat, rent vann, et trygt hjem og skole','Mange følgere'],r:2},
-{q:'Hva finner forskere som har fulgt mennesker gjennom et helt liv?',a:['At penger betyr mest','At berømmelse betyr mest','At utseende betyr mest','At gode forhold til andre betyr mest'],r:3},
-{q:'Hva skjer ofte når vi har fått en ny ting?',a:['Vi blir vant til den og vil ha noe nytt','Vi blir lykkelige for alltid','Vi gir den bort','Vi glemmer å bruke den'],r:0},
-{q:'Hvor bodde filosofen Diogenes?',a:['I et slott','I en stor leirkrukke','På et skip','I en hule'],r:1},
-{q:'Hva ba Diogenes kongen om?',a:['Gull','Et hus','Å flytte seg ut av sola','En hest'],r:2},
-{q:'Hva sier buddhismen om veien til et godt liv?',a:['Å eie mest mulig','Å vinne over andre','Å bli berømt','Å begjære mindre og vise medfølelse'],r:3},
-{q:'Hva har svarene fra de seks livssynene til felles?',a:['De peker mot andre mennesker, ikke bare en selv','De handler om å bli rik','De handler om å bli sterk','De er helt like'],r:0},
-{q:'Hva betyr det å kjenne mening?',a:['Å ha rett','Å kjenne at livet betyr noe','Å være enig med alle','Å ha mange ting'],r:1}]};
+{q:'Hva er levekår?',a:['Forholdene mennesker lever under','Reglene og lovene i et land','Et yrke man kan utdanne seg til','En høytid som feires om høsten'],r:0},
+{q:'Hva er forskjellen på glede og lykke?',a:['Det er ingen forskjell, det er det samme','Glede kommer og går, lykke varer lenger','Lykke er bare noe voksne kan kjenne','Glede er alltid bedre enn lykke'],r:1},
+{q:'Hva er blant det viktigste for gode levekår?',a:['Dyre klær og nye sko','Å være berømt og kjent','Mat, rent vann, et trygt hjem og skole','Mange følgere på sosiale medier'],r:2},
+{q:'Hva finner forskere som har fulgt mennesker gjennom et helt liv?',a:['At det er penger som betyr mest','At det å være berømt betyr mest','At et pent utseende betyr mest','At gode forhold til andre betyr mest'],r:3},
+{q:'Hva skjer ofte når vi har fått en ny ting?',a:['Vi blir vant til den og vil ha noe nytt','Vi blir lykkelige for resten av livet','Vi gir den bort til noen andre med en gang','Vi glemmer at vi har den og bruker den aldri'],r:0},
+{q:'Hvor bodde filosofen Diogenes?',a:['I et stort slott','I en stor leirkrukke','På et skip i havna','I en hule i fjellet'],r:1},
+{q:'Hva ba Diogenes kongen om?',a:['En sekk med gull','Et nytt hus i byen','Å flytte seg ut av sola','En hest å ri på'],r:2},
+{q:'Hva sier buddhismen om veien til et godt liv?',a:['Å eie så mye som mulig av alt','Å vinne over alle andre i alt man gjør','Å bli kjent og berømt over hele verden','Å begjære mindre og vise medfølelse'],r:3},
+{q:'Hva har svarene fra de seks livssynene til felles?',a:['De peker mot andre mennesker, ikke bare en selv','De handler om å bli så rik som overhodet mulig','De handler om å bli sterkere enn alle andre','De er helt like, ord for ord'],r:0},
+{q:'Hva betyr det å kjenne mening?',a:['Å ha rett i alt man sier','Å kjenne at livet betyr noe','Å være enig med alle andre','Å ha mange fine ting'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'Forholdene mennesker lever under, kalles {levekår}. En følelse som kommer og går, er {glede}. Forskere finner at gode forhold til {andre} betyr mest. Diogenes bodde i en {krukke}. Buddhismen sier at vi bør {begjære} mindre.'},

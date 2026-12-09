@@ -83,15 +83,15 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Hva er det viktigste du har lært om hinduismen i dag?'}],
 begreper:[['Brahman','Den guddommelige kraften som er i alt.'],['Atman','Sjelen i hvert levende vesen.'],['Samsara','Kretsløpet av fødsel, død og gjenfødsel.'],['Karma','Handlinger og følgene de får.'],['Dharma','Den rette måten å leve på.'],['Puja','Å ære en gud med lys, blomster, mat og bønn.']],
 quiz:[
-{q:'Hvem grunnla hinduismen?',a:['Ingen, den har ingen grunnlegger','Buddha','Krishna','Gandhi'],r:0},
+{q:'Hvem grunnla hinduismen?',a:['Ingen, den har ingen grunnlegger','Buddha, prinsen fra Lumbini','Guden Krishna, sammen med Arjuna','Gandhi, rundt år 1900'],r:0},
 {q:'I hvilket land bor de fleste hinduer?',a:['Kina','India','Indonesia','Pakistan'],r:1},
 {q:'Hva kalles kretsløpet av fødsel, død og gjenfødsel?',a:['Karma','Dharma','Samsara','Puja'],r:2},
-{q:'Hva er karma?',a:['En gud','En høytid','Et tempel','Handlinger og følgene de får'],r:3},
+{q:'Hva er karma?',a:['En gud med mange armer','En høytid med lys og lamper','Et tempel ved elva Ganges','Handlinger og følgene de får'],r:3},
 {q:'Hva er atman?',a:['Sjelen','En elv','En prest','En lampe'],r:0},
 {q:'Hva kalles de eldste hellige tekstene?',a:['Koranen','Vedaene','Toraen','Evangeliene'],r:1},
 {q:'Hva heter lysfesten om høsten?',a:['Holi','Pongal','Divali','Navaratri'],r:2},
 {q:'Hvilken elv er hellig for hinduer?',a:['Nilen','Jordan','Eufrat','Ganges'],r:3},
 {q:'Hva betyr ahimsa?',a:['Ikke-vold','Gjenfødsel','Lysfest','Sjel'],r:0},
-{q:'Hva er puja?',a:['En hellig by','Å ære en gud med lys, blomster, mat og bønn','En fargefest','En type mat'],r:1},
+{q:'Hva er puja?',a:['En hellig by ved elva Ganges i India','Å ære en gud med lys, blomster, mat og bønn','En fargefest der man kaster farget pulver','En type mat som lages til store høytider'],r:1},
 {q:'Hva kalles frigjøringen fra kretsløpet?',a:['Samsara','Karma','Moksha','Mandir'],r:2},
 {q:'Hva kalles et hindutempel?',a:['Moské','Synagoge','Pagode','Mandir'],r:3}]};

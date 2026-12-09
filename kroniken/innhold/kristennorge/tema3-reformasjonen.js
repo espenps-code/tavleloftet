@@ -15,8 +15,8 @@ begreper:[["Reformasjonen","Bruddet med den katolske kirken på 1500-tallet."],[
 quiz:[
 {"q":"Når skrev Luther de 95 setningene?","a":["1537","1349","1517","1814"],"r":2},
 {"q":"Hva var Martin Luther?","a":["En norsk biskop","En tysk munk","En dansk konge","En pave"],"r":1},
-{"q":"Hva reagerte Luther særlig på?","a":["At Bibelen var for lang","At kirken solgte brev som skulle gi tilgivelse","At prestene var gift","At kirkene var for små"],"r":1},
-{"q":"Hva mente Luther om Bibelen?","a":["Alle skulle kunne lese den på sitt eget språk","Den burde skrives på nytt","Bare prester skulle lese den","Den skulle være på latin"],"r":0},
+{"q":"Hva reagerte Luther særlig på?","a":["At Bibelen var altfor lang til at folk orket å lese den","At kirken solgte brev som skulle gi tilgivelse","At prestene giftet seg og fikk barn","At kirkene var for små til alle som ville komme"],"r":1},
+{"q":"Hva mente Luther om Bibelen?","a":["Alle skulle kunne lese den på sitt eget språk","Den burde skrives helt på nytt med nye ord","Bare prester og munker skulle få lov til å lese den","Den skulle bare finnes på latin, som før"],"r":0},
 {"q":"Hva kalles de som fulgte Luther?","a":["Lutheranere","Ortodokse","Katolikker","Pilegrimer"],"r":0},
 {"q":"Hvilket land var Norge i union med?","a":["Danmark","Sverige","Tyskland","England"],"r":0},
 {"q":"Hvilken konge innførte reformasjonen i Danmark og Norge?","a":["Olav den hellige","Haakon 7.","Christian 6.","Christian 3."],"r":3},
@@ -28,11 +28,11 @@ quiz:[
 {"q":"Hva skjedde med klostrene?","a":["De ble større","De ble flyttet til byene","De ble skoler for alle","De ble stengt"],"r":3},
 {"q":"Hva fikk prestene lov til etter reformasjonen?","a":["Å selge avlat","Å bli konge","Å reise til Roma","Å gifte seg"],"r":3},
 {"q":"Når kom den første hele Bibelen på dansk?","a":["1349","1517","1814","1550"],"r":3},
-{"q":"Hva er en katekisme?","a":["En prestekjole","En type salme","Et kirkerom","En kort bok med det viktigste i troen"],"r":3},
-{"q":"Når kom en hel bibel på norsk?","a":["Ikke før på 1900-tallet","I 1550","I 1030","I 1537"],"r":0},
+{"q":"Hva er en katekisme?","a":["En lang svart kjole som presten har på seg","En type salme som synges ved dåp","Et lite rom bak alteret i kirken","En kort bok med det viktigste i troen"],"r":3},
+{"q":"Når kom en hel bibel på norsk?","a":["Ikke før på 1900-tallet","Allerede i år 1550","Allerede i år 1030","Allerede i år 1537"],"r":0},
 {"q":"Hvordan kom reformasjonen til Norge?","a":["Fra bøndene i bygdene","Etter en folkeavstemning","Ovenfra, bestemt av kongen","Fra paven"],"r":2},
-{"q":"Hva holdt folk lenge fast på?","a":["Vikingtokter","Latin i hverdagen","Gamle skikker, som å be til helgener","Norrøn tro"],"r":2},
-{"q":"Hva er sikkert om Luthers 95 setninger?","a":["At han brant dem","At han sendte dem i et brev til erkebiskopen sin","At han slo dem opp på en dør","At han leste dem for paven"],"r":1}]};
+{"q":"Hva holdt folk lenge fast på?","a":["Vikingtokter over havet til England","Latin i hverdagen, også hjemme","Gamle skikker, som å be til helgener","Den gamle norrøne troen på Tor og Odin"],"r":2},
+{"q":"Hva er sikkert om Luthers 95 setninger?","a":["At han brant dem på et bål foran kirken","At han sendte dem i et brev til erkebiskopen sin","At han slo dem opp på en kirkedør med hammer","At han leste dem høyt for paven i Roma"],"r":1}]};
 window.PRES.oppgaver=[
 {"type":"koble"},
 {"type":"rekkefolge","tittel":"Reformasjonen","intro":"Sett hendelsene i riktig rekkefølge. Skriv tallene 1 til 4 i rutene.","ledd":["Luther skriver 95 setninger","Christian 3. bestemmer at Danmark og Norge skal bli lutherske","Erkebiskop Olav Engelbrektsson flykter","Den første hele Bibelen på dansk kommer"]},

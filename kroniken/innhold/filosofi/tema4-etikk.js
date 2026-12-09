@@ -61,16 +61,16 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Hvilken av de tre brillene bruker du oftest? Gi et eksempel.'}],
 begreper:[['Etikk','Å tenke over hva som er rett og galt.'],['Dilemma','Et vanskelig valg mellom to muligheter.'],['Konsekvens','Følgen av en handling.'],['Plikt','Noe man bør gjøre, uansett.'],['Dyd','En god egenskap, som mot og ærlighet.'],['Den gylne regel','Gjør mot andre det du vil at de skal gjøre mot deg.']],
 quiz:[
-{q:'Hva er et dilemma?',a:['Et vanskelig valg der begge mulighetene har noe mot seg','Et lett valg','En tankefelle','En regel'],r:0},
-{q:'Hva spør man om når man tenker på følgene?',a:['Hva er regelen?','Hva skjer etterpå, og for hvem?','Hvem bestemmer?','Hva sier loven?'],r:1},
+{q:'Hva er et dilemma?',a:['Et vanskelig valg der begge mulighetene har noe mot seg','Et lett valg der det er helt opplagt hva som er riktig','En tankefelle som lurer deg til å tro på noe som er feil','En regel som alle må følge, uansett hva som skjer'],r:0},
+{q:'Hva spør man om når man tenker på følgene?',a:['Hva sier regelen om dette?','Hva skjer etterpå, og for hvem?','Hvem er det som bestemmer her?','Hva sier loven om dette?'],r:1},
 {q:'Hvem mente at vi skal velge det som gir mest lykke til flest mulig?',a:['Kant','Aristoteles','Bentham','Platon'],r:2},
-{q:'Hva er Kants test?',a:['Hva lønner seg?','Hva gjør meg glad?','Hva sier de voksne?','Hva om alle gjorde det samme?'],r:3},
+{q:'Hva er Kants test?',a:['Hva lønner seg mest for meg?','Hva gjør meg glad akkurat nå?','Hva sier de voksne at jeg skal gjøre?','Hva om alle gjorde det samme?'],r:3},
 {q:'Hva kalles gode egenskaper som mot og ærlighet?',a:['Dyder','Plikter','Følger','Dilemmaer'],r:0},
-{q:'Hva ligger mot midt imellom, ifølge Aristoteles?',a:['Glede og sorg','Feighet og dumdristighet','Rikdom og fattigdom','Sant og usant'],r:1},
-{q:'Hvordan blir man modig, ifølge Aristoteles?',a:['Man er født slik','Ved å lese om det','Ved å øve seg på modige handlinger','Ved å aldri være redd'],r:2},
+{q:'Hva ligger mot midt imellom, ifølge Aristoteles?',a:['Glede og sorg','Feighet og dumdristighet','Rikdom og fattigdom','Sannhet og løgn'],r:1},
+{q:'Hvordan blir man modig, ifølge Aristoteles?',a:['Man er født slik, og kan ikke lære det','Ved å lese mange bøker om modige helter','Ved å øve seg på modige handlinger','Ved å aldri være redd for noe som helst'],r:2},
 {q:'I hvilket land levde Kongfutse?',a:['Hellas','India','Egypt','Kina'],r:3},
-{q:'Hva svarte Kongfutse da han ble spurt om ett ord å leve etter?',a:['Det du ikke vil at andre skal gjøre mot deg, skal du ikke gjøre mot dem','Vær alltid sterkest','Stol bare på deg selv','Gjør det flertallet gjør'],r:0},
-{q:'Hva er svakheten ved bare å tenke på mest mulig lykke for flest?',a:['Det er for vanskelig å telle','Flertallet kan bli lykkelige på bekostning av én','Ingen blir glade','Det tar for lang tid'],r:1}]};
+{q:'Hva svarte Kongfutse da han ble spurt om ett ord å leve etter?',a:['Det du ikke vil at andre skal gjøre mot deg, skal du ikke gjøre mot dem','Vær alltid den sterkeste, så slipper du at andre bestemmer over deg','Stol bare på deg selv, for andre mennesker vil deg ikke alltid vel','Gjør det samme som flertallet gjør, så blir du aldri stående alene'],r:0},
+{q:'Hva er svakheten ved bare å tenke på mest mulig lykke for flest?',a:['Det er altfor vanskelig å telle hvor glade folk er','Flertallet kan bli lykkelige på bekostning av én','Ingen blir glade når man tenker på den måten','Det tar altfor lang tid å bestemme seg'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'Et vanskelig valg kalles et {dilemma}. Bentham tenkte mest på {følgene}. Kant spurte: Hva om {alle} gjorde det? Aristoteles var opptatt av gode egenskaper, som kalles {dyder}. Kongfutse levde i {Kina}.'},

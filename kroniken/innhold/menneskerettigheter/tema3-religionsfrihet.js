@@ -58,11 +58,11 @@ quiz:[
 {q:'Hva er religionsfrihet?',a:['Retten til å tro, skifte tro eller la være','Retten til fri fra skolen','Retten til å bestemme hva andre skal tro','Retten til å bygge hvor man vil'],r:0},
 {q:'Gjelder religionsfriheten også dem som ikke tror?',a:['Nei','Ja','Bare voksne','Bare i Norge'],r:1},
 {q:'Hvem hadde ikke adgang til Norge etter Grunnloven i 1814?',a:['Svensker og dansker','Bønder og fiskere','Jøder og jesuitter','Samer og kvener'],r:2},
-{q:'Hva gjorde Hans Nielsen Hauge som var forbudt?',a:['Han stjal','Han nektet å betale skatt','Han rømte fra hæren','Han talte om kristen tro uten å være prest'],r:3},
+{q:'Hva gjorde Hans Nielsen Hauge som var forbudt?',a:['Han stjal penger fra kirken i bygda','Han nektet å betale skatt til kongen','Han rømte fra hæren under en krig','Han talte om kristen tro uten å være prest'],r:3},
 {q:'Hvilket år fikk jøder lov til å komme til Norge?',a:['1851','1814','1905','1964'],r:0},
 {q:'Hvilket år kom religionsfrihet inn i Grunnloven?',a:['1814','1964','1845','2012'],r:1},
 {q:'Hvor gammel må du være for selv å velge tros- eller livssynssamfunn?',a:['10 år','12 år','15 år','18 år'],r:2},
-{q:'Hva skal skolen gjøre i KRLE-faget?',a:['Forkynne kristendom','Forkynne alle religioner','Unngå å snakke om religion','Lære bort om religioner og livssyn uten å forkynne'],r:3},
+{q:'Hva skal skolen gjøre i KRLE-faget?',a:['Forkynne kristendom og lære elevene å be','Forkynne alle religioner, slik at elevene kan velge en','Unngå å snakke om religion i det hele tatt','Lære bort om religioner og livssyn uten å forkynne'],r:3},
 {q:'Hva gir religionsfriheten deg ikke rett til?',a:['Å skade andre','Å be','Å feire høytider','Å skifte tro'],r:0},
 {q:'Hva kan elever få på helligdagene i sin egen religion?',a:['Gaver fra skolen','Fri fra skolen','Bedre karakterer','Ekstra lekser'],r:1}]};
 window.PRES.oppgaver=[

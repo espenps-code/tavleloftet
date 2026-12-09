@@ -83,14 +83,14 @@ lysbilder:[
 begreper:[['Livssyn','Svar på de store spørsmålene om livet. Kan være religiøst eller ikke.'],['Humanisme','Et livssyn uten guder, med mennesket i sentrum.'],['Kritisk tenkning','Å undersøke påstander før man tror på dem.'],['Menneskeverd','At alle mennesker er like mye verdt.'],['Menneskerettigheter','Rettigheter alle mennesker har, uansett hvem de er.'],['Den gylne regel','Gjør mot andre det du vil at de skal gjøre mot deg.']],
 quiz:[
 {q:'Hva er humanismen?',a:['Et livssyn uten guder','En religion med mange guder','Et politisk parti','En idrettsforening'],r:0},
-{q:'Hva er forskjellen på en religion og et livssyn?',a:['Det er ingen forskjell','En religion er et livssyn der guder eller noe hellig har en viktig plass','Et livssyn er alltid kristent','En religion har aldri seremonier'],r:1},
+{q:'Hva er forskjellen på en religion og et livssyn?',a:['Det er ingen forskjell, ordene betyr nøyaktig det samme','En religion er et livssyn der guder eller noe hellig har en viktig plass','Et livssyn er alltid kristent, mens en religion kan være hva som helst','En religion har aldri seremonier, men det har alle livssyn'],r:1},
 {q:'Hvilket år ble Human-Etisk Forbund stiftet?',a:['1814','1905','1956','2005'],r:2},
-{q:'Hva betyr kritisk tenkning?',a:['Å være sur','Å kritisere alle andre','Å tro på alt man hører','Å undersøke påstander før man tror på dem'],r:3},
-{q:'Hva vedtok FN i 1948?',a:['Verdenserklæringen om menneskerettigheter','Grunnloven','Barnekonvensjonen','Den gylne regel'],r:0},
+{q:'Hva betyr kritisk tenkning?',a:['Å være sur og negativ til det meste','Å kritisere alle andre for det de gjør','Å tro på alt man hører fra voksne','Å undersøke påstander før man tror på dem'],r:3},
+{q:'Hva vedtok FN i 1948?',a:['Verdenserklæringen om menneskerettigheter','Den første norske grunnloven','FNs konvensjon om barnets rettigheter','En felles regel om at alle land skal ha konge'],r:0},
 {q:'Når er Verdens humanistdag?',a:['1. januar','21. juni','17. mai','24. desember'],r:1},
-{q:'Hvilke fire seremonier tilbyr humanistene?',a:['Dåp, nattverd, skriftemål og bønn','Faste, pilegrimsreise, bønn og offer','Navnefest, konfirmasjon, vigsel og gravferd','Bare konfirmasjon'],r:2},
-{q:'Hva mener humanister om livet etter døden?',a:['At alle blir født på nytt','At alle kommer til paradis','At de døde blir stjerner','At vi har ett liv, og at det slutter når vi dør'],r:3},
-{q:'Hva sier den gylne regel?',a:['Gjør mot andre det du vil at de skal gjøre mot deg','Den sterkeste har rett','Gjør som de voksne sier','Stol aldri på noen'],r:0},
-{q:'Hvem har ansvaret for verden, ifølge humanister?',a:['Gudene','Menneskene selv','Skjebnen','Ingen'],r:1},
-{q:'Hva handler humanistisk konfirmasjon om?',a:['Å lære bibelvers','Å bli medlem av et parti','Etikk, menneskerettigheter og å tenke selv','Å lære å meditere'],r:2},
-{q:'Hva arbeider humanister for når det gjelder tro?',a:['At ingen skal få lov til å tro','At alle skal bli humanister','At bare én religion skal være lov','At alle skal ha frihet til å tro eller ikke tro'],r:3}]};
+{q:'Hvilke fire seremonier tilbyr humanistene?',a:['Dåp, nattverd, skriftemål og bønn','Faste, pilegrimsreise, bønn og offer','Navnefest, konfirmasjon, vigsel og gravferd','Bare konfirmasjon, ingen andre seremonier'],r:2},
+{q:'Hva mener humanister om livet etter døden?',a:['At alle blir født på nytt som et annet vesen','At alle mennesker kommer til paradis til slutt','At de døde blir til stjerner på himmelen','At vi har ett liv, og at det slutter når vi dør'],r:3},
+{q:'Hva sier den gylne regel?',a:['Gjør mot andre det du vil at de skal gjøre mot deg','Den som er sterkest, har alltid rett til slutt','Gjør alltid akkurat som de voksne sier til deg','Stol aldri på noen andre enn deg selv'],r:0},
+{q:'Hvem har ansvaret for verden, ifølge humanister?',a:['Gudene i himmelen','Menneskene selv','Skjebnen alene','Ingen i det hele tatt'],r:1},
+{q:'Hva handler humanistisk konfirmasjon om?',a:['Å lære mange bibelvers utenat','Å bli medlem av et politisk parti','Etikk, menneskerettigheter og å tenke selv','Å lære å meditere og be hver dag'],r:2},
+{q:'Hva arbeider humanister for når det gjelder tro?',a:['At ingen skal få lov til å tro på en gud','At alle mennesker til slutt skal bli humanister','At bare én religion skal være lov i hvert land','At alle skal ha frihet til å tro eller ikke tro'],r:3}]};

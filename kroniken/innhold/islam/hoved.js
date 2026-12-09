@@ -89,7 +89,7 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Hva er det viktigste du har lært om islam i dag?'}],
 begreper:[['Muslim','En som følger islam.'],['Allah','Det arabiske ordet for Gud.'],['Profet','En som bringer budskap fra Gud til menneskene.'],['Koranen','Den hellige boka i islam.'],['De fem søylene','De fem viktigste pliktene i islam.'],['Moské','Huset der muslimer samles til bønn.']],
 quiz:[
-{q:'Hva betyr ordet islam?',a:['Overgivelse til Gud','Hellig bok','Bønnehus','Pilegrimsreise'],r:0},
+{q:'Hva betyr ordet islam?',a:['Overgivelse til Gud','Den hellige boka','Huset for bønn','Reisen til Mekka'],r:0},
 {q:'I hvilken by ble Muhammad født?',a:['Medina','Mekka','Jerusalem','Bagdad'],r:1},
 {q:'Hva heter den hellige boka i islam?',a:['Toraen','Bibelen','Koranen','Hadith'],r:2},
 {q:'Hva betyr Allah?',a:['Profet','Engel','Bønn','Gud'],r:3},

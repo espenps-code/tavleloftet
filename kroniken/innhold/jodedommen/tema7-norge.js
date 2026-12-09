@@ -81,16 +81,16 @@ quiz:[
 {q:'Hvilket år ble den første jødiske menigheten i Norge stiftet?',a:['1814','1851','1945','1892'],r:3},
 {q:'Omtrent hvor mange jøder bodde i Norge i 1940?',a:['2100','210','21 000','210 000'],r:0},
 {q:'Hva ble stemplet i passene til jødene i 1942?',a:['En stjerne','Bokstaven J','Et kors','Tallet 2'],r:1},
-{q:'Hva skjedde 26. november 1942?',a:['Krigen tok slutt','Forbudet i Grunnloven ble fjernet','Skipet Donau forlot Oslo med 529 jøder','Synagogen i Oslo ble innviet'],r:2},
+{q:'Hva skjedde 26. november 1942?',a:['Andre verdenskrig tok slutt i hele Europa','Forbudet mot jøder i Grunnloven ble fjernet','Skipet Donau forlot Oslo med 529 jøder','Den første synagogen i Oslo ble innviet'],r:2},
 {q:'Hvem gjennomførte arrestasjonene av jødene i Norge?',a:['Svenske soldater','Britisk politi','Bare tyske soldater','Norsk politi'],r:3},
 {q:'Hvilken leir ble de fleste norske jødene sendt til?',a:['Auschwitz','Grini','Falstad','Berg'],r:0},
 {q:'Omtrent hvor mange jøder ble deportert fra Norge?',a:['Over 70','Over 770','Over 7000','Over 70 000'],r:1},
 {q:'Hvilket land flyktet de fleste jødene fra Norge til?',a:['Danmark','England','Sverige','Finland'],r:2},
-{q:'Hva er en snublestein?',a:['En hellig stein i synagogen','En stein på en grav','En del av Vestmuren','En liten messingplate til minne om et offer'],r:3},
-{q:'Hva skjedde i 2012?',a:['Statsministeren og politiet ba om unnskyldning','Jødeparagrafen ble fjernet','Synagogen i Trondheim ble bygd','Staten Israel ble opprettet'],r:0},
+{q:'Hva er en snublestein?',a:['En hellig stein som står inne i synagogen','En stein man legger på en grav når man besøker den','En stein som er tatt ut av Vestmuren i Jerusalem','En liten messingplate til minne om et offer'],r:3},
+{q:'Hva skjedde i 2012?',a:['Statsministeren og politiet ba om unnskyldning','Jødeparagrafen i Grunnloven ble fjernet','Synagogen i Trondheim ble bygd og innviet','Staten Israel ble opprettet av FN'],r:0},
 {q:'Omtrent hvor mange jøder bor i Norge i dag?',a:['150','1500','15 000','150 000'],r:1},
 {q:'Hvor mange nasjonale minoriteter har Norge?',a:['To','Tre','Fem','Ti'],r:2},
-{q:'Hva er en deportasjon?',a:['En høytid','En flukt over grensa','En grunnlovsendring','Å bli sendt ut av landet med tvang'],r:3}]};
+{q:'Hva er en deportasjon?',a:['En høytid til minne om utferden','En flukt over grensa til Sverige','En endring i Grunnloven','Å bli sendt ut av landet med tvang'],r:3}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'Grunnloven fra {1814} nektet jøder å komme til Norge. Dikteren Henrik {Wergeland} kjempet mot forbudet, og det ble fjernet i {1851}. I november 1942 ble 529 jøder sendt fra Oslo med skipet {Donau}. Over 1000 jøder flyktet til {Sverige}.'},

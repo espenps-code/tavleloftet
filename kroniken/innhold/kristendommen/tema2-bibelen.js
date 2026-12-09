@@ -50,13 +50,13 @@ lysbilder:[
 begreper:[['Testamente','Pakt eller avtale mellom Gud og menneskene.'],['Evangelium','«Godt budskap». De fire bøkene om Jesus.'],['Lignelse','Kort fortelling som skal lære bort noe.'],['Profet','En som taler på vegne av Gud.'],['Vers','De små, nummererte delene av et kapittel i Bibelen.'],['Preken','Talen der presten forklarer en bibeltekst.']],
 quiz:[
 {q:'Hvor mange bøker er det i en protestantisk bibel?',a:['27','39','66','100'],r:2},
-{q:'Hva heter de to hoveddelene av Bibelen?',a:['Det gamle og Det nye testamentet','Toraen og Koranen','Evangeliene og brevene','Første og andre bok'],r:0},
+{q:'Hva heter de to hoveddelene av Bibelen?',a:['Det gamle og Det nye testamentet','Toraen og Koranen','Evangeliene og Paulus\' brev','Den første og den andre boka'],r:0},
 {q:'Hvilken del av Bibelen deler kristne med jødene?',a:['Det nye testamentet','Det gamle testamentet','Evangeliene','Paulus’ brev'],r:1},
 {q:'Hvilket språk ble det meste av Det gamle testamentet skrevet på?',a:['Latin','Gresk','Hebraisk','Norrønt'],r:2},
 {q:'Hvilket språk ble Det nye testamentet skrevet på?',a:['Gresk','Hebraisk','Latin','Arabisk'],r:0},
 {q:'Hva betyr ordet evangelium?',a:['Hellig bok','Godt budskap','Guds hus','Gammel pakt'],r:1},
 {q:'Hvem har fått navnet sitt på de fire evangeliene?',a:['Peter, Paulus, Jakob og Judas','Moses, David, Noa og Abraham','Matteus, Markus, Lukas og Johannes','Olav, Håkon, Harald og Magnus'],r:2},
-{q:'Hva er en lignelse?',a:['En bønn','En kort fortelling som skal lære bort noe','En salme','En lov'],r:1},
+{q:'Hva er en lignelse?',a:['En bønn som sies hver søndag i kirken','En kort fortelling som skal lære bort noe','En salme som synges ved store høytider','En lov som alle kristne må følge'],r:1},
 {q:'Hvem hjelper den skadde mannen i lignelsen?',a:['Presten','Tempeltjeneren','Samaritanen','Røveren'],r:2},
 {q:'Hva heter den første boka i Bibelen?',a:['Matteus','Salmenes bok','Johannes’ åpenbaring','1. Mosebok'],r:3},
 {q:'Hvem tok ifølge Bibelen imot de ti bud?',a:['Abraham','Moses','David','Noa'],r:1},
@@ -66,8 +66,8 @@ quiz:[
 {q:'Hva kalles talen presten holder om en bibeltekst?',a:['Preken','Lignelse','Salme','Velsignelse'],r:0},
 {q:'Hvilket evangelium er det korteste?',a:['Matteus','Markus','Lukas','Johannes'],r:1},
 {q:'Hva handler evangeliene om?',a:['Skapelsen av verden','Kongene i Israel','Livet til Jesus','Reformasjonen'],r:2},
-{q:'Hva betyr ordet testamente i Bibelen?',a:['Pakt eller avtale','Bok','Bønn','Lov'],r:0},
-{q:'Hva er en profet?',a:['En konge','En som taler på vegne av Gud','En disippel','En romersk soldat'],r:1},
+{q:'Hva betyr ordet testamente i Bibelen?',a:['Pakt eller avtale','Bok eller skrift','Bønn','Lov'],r:0},
+{q:'Hva er en profet?',a:['En konge som styrer et land','En som taler på vegne av Gud','En av de tolv disiplene','En romersk soldat'],r:1},
 {q:'Hva skjer i fortellingen om den bortkomne sønnen?',a:['Sønnen blir konge','Faren tar imot sønnen igjen','Sønnen bygger en ark','Sønnen kjemper mot en kjempe'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},

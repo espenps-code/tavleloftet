@@ -50,15 +50,15 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Skriv én ting ytringsfriheten gir deg rett til, og én ting den ikke gir deg rett til.'}],
 begreper:[['Ytringsfrihet','Retten til å si, skrive og vise hva man mener.'],['Ytring','Noe man sier, skriver eller viser.'],['Sensur','Å stoppe noe før det blir trykt eller sendt.'],['Hatefull ytring','Hets mot noen på grunn av hvem de er.'],['Blasfemi','Å håne det andre regner som hellig.'],['Trussel','Å si at man vil skade noen.']],
 quiz:[
-{q:'Hva er ytringsfrihet?',a:['Retten til å si, skrive og vise hva man mener','Retten til å bestemme over andre','Retten til å slippe skole','Retten til å få rett'],r:0},
-{q:'Hvor i Grunnloven står ytringsfriheten?',a:['§ 1','§ 100','§ 17','§ 5'],r:1},
+{q:'Hva er ytringsfrihet?',a:['Retten til å si, skrive og vise hva man mener','Retten til å bestemme over andre mennesker','Retten til å slippe å gå på skole hver dag','Retten til alltid å få rett i en diskusjon'],r:0},
+{q:'Hvor i Grunnloven står ytringsfriheten?',a:['§ 1','§ 100','§ 17','§ 50'],r:1},
 {q:'Gjelder ytringsfriheten også meninger andre misliker?',a:['Nei, bare hyggelige meninger','Bare hvis flertallet er enig','Ja','Bare for voksne'],r:2},
 {q:'Hva kalles det å stoppe noe før det blir trykt eller sendt?',a:['Debatt','Ytring','Kritikk','Sensur'],r:3},
-{q:'Hvilken av disse er en grunn til at vi har ytringsfrihet?',a:['Vi finner lettere ut hva som er sant','Det er morsomt å krangle','Avisene tjener penger','Det gjør skoledagen kortere'],r:0},
-{q:'Hva er en trussel?',a:['Å være uenig','Å si at man vil skade noen','Å stille et spørsmål','Å skrive et leserbrev'],r:1},
-{q:'Hva er en hatefull ytring?',a:['Å si at man ikke liker pizza','Å kritisere en politiker','Hets mot noen på grunn av hvem de er','Å være sint på en venn'],r:2},
+{q:'Hvilken av disse er en grunn til at vi har ytringsfrihet?',a:['Vi finner lettere ut hva som er sant','Det er morsomt å krangle med andre','Avisene tjener mer penger på det','Det gjør skoledagen litt kortere'],r:0},
+{q:'Hva er en trussel?',a:['Å være uenig med noen','Å si at man vil skade noen','Å stille et vanskelig spørsmål','Å skrive et leserbrev i avisa'],r:1},
+{q:'Hva er en hatefull ytring?',a:['Å si at man ikke liker pizza med ananas','Å kritisere en politiker for det hun gjør','Hets mot noen på grunn av hvem de er','Å være sint på en venn etter en krangel'],r:2},
 {q:'Gjelder lovene også på nett?',a:['Nei, på nett er alt lov','Bare for voksne','Bare på skolens nettbrett','Ja, de samme lovene gjelder'],r:3},
-{q:'Er det lov å kritisere en religion i Norge?',a:['Ja, men det er ikke lov å hetse dem som tror','Nei, det er forbudt','Bare for prester','Bare på 17. mai'],r:0},
+{q:'Er det lov å kritisere en religion i Norge?',a:['Ja, men det er ikke lov å hetse dem som tror','Nei, det er forbudt å kritisere alle religioner','Bare prester og imamer har lov til å gjøre det','Bare på 17. mai, når det er ytringsfrihetens dag'],r:0},
 {q:'Hvilket år ble loven mot blasfemi fjernet i Norge?',a:['1814','2015','1948','1989'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},

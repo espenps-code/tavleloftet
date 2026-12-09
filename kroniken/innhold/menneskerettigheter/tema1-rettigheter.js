@@ -58,9 +58,9 @@ quiz:[
 {q:'Hvem gjelder menneskerettighetene for?',a:['Alle mennesker','Bare voksne','Bare de som bor i Europa','Bare de som oppfører seg bra'],r:0},
 {q:'Hva heter FNs avtale om barns rettigheter?',a:['Grunnloven','Barnekonvensjonen','Skoleloven','Amsterdam-erklæringen'],r:1},
 {q:'Hvem regnes som barn i barnekonvensjonen?',a:['Alle under 12 år','Alle under 15 år','Alle under 18 år','Alle under 21 år'],r:2},
-{q:'Hva betyr det at barn har rett til å bli hørt?',a:['At barn bestemmer alt','At barn må snakke høyt','At barn skal få stemme ved valg','At voksne skal lytte og ta meningen på alvor'],r:3},
+{q:'Hva betyr det at barn har rett til å bli hørt?',a:['At barn skal få bestemme alt selv, uten voksne','At barn må snakke høyt og tydelig i timene','At barn skal få stemme ved valg, slik som voksne','At voksne skal lytte og ta meningen på alvor'],r:3},
 {q:'Hvem skal passe på at barns rettigheter blir fulgt i Norge?',a:['Barneombudet','Kongen','Biskopen','Politiet alene'],r:0},
-{q:'Hva betyr diskriminering?',a:['Å være uenig med noen','Å behandle noen dårligere på grunn av hvem de er','Å diskutere','Å velge en leder'],r:1}]};
+{q:'Hva betyr diskriminering?',a:['Å være uenig med noen om en viktig sak','Å behandle noen dårligere på grunn av hvem de er','Å diskutere høyt og krangle om ting man er uenig om','Å velge en leder for klassen eller elevrådet'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'En rettighet er noe du har {krav} på. Verdenserklæringen ble vedtatt i {1948} og har {30} artikler. Barns rettigheter står i {barnekonvensjonen}. Den gjelder alle under {18} år.'},

@@ -59,7 +59,7 @@ lysbilder:[
 begreper:[['Toraen','De fem Mosebøkene. Ordet betyr lære eller veiledning.'],['Tanak','Den jødiske bibelen: Toraen, Profetene og Skriftene.'],['Talmud','Rabbinernes diskusjoner om hvordan budene skal forstås.'],['Sofer','En utdannet skriver som skriver torarullene for hånd.'],['Shema','Bønnen som begynner med «Hør, Israel».'],['Pergament','Skrivemateriale laget av dyrehud.']],
 quiz:[
 {q:'Hva er Toraen?',a:['De fem Mosebøkene','En samling bønner','Rabbinernes diskusjoner','En høytid'],r:0},
-{q:'Hva betyr ordet Tora?',a:['Fred','Lære eller veiledning','Konge','Hellig hus'],r:1},
+{q:'Hva betyr ordet Tora?',a:['Fred og ro','Lære eller veiledning','Konge og hersker','Det hellige huset'],r:1},
 {q:'Hvor mange bud teller tradisjonen i Toraen?',a:['10','100','613','1000'],r:2},
 {q:'Hva kalles hele den jødiske bibelen?',a:['Talmud','Koranen','Evangeliet','Tanak'],r:3},
 {q:'Hvor mange deler har Tanak?',a:['Tre','To','Fem','Tolv'],r:0},
@@ -70,7 +70,7 @@ quiz:[
 {q:'Hvor ofte leses et nytt avsnitt av Toraen i synagogen?',a:['Hver dag','Hver sabbat','Hver måned','Bare i høytidene'],r:1},
 {q:'Hvor lang tid bruker menigheten på å lese gjennom hele Toraen?',a:['En uke','En måned','Ett år','Sju år'],r:2},
 {q:'Hvilken fest markerer at man er ferdig med Toraen og begynner på nytt?',a:['Hanukka','Purim','Pesach','Simhat tora'],r:3},
-{q:'Hva er Talmud?',a:['Rabbinernes diskusjoner om hvordan budene skal forstås','De fem Mosebøkene','En lysestake','En bønn'],r:0},
+{q:'Hva er Talmud?',a:['Rabbinernes diskusjoner om hvordan budene skal forstås','De fem Mosebøkene, skrevet på en lang rull av pergament','En lysestake med ni armer som tennes til hanukka','En bønn som sies om kvelden, før man legger seg'],r:0},
 {q:'Omtrent når ble Talmud ferdig?',a:['År 70','År 500','År 1492','År 1948'],r:1},
 {q:'Hvilken bønn begynner med «Hør, Israel»?',a:['Kaddisj','Fadervår','Shema','Kiddusj'],r:2},
 {q:'Hvilket språk er Toraen skrevet på?',a:['Gresk','Latin','Jiddisk','Hebraisk'],r:3},

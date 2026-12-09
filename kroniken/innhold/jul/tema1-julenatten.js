@@ -29,7 +29,7 @@ quiz:[
 {"q":"Hvor kom vismennene fra?","a":["Fra Nasaret","Fra Østen","Fra Roma","Fra Egypt"],"r":1},
 {"q":"Hvilken konge spurte vismennene om veien?","a":["Herodes","Augustus","David","Salomo"],"r":0},
 {"q":"Hvilke gaver ga vismennene?","a":["Gull, røkelse og myrra","Brød, vin og olje","Gull, sølv og bronse","Ull, honning og salt"],"r":0},
-{"q":"Hvor mange vismenn var det ifølge Bibelen?","a":["Tre","Sju","Tolv","Det står ikke"],"r":3},
+{"q":"Hvor mange vismenn var det ifølge Bibelen?","a":["Tre vismenn","Sju vismenn","Tolv vismenn","Det står ikke"],"r":3},
 {"q":"Hvor flyktet familien etter at Josef ble advart i en drøm?","a":["Til Hellas","Til Roma","Til Egypt","Til Nasaret"],"r":2},
 {"q":"Hva betyr navnet Jesus?","a":["Fredens konge","Herren frelser","Den salvede","Guds gave"],"r":1},
 {"q":"Hvilke dyr nevnes ved krybben i juleevangeliet?","a":["Ingen","Tre kameler","En hest og en hund","Et esel og en okse"],"r":0},

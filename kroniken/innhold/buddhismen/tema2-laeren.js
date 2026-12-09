@@ -77,14 +77,14 @@ quiz:[
 {q:'Hva betyr Tripitaka?',a:['De tre juvelene','De tre kurvene','De tre veiene','De tre giftene'],r:1},
 {q:'Hva ble tekstene først skrevet på?',a:['Papir','Leirtavler','Palmeblader','Skinn'],r:2},
 {q:'I hvilket land ble tekstene skrevet ned?',a:['Kina','Japan','Tibet','Sri Lanka'],r:3},
-{q:'Hva inneholder den første kurven?',a:['Regler for munker og nonner','Eventyr','Sanger','Kart'],r:0},
+{q:'Hva inneholder den første kurven?',a:['Regler for munker og nonner','Eventyr om dyr og konger','Sanger til høytidene','Kart over hellige steder'],r:0},
 {q:'Hvilket språk er de eldste tekstene på?',a:['Hebraisk','Pali','Arabisk','Latin'],r:1},
-{q:'Hva er Dhammapada?',a:['Et tempel','En høytid','En samling korte vers','En munkekappe'],r:2},
+{q:'Hva er Dhammapada?',a:['Et stort tempel i India','En høytid om våren','En samling korte vers','En oransje munkekappe'],r:2},
 {q:'Hva sier den første edle sannheten?',a:['At alle er lykkelige','At gudene bestemmer alt','At lidelsen har en årsak','At livet inneholder lidelse'],r:3},
 {q:'Hva er årsaken til lidelsen?',a:['Begjær','Skjebnen','Andre mennesker','Været'],r:0},
 {q:'Hva sier den tredje edle sannheten?',a:['At lidelsen varer evig','At lidelsen kan ta slutt','At lidelsen er en straff','At lidelsen ikke finnes'],r:1},
-{q:'Hvor mange ledd har veien som fører bort fra lidelsen?',a:['Tre','Fem','Åtte','Ti'],r:2},
-{q:'Hva handler «rett tale» om?',a:['Å snakke høyt','Å tie stille','Å snakke pali','Å snakke sant og vennlig'],r:3},
+{q:'Hvor mange ledd har veien som fører bort fra lidelsen?',a:['Tre','Fem','Åtte','Seks'],r:2},
+{q:'Hva handler «rett tale» om?',a:['Å snakke høyt og tydelig','Å tie stille hele dagen','Å snakke det gamle språket pali','Å snakke sant og vennlig'],r:3},
 {q:'Hva kalles kretsløpet av fødsel, død og ny fødsel?',a:['Samsara','Sangha','Sutra','Stupa'],r:0},
 {q:'Hva er det som teller mest ved en handling, ifølge læren om karma?',a:['Hvem som ser den','Viljen bak den','Hvor lang tid den tar','Hva den koster'],r:1},
 {q:'Hva betyr nirvana?',a:['Å våkne','Å vandre','Å slukne','Å gi'],r:2},
@@ -92,7 +92,7 @@ quiz:[
 {q:'Hva lager tibetanske munker for å vise at ingenting varer?',a:['Bilder av sand','Hus av stein','Skip av tre','Statuer av jern'],r:0},
 {q:'Hva sammenlignet Buddha læren med?',a:['Et sverd','En flåte','En krone','En mur'],r:1},
 {q:'Hva lærte Buddha om en evig, uforanderlig sjel?',a:['At alle har en','At bare munker har en','At det ikke finnes en','At dyr ikke har en'],r:2},
-{q:'Hvem kan frelse et menneske, ifølge Buddha?',a:['En skapergud','Kongen','Prestene','Ingen andre. Hver må gå veien selv'],r:3}]};
+{q:'Hvem kan frelse et menneske, ifølge Buddha?',a:['En skapergud som ser alt','Kongen, som styrer landet','Prestene i de store templene','Ingen andre. Hver må gå veien selv'],r:3}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'Buddhas taler ble samlet i {Tripitaka}, som betyr de tre {kurvene}. Buddha lærte fire edle {sannheter}. Den fjerde er den {åttedelte} veien. Målet er {nirvana}.'},

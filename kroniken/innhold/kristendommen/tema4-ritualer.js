@@ -56,7 +56,7 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Velg ett ritual. Hva gjør man, og hva betyr det?'}],
 begreper:[['Ritual','En handling som gjøres på en bestemt måte og betyr noe spesielt.'],['Sakrament','Hellig handling. I Den norske kirke: dåp og nattverd.'],['Døpefont','Karet med vann som brukes til dåp.'],['Fadder','En voksen som lover å følge opp barnet som døpes.'],['Liturgi','Den faste rekkefølgen i en gudstjeneste.'],['Velsignelse','En bønn om at Gud skal være med og beskytte.']],
 quiz:[
-{q:'Hva er et ritual?',a:['En hellig bok','En handling som gjøres på en bestemt måte','Et hellig sted','En kirkeleder'],r:1},
+{q:'Hva er et ritual?',a:['En hellig bok som leses i kirken','En handling som gjøres på en bestemt måte','Et hellig sted der man ber til Gud','En leder i kirken, for eksempel en biskop'],r:1},
 {q:'Hva brukes i dåpen?',a:['Brød','Vin','Vann','Olje'],r:2},
 {q:'Hva heter karet med vann som brukes til dåp?',a:['Alter','Døpefont','Prekestol','Orgel'],r:1},
 {q:'Hva kalles de voksne som lover å følge opp dåpsbarnet?',a:['Faddere','Disipler','Konfirmanter','Biskoper'],r:0},
@@ -70,12 +70,12 @@ quiz:[
 {q:'Hvilken bønn lærte Jesus disiplene?',a:['Velsignelsen','Trosbekjennelsen','Fadervår','Aftenbønnen'],r:2},
 {q:'Hva kalles den faste rekkefølgen i en gudstjeneste?',a:['Liturgi','Lignelse','Evangelium','Advent'],r:0},
 {q:'Hvilket av de ti bud handler om foreldre og barn?',a:['Du skal ikke stjele','Du skal ikke lyve','Du skal hedre din far og din mor','Du skal holde hviledagen hellig'],r:2},
-{q:'Hva er en preken?',a:['En sang','En tale der presten forklarer en bibeltekst','En bønn før maten','En kirkeklokke'],r:1},
+{q:'Hva er en preken?',a:['En sang som hele menigheten synger','En tale der presten forklarer en bibeltekst','En kort bønn som sies før maten','Lyden fra kirkeklokkene på søndag'],r:1},
 {q:'Hva kalles sangene som synges i kirken?',a:['Salmer','Prekener','Teser','Oblater'],r:0},
 {q:'Hva gjør presten tre ganger ved en gravferd?',a:['Ringer med klokka','Kaster jord på kista','Tenner lys','Leser Fadervår'],r:1},
 {q:'Fra hvilket år kunne to av samme kjønn gifte seg i Den norske kirke?',a:['1972','2017','1905','1845'],r:1},
-{q:'Hva er troende dåp?',a:['Dåp av spedbarn','Dåp når man selv kan velge','Dåp uten vann','Dåp i hjemmet'],r:1},
-{q:'Hvorfor kalles dåp og konfirmasjon overgangsritualer?',a:['De skjer om høsten','De markerer overgang til en ny fase i livet','De varer i mange dager','De skjer bare i kirken'],r:1}]};
+{q:'Hva er troende dåp?',a:['Dåp av spedbarn','Dåp når man selv kan velge','Dåp helt uten vann','Dåp hjemme i stua'],r:1},
+{q:'Hvorfor kalles dåp og konfirmasjon overgangsritualer?',a:['De skjer alltid om høsten, når årstiden går over','De markerer overgang til en ny fase i livet','De varer i mange dager, med fest hver dag','De skjer bare i kirken og ingen andre steder'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'I dåpen øser presten {vann} over hodet tre ganger. I nattverden deler menigheten {brød} og vin. Dåp og nattverd kalles {sakramenter}. Bønnen Jesus lærte disiplene, heter {Fadervår}.'},

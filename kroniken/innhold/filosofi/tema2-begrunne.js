@@ -57,16 +57,16 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Skriv en påstand du mener er sann, og den beste grunnen du har for den.'}],
 begreper:[['Påstand','Noe man sier er sant eller riktig.'],['Begrunnelse','Grunnene for en påstand.'],['Argument','En påstand sammen med begrunnelsen.'],['Tankefelle','En begrunnelse som høres bra ut, men ikke holder.'],['Stråmann','Å angripe noe dummere enn det den andre sa.'],['Moteksempel','Et eksempel som viser at en påstand ikke stemmer.']],
 quiz:[
-{q:'Hva er en påstand?',a:['Noe man sier er sant eller riktig','Et spørsmål','En unnskyldning','En vits'],r:0},
-{q:'Hva er en begrunnelse?',a:['En gjentakelse av påstanden','Grunnene til at andre bør tro på påstanden','En fornærmelse','Et bilde'],r:1},
-{q:'Hva er et argument i filosofi?',a:['En krangel','En høy stemme','En påstand sammen med en begrunnelse','En avstemning'],r:2},
+{q:'Hva er en påstand?',a:['Noe man sier er sant eller riktig','Et spørsmål man stiller til noen','En unnskyldning for noe man gjorde','En vits som får andre til å le'],r:0},
+{q:'Hva er en begrunnelse?',a:['En gjentakelse av påstanden, bare med høyere stemme','Grunnene til at andre bør tro på påstanden','En fornærmelse mot den som er uenig med deg','Et bilde som viser hva man mener'],r:1},
+{q:'Hva er et argument i filosofi?',a:['En krangel der begge blir sinte','Å snakke med høyest mulig stemme','En påstand sammen med en begrunnelse','En avstemning der flertallet vinner'],r:2},
 {q:'Hvilket ord viser at det kommer en begrunnelse?',a:['Kanskje','Hei','Aldri','Fordi'],r:3},
-{q:'Hva er et personangrep?',a:['Å gå etter personen i stedet for saken','Å slåss','Å være uenig','Å stille et spørsmål'],r:0},
-{q:'Hva er en stråmann?',a:['Et fugleskremsel','Å angripe noe dummere enn det den andre faktisk sa','En god grunn','En type spørsmål'],r:1},
-{q:'Hva er galt med grunnen «alle andre gjør det»?',a:['Den er for lang','Den er uhøflig','At mange gjør noe, betyr ikke at det er riktig','Ingenting'],r:2},
-{q:'Hva er et moteksempel?',a:['Et eksempel som støtter påstanden','En lang forklaring','En tankefelle','Et eksempel som viser at en påstand ikke stemmer'],r:3},
-{q:'Hva gjorde Descartes for å finne noe sikkert?',a:['Han tvilte på alt han kunne tvile på','Han spurte kongen','Han reiste til Kina','Han stemte over det'],r:0},
-{q:'Hvilken setning er Descartes kjent for?',a:['Kunnskap er makt','Jeg tenker, altså er jeg','Alt flyter','Kjenn deg selv'],r:1}]};
+{q:'Hva er et personangrep?',a:['Å gå etter personen i stedet for saken','Å slåss med noen i friminuttet','Å være uenig med noen i en sak','Å stille noen et vanskelig spørsmål'],r:0},
+{q:'Hva er en stråmann?',a:['Et fugleskremsel av halm som står på en åker','Å angripe noe dummere enn det den andre faktisk sa','En ekstra god grunn som gjør argumentet sterkere','En type spørsmål som bare kan besvares med ja'],r:1},
+{q:'Hva er galt med grunnen «alle andre gjør det»?',a:['Den er altfor lang og tar tid å si','Den er uhøflig mot dem som hører på','At mange gjør noe, betyr ikke at det er riktig','Ingenting, det er en veldig god grunn'],r:2},
+{q:'Hva er et moteksempel?',a:['Et eksempel som støtter påstanden og gjør den sterkere','En lang forklaring på hvorfor man mener noe','En tankefelle som lurer folk til å tro feil ting','Et eksempel som viser at en påstand ikke stemmer'],r:3},
+{q:'Hva gjorde Descartes for å finne noe sikkert?',a:['Han tvilte på alt han kunne tvile på','Han spurte kongen om hva som var sant','Han reiste til Kina for å lære av de vise','Han lot folk stemme over hva som var sant'],r:0},
+{q:'Hvilken setning er Descartes kjent for?',a:['Kunnskap er makt','Jeg tenker, altså er jeg','Alt flyter og forandrer seg','Kjenn deg selv'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'Noe man sier er sant, er en {påstand}. Grunnene kalles en {begrunnelse}. Til sammen blir det et {argument}. Å gå etter personen i stedet for saken er et {personangrep}. Ett {moteksempel} kan vise at en påstand ikke stemmer.'},

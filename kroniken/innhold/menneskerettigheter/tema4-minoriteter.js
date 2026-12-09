@@ -57,16 +57,16 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Skriv én ting du kan gjøre for at alle i klassen skal kjenne at de hører til.'}],
 begreper:[['Minoritet','En gruppe som er færre enn flertallet.'],['Flertall','De som er flest.'],['Fordom','En mening om noen før man kjenner dem.'],['Antisemittisme','Hat og fordommer mot jøder.'],['Nasjonal minoritet','En gruppe som har bodd lenge i landet.'],['Urfolk','Folk som bodde i et område før staten ble til.']],
 quiz:[
-{q:'Hva er en minoritet?',a:['En gruppe som er færre enn flertallet','En gruppe som er mindre verdt','En gruppe som bor i utlandet','En gruppe uten rettigheter'],r:0},
+{q:'Hva er en minoritet?',a:['En gruppe som er færre enn flertallet','En gruppe som er mindre verdt enn andre','En gruppe som bor i et annet land','En gruppe som ikke har noen rettigheter'],r:0},
 {q:'Omtrent hvor stor del av befolkningen er medlem av Den norske kirke?',a:['1 av 10','6 av 10','Alle','Ingen'],r:1},
 {q:'Hvem skal menneskerettighetene særlig verne?',a:['De som er flest','De som er rikest','De som er få','De som styrer'],r:2},
-{q:'Hva er en fordom?',a:['En lov','En høytid','Et religiøst plagg','En mening om noen før man kjenner dem'],r:3},
-{q:'Hva kalles hat og fordommer mot jøder?',a:['Antisemittisme','Sensur','Blasfemi','Diskusjon'],r:0},
-{q:'Hvilke plagg er ikke tillatt i undervisningen i Norge?',a:['Hijab','Plagg som dekker hele ansiktet','Kippa','Turban'],r:1},
+{q:'Hva er en fordom?',a:['En lov som gjelder for alle','En høytid som feires om våren','Et plagg som brukes av religiøse grunner','En mening om noen før man kjenner dem'],r:3},
+{q:'Hva kalles hat og fordommer mot jøder?',a:['Antisemittisme','Sensur','Fremmedfrykt','Rasisme'],r:0},
+{q:'Hvilke plagg er ikke tillatt i undervisningen i Norge?',a:['Hijab som dekker håret','Plagg som dekker hele ansiktet','Kippa på bakhodet','Turban rundt hodet'],r:1},
 {q:'Hva kan elever gjøre når deres høytid ikke er fridag?',a:['Ingenting','Bytte skole','Søke om fri','Flytte høytiden'],r:2},
 {q:'Hvem er Norges urfolk?',a:['Vikingene','Kvenene','Skogfinnene','Samene'],r:3},
 {q:'Hvilken gruppe er en nasjonal minoritet i Norge?',a:['Jøder','Svensker','Turister','Amerikanere'],r:0},
-{q:'Hva bør du gjøre hvis du hører hets mot noen på grunn av troen deres?',a:['Le med','Si at det ikke er greit, eller hente en voksen','Filme det','Late som ingenting'],r:1}]};
+{q:'Hva bør du gjøre hvis du hører hets mot noen på grunn av troen deres?',a:['Le med de andre, så du ikke blir utenfor','Si at det ikke er greit, eller hente en voksen','Filme det og legge det ut på nettet','Late som ingenting og gå videre'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'En gruppe som er færre enn flertallet, kalles en {minoritet}. En mening om noen før man kjenner dem, er en {fordom}. Hat mot jøder kalles {antisemittisme}. Norges urfolk er {samene}. Menneskerettighetene skal verne dem som er {få}.'},

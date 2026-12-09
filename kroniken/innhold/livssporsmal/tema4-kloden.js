@@ -65,16 +65,16 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Skriv én ting du håper er annerledes når du er voksen, og én ting du kan gjøre allerede nå.'}],
 begreper:[['Ressurs','Noe vi kan bruke, som vann, skog og metaller.'],['Bærekraftig','Som ikke ødelegger for dem som kommer etter oss.'],['Levesett','Måten vi lever på.'],['Forvalter','En som passer på noe en annen eier.'],['Rettferdighet','At alle får det de har krav på.'],['Forbruk','Det vi kjøper og bruker opp.']],
 quiz:[
-{q:'Hva betyr det å leve bærekraftig?',a:['Å dekke behovene våre uten å ødelegge for dem som kommer etter oss','Å bære tunge ting','Å bruke mest mulig','Å bo på landet'],r:0},
-{q:'Hva er en ressurs?',a:['En regel','Noe vi kan bruke, som vann, skog og metaller','En høytid','En slags maskin'],r:1},
+{q:'Hva betyr det å leve bærekraftig?',a:['Å dekke behovene våre uten å ødelegge for dem som kommer etter oss','Å bære tunge ting hver dag, slik at man blir sterk og holder seg frisk','Å bruke så mye som mulig av alt, slik at butikkene og fabrikkene går godt','Å flytte ut på landet og bo på en gård langt unna byene og bilene'],r:0},
+{q:'Hva er en ressurs?',a:['En regel som alle må følge','Noe vi kan bruke, som vann, skog og metaller','En høytid som feires om sommeren','En slags maskin som lager strøm'],r:1},
 {q:'Hva viste bildet fra julaften 1968?',a:['Månen sett fra jorda','Sola','Jorda sett fra månen','En ny planet'],r:2},
-{q:'Hva er levesett?',a:['Et møbel','En lov','En seremoni','Måten vi lever på'],r:3},
-{q:'Hva er en forvalter?',a:['En som passer på noe en annen eier','En som eier alt','En som selger ting','En som kaster ting'],r:0},
-{q:'Hva er hovedgrunnen til at klimaet blir varmere?',a:['Sola har blitt større','Mennesker brenner olje, kull og gass','Det er flere dyr','Havet har blitt dypere'],r:1},
-{q:'Hvem blir ofte hardest rammet av klimaendringene?',a:['De rikeste','De som bor i byer','De som har brukt minst','De som bor i Norge'],r:2},
-{q:'Hva gjorde Wangari Maathai?',a:['Hun fant opp solcellen','Hun seilte jorda rundt','Hun tok det første bildet av jorda','Hun plantet trær sammen med kvinner i Kenya'],r:3},
+{q:'Hva er levesett?',a:['Et møbel i stua','En lov fra Stortinget','En seremoni i kirken','Måten vi lever på'],r:3},
+{q:'Hva er en forvalter?',a:['En som passer på noe en annen eier','En som eier absolutt alt selv','En som selger ting på markedet','En som kaster ting han ikke vil ha'],r:0},
+{q:'Hva er hovedgrunnen til at klimaet blir varmere?',a:['Sola har blitt større de siste årene','Mennesker brenner olje, kull og gass','Det er blitt mange flere dyr på jorda','Havet har blitt dypere og varmere'],r:1},
+{q:'Hvem blir ofte hardest rammet av klimaendringene?',a:['De rikeste landene','De som bor i store byer','De som har brukt minst','De som bor i Norge'],r:2},
+{q:'Hva gjorde Wangari Maathai?',a:['Hun fant opp solcellen og ble kjent over hele verden','Hun seilte jorda rundt alene i en liten båt','Hun tok det første bildet av jorda fra verdensrommet','Hun plantet trær sammen med kvinner i Kenya'],r:3},
 {q:'Hva sier flere religioner at mennesket er på jorda?',a:['Forvalter','Eier','Gjest uten ansvar','Hersker som kan gjøre hva den vil'],r:0},
-{q:'Hva hjelper mest mot bekymring for framtida?',a:['Å la være å tenke på det','Å gjøre noe sammen med andre','Å kjøpe noe nytt','Å skylde på andre'],r:1}]};
+{q:'Hva hjelper mest mot bekymring for framtida?',a:['Å la være å tenke på det','Å gjøre noe sammen med andre','Å kjøpe seg noe nytt og fint','Å skylde på alle de andre'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'Vann, skog og metaller er {ressurser}. Å ikke ødelegge for dem som kommer etter oss, er å leve {bærekraftig}. Måten vi lever på, kalles {levesett}. Flere religioner sier at mennesket er jordas {forvalter}. Wangari Maathai plantet {trær}.'},

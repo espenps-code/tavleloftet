@@ -22,4 +22,4 @@ quiz:[
 {q:'Hvilken høytid er den viktigste i kristendommen?',a:['Jul','Påske','Pinse','Advent'],r:1},
 {q:'Hva er det viktigste symbolet i kristendommen?',a:['Fisken','Duen','Korset','Lyset'],r:2},
 {q:'I hvilken by ligger Nidarosdomen?',a:['Oslo','Bergen','Stavanger','Trondheim'],r:3},
-{q:'Hva er de tre hovedgrenene i kristendommen?',a:['Katolsk, ortodoks og protestantisk','Luthersk, norsk og romersk','Gammel, ny og fri','Østlig, nordlig og sørlig'],r:0}]};
+{q:'Hva er de tre hovedgrenene i kristendommen?',a:['Katolsk, ortodoks og protestantisk','Luthersk, norsk og romersk-katolsk','Gammel, ny og fri kristendom','Østlig, nordlig og sørlig kirke'],r:0}]};

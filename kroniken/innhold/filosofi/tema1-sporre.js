@@ -52,12 +52,12 @@ begreper:[['Filosofi','«Kjærlighet til visdom».'],['Undring','Å stoppe opp o
 quiz:[
 {q:'Hva betyr ordet filosofi?',a:['Kjærlighet til visdom','Læren om stjernene','Kunsten å tale','Kjærlighet til bøker'],r:0},
 {q:'Hva begynner filosofi med?',a:['En prøve','Undring','En regel','En krangel'],r:1},
-{q:'Hva er et lukket spørsmål?',a:['Et hemmelig spørsmål','Et vanskelig spørsmål','Et spørsmål som kan besvares med ja, nei eller ett ord','Et spørsmål uten svar'],r:2},
-{q:'Hvilket av disse er et åpent spørsmål?',a:['Er du trøtt?','Hva heter du?','Hvor bor du?','Hva er et godt liv?'],r:3},
-{q:'Hva kjennetegner et filosofisk spørsmål?',a:['Det kan ikke slås opp, men svarene kan begrunnes','Det har ett riktig svar i en bok','Alle svar er like gode','Bare voksne kan svare'],r:0},
-{q:'Hvilket av disse er et faktaspørsmål?',a:['Hva er tid?','Hvor høyt er Galdhøpiggen?','Hva er rettferdig?','Hva er en venn?'],r:1},
+{q:'Hva er et lukket spørsmål?',a:['Et hemmelig spørsmål som bare noen få får lov til å høre','Et vanskelig spørsmål som bare de flinkeste kan svare på','Et spørsmål som kan besvares med ja, nei eller ett ord','Et spørsmål som ingen i hele verden har svaret på'],r:2},
+{q:'Hvilket av disse er et åpent spørsmål?',a:['Er du trøtt i dag?','Hva heter du til fornavn?','Hvor gammel er du nå?','Hva er et godt liv?'],r:3},
+{q:'Hva kjennetegner et filosofisk spørsmål?',a:['Det kan ikke slås opp, men svarene kan begrunnes','Det har ett riktig svar som står i en bok','Alle svar er like gode, uansett begrunnelse','Bare voksne og professorer kan svare på det'],r:0},
+{q:'Hvilket av disse er et faktaspørsmål?',a:['Hva er egentlig tid?','Hvor høyt er Galdhøpiggen?','Hva er rettferdig og urettferdig?','Hva er en ekte venn?'],r:1},
 {q:'I hvilken by gikk Sokrates rundt og stilte spørsmål?',a:['Roma','Oslo','Athen','Paris'],r:2},
-{q:'Hva kalles det å lete etter svar ved å spørre videre og videre?',a:['Faktasjekk','Avstemning','Smaksprøve','Den sokratiske metoden'],r:3},
+{q:'Hva kalles det å lete etter svar ved å spørre videre og videre?',a:['Faktasjekk på nettet','Avstemning i klassen','Den greske prøvemetoden','Den sokratiske metoden'],r:3},
 {q:'Hva gjør man i en filosofisk samtale?',a:['Lytter for å forstå','Prøver å vinne','Snakker i munnen på hverandre','Stemmer over svaret først'],r:0},
 {q:'Hva betyr det at du skifter mening i en filosofisk samtale?',a:['At du har tapt','At du har tenkt','At du er svak','At du ikke hørte etter'],r:1}]};
 window.PRES.oppgaver=[

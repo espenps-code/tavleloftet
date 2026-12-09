@@ -68,16 +68,16 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Tegn eller beskriv tre ting du ville sett i en moské.'}],
 begreper:[['Moské','Huset der muslimer samles til bønn.'],['Mihrab','Nisjen som viser retningen mot Mekka.'],['Minbar','Trappen imamen taler fra.'],['Minaret','Tårnet på en moské.'],['Imam','Den som leder bønnen.'],['Kaba','Den kubeformede helligdommen i Mekka.']],
 quiz:[
-{q:'Hva betyr ordet moské?',a:['Sted der man bøyer seg ned','Hellig tårn','Guds bok','Stort hus'],r:0},
+{q:'Hva betyr ordet moské?',a:['Sted der man bøyer seg ned','Det hellige tårnet i byen','Huset der Guds bok bor','Det store huset for alle'],r:0},
 {q:'Hva viser mihraben?',a:['Hvor imamen bor','Retningen mot Mekka','Hvor skoene skal stå','Tidspunktet for bønn'],r:1},
-{q:'Hva er en minbar?',a:['Et tårn','Et bønneteppe','En trapp som imamen taler fra','Et vaskerom'],r:2},
+{q:'Hva er en minbar?',a:['Et høyt tårn ved moskeen','Et teppe man ber på','En trapp som imamen taler fra','Et rom der man vasker seg'],r:2},
 {q:'Hva kalles tårnet på en moské?',a:['Mihrab','Minbar','Kuppel','Minaret'],r:3},
 {q:'Hvorfor tar man av seg skoene i moskeen?',a:['For å holde bønnerommet rent','For å ikke lage lyd','Fordi sko er haram','For å vise at man er gjest'],r:0},
 {q:'Hva finnes ikke i bønnerommet?',a:['Tepper','Bilder av mennesker','Lamper','En nisje i veggen'],r:1},
 {q:'Hva gjør imamen?',a:['Roper til bønn fra tårnet','Skriver Koranen','Leder bønnen','Passer skoene'],r:2},
 {q:'Hva betyr ordet imam?',a:['Den som vet alt','Den som eier moskeen','Den som er eldst','Den som står foran'],r:3},
 {q:'Hva kalles vakker skrift som brukes til pynt?',a:['Kalligrafi','Geografi','Arabesk','Mosaikk'],r:0},
-{q:'Hva er en arabesk?',a:['En bønn','Et slynget mønster av blader og ranker','Et tårn','En høytid'],r:1},
+{q:'Hva er en arabesk?',a:['En bønn som sies om morgenen','Et slynget mønster av blader og ranker','Et høyt tårn som muezzinen roper fra','En høytid som feires etter ramadan'],r:1},
 {q:'Hvilken by er den helligste i islam?',a:['Medina','Jerusalem','Mekka','Bagdad'],r:2},
 {q:'Hva betyr ordet Kaba?',a:['Stein','Hus','Stjerne','Kube'],r:3},
 {q:'Hvem bygde Kaba ifølge muslimsk tradisjon?',a:['Ibrahim og Ismail','Muhammad og Ali','Musa og Harun','Abu Bakr og Umar'],r:0},
@@ -85,7 +85,7 @@ quiz:[
 {q:'Hvor ligger Muhammad gravlagt?',a:['Mekka','Jerusalem','Medina','Kairo'],r:2},
 {q:'Hvilken farge har kuppelen over Muhammads grav?',a:['Gyllen','Blå','Hvit','Grønn'],r:3},
 {q:'Hvilken bygning i Jerusalem har gyllen kuppel?',a:['Klippedomen','Kaba','Profetens moské','Visdommens hus'],r:0},
-{q:'Hvilken retning ba de aller første muslimene mot?',a:['Mot Medina','Mot Jerusalem','Mot sola','Mot Bagdad'],r:1},
+{q:'Hvilken retning ba de aller første muslimene mot?',a:['Mot Medina','Mot Jerusalem','Mot sola','Mot Damaskus'],r:1},
 {q:'Når åpnet den første moskeen i Norge?',a:['1851','1945','1974','2001'],r:2},
 {q:'Hvordan står de som ber sammen i moskeen?',a:['I en ring','Hver for seg i hvert sitt hjørne','På benker','Skulder ved skulder i rette rader'],r:3}]};
 window.PRES.oppgaver=[

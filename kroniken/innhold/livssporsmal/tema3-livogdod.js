@@ -60,14 +60,14 @@ lysbilder:[
 begreper:[['Kretsløp','Noe som går rundt og rundt i naturen.'],['Sorg','Det vi kjenner når vi mister noen vi er glad i.'],['Gjenfødsel','Å bli født på nytt etter døden.'],['Oppstandelse','Å stå opp fra de døde til nytt liv.'],['Paradis','Et godt sted hos Gud etter døden.'],['Minne','Noe vi husker.']],
 quiz:[
 {q:'Hva kalles det når det som dør i naturen, blir til næring for nytt liv?',a:['Et kretsløp','En seremoni','En lignelse','Et dilemma'],r:0},
-{q:'Hva tror kristne skjer etter døden?',a:['At sjelen blir født i en ny kropp','At de døde skal stå opp til evig liv hos Gud','At ingenting skjer','At alle blir stjerner'],r:1},
+{q:'Hva tror kristne skjer etter døden?',a:['At sjelen blir født på nytt i en ny kropp','At de døde skal stå opp til evig liv hos Gud','At ingenting skjer, og at livet bare tar slutt','At alle mennesker blir til stjerner på himmelen'],r:1},
 {q:'Hva tror hinduer skjer med sjelen når kroppen dør?',a:['Den forsvinner','Den sover','Den blir født på nytt','Den blir til et tre'],r:2},
-{q:'Hva er målet i buddhismen?',a:['Paradis','Rikdom','Evig liv på jorda','Nirvana, der kretsløpet tar slutt'],r:3},
+{q:'Hva er målet i buddhismen?',a:['Å komme til paradis hos Gud','Å bli så rik som det er mulig å bli','Å leve evig her på jorda','Nirvana, der kretsløpet tar slutt'],r:3},
 {q:'Hva mener humanister om døden?',a:['At livet slutter når vi dør','At alle blir født på nytt','At alle kommer til paradis','At de døde blir ånder'],r:0},
-{q:'Hva skjer på dommens dag, ifølge islam?',a:['Alle blir født på nytt','Alle skal stå fram for Gud','Verden blir skapt','Ingenting'],r:1},
-{q:'Hva er sorg?',a:['En sykdom','En straff','Det vi kjenner når vi mister noen vi er glad i','En høytid'],r:2},
-{q:'Finnes det én riktig måte å sørge på?',a:['Ja, man må gråte','Ja, man må være stille','Ja, i ett år','Nei, sorg er forskjellig fra menneske til menneske'],r:3},
-{q:'Hva gjør seremoniene ved død i alle livssyn?',a:['Samler dem som er igjen, for å minnes og ta farvel','Bestemmer hvem som arver','Feirer en høytid','Velger en ny leder'],r:0},
+{q:'Hva skjer på dommens dag, ifølge islam?',a:['Alle blir født på nytt','Alle skal stå fram for Gud','Verden blir skapt på nytt','Ingenting spesielt skjer'],r:1},
+{q:'Hva er sorg?',a:['En sykdom som man kan smitte andre med','En straff for noe galt man har gjort','Det vi kjenner når vi mister noen vi er glad i','En høytid der man minnes de døde'],r:2},
+{q:'Finnes det én riktig måte å sørge på?',a:['Ja, man må gråte mye, ellers sørger man ikke ordentlig','Ja, man må være helt stille og ikke snakke om det','Ja, man skal sørge i nøyaktig ett år og ikke mer','Nei, sorg er forskjellig fra menneske til menneske'],r:3},
+{q:'Hva gjør seremoniene ved død i alle livssyn?',a:['Samler dem som er igjen, for å minnes og ta farvel','Bestemmer hvem i familien som skal arve hva','Feirer en stor høytid med mat, musikk og dans','Velger en ny leder for familien eller bygda'],r:0},
 {q:'Hva lette kong Gilgamesj etter?',a:['Gull','Evig liv','En ny by','En dronning'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},

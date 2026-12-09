@@ -58,16 +58,16 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Fullfør setningen: «Det viktigste for at jeg skal være meg, er …»'}],
 begreper:[['Eksistensielt spørsmål','Et stort spørsmål om det å være menneske.'],['Identitet','Det som gjør deg til deg.'],['Rolle','Den du er i en bestemt sammenheng.'],['Tilhørighet','Å kjenne at man hører til.'],['Gruppepress','Å føle at man må gjøre som de andre.'],['Arv og miljø','Det du er født med, og det du vokser opp i.']],
 quiz:[
-{q:'Hva er et eksistensielt spørsmål?',a:['Et stort spørsmål om det å være menneske','Et spørsmål med ett riktig svar','Et spørsmål om matematikk','Et spørsmål bare voksne kan stille'],r:0},
-{q:'Hva betyr identitet?',a:['Navnet ditt','Det som gjør deg til deg','Adressen din','Alderen din'],r:1},
+{q:'Hva er et eksistensielt spørsmål?',a:['Et stort spørsmål om det å være menneske','Et spørsmål som bare har ett riktig svar','Et vanskelig spørsmål om matematikk','Et spørsmål som bare voksne kan stille'],r:0},
+{q:'Hva betyr identitet?',a:['Navnet som står i passet','Det som gjør deg til deg','Adressen der du bor','Hvor gammel du er'],r:1},
 {q:'Hva kalles det du har arvet fra foreldrene dine?',a:['Miljø','Rolle','Arv','Valg'],r:2},
-{q:'Hva er miljø i denne sammenhengen?',a:['Været','Skogen og havet','Søppelsortering','Det du vokser opp i: familie, sted, venner og tid'],r:3},
-{q:'Hva er en rolle?',a:['Den du er i en bestemt sammenheng','En løgn','En maske man aldri tar av','Et kallenavn'],r:0},
-{q:'Hva er tilhørighet?',a:['Å eie mange ting','Å kjenne at man hører til','Å være best','Å være alene'],r:1},
-{q:'Hva er gruppepress?',a:['Å trene sammen','Å stemme over noe','Å føle at man må gjøre som de andre','Å ha mange venner'],r:2},
+{q:'Hva er miljø i denne sammenhengen?',a:['Været ute, både sol, regn og vind','Skogen, fjellet og havet rundt deg','Søppelsortering hjemme og på skolen','Det du vokser opp i: familie, sted, venner og tid'],r:3},
+{q:'Hva er en rolle?',a:['Den du er i en bestemt sammenheng','En løgn man forteller om seg selv','En maske som man aldri tar av','Et kallenavn som andre gir deg'],r:0},
+{q:'Hva er tilhørighet?',a:['Å eie mange fine ting','Å kjenne at man hører til','Å være best i klassen','Å være mye alene'],r:1},
+{q:'Hva er gruppepress?',a:['Å trene sammen i et lag','Å stemme over noe i klassen','Å føle at man må gjøre som de andre','Å ha veldig mange venner'],r:2},
 {q:'Hva sier jødedommen, kristendommen og islam om mennesket?',a:['At det er en tilfeldighet','At det ikke har noen verdi','At det ikke finnes','At det er skapt av Gud'],r:3},
 {q:'Hva heter den evige sjelen i hinduismen?',a:['Atman','Karma','Nirvana','Dharma'],r:0},
-{q:'Hva lærer buddhismen om mennesket?',a:['At det har en evig, uforanderlig sjel','At det ikke har noen fast kjerne og alltid forandrer seg','At det er skapt i Guds bilde','At det ikke kan forandre seg'],r:1}]};
+{q:'Hva lærer buddhismen om mennesket?',a:['At det har en evig sjel som aldri forandrer seg','At det ikke har noen fast kjerne og alltid forandrer seg','At det er skapt i Guds bilde, slik Bibelen forteller','At det ikke kan forandre seg, uansett hva det gjør'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'Det som gjør deg til deg, kalles {identitet}. Det du er født med, kalles {arv}. Det du vokser opp i, kalles {miljø}. Å kjenne at man hører til, er {tilhørighet}. Å føle at man må gjøre som de andre, er {gruppepress}.'},

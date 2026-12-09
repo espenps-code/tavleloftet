@@ -59,16 +59,16 @@ lysbilder:[
 {type:'sjekk'},{type:'begreper'},{type:'utbillett',a:'Hvilket av tankeeksperimentene fikk deg til å tenke mest? Hva tenkte du?'}],
 begreper:[['Tankeeksperiment','En oppdiktet situasjon som tester en tanke.'],['Lignelse','En fortelling som er et bilde på noe annet.'],['Identitet','Det som gjør noe til det samme over tid.'],['Samvittighet','Stemmen inni oss som sier hva som er rett.'],['Akademiet','Skolen Platon startet i Athen.'],['Virkelighet','Det som faktisk finnes.']],
 quiz:[
-{q:'Hva er et tankeeksperiment?',a:['En oppdiktet situasjon som tester en tanke','Et forsøk med kjemikalier','En prøve på skolen','En drøm'],r:0},
+{q:'Hva er et tankeeksperiment?',a:['En oppdiktet situasjon som tester en tanke','Et forsøk med kjemikalier på et laboratorium','En prøve på skolen der man må tenke raskt','En drøm man har om natta og husker etterpå'],r:0},
 {q:'Hvem fortalte om fangene i hulen?',a:['Descartes','Platon','Kant','Kongfutse'],r:1},
-{q:'Hva så fangene i hulen på?',a:['Stjernene','Havet','Skygger på veggen','Et teater'],r:2},
+{q:'Hva så fangene i hulen på?',a:['Stjernene på himmelen','Havet utenfor hulen','Skygger på veggen','Et teater med skuespillere'],r:2},
 {q:'Hva skjedde da den frie fangen kom tilbake og fortalte hva han hadde sett?',a:['De andre fulgte ham ut','De andre ble glade','De andre sovnet','De andre lo av ham'],r:3},
 {q:'Hvem var Platons lærer?',a:['Sokrates','Aristoteles','Thesevs','Gyges'],r:0},
 {q:'Hva het skolen Platon startet?',a:['Hagen','Akademiet','Torget','Lyceum'],r:1},
-{q:'Hva ble gjort med skipet til Thesevs?',a:['Det ble brent','Det ble senket','Plankene ble byttet ut, én etter én','Det ble malt rødt'],r:2},
-{q:'Hva handler gåten om skipet om?',a:['Hvordan man bygger skip','Hvem som eier skipet','Hvor skipet seilte','Om noe er det samme når alle delene er byttet ut'],r:3},
+{q:'Hva ble gjort med skipet til Thesevs?',a:['Det ble brent opp etter en stor krig','Det ble senket ute på havet i en storm','Plankene ble byttet ut, én etter én','Det ble malt rødt og fikk et nytt navn'],r:2},
+{q:'Hva handler gåten om skipet om?',a:['Hvordan man bygger et skip som kan seile langt','Hvem det egentlig er som eier skipet til slutt','Hvor skipet seilte, og hvilke land det kom til','Om noe er det samme når alle delene er byttet ut'],r:3},
 {q:'Hva kunne ringen til Gyges gjøre?',a:['Gjøre ham usynlig','Gjøre ham rik','Få ham til å fly','Lese tanker'],r:0},
-{q:'Hva kan opplevelsesmaskinen gi deg?',a:['Ekte venner','Opplevelser som føles ekte, men ikke er det','Evig liv','Svar på alle spørsmål'],r:1}]};
+{q:'Hva kan opplevelsesmaskinen gi deg?',a:['Ekte venner som alltid vil være der for deg','Opplevelser som føles ekte, men ikke er det','Evig liv, slik at du aldri trenger å dø','Svar på absolutt alle spørsmål du har'],r:1}]};
 window.PRES.oppgaver=[
 {type:'koble'},
 {type:'fyll',tekst:'En oppdiktet situasjon som tester en tanke, kalles et {tankeeksperiment}. Fangene i hulen så bare {skygger}. Filosofen {Platon} var elev av Sokrates. På skipet til Thesevs ble alle {plankene} byttet ut. Ringen gjorde gjeteren {usynlig}.'},

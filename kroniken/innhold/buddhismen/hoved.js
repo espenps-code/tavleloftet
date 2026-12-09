@@ -102,10 +102,10 @@ quiz:[
 {q:'I hvilket land ligger Lumbini, der Buddha ble født?',a:['Kina','Thailand','Nepal','Japan'],r:2},
 {q:'Hvor mange edle sannheter lærte Buddha?',a:['Tre','Åtte','Ti','Fire'],r:3},
 {q:'Hva er årsaken til lidelsen, ifølge Buddha?',a:['Begjær','Uflaks','Gudenes straff','Dårlig vær'],r:0},
-{q:'Hva heter veien som fører bort fra lidelsen?',a:['Silkeveien','Den åttedelte veien','De fem søylene','Pilegrimsveien'],r:1},
+{q:'Hva heter veien som fører bort fra lidelsen?',a:['Den lange silkeveien','Den åttedelte veien','De fem søylene','Den gamle pilegrimsveien'],r:1},
 {q:'Hva er målet i buddhismen?',a:['Paradis','Rikdom','Nirvana','Berømmelse'],r:2},
 {q:'Hva kalles de tre juvelene?',a:['Tro, håp og kjærlighet','Fortid, nåtid og framtid','Brahma, Vishnu og Shiva','Buddha, dharma og sangha'],r:3},
 {q:'Hva betyr Tripitaka?',a:['De tre kurvene','De tre juvelene','De fire sannhetene','Den store vogna'],r:0},
 {q:'Hva heter den viktigste buddhistiske høytiden?',a:['Divali','Vesak','Id','Pesach'],r:1},
 {q:'Hvilken retning er vanlig i Thailand og Sri Lanka?',a:['Zen','Vajrayana','Theravada','Sufisme'],r:2},
-{q:'Hva er den første av de fem levereglene?',a:['Å ikke lyve','Å ikke stjele','Å ikke ruse seg','Å ikke skade noe levende'],r:3}]};
+{q:'Hva er den første av de fem levereglene?',a:['Å ikke lyve for noen','Å ikke stjele fra andre','Å ikke ruse seg på noe','Å ikke skade noe levende'],r:3}]};
