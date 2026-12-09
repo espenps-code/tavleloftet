@@ -156,6 +156,26 @@ var overstyr = {};        // voksenkode → { maalId: { s:'godkjent'|'opphevet',
 var logger = {};          // voksenkode → { logg, oppdatert }
 var valgt = null;
 
+/* Sikkerhet (9.12.2026): framgangsloggen kan skrives av alle som har elevkoden. Derfor vaskes den før
+   den brukes her: tall blir tall og datoer blir datoer, så ingenting derfra kan bli til HTML på siden. */
+function vaskLogg(l){
+  var DATO = /^\d{4}-\d{2}-\d{2}$/, ut = F.ny();
+  var tall = function(x){ x = Number(x); return isFinite(x) && x > 0 ? Math.floor(x) : 0; };
+  var dato = function(x){ return typeof x === 'string' && DATO.test(x) ? x : undefined; };
+  if (!l || typeof l !== 'object' || l.v !== 1) return ut;
+  var m = l.m && typeof l.m === 'object' ? l.m : {}, dag = l.dag && typeof l.dag === 'object' ? l.dag : {};
+  Object.keys(m).forEach(function(id){
+    var a = m[id]; if (!a || typeof a !== 'object' || id === '__proto__') return;
+    var b = { n: tall(a.n), r: tall(a.r), s: String(a.s == null ? '' : a.s).replace(/[^01]/g, '').slice(-60), d: (Array.isArray(a.d) ? a.d : []).filter(dato).slice(-40) };
+    ['f', 'l', 'nd', 'dd'].forEach(function(k){ var v = dato(a[k]); if (v) b[k] = v; });
+    if (a.dn != null) b.dn = tall(a.dn);
+    if (a.en != null) b.en = tall(a.en);
+    if (a.fr) b.fr = true;
+    ut.m[id] = b;
+  });
+  Object.keys(dag).forEach(function(d){ if (!DATO.test(d)) return; var a = dag[d] || []; ut.dag[d] = [tall(a[0]), tall(a[1])]; });
+  return ut;
+}
 function hent(sti){ return fetch(DB + '/' + sti + '.json', { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('nett'); return r.json(); }); }
 function lagreKjente(){ try { localStorage.setItem(LSK, JSON.stringify(kjente)); } catch (e) {} }
 function rens(t){ return String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
@@ -225,7 +245,7 @@ function velg(vk){
       var pakke = null;   // oppgavepakke (verdener som har det): rapporten viser bare målene i elevens pakke
       if (V && V.pakkeNokkel) { pakke = (e.data || {})[V.pakkeNokkel] || null; try { var pj = JSON.parse(pakke); if (typeof pj === 'string') pakke = pj; } catch (x) {} pakke = pakke || V.standardPakke; }
       elever[vk] = { navn: kjente[vk].navn, verden: e.info.verden, kode: v.info.elev, pakke: pakke, innst: e.innst || {} };
-      logger[vk] = { logg: logg && logg.v === 1 ? logg : F.ny(), oppdatert: e.oppdatert || 0 };
+      logger[vk] = { logg: vaskLogg(logg), oppdatert: Number(e.oppdatert) || 0 };
       if (valgt === vk) tegn();
     });
   }).catch(function(){ mld('Klarte ikke å hente framgangen. Sjekk nettet og prøv igjen.'); });
@@ -337,7 +357,7 @@ function mangler(r){
 /* ================= Åpningstid (styres her, virker i verdenen innen ett minutt) ================= */
 function tidNaa(el){
   var i = el.innst || {}, idag = F.idag();
-  return { tid: typeof i.tid === 'number' ? i.tid : TID_STANDARD, ekstra: i.ekstraDag === idag ? (i.ekstraMin || 0) : 0, brukt: i.bruktDag === idag ? (i.bruktMin || 0) : 0 };
+  return { tid: typeof i.tid === 'number' ? i.tid : TID_STANDARD, ekstra: i.ekstraDag === idag ? (Number(i.ekstraMin) || 0) : 0, brukt: i.bruktDag === idag ? (Number(i.bruktMin) || 0) : 0 };
 }
 function tidKort(el){
   var t = tidNaa(el), V = MAAL[el.verden] || {}, navn = V.navn || 'Verdenen';
