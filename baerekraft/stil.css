@@ -1,0 +1,31 @@
+@font-face{font-family:Newsreader;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/newsreader-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Newsreader;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/newsreader-latin-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:#161514;font-family:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;font-size:19px;line-height:1.65}
+a{color:var(--lenke,#b5162b)}a:hover{color:#161514}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #1a5fb4;outline-offset:2px}
+p{margin:0}img{max-width:100%}
+section[id]{scroll-margin-top:16px}
+summary{cursor:pointer;font-weight:700}
+.t{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+.t th,.t td{padding:12px 14px;border-bottom:1px solid #ddd7d1;text-align:left;vertical-align:top}
+.t thead th{font-size:15px;color:#5c5753;border-bottom:2px solid #161514}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.hopp{position:absolute;left:-999px}.hopp:focus{left:8px;top:8px;background:#fff;padding:10px 14px;z-index:9}
+.q{display:flex;flex-direction:column;gap:10px;border:0;border-top:1px solid #ddd7d1;padding:20px 0 0;margin:0;min-width:0}
+.q legend{font-weight:700;font-size:21px;line-height:1.35;padding:0;float:left;width:100%;margin-bottom:10px}
+.q button{font:inherit;text-align:left;min-height:48px;padding:10px 16px;border-radius:8px;color:#161514;cursor:pointer;border:2px solid #cfc9c3;background:#fff;clear:both}
+.q button:hover:not(:disabled){border-color:#161514}
+.q button:disabled{cursor:default;color:#161514}
+.q button.r{border-color:#1f7a4d;background:#e9f5ee}
+.q button.f{border-color:#b5162b;background:#fbeaec}
+.q .fb{font-size:17px;color:#403c39;min-height:1px}
+.qsum{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;border-top:2px solid #161514;padding-top:20px}
+.qsum p{font-family:Newsreader,Georgia,serif;font-weight:700;font-size:30px}
+.qsum button{font:inherit;font-weight:700;min-height:48px;padding:10px 20px;border-radius:8px;border:0;background:#161514;color:#fff;cursor:pointer}
+.tl{background:#161514;color:#d6d0ca;font-size:15px}
+.tl div{max-width:1080px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.tl a{color:#fff}
+@media print{nav,.qsum button,.hopp,.tl{display:none!important}details>*{display:block!important}body{font-size:12pt}}
