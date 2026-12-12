@@ -748,7 +748,45 @@ function arrowPos(){const now=performance.now(),re=now-arwT>400;if(re)arwT=now;
     const[x,y]=C[o.d];a.dataset.d=o.d;a.style.width=a.style.height=S+'px';a.style.left=(x+scrollX-S/2)+'px';a.style.top=(y+scrollY-S/2)+'px'}}
 function arrowLoop(){if(arwRaf)return;const f=()=>{try{arrowPos()}catch(e){}arwRaf=ARW.size?requestAnimationFrame(f):0};arwRaf=requestAnimationFrame(f)}
 function say(lines,keep){if(S.demo&&!S.demoSay)return;if(window.__slOn)(window.__sl||(window.__sl=[])).push(...[].concat(lines));const b=$('bub');const prevL=[...b.querySelectorAll('p')].map(x=>x.textContent);b.classList.remove('win');if(!keep){b.innerHTML='';arrowsOff()}for(const l of[].concat(lines)){const p=document.createElement('p');p.textContent=l;b.append(p)}
-  const nyL=[].concat(lines).filter(l=>!prevL.includes(l));taleSay(nyL.length?nyL:lines)}
+  const nyL=[].concat(lines).filter(l=>!prevL.includes(l));rSi(kortTale(nyL.length?nyL:lines))}
+// ---------- «Riktig!»-modus: når eleven skriver et riktig siffer, sier stemmen bare «Riktig!» ----------
+// Klossene viser resten i stillhet. Teksten står fortsatt i boblen. Bare ting eleven MÅ gjøre (trykke, stryke over) leses.
+let rMod=false,rBuf=null;
+const R_MAA=[/Trykk (på|der) /,/^Tegn en strek/];
+const R_ALT=/^Hurra!/;
+function rMaa(L){L=[].concat(L);return L.some(l=>R_ALT.test(l))?L:L.filter(l=>R_MAA.some(r=>r.test(l)))}
+function rSi(L){if(rBuf){rBuf.push(L);return}if(rMod){const m=rMaa(L);if(m.length)taleSay(m);return}taleSay(L)}
+// Riktig svarsiffer skrevet før klossene har vist kolonnen (pluss, minus og «gange stilt opp»)
+function rForh(c){try{
+    for(const p in (S.cells&&S.cells.ans)||{})if(S.cells.ans[p]===c){const sum=S.op==='-'?S.a-S.b:S.a+S.b;return S.phase==='solve'&&!S.done[p]&&+p<String(sum).length&&c.value===dig(sum,+p)}
+    for(const p in (GO.cells&&GO.cells.ans)||{})if(GO.cells.ans[p]===c)return GO.ph==='solve'&&!GO.done[p]&&+p<GO.mcols&&c.value===dig(GO.P,+p)}catch(e){}
+  return false}
+// Sifrene i selve stykket (oppstillingen) regnes ikke med: der kommer det en ny instruks som skal leses.
+function rOppsett(c){const inn=o=>!!o&&(o===c||(typeof o==='object'&&Object.values(o).includes(c)));try{return[S.cells,GO.cells,G2.cells,DV.cells].some(k=>k&&(inn(k.A)||inn(k.B)))}catch(e){return false}}
+function rSkriv(c){if(c.value===null||S.demo||!S.voice||rBuf){changed(c);return}
+  if(rOppsett(c)){rMod=false;changed(c);return}
+  let b;rBuf=[];try{changed(c)}finally{b=rBuf;rBuf=null}
+  const sist=b.length?b[b.length-1]:[],ok=!document.querySelector('.cell.bad')&&(c.el.classList.contains('ok')||rForh(c));
+  if(ok){rMod=true;const m=rMaa(sist);taleSay(m.some(l=>/^Hurra!/.test(l))?m:['Riktig!'].concat(m))}
+  else{rMod=false;if(sist.length)taleSay(sist)}}
+for(const ev of['pointerdown','click'])document.addEventListener(ev,e=>{const t=e.target;if(!t||!t.closest)return;if(!t.closest('.cell')&&t.closest('button,.tapme,.blk'))rMod=false},true);
+// Oppsummeringer som droppes i opplesingen når det kommer en instruks rett etter:
+const KORT_FOER=[/^Hver gruppe fikk .+ Hvor mange \S+ har vi delt ut til sammen\?$/,/^Hvor mange \S+ er igjen i haugen\?$/,/^(\d+|Ingen) \S+ er igjen\.$/,
+  /^Det er ikke nok \S+ til alle de \d+ gruppene\. Vi må veksle\.$/,/^\d+ \S+ ble \d+ \S+\. (Med \d+ til|Nå) har vi \d+ \S+\.$/,
+  /^Vi vekslet \d+ gang(er)? og fikk .+ Det ligger igjen .+\.$/,/^Den nye \S+ flytter over til \S+\.$/];
+const KORT_RIKTIG='Det har du allerede skrevet i svaret. Riktig!';
+// Påminnelser som bare leses første gang i hver oppgave:
+const KORT_EN_GANG=['Blir det 10 eller mer, trykker du på den grønne knappen.','Er det ikke nok, trykker du på den grønne knappen.','Regn ut, og skriv det siste sifferet i den gule svarruta. Eller trykk «Vis meg neste steg».'];
+let kortSagt=new Set();
+function kortTale(lines){const L=[].concat(lines),ut=[];
+  if(L.some(l=>/^Skriv .+ (på første linje|i rutene|foran gangetegnet)/.test(l)||/^Skriv stykket fra boka/.test(l))){kortSagt=new Set();rMod=false}   // ny oppgave
+  L.forEach((l,i)=>{const neste=i<L.length-1;
+    if(neste&&KORT_FOER.some(r=>r.test(l)))return;
+    if(neste&&L[i+1]===KORT_RIKTIG)return;
+    if(l==='Skriv tallet i den gule svarruta.'&&i>0)return;
+    if(KORT_EN_GANG.includes(l)){if(kortSagt.has(l)&&ut.length)return;kortSagt.add(l)}
+    ut.push(l)});
+  return ut.length?ut:L}
 
 // ---------- blekk (tegning) ----------
 function inkColor(){return getComputedStyle(document.body).color}
@@ -784,7 +822,7 @@ function makeCell(kind,place,cls){const el=document.createElement('div');el.clas
 function recog(c){if(!c.strokes.length)return;if(c.kind==='carry'&&S.op==='-'){const gs=segment(c.strokes);if(gs.length>=2){const v=+gs.slice(0,2).map(g=>predict(toImg(g.s))[0].d).join('');c.strokes=[];redraw(c.cv,[],1);setVal(c,v,null);return}}const r=predict(toImg(c.strokes));c.strokes=[];redraw(c.cv,[],1);setVal(c,r[0].d,r)}
 function setVal(c,v,alts){c.value=v;c.alts=alts||null;c.el.classList.remove('ok','bad','todo','unsure');
   c.el.classList.toggle('two',v!==null&&v>9);if(c.kind==='carry'&&S.op==='-')c.tx.style.color=S.pairC[c.place]||'';if(v===null){c.el.classList.remove('has');c.tx.textContent='';}else{c.tx.textContent=v;c.el.classList.add('has');if(alts&&alts[0].p<.6)c.el.classList.add('unsure')}
-  changed(c)}
+  rSkriv(c)}
 
 // ---------- rette-meny ----------
 function openPick(c){const pk=$('pick'),alts=(c.alts||[]).slice(0,3).filter(a=>a.p>.05);
