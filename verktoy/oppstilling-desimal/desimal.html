@@ -1144,7 +1144,13 @@ function takeAway(p,lead){const st=S.mat[p],col=$('mc'+p);col.classList.add('tap
   return new Promise(res=>{S.tapP=p;S.tapRes=()=>{S.tapP=null;S.tapRes=null;col.classList.remove('tapme');res()};const v=S.cells.ans[p]?.value;if(v!=null&&p<LD(S.a-S.b)&&v===dig(S.a-S.b,p))sleepT(600).then(()=>{if(S.tapP===p)autoTake(p)})})}
 function tagUpd(p){const st=S.mat[p],t=$('mc'+p)?.querySelector('.tbp');if(t)t.textContent=`tatt bort ${st.r} av ${st.s}`}
 async function autoTake(p){const st=S.mat[p],els=[...$('mc'+p).querySelectorAll('[data-z=a] .blk:not(.took)')].reverse();for(const b of els){if(st.r>=st.s)break;b.classList.add('took');st.r++;tagUpd(p);await sleep(170)}await sleep(250);S.tapRes&&S.tapRes()}
-$('mat').addEventListener('pointerdown',e=>{const p=S.tapP;if(p==null)return;const col=$('mc'+p),z=col&&col.querySelector('[data-z=a]');if(!z||!z.contains(e.target))return;e.preventDefault();const st=S.mat[p];if(st.r>=st.s)return;
+function tapStart(e){if(S.op!=='-'||S.phase!=='solve'||S.busy||S.demo||S.won||S.tapP!=null)return;const col=e.target.closest&&e.target.closest('[id^=mc]');if(!col)return;
+  const q=+col.id.slice(2),f=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(f===undefined||!S.mat[q])return;
+  if(q!==f){say(`Vi starter alltid helt til høyre. Ta ${def(f)} først!`);hl(f);return}
+  const z=col.querySelector('[data-z=a]');if(!z||!z.contains(e.target))return;e.preventDefault();
+  const st=S.mat[f],nok=st.t+st.g-st.r>=st.s,x=e.clientX,y=e.clientY,el=e.target,t0=Date.now();step(f);
+  if(!nok)return;const iv=setInterval(()=>{if(S.tapP===f){clearInterval(iv);if(el.isConnected)el.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:x,clientY:y}))}else if(Date.now()-t0>9000)clearInterval(iv)},80)}
+$('mat').addEventListener('pointerdown',e=>{const p=S.tapP;if(p==null){tapStart(e);return}const col=$('mc'+p),z=col&&col.querySelector('[data-z=a]');if(!z||!z.contains(e.target))return;e.preventDefault();const st=S.mat[p];if(st.r>=st.s)return;
   let b=e.target.closest('.blk:not(.took)');if(!b){let best=1e9;for(const x of z.querySelectorAll('.blk:not(.took)')){const r=x.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<best){best=d;b=x}}}
   if(!b)return;b.classList.add('took');st.r++;tagUpd(p);if(st.r>=st.s)setTimeout(()=>S.tapRes&&S.tapRes(),400)});
 async function stepSub(p){S.busy=true;hl(p);const st=S.mat[p],have=()=>st.t+st.g-st.r;
