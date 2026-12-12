@@ -2089,16 +2089,16 @@ Object.assign(DEMOS,{
    await say2(D,'gd1_10',g,()=>dgKom(c.ans[S.dec],g));
    await waitFor(()=>GO.won,g,9000);await dsleep(900,g);await say2(D,'gd1_11',g)}},
  gd2:{title:"Hundredeler · helt tall",op:"x",L:[
-  dL("gd2_01","Vi skal regne 1,25 · 3. Nå har tallet to desimaler.","Vi skal regne én komma tjuefem ganger tre. Nå har talle to desimaler."),
-  dL("gd2_02","Jeg skriver 1,25 og 3. Det blir 3 like grupper.","Jeg skriver én komma tjuefem og tre. Det blir tre like grupper."),
+  dL("gd2_01","Vi skal regne 1,25 · 3. Nå har tallet to desimaler.","Vi skal regne én komma to fem ganger tre. Nå har talle to desimaler."),
+  dL("gd2_02","Jeg skriver 1,25 og 3. Det blir 3 like grupper.","Jeg skriver én komma to fem og tre. Det blir tre like grupper."),
   dL("gd2_03","Vi regner som 125 · 3, som om kommaet ikke var der.","Vi regner som hundre og tjuefem ganger tre, som om kommaet ikke var der."),
   dL("gd2_04","Helt til høyre: 3 · 5 = 15. Det er 15 hundredeler, så vi veksler 10 av dem til 1 tidel.","Helt til høyre: tre ganger fem er femten. Det er femten hundredeler, så vi veksler ti av dem til én ti-del."),
   dL("gd2_05","Jeg skriver 5 i svaret, og 1 i minne.","Jeg skriver fem i svare, og én i minne."),
   dL("gd2_06","Så 3 · 2 = 6, pluss 1 i minne, er 7. Jeg skriver 7.","Så tre ganger to er seks, pluss én i minne, er sju. Jeg skriver sju."),
   dL("gd2_07","Til slutt 3 · 1 = 3. Jeg skriver 3.","Til slutt tre ganger én er tre. Jeg skriver tre."),
-  dL("gd2_08","125 · 3 = 375. Nå henter vi kommaet tilbake. Buene viser at 1,25 har to desimaler.","Hundre og tjuefem ganger tre er tre hundre og syttifem. Nå henter vi kommaet tilbake. Buene viser at én komma tjuefem har to desimaler."),
+  dL("gd2_08","125 · 3 = 375. Nå henter vi kommaet tilbake. Buene viser at 1,25 har to desimaler.","Hundre og tjuefem ganger tre er tre hundre og syttifem. Nå henter vi kommaet tilbake. Buene viser at én komma to fem har to desimaler."),
   dL("gd2_09","Da skal svaret også ha to desimaler. Jeg teller to siffer fra høyre og setter kommaet der.","Da skal svare også ha to desimaler. Jeg teller to siffer fra høyre og setter kommaet der."),
-  dL("gd2_10","1,25 · 3 = 3,75. Det er like mange desimaler i svaret som i stykket.","Én komma tjuefem ganger tre er tre komma syttifem. Det er like mange desimaler i svare som i stykke.")],
+  dL("gd2_10","1,25 · 3 = 3,75. Det er like mange desimaler i svaret som i stykket.","Én komma to fem ganger tre er tre komma sju fem. Det er like mange desimaler i svare som i stykke.")],
   async run(D,g){dgRes();G.mode='3';S.dec=2;goSetup('3',125,3);const c=GO.cells,gs=dgGo(g);
    await say2(D,'gd2_01',g);
    await say2(D,'gd2_02',g,async()=>{for(const[p,v]of[[2,1],[1,2],[0,5]])await writeDigit(c.A[p],v,g);await writeDigit(c.B[0],3,g)});
@@ -2141,7 +2141,7 @@ Object.assign(DEMOS,{
   dL("gd4_08","Til slutt legger vi sammen: 78 + 390 = 468.","Til slutt legger vi sammen: syttiåtte pluss tre hundre og nitti er fire hundre og sekstiåtte."),
   dL("gd4_09","Nå henter vi kommaene tilbake. 3,9 har én desimal, og 1,2 har én. Det er to til sammen.","Nå henter vi kommaene tilbake. Tre komma ni har én desimal, og én komma to har én. Det er to til sammen."),
   dL("gd4_10","Da skal svaret ha to desimaler. Jeg setter kommaet to plasser fra høyre.","Da skal svare ha to desimaler. Jeg setter kommaet to plasser fra høyre."),
-  dL("gd4_11","3,9 · 1,2 = 4,68. Vi regner som med hele tall, og teller desimalene til slutt.","Tre komma ni ganger én komma to er fire komma sekstiåtte. Vi regner som med hele tall, og teller desimalene til slutt.")],
+  dL("gd4_11","3,9 · 1,2 = 4,68. Vi regner som med hele tall, og teller desimalene til slutt.","Tre komma ni ganger én komma to er fire komma seks åtte. Vi regner som med hele tall, og teller desimalene til slutt.")],
   async run(D,g){dgRes();G.mode='22';g2Setup(39,12);const c=G2.cells;
    const st=async n=>{for(let i=0;i<n&&alive(g);i++){await waitFor(()=>!G2.busy,g);const s=G2.steps[G2.si];if(!s||G2.ph!=='solve')return;await writeDigit(s.cell,s.e,g)}};
    await say2(D,'gd4_01',g);
@@ -2207,7 +2207,7 @@ Object.assign(DEMOS,{
   dL("dd3_09","20 hundredeler delt på 4 grupper blir 5 til hver. 5 · 4 = 20, og ingenting er igjen.","Tjue hundredeler delt på fire grupper blir fem til hver. Fem ganger fire er tjue, og ingenting er igjen."),
   dL("dd3_10","700 : 4 = 175. Nå henter vi kommaet tilbake. Vi fylte på med to nuller, så det er to desimaler.","Sju hundre delt på fire er hundre og syttifem. Nå henter vi kommaet tilbake. Vi fylte på med to nuller, så det er to desimaler."),
   dL("dd3_11","Da skal svaret ha to desimaler. Jeg setter kommaet to plasser fra høyre.","Da skal svare ha to desimaler. Jeg setter kommaet to plasser fra høyre."),
-  dL("dd3_12","7 : 4 = 1,75. Hver gruppe fikk 1 hel, 7 tideler og 5 hundredeler.","Sju delt på fire er én komma syttifem. Hver gruppe fikk én hel, sju ti-deler og fem hundredeler.")],
+  dL("dd3_12","7 : 4 = 1,75. Hver gruppe fikk 1 hel, 7 tideler og 5 hundredeler.","Sju delt på fire er én komma sju fem. Hver gruppe fikk én hel, sju ti-deler og fem hundredeler.")],
   async run(D,g){const{st,skriv,veksle,komma}=dgDv(g,3,700,4,2);
    await say2(D,'dd3_01',g);
    await say2(D,'dd3_02',g,skriv);
