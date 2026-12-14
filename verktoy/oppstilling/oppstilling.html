@@ -547,6 +547,9 @@ const S={mode:'2',n:2,a:0,b:0,cols:3,mcols:2,done:[],busy:false,mat:[],cells:{ca
 // ---------- TALE: Kristine leser hjelpetekstene uten tall ----------
 // Nøkkel = linja med alle tall byttet til #. ~ fanger et ord (tier, enere, H ...).
 const TALE=[
+['Har vi mange nok ~ til alle de # gruppene? Ja, vi har #.','Har vi mange nok {1} til alle gruppene? Ja.'],
+['Har vi mange nok ~ til alle de # gruppene? Nei, bare #. Vi må veksle.','Har vi mange nok {1} til alle gruppene? Nei. Vi må veksle.'],
+['Har vi mange nok ~ til alle de # gruppene? Nei, bare #. Hva skriver vi i svaret da?','Har vi mange nok {1} til alle gruppene? Nei. Hva skriver vi i svaret da?'],
 ['Nå ganger vi # med sifferet # i #. Det står på tierplassen, så det betyr #.','Nå ganger vi med tierne.'],
 ['Vi ganger altså med #, ikke med #. Da blir svaret # ganger større enn om vi ganget med #, og det får en # bakerst. Skriv # i den gule ruta først.','Det blir ti ganger mer. Derfor skriver vi null først.'],
 ['Når vi ganger med tierne, blir det # ganger mer. Derfor kommer det en # helt til høyre.','Det blir ti ganger mer. Derfor skriver vi null først.'],
@@ -560,7 +563,7 @@ const TALE=[
 ['# delt på # grupper blir # i hver. Det går opp, så det blir ingen rest.','Klossene er delt likt. Det går opp, så det blir ingen rest.'],
 ['# er # eller flere.','Det er ti eller flere.'],
 ['# er # eller mer.','Det er ti eller mer.'],
-['# er ikke nok til # grupper. Skriv # i svaret.','Det er ikke nok til alle gruppene. Da skriver vi null i svaret.'],
+['# er ikke mange nok til # grupper. Skriv # i svaret.','Det er ikke mange nok til alle gruppene. Da skriver vi null i svaret.'],
 ['# er mindre enn #, så vi trenger ikke å veksle.','Det er mindre enn ti, så vi trenger ikke å veksle.'],
 ['# i H-ruta, # i T-ruta, # i E-ruta.',''],
 ['# i T-ruta, # i E-ruta.',''],
@@ -571,14 +574,14 @@ const TALE=[
 ['# ~ er # klosser.','Hver {1b} er ti klosser.'],
 ['# ~ er #. Skriv # under #, ett siffer i hver rute.','Skriv det vi har delt ut, under tallet. Ett siffer i hver rute, og husk nullene.'],
 ['# ~ er igjen.','Se hvor mange {1pl} som er igjen.'],
-['# ~ er ikke nok til # grupper. Hva skriver vi i svaret da?','Det er ikke nok {1pl} til alle gruppene. Hva skriver vi i svaret da?'],
+['# ~ er ikke mange nok til # grupper. Hva skriver vi i svaret da?','Det er ikke mange nok {1pl} til alle gruppene. Hva skriver vi i svaret da?'],
 ['# ~ er like mye som # ~. Vi deler den opp og teller …','{1d} er like mye som ti {2pl}. Vi deler den opp og teller.'],
 ['# klosser i haugen.','Klossene ligger i haugen.'],
 ['# ~ klikker sammen til # ~. Det er like mye!','Ti {1pl} klikker sammen til én {2b}. Det er like mye!'],
 ['# ~ med # i hver ~ er # til sammen. Det er # ~ og # ~.','Tell tierstengene og enerne. Da vet du hvor mange det er til sammen.'],
 ['# ~ med # i hver ~ er # til sammen.','Tell klossene. Da vet du hvor mange det er til sammen.'],
 ['Blir det # eller mer, trykker du på den grønne knappen.','Blir det ti eller mer, trykker du på den grønne knappen.'],['Nei, det blir bare # ~.','Nei, det blir ikke ti eller mer.'],['Det er mindre enn #, så vi trenger ikke å veksle.','Det er mindre enn ti, så vi trenger ikke å veksle.'],
-['# grupper med # i hver.','Alle gruppene har like mange klosser.'],
+['# grupper med # i hver.','Alle gruppene har like mange klosser.'],['# gruppe med # i hver.','Én gruppe med klosser.'],
 ['# ~ skal deles på # grupper. Hvor mange ~ får hver gruppe? Skriv det i svaret, i ~-ruta.','Del {1dp} likt på gruppene. Hvor mange {1pl} får hver gruppe? Skriv det i svaret.'],
 ['# · # = # og # · # = #. Til sammen blir det #. Trykk «Ny oppgave» for en til!','Bra jobbet! Trykk «Ny oppgave» for en til!'],
 ['# · # = # ~, altså #. Skriv # under #.','Gang svarsifferet med tallet vi deler på, og skriv det under. Husk nullene.'],
@@ -590,23 +593,23 @@ const TALE=[
 ['#: Skriv # i den gule ruta.','Skriv svaret i den gule ruta.'],
 ['(# ~ og # ~ og # ~)',''],['(# ~ og # ~)',''],['(# ~)',''],
 ['Andre delprodukt: # · # = #.',''],['Første delprodukt: # · # = #.',''],
-['Begynn med #. Da kommer det # klosser i haugen.','Begynn med det første tallet. Da kommer klossene i haugen.'],
+['Begynn med #. Da kommer det # klosser i haugen.','Begynn med det første tallet. Da kommer klossene i haugen.'],['Begynn med #. Da kommer det # kloss i haugen.','Begynn med det første tallet. Da kommer klossene i haugen.'],
 ['Begynn med #. Da kommer det en gruppe med # ~.','Begynn med det første tallet. Da kommer det én gruppe med klosser.'],
-['Begynn med enerne: har vi nok enere til å ta bort #?','Begynn med enerne. Har vi nok enere til å ta bort?'],
+['Begynn med enerne: har vi mange nok enere til å ta bort #?','Begynn med enerne. Har vi mange nok enere til å ta bort?'],
 ['Bruk et tall fra # til #.','Bruk et tall fra én til ni.'],
 ['Da blir det ingen enere. Skriv # i den gule ruta.','Da blir det ingen enere. Skriv null i den gule ruta.'],
 ['Da bygger vi # · # som et rektangel av klosser.','Da bygger vi stykket som et rektangel av klosser.'],
 ['Da kommer det en gruppe med # ~.','Da kommer det én gruppe med klosser.'],
 ['Da kommer det en gruppe med #.','Da kommer det én gruppe med klosser.'],
 ['Det er # igjen i haugen. Del ut en gang til.','Det er klosser igjen i haugen. Del ut en gang til.'],
-['Det er # igjen i haugen. Det er nok til alle gruppene. Del ut en gang til.','Det er nok klosser til alle gruppene. Del ut en gang til.'],
-['Det er # igjen. Det er ikke nok til alle de # gruppene.','Nå er det ikke nok klosser til alle gruppene.'],
+['Det er # igjen i haugen. Det er mange nok til alle gruppene. Del ut en gang til.','Det er mange nok klosser til alle gruppene. Del ut en gang til.'],
+['Det er # igjen. Det er ikke mange nok til alle de # gruppene.','Nå er det ikke mange nok klosser til alle gruppene.'],
 ['Det er # klosser i hver gruppe, og # til overs.','Tell klossene i én gruppe, og tell de som ble til overs.'],
 ['Det er # ~ i hver gruppe, og ingenting til overs.','Tell klossene i én gruppe. Ingenting ble til overs.'],
 ['Det er # ~ i hver gruppe.','Tell klossene i én gruppe.'],
 ['Det er # tiere og # ~.','Tell tierstengene og enerne.'],
 ['Det er for få! Vi må veksle # ~ om til # ~.','Det er for få! Vi må veksle {1d} om til {2pl}.'],
-['Det er ikke nok ~ til alle de # gruppene. Vi må veksle.','Det er ikke nok {1} til alle gruppene. Vi må veksle.'],
+['Det er ikke mange nok ~ til alle de # gruppene. Vi må veksle.','Det er ikke mange nok {1} til alle gruppene. Vi må veksle.'],
 ['Det er minnetallet! Skriv # i den grønne ruta over ~.','Det er minnetallet! Skriv det i den grønne ruta over {1}.'],
 ['Det ligger igjen # ~.','Tell {1dp} som ligger igjen.'],
 ['~: # + # = #.','Legg sammen {1dp}.'],['~: # + # + # = #.','Legg sammen {1dp}, og husk minnetallet.'],
@@ -626,7 +629,7 @@ const TALE=[
 ['Hver gruppe fikk # ~, og # ble til overs.','Alle gruppene fikk like mange, og noen ble til overs.'],
 ['Hver gruppe fikk # ~.','Hver gruppe fikk like mange {1pl}.'],
 ['Hver gruppe fikk # ~. Hvor mange ~ har vi delt ut til sammen?','Hvor mange {2} har vi delt ut til sammen?'],
-['Hver gruppe fikk # ~. Til sammen har vi delt ut # · # = # ~.','Gang det hver gruppe fikk med antall grupper. Da vet vi hvor mange {3} vi har delt ut.'],
+['Hver gruppe fikk # ~. Til sammen har vi delt ut # · # = # ~.','Gang det hver gruppe fikk med antall grupper. Da vet vi hvor mange {2pl} vi har delt ut.'],
 ['I # er det # enere.','Se på enerne i tallet.'],
 ['I # er det # enere. Skriv # i enerruta foran gangetegnet.','Se på enerne i det første tallet, og skriv dem i enerruta foran gangetegnet.'],
 ['I # er det # enere. Skriv # i ruta etter gangetegnet.','Se på enerne i det andre tallet, og skriv dem i ruta etter gangetegnet.'],
@@ -637,7 +640,7 @@ const TALE=[
 ['Nå har gruppa #.','Se hvor mange gruppa har nå.'],['Nå har hver gruppe #.','Se hvor mange hver gruppe har nå.'],
 ['Nå har vi # ~ med # i hver ~.','Nå ligger klossene i rader, med like mange i hver rad.'],
 ['Nå har vi # ~ å dele ut.','Nå har vi {1pl} å dele ut.'],
-['Nå ganger vi # med tierne i #: # tiere, altså #.','Nå ganger vi med tierne i det andre tallet.'],
+['Nå ganger vi # med tierne i #: # tiere, altså #.','Nå ganger vi med tierne i det andre tallet.'],['Nå ganger vi # med tierne i #: # tier, altså #.','Nå ganger vi med tierne i det andre tallet.'],
 ['Regn ut # · #, og skriv det under #.','Gang svarsifferet med tallet vi deler på, og skriv det under.'],
 ['Regn ut # − #, og skriv det under streken.','Trekk fra, og skriv svaret under streken.'],
 ['Rektangelet blir # bredt: # og #.','Det første tallet bestemmer hvor bredt rektangelet blir.'],
@@ -685,7 +688,7 @@ const TALE=[
 ['Så # · #, og husk # i minne.','Gang neste siffer, og husk minnetallet.'],['Så # · #.','Gang neste siffer.'],
 ['Tell klossene i haugen, eller regn ut # − #. Skriv svaret under streken.','Tell klossene i haugen, eller trekk fra. Skriv svaret under streken.'],
 ['Trykk på # ~ for å ta dem bort.','Trykk på {1pl} for å ta dem bort.'],
-['Vi har # ~. Det er nok til å veksle! Vi teller # ~ …','Vi har nok {1pl} til å veksle! Vi teller ti {1pl}.'],
+['Vi har # ~. Det er mange nok til å veksle! Vi teller # ~ …','Vi har mange nok {1pl} til å veksle! Vi teller ti {1pl}.'],
 ['Vi regner i to deler: først # · # (den nederste delen), så # · # (den øverste delen). Til slutt legger vi sammen.','Vi regner i to deler: først den nederste delen, så den øverste. Til slutt legger vi sammen.'],
 ['Vi skal dele # klosser likt på # ~.','Vi skal dele klossene likt på gruppene.'],
 ['Vi skal dele # ~ likt på # ~.','Vi skal dele klossene likt på gruppene.'],
@@ -706,8 +709,8 @@ const TALE=[
 ['~: # · # = # ~.','Gang {1dp}.'],
 ['~: Det ligger # ~ fra vekslingen.','Hos {1dp} ligger det klosser fra vekslingen.'],
 ['~: Her har vi bare minnetallet, # ~.','Hos {1dp} har vi bare minnetallet.'],
-['~: Nå har vi # ~ og skal ta bort #.','Nå har vi nok {1pl} til å ta bort.'],
-['~: Vi har # ~ og skal ta bort #.','Se på {1dp}. Har vi nok til å ta bort?'],
+['~: Nå har vi # ~ og skal ta bort #.','Nå har vi mange nok {1pl} til å ta bort.'],
+['~: Vi har # ~ og skal ta bort #.','Se på {1dp}. Har vi mange nok til å ta bort?'],
 ['Én gruppe med # ~.','Én gruppe med klosser.'],['Én gruppe med #.','Én gruppe med klosser.']
 ].map(([k,v])=>[new RegExp('^'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/~/g,'([A-Za-zÆØÅæøå]+)')+'$'),v]);
 function tBase(w){w=w.toLowerCase();if(/(er|tusener)ne$/.test(w))return w.slice(0,-2);if(/eren$/.test(w))return w.slice(0,-2);if(/ere$/.test(w))return w.slice(0,-1);return w}
@@ -757,12 +760,14 @@ function arrowLoop(){if(arwRaf)return;const f=()=>{try{arrowPos()}catch(e){}arwR
 function say(lines,keep){if(S.demo&&!S.demoSay)return;if(window.__slOn)(window.__sl||(window.__sl=[])).push(...[].concat(lines));const b=$('bub');const prevL=[...b.querySelectorAll('p')].map(x=>x.textContent);b.classList.remove('win');if(!keep){b.innerHTML='';arrowsOff()}for(const l of[].concat(lines)){const p=document.createElement('p');p.textContent=l;b.append(p)}
   const nyL=[].concat(lines).filter(l=>!prevL.includes(l));rSi(kortTale(nyL.length?nyL:lines))}
 // ---------- «Riktig!»-modus: når eleven skriver et riktig siffer, sier stemmen bare «Riktig!» ----------
-// Klossene viser resten i stillhet. Teksten står fortsatt i boblen. Bare ting eleven MÅ gjøre (trykke, stryke over) leses.
-let rMod=false,rBuf=null;
+// Klossene viser resten i stillhet (teksten står fortsatt i boblen). Det som må gjøres (trykke, stryke over) leses.
+// Neste steg (sayNeste: «Nå tar vi tierne …», «Legg sammen tierne …») leses alltid, og avslutter «Riktig!»-modusen.
+let rMod=false,rBuf=null,rNeste=false;
 const R_MAA=[/Trykk (på|der) /,/^Tegn en strek/];
 const R_ALT=/^Hurra!/;
 function rMaa(L){L=[].concat(L);return L.some(l=>R_ALT.test(l))?L:L.filter(l=>R_MAA.some(r=>r.test(l)))}
-function rSi(L){if(rBuf){rBuf.push(L);return}if(rMod){const m=rMaa(L);if(m.length)taleSay(m);return}taleSay(L)}
+function rSi(L){if(rBuf){if(rNeste)L.neste=true;rBuf.push(L);return}if(rMod){const m=rMaa(L);if(m.length)taleSay(m);return}taleSay(L)}
+function sayNeste(lines,keep){rMod=false;rNeste=true;try{say(lines,keep)}finally{rNeste=false}}
 // Riktig svarsiffer skrevet før klossene har vist kolonnen (pluss, minus og «gange stilt opp»)
 function rForh(c){try{
     for(const p in (S.cells&&S.cells.ans)||{})if(S.cells.ans[p]===c){const sum=S.op==='-'?S.a-S.b:S.a+S.b;return S.phase==='solve'&&!S.done[p]&&+p<String(sum).length&&c.value===dig(sum,+p)}
@@ -775,17 +780,19 @@ function rSkriv(c){if(c.value===null||S.demo||!S.voice||rBuf){changed(c);return}
   if(rOppsett(c)){rMod=false;changed(c);return}
   let b;rBuf=[];try{changed(c)}finally{b=rBuf;rBuf=null}
   const sist=b.length?b[b.length-1]:[],ok=!document.querySelector('.cell.bad')&&(c.el.classList.contains('ok')||rForh(c));
+  const nx=[...b].reverse().find(x=>x.neste);
   if(ok&&rMidt(c)){rMod=true;const m=rMaa(sist);if(m.length)taleSay(m);return}
-  if(ok){rMod=true;const m=rMaa(sist);taleSay(m.some(l=>/^Hurra!/.test(l))?m:['Riktig!'].concat(m))}
+  if(ok&&nx){rMod=false;taleSay(nx.some(l=>R_ALT.test(l))?nx:['Riktig!'].concat(nx.filter(l=>!/^Riktig/.test(l))))}
+  else if(ok){rMod=true;const m=rMaa(sist);taleSay(m.some(l=>R_ALT.test(l))?m:['Riktig!'].concat(m))}
   else{rMod=false;if(sist.length)taleSay(sist)}}
 for(const ev of['pointerdown','click'])document.addEventListener(ev,e=>{const t=e.target;if(!t||!t.closest)return;if(!t.closest('.cell')&&t.closest('button,.tapme,.blk'))rMod=false},true);
 // Oppsummeringer som droppes i opplesingen når det kommer en instruks rett etter:
 const KORT_FOER=[/^Hver gruppe fikk .+ Hvor mange \S+ har vi delt ut til sammen\?$/,/^Hvor mange \S+ er igjen i haugen\?$/,/^(\d+|Ingen) \S+ er igjen\.$/,
-  /^Det er ikke nok \S+ til alle de \d+ gruppene\. Vi må veksle\.$/,/^\d+ \S+ ble \d+ \S+\. (Med \d+ til|Nå) har vi \d+ \S+\.$/,
+  /^Det er ikke mange nok \S+ til alle de \d+ gruppene\. Vi må veksle\.$/,/^\d+ \S+ ble \d+ \S+\. (Med \d+ til|Nå) har vi \d+ \S+\.$/,
   /^Vi vekslet \d+ gang(er)? og fikk .+ Det ligger igjen .+\.$/,/^Den nye \S+ flytter over til \S+\.$/];
 const KORT_RIKTIG='Det har du allerede skrevet i svaret. Riktig!';
 // Påminnelser som bare leses første gang i hver oppgave:
-const KORT_EN_GANG=['Blir det 10 eller mer, trykker du på den grønne knappen.','Er det ikke nok, trykker du på den grønne knappen.','Regn ut, og skriv det siste sifferet i den gule svarruta. Eller trykk «Vis meg neste steg».'];
+const KORT_EN_GANG=['Blir det 10 eller mer, trykker du på den grønne knappen.','Er det ikke mange nok, trykker du på den grønne knappen.','Regn ut, og skriv det siste sifferet i den gule svarruta. Eller trykk «Vis meg neste steg».'];
 let kortSagt=new Set();
 function kortTale(lines){const L=[].concat(lines),ut=[];
   if(L.some(l=>/^Skriv .+ (på første linje|i rutene|foran gangetegnet)/.test(l)||/^Skriv stykket fra boka/.test(l))){kortSagt=new Set();rMod=false}   // ny oppgave
@@ -876,7 +883,7 @@ function setup(a,b,fly){S.gen=(S.gen||0)+1;S.busy=false;document.querySelectorAl
   S.phase=S.mode==='S'?'solve':'setup';buildSheet();
   const tk=$('task');tk.hidden=S.mode==='S';tk.innerHTML=`<span class="pill big"><span class="ta">${a}</span> ${S.op==='-'?'−':'+'} <span class="tb">${b}</span></span><span class="pill sm">Skriv stykket opp i rutene. Enerne under enerne!</span>`;
   if(S.phase==='setup'){S.mcols=S.cols;S.mat=matFor(0,0,S.cols);renderMat();say(['Skriv '+a+' på første linje, der '+(String(a).length>1?'pilene':'pila')+' viser.','Husk: enerne skal stå under hverandre, helt til høyre.']);for(let p=0;p<String(a).length;p++)pulse(S.cells.A[p])}
-  else{renderMat();say(S.op==='-'?['Klossene viser '+a+'. Vi skal ta bort '+b+'.','Begynn med enerne: har vi nok enere til å ta bort?']:['Klossene viser '+a+' og '+b+'.','Begynn med enerne helt til høyre: hvor mange enere blir det til sammen?'].concat(S.op==='-'?['Er det ikke nok, trykker du på den grønne knappen.']:['Blir det 10 eller mer, trykker du på den grønne knappen.']));pulse(S.cells.ans[0])}if(S.phase==='solve')addCatchers();requestAnimationFrame(alignGrid);if(fly)fly()}
+  else{renderMat();say(S.op==='-'?['Klossene viser '+a+'. Vi skal ta bort '+b+'.','Begynn med enerne: har vi mange nok enere til å ta bort?']:['Klossene viser '+a+' og '+b+'.','Begynn med enerne helt til høyre: hvor mange enere blir det til sammen?'].concat(S.op==='-'?['Er det ikke mange nok, trykker du på den grønne knappen.']:['Blir det 10 eller mer, trykker du på den grønne knappen.']));pulse(S.cells.ans[0])}if(S.phase==='solve')addCatchers();requestAnimationFrame(alignGrid);if(fly)fly()}
 function flyFrom(c,p,z){const r=c.el.getBoundingClientRect(),bl=[...$('mc'+p).querySelectorAll(`[data-z=${z}] .blk`)];
   bl.forEach((b,i)=>{b.classList.add('hide');const d=b.getBoundingClientRect(),f=mk(b.className.replace('hide','')+' clone');place(f,r.left+r.width/2-d.width/4,r.top+r.height/2-d.height/4,d.width/2,d.height/2);
     setTimeout(()=>{place(f,d.left,d.top,d.width,d.height)},40+i*70);setTimeout(()=>{f.remove();b.classList.remove('hide')},520+i*70)})}
@@ -902,7 +909,7 @@ function checkSetup(){if(S.free)return;let hint=null,both=true;
   if(!hint&&!both&&rowState('A').ok&&rowState('B').filled===0&&S.hintKey!=='nb'){S.hintKey='nb';const L=String(S.b).length;say('Bra! Skriv '+S.b+' på linja under, der '+(L>1?'pilene':'pila')+' viser.');for(let p=0;p<L;p++)pulse(S.cells.B[p])}
   if(both){S.phase='solve';S.hintKey='';$('sheet').classList.remove('locked');for(const r of['A','B'])for(let p=0;p<S.cols;p++)S.cells[r][p].el.classList.remove('ok','bad');
     S.mcols=S.op==='-'?S.n:S.a+S.b>=10**S.n?S.n+1:S.n;S.mat=matFor(S.a,S.b,S.mcols);renderMat();addCatchers();
-    say(['Flott oppstilt! Enerne står under enerne, og tierne under tierne.',S.op==='-'?'Begynn med enerne: har vi nok enere til å ta bort '+dig(S.b,0)+'?':'Begynn med enerne: hvor mange enere blir det til sammen?'].concat(S.op==='-'?['Er det ikke nok, trykker du på den grønne knappen.']:['Blir det 10 eller mer, trykker du på den grønne knappen.']));pulse(S.cells.ans[0])}}
+    say(['Flott oppstilt! Enerne står under enerne, og tierne under tierne.',S.op==='-'?'Begynn med enerne: har vi mange nok enere til å ta bort '+dig(S.b,0)+'?':'Begynn med enerne: hvor mange enere blir det til sammen?'].concat(S.op==='-'?['Er det ikke mange nok, trykker du på den grønne knappen.']:['Blir det 10 eller mer, trykker du på den grønne knappen.']));pulse(S.cells.ans[0])}}
 function buildSheet(){const sh=$('sheet'),n=S.n,C=S.cols;sh.innerHTML='';sh.style.gridTemplateColumns=`repeat(${C+1},var(--cs))`;sh.classList.toggle('selv',S.mode==='S');
   S.cells={carry:{},A:{},B:{},ans:{}};const add=e=>sh.append(e),blank=()=>{const d=document.createElement('div');add(d)},
     txt=(t,c)=>{const d=document.createElement('div');d.className=c;d.textContent=t;add(d)};
@@ -955,7 +962,7 @@ function addCatchers(){if(S.op!=='-')return;for(let q=1;q<S.n;q++){const c=S.cel
     if(d>r.width*.3&&L/d<1.7)userStrike(q)})}}
 function canGive(q){const i=subInfo(S.a,S.b);return !!i.bo[q-1]}
 function userStrike(q){if(S.uStruck[q]||S.got[q]&&S.cells.carry[q]?.el.querySelector('.strike'))return;
-  if(!canGive(q)){say(`Her trenger vi ikke veksle. ${HD[q-1]} har nok til å ta bort ${dig(S.b,q-1)}.`);return}
+  if(!canGive(q)){say(`Her trenger vi ikke veksle. ${HD[q-1]} har mange nok til å ta bort ${dig(S.b,q-1)}.`);return}
   S.uStruck[q]=true;strikeOn(S.cells.A[q],getComputedStyle(document.body).color);S.cells.A[q].el.classList.remove('wantS');
   if(S.waitQ!==null&&S.waitRes){if(q===S.waitQ){const r=S.waitRes;S.waitRes=null;S.waitQ=null;r()}else{say(`Prøv å stryke over sifferet hos ${def(S.waitQ)}.`);S.uStruck[q]=false;S.cells.A[q].el.querySelector('.strike')?.remove()}return}
   if(!S.busy){const f=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(f!==undefined)step(f)}}
@@ -976,7 +983,7 @@ async function stepSub(p){S.busy=true;hl(p);const st=S.mat[p],have=()=>st.t+st.g
   if(st.s>0){await takeAway(p,lead);renderCol(p);await sleep(300)}
   const left=have(),top=p===S.n-1&&p>0&&left===0;
   say([lead,`${st.s?`Vi tok bort ${st.s}. `:''}Det ligger igjen ${left} ${wd(left,p)}.`,top?`Da trenger vi ikke skrive noe foran svaret.`:S.cells.ans[p].value===left?'Det har du allerede skrevet i svaret. Riktig!':`Skriv ${left} i svaret under ${def(p)}.`]);if(!top)pulse(S.cells.ans[p]);
-  S.done[p]=true;S.busy=false;evaluate();const nq=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(nq!==undefined&&!S.demo){const g0=S.gen;sleepT(900).then(()=>{if(S.gen!==g0||S.busy||S.done[nq]||S.demo)return;if(!S.mat[nq].s||S.cells.ans[nq]?.value!=null){step(nq);return}hl(nq);say([`Nå tar vi ${def(nq)}. Har vi nok ${many(nq)} til å ta bort?`,'Er det ikke nok, trykker du på den grønne knappen.']);pulse(S.cells.ans[nq])})}}
+  S.done[p]=true;S.busy=false;evaluate();const nq=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(nq!==undefined&&!S.demo){const g0=S.gen;sleepT(900).then(()=>{if(S.gen!==g0||S.busy||S.done[nq]||S.demo)return;if(!S.mat[nq].s||S.cells.ans[nq]?.value!=null){step(nq);return}hl(nq);sayNeste([`Nå tar vi ${def(nq)}. Har vi mange nok ${many(nq)} til å ta bort?`,'Er det ikke mange nok, trykker du på den grønne knappen.']);pulse(S.cells.ans[nq])})}}
 async function borrow(q,p){/*lånemetoden*/const sq=S.mat[q];
   if(sq.t+sq.g-sq.r<=0){say([`Men det er ingen ${many(q)} å veksle! Da må vi først veksle 1 ${one(q+1)} om til 10 ${many(q)}.`]);await sleepT(1800);await borrow(q+1,q);await sleep(300)}
   hl(q);const colQ=$('mc'+q),colP=$('mc'+p),src=[...colQ.querySelectorAll('[data-z=a] .blk:not(.took)')].pop();
@@ -1003,7 +1010,7 @@ function place(e,x,y,w,h){e.style.left=x+'px';e.style.top=y+'px';e.style.width=w
 function mk(cl,parent){const e=document.createElement('div');e.className=cl;(parent||document.body).append(e);return e}
 async function exchange(p,lead,tot){const col=$('mc'+p),nx=$('mc'+(p+1)),bl=[...col.querySelectorAll('.blk')].slice(0,10),U=parseFloat(getComputedStyle($('mat')).getPropertyValue('--u'))||17,s0=[{w:.83*U,h:5.3*U,dx:0,dy:.53*U},{w:2.45*U,h:2.45*U,dx:.245*U,dy:0},{w:2.8*U,h:2.8*U,dx:0,dy:.28*U}][Math.min(p,2)],K=1.7,sh={w:s0.w*K,h:s0.h*K,dx:s0.dx*K,dy:s0.dy*K};
   const cr=col.getBoundingClientRect(),nr=nx.getBoundingClientRect(),tx=(nr.right+cr.left)/2-sh.w/2,ty=Math.max(cr.top+70,cr.top+cr.height*.45-sh.h/2);
-  bl.forEach(b=>b.classList.add('grp'));say([lead,`Vi har ${tot} ${many(p)}. Det er nok til å veksle! Vi teller 10 ${many(p)} …`]);await sleepT(1400);bl.forEach(b=>b.classList.remove('grp'));
+  bl.forEach(b=>b.classList.add('grp'));say([lead,`Vi har ${tot} ${many(p)}. Det er mange nok til å veksle! Vi teller 10 ${many(p)} …`]);await sleepT(1400);bl.forEach(b=>b.classList.remove('grp'));
   const ghost=mk('ghost'),cnt=mk('cnt');place(ghost,tx-5,ty-5,sh.w+10,sh.h+10);cnt.style.left=(tx+sh.w/2)+'px';cnt.style.top=(ty-14)+'px';cnt.textContent='0';
   const cl=bl.map(b=>{const r=b.getBoundingClientRect(),c=mk(b.className+' clone');place(c,r.left,r.top,r.width,r.height);b.classList.add('hide');return c});
   await sleep(300);
@@ -1037,16 +1044,16 @@ function evaluate(){const sum=S.op==='-'?S.a-S.b:S.a+S.b,len=String(sum).length;
     if(c.value===exp||(exp===0&&c.value===0))c.el.classList.add('ok');else{c.el.classList.add('bad');hint=hint||['c'+p+c.value,exp?`Vi vekslet 10 ${many(p-1)} til 1 ${one(p)}. Minnetallet skal være 1.`:`Ble det 10 eller flere ${many(p-1)}? Hvis ikke, trenger vi ikke noe minnetall her.`]}}
   if(hint&&hint[0]!==S.hintKey){S.hintKey=hint[0];say(hint[1])}
   if(!hint&&!all&&S.op!=='-'&&!S.busy&&!S.demo){const g0=S.gen;sleepT(350).then(()=>{if(S.gen===g0)plussNext()})}
-  if(all&&!S.won&&S.done.filter(Boolean).length>=S.n){S.won=true;$('sheet').classList.add('won');if(S.op==='-')S.mat.forEach((m,i)=>{if(!m.clean){m.clean=true;renderCol(i)}});hl(-1);const b=$('bub');say(S.op==='-'?[`Hurra! ${S.a} − ${S.b} = ${sum}.`,(subInfo(S.a,S.b).bo.some(Boolean)?'Du vekslet og tok bort akkurat som klossene viste.':'Her var det nok i hver kolonne, så vi trengte ikke å veksle!')+' Trykk «'+$('newB').textContent+'» for en til!']:[`Hurra! ${S.a} + ${S.b} = ${sum}.`,(addCarries(S.a,S.b).some(Boolean)?'Du brukte minnetall akkurat som klossene viste.':'Her ble det aldri 10 eller flere, så vi trengte ikke minnetall!')+' Trykk «'+$('newB').textContent+'» for en til!']);b.classList.add('win');$('mat').querySelectorAll('.blk').forEach(x=>x.classList.add('pop'))}}
+  if(all&&!S.won&&S.done.filter(Boolean).length>=S.n){S.won=true;$('sheet').classList.add('won');if(S.op==='-')S.mat.forEach((m,i)=>{if(!m.clean){m.clean=true;renderCol(i)}});hl(-1);const b=$('bub');say(S.op==='-'?[`Hurra! ${S.a} − ${S.b} = ${sum}.`,(subInfo(S.a,S.b).bo.some(Boolean)?'Du vekslet og tok bort akkurat som klossene viste.':'Her var det mange nok i hver kolonne, så vi trengte ikke å veksle!')+' Trykk «'+$('newB').textContent+'» for en til!']:[`Hurra! ${S.a} + ${S.b} = ${sum}.`,(addCarries(S.a,S.b).some(Boolean)?'Du brukte minnetall akkurat som klossene viste.':'Her ble det aldri 10 eller flere, så vi trengte ikke minnetall!')+' Trykk «'+$('newB').textContent+'» for en til!']);b.classList.add('win');$('mat').querySelectorAll('.blk').forEach(x=>x.classList.add('pop'))}}
 
 function plussNext(){if(S.busy||S.won||S.demo||S.phase!=='solve'||S.op==='-')return;const q=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(q===undefined||q===0)return;
   for(let p=0;p<q;p++){const c=S.cells.ans[p];if(!c||!c.el.classList.contains('ok'))return}
   const cc=S.cells.carry[q],need=carryOut(q-1);
-  if(need&&cc&&cc.value===null){if(S.hintKey!=='mc'+q){S.hintKey='mc'+q;say(`Husk minnetallet! Skriv det i den grønne ruta over ${def(q)}.`);pulse(cc)}return}
+  if(need&&cc&&cc.value===null){if(S.hintKey!=='mc'+q){S.hintKey='mc'+q;sayNeste(`Husk minnetallet! Skriv det i den grønne ruta over ${def(q)}.`);pulse(cc)}return}
   if(cc&&cc.value!==null&&!cc.el.classList.contains('ok'))return;
   if(S.cells.ans[q]&&S.cells.ans[q].value!==null)return;
   if(S.hintKey==='nx'+q)return;S.hintKey='nx'+q;hl(q);
-  say(q>=S.n?`Nå tar vi ${def(q)}. Minnetallet går rett ned i svaret.`:[`Nå tar vi ${def(q)}. Hvor mange ${many(q)} blir det til sammen?`,'Blir det 10 eller mer, trykker du på den grønne knappen.']);pulse(S.cells.ans[q])}
+  sayNeste(q>=S.n?`Nå tar vi ${def(q)}. Minnetallet går rett ned i svaret.`:[`Nå tar vi ${def(q)}. Hvor mange ${many(q)} blir det til sammen?`,'Blir det 10 eller mer, trykker du på den grønne knappen.']);pulse(S.cells.ans[q])}
 // ---------- når eleven har skrevet noe ----------
 function changed(c){if(c&&c.el&&c.value!==null)arrowsOff(c.el);if(c.kind==='vin'||c.kind==='vst'){dvChanged(c);return}if(c.kind==='din'||c.kind==='dans'){dChanged(c);return}if(c.kind[0]==='q'){g2Changed(c);return}if(c.kind==='oin'||c.kind==='oans'||c.kind==='ocar'){goChanged(c);return}if(c.kind==='gans'||c.kind==='gin'){gChanged(c);return}if(c.kind==='ans')setTimeout(()=>updTally(c.place));if(c.kind==='in'){const p=c.place,z=S.cells.A[p]===c?'a':'b';if(S.op==='-')S.mat[p][z==='a'?'t':'s']=c.value||0;else S.mat[p][z]=c.value||0;renderCol(p);flyFrom(c,p,z);checkSetup();return}if(S.phase==='setup')return;
   if(S.tapP!=null&&c.kind==='ans'&&c.place===S.tapP&&c.value!=null){const L=String(S.a-S.b).length;if(c.place>=L){c.el.classList.add('bad');say(c.value===0?'Vi skriver ikke 0 foran svaret. Visk det ut, og trykk bort klossene.':'Her skal det ikke stå noe tall.');return}if(c.value===dig(S.a-S.b,c.place))autoTake(c.place);else{c.el.classList.add('bad');say('Ikke helt. Trykk bort klossene, så ser du hvor mange som blir igjen.')}return}
@@ -1146,7 +1153,7 @@ function gCheck(){const A=G.cells.A,B=G.cells.B;A.el.classList.remove('ok','bad'
   if(A.value===null){if(B.value!==null)say('Skriv det første tallet også. Det viser hvor mange klosser det er i hver gruppe.');pulse(A);return}
   if(B.value===null){say([`Én gruppe med ${A.value} ${gW(A.value,'kloss','klosser')}.`,'Skriv det andre tallet. Det viser hvor mange grupper vi skal ha.']);pulse(B);return}
   G.a=A.value;G.b=B.value;G.ph='solve';A.el.classList.add('fixed');B.el.classList.add('fixed');$('gq').classList.remove('locked');if(!G.busy)gMerge()}
-function gAfterRows(){const A=G.A,R=G.B;say([`Nå har vi ${R} ${gW(R,'rad','rader')} med ${A} i hver rad.`,'Hvor mange klosser er det til sammen? Skriv svaret i rutene.']);
+function gAfterRows(){const A=G.A,R=G.B;sayNeste([`Nå har vi ${R} ${gW(R,'rad','rader')} med ${A} i hver rad.`,'Hvor mange klosser er det til sammen? Skriv svaret i rutene.']);
   if(G.cells.T.value!==null||G.cells.E.value!==null)gEval();else pulse(G.cells[A*R>=10?'T':'E'])}
 async function gBundle(quiet){if(G.bund)return;G.bund=true;G.busy=true;const u=G.uR,L=G.L,P=L.P,m=$('gm');
   if(!quiet)say(P>=10?['Vi legger ti og ti klosser sammen til en tierstang.','Se, vi teller til ti!']:['Det er færre enn ti klosser.','Da kan vi ikke lage noen tierstang. Alle blir enere.']);
@@ -1240,7 +1247,7 @@ function dCheck(c){const{H,T,E,B}=DL.cells;clearTimeout(DL.tm);for(const x of[H,
     if(Math.floor(N/dv)>9){dGoDV(N,dv);return}
     DL.n=N;DL.d=dv}
   DL.ph='solve';DL.k=0;for(const x of[T,E,B])x.el.classList.add('fixed');$('dq').classList.remove('locked');dBtn();dLabels();
-  const n=DL.n,d=DL.d;say([`Vi skal dele ${n} ${dKl(n)} likt på ${d} ${dGr(d)}.`,'Trykk «Del ut én til hver gruppe».'+(DL.rest?(d>1?' Del ut så lenge det er nok til alle gruppene.':''):d>1?' Hvor mange får hver gruppe når haugen er tom?':' Hvor mange får gruppa når haugen er tom?')]);setTimeout(()=>{const db=$('dDealB');if(db&&!db.hidden)arrowOn(db)},80);
+  const n=DL.n,d=DL.d;say([`Vi skal dele ${n} ${dKl(n)} likt på ${d} ${dGr(d)}.`,'Trykk «Del ut én til hver gruppe».'+(DL.rest?(d>1?' Del ut så lenge det er mange nok til alle gruppene.':''):d>1?' Hvor mange får hver gruppe når haugen er tom?':' Hvor mange får gruppa når haugen er tom?')]);setTimeout(()=>{const db=$('dDealB');if(db&&!db.hidden)arrowOn(db)},80);
   if(DL.cells.Q.value!==null)dEval()}
 async function dRound(fast){const d=DL.d,j=DL.k,u=DL.L.u;DL.busy=true;dBtn();
   for(let k=0;k<d;k++){const e=DL.pile.pop();if(!e)break;DL.grp[k].push(e);const p=dSlot(k,j);setB(e,p.x,p.y,u,u);dLabels();await sleep(fast?45:120)}
@@ -1249,8 +1256,8 @@ async function dDeal(){if(DL.busy||DL.ph!=='solve'||DL.won||DL.pile.length<DL.d)
   dMark();if(DL.cells.Q.value!==null||(DL.cells.R&&DL.cells.R.value!==null)){dEval();return}dAfter()}
 function dMark(){if(DL.pile.length<DL.d)DL.pile.forEach(e=>e.classList.add('sel'))}
 function dAfter(){const n=DL.pile.length,k=DL.k,d=DL.d;
-  if(n>=d)say([d>1?`Nå har hver gruppe ${k}.`:`Nå har gruppa ${k}.`,`Det er ${n} igjen i haugen. `+(DL.rest&&d>1?'Det er nok til alle gruppene. Del ut en gang til.':'Del ut en gang til.')]),setTimeout(()=>{const db=$('dDealB');if(db&&!db.hidden)arrowOn(db)},80);
-  else if(n){say([`Det er ${n} igjen. Det er ikke nok til alle de ${d} gruppene.`,`${n} blir til overs. Det kaller vi rest.`,'Skriv hvor mange det er i hver gruppe, og resten i rest-ruta.']);pulse(DL.cells.Q)}
+  if(n>=d)say([d>1?`Nå har hver gruppe ${k}.`:`Nå har gruppa ${k}.`,`Det er ${n} igjen i haugen. `+(DL.rest&&d>1?'Det er mange nok til alle gruppene. Del ut en gang til.':'Del ut en gang til.')]),setTimeout(()=>{const db=$('dDealB');if(db&&!db.hidden)arrowOn(db)},80);
+  else if(n){say([`Det er ${n} igjen. Det er ikke mange nok til alle de ${d} gruppene.`,`${n} blir til overs. Det kaller vi rest.`,'Skriv hvor mange det er i hver gruppe, og resten i rest-ruta.']);pulse(DL.cells.Q)}
   else{say(['Haugen er tom.'+(d>1?` Alle de ${d} gruppene har fått like mange.`:'')+(DL.rest?' Ingenting ble til overs.':''),'Tell klossene i én gruppe, og skriv svaret i '+(DL.rest?'ruta etter likhetstegnet.':'den siste ruta.')]);pulse(DL.cells.Q)}}
 function dEval(){const c=DL.cells.Q,R=DL.cells.R,n=DL.n,d=DL.d,q=Math.floor(n/d),r=n%d;
   if(DL.won){if(c.value===q)c.el.classList.add('ok');if(R&&R.value===r)R.el.classList.add('ok');return}if(DL.ph!=='solve'||DL.busy)return;
@@ -1258,11 +1265,11 @@ function dEval(){const c=DL.cells.Q,R=DL.cells.R,n=DL.n,d=DL.d,q=Math.floor(n/d)
   if(c.value===null){if(rv!==null){say('Skriv først hvor mange det blir i hver gruppe, i ruta etter likhetstegnet.');pulse(c)}return}
   if(c.value===q&&(rv===r||(rv===null&&r===0))){dWin();return}
   if(c.value===q){c.el.classList.add('ok');if(rv===null||left){dRest();return}R.el.classList.add('bad');say(['Ikke helt.',r?'Tell klossene som ble til overs i haugen.':'Haugen er tom. Da er resten 0.']);return}
-  if(rv!==null&&c.value<q&&c.value*d+rv===n){c.el.classList.add('bad');R.el.classList.add('bad');say([`${c.value} i hver gruppe og ${rv} til overs blir ${n}, men resten er for stor.`,`${rv} klosser er nok til å gi alle de ${d} gruppene én til. Resten må være mindre enn ${d}.`]);return}
+  if(rv!==null&&c.value<q&&c.value*d+rv===n){c.el.classList.add('bad');R.el.classList.add('bad');say([`${c.value} i hver gruppe og ${rv} til overs blir ${n}, men resten er for stor.`,`${rv} klosser er mange nok til å gi alle de ${d} gruppene én til. Resten må være mindre enn ${d}.`]);return}
   c.el.classList.add('bad');say(['Ikke helt.',left?'Del ut klossene, og tell hvor mange det blir i hver gruppe.':'Tell klossene i én gruppe en gang til.'])}
 async function dRest(){const d=DL.d,q=Math.floor(DL.n/d);if(DL.pile.length>=d){say(['Riktig!','Se hvorfor: vi deler ut klossene.']);while(DL.pile.length>=d)await dRound(true);await sleepT(200)}dMark();dLabels();
   if(DL.cells.R.value!==null||DL.cells.Q.value!==q){dEval();return}
-  say([`Riktig, det blir ${q} i hver gruppe.`,'Hvor mange klosser ble til overs? Skriv det i rest-ruta.']);pulse(DL.cells.R)}
+  sayNeste([`Riktig, det blir ${q} i hver gruppe.`,'Hvor mange klosser ble til overs? Skriv det i rest-ruta.']);pulse(DL.cells.R)}
 async function dWin(){DL.won=true;const c=DL.cells.Q,R=DL.cells.R,n=DL.n,d=DL.d,q=Math.floor(n/d),r=n%d;c.el.classList.remove('bad');c.el.classList.add('ok');if(R&&R.value!==null)R.el.classList.add('ok');dBtn();
   if(DL.pile.length>=d){say(['Riktig!','Se hvorfor: vi deler ut resten av klossene.']);while(DL.pile.length>=d)await dRound(true);await sleepT(200)}dMark();dLabels();
   $('dsheet').classList.add('won');$('dadd').innerHTML=`Sjekk: <span>${q}</span> · ${d}${r?' + '+r:''} = <b>${n}</b>`;
@@ -1379,7 +1386,7 @@ function dvCheck(){const{A,B}=DV.cells,P=DV.plan;for(const c of[...A,B])c.el.cla
   DV.ph='solve';for(const c of[...A,B])c.el.classList.add('fixed');dvStart()}
 function dvAskXch(p,cnt,pre){return new Promise(res=>{const g=S.gen;DV.busy=true;DV.xq={p,cnt,g,res};dvHl(p);const m=$('gm'),c=$('dvc'+p);if(c)c.classList.add('xq');
   let b=$('dvxB');if(!b){b=document.createElement('button');b.id='dvxB';b.className='btn go';m.append(b)}b.style.width=(DV.sw||44)+'%';b.textContent=`Veksle ${cnt} ${wd(cnt,p)} til ${cnt*10} ${many(p-1)}`;
-  say((pre||[]).concat([`Det er ikke nok ${many(p)} til alle de ${DV.d} gruppene. Vi må veksle.`,`Trykk på ${cnt===1?one(p)+'en':def(p)} for å veksle ${cnt===1?'den':'dem'} til ${many(p-1)}.`]));pulse(b)})}
+  sayNeste((pre||[]).concat([`Har vi mange nok ${many(p)} til alle de ${DV.d} gruppene? Nei, bare ${cnt}. Vi må veksle.`,`Trykk på ${cnt===1?one(p)+'en':def(p)} for å veksle ${cnt===1?'den':'dem'} til ${many(p-1)}.`]));pulse(b)})}
 async function dvXgo(){const x=DV.xq;if(!x||x.g!==S.gen)return;DV.xq=null;const b=$('dvxB');if(b)b.remove();const c=$('dvc'+x.p);if(c)c.classList.remove('xq');await dvXch(x.p,x.cnt);if(x.g===S.gen)x.res()}
 $('gm').addEventListener('click',e=>{if(isDV()&&DV.xq&&(e.target.closest('#dvxB')||e.target.closest('#dvc'+DV.xq.p)))dvXgo()});
 async function dvStart(){const s=DV.plan.st[0],g=S.gen;if(s.two){await dvAskXch(s.p+1,DV.plan.a[0],dvPre().concat([`I deling begynner vi helt til venstre, med ${def(s.p+1)}.`]));if(g!==S.gen)return;DV.busy=false}dvNext()}
@@ -1389,12 +1396,13 @@ function dvNext(){const s=DV.plan.st[DV.si];if(!s){dvWin();return}
     if(up.length){DV.busy=true;const g=S.gen;(async()=>{for(const p of up){await dvAskXch(p,DV.stock[p][0]+DV.stock[p][1],[]);if(g!==S.gen)return}DV.busy=false;dvNext()})();return}}
   s.cell.el.classList.remove('void');if(s.sg){s.sg.classList.remove('void');if(s.rl)s.rl.classList.remove('void')}
   {const g=s.t==='m'?s.mg:s.t==='r'?s.rg:null;if(g&&s.j===0)g.forEach(o=>o.cell.el.classList.remove('void'))}dvHl(s.t==='b'?-1:s.p);requestAnimationFrame(()=>dvMark(s));
-  if(s.cell.value!==null){dvChanged(s.cell);return}if(!((s.t==='m'||s.t==='r')&&s.j>0))say(dvPre().concat(dvAsk(s)));pulse(s.cell)}
+  if(s.cell.value!==null){dvChanged(s.cell);return}if(!((s.t==='m'||s.t==='r')&&s.j>0))sayNeste(dvPre().concat(dvAsk(s)));pulse(s.cell)}
 function dvAsk(s){const d=DV.d,p=s.p,gr=`${d} grupper`,a0=DV.plan.a[0];
   if(s.t==='rr')return[`Nå er det for få klosser igjen til at alle de ${d} gruppene kan få én til.`,'Det som er igjen, er til overs. Skriv det i rest-ruta.'];
-  if(s.t==='q'){const ask=!s.partial?`Det er ingen ${many(p)} å dele ut. Hva skriver vi i svaret da?`:s.partial<d?`${s.partial} ${wd(s.partial,p)} er ikke nok til ${gr}. Hva skriver vi i svaret da?`:`Hvor mange ${many(p)} får hver gruppe? Skriv det i svaret, i ${LB[p]}-ruta.`;
-    if(s.first)return s.two?[`${a0} ${wd(a0,p+1)} ble ${a0*10} ${many(p)}. Nå har vi ${s.partial} ${many(p)}.`,ask]:[`I deling begynner vi helt til venstre, med ${def(p)}.`,`${s.partial} ${wd(s.partial,p)} skal deles på ${gr}. `+ask];
-    if(!s.partial)return[ask];return[s.prevR?`${s.prevR} ${wd(s.prevR,p+1)} ble ${s.prevR*10} ${many(p)}. Med ${s.brought} til har vi ${s.partial} ${many(p)}.`:`Nå har vi ${s.partial} ${wd(s.partial,p)} å dele ut.`,ask]}
+  if(s.t==='q'){const sp=s.partial,mn=`Har vi mange nok ${many(p)} til alle de ${d} gruppene?`;
+    const ask=!sp?[`Det er ingen ${many(p)} å dele ut. Hva skriver vi i svaret da?`]:sp<d?[`${mn} Nei, bare ${sp}. Hva skriver vi i svaret da?`]:[`${mn} Ja, vi har ${sp}.`,`Hvor mange ${many(p)} får hver gruppe? Skriv det i svaret, i ${LB[p]}-ruta.`];
+    if(s.first)return(s.two?[`${a0} ${wd(a0,p+1)} ble ${a0*10} ${many(p)}. Nå har vi ${sp} ${many(p)}.`]:[`I deling begynner vi helt til venstre, med ${def(p)}.`]).concat(ask);
+    if(!sp)return ask;return(s.prevR?[`${s.prevR} ${wd(s.prevR,p+1)} ble ${s.prevR*10} ${many(p)}. Med ${s.brought} til har vi ${sp} ${many(p)}.`]:[]).concat(ask)}
   if(s.full&&s.t==='m')return[`Hver gruppe fikk ${s.q} ${wd(s.q,p)}. Til sammen har vi delt ut ${s.q} · ${d} = ${s.m} ${wd(s.m,p)}.`,p?`${s.m} ${wd(s.m,p)} er ${s.M}. Skriv ${s.M} under ${s.R}, ett siffer i hver rute.`:`Skriv ${s.M} under ${s.R}.`];
   if(s.full&&s.t==='r')return['Hvor mange klosser er igjen i haugen?',`Tell klossene i haugen, eller regn ut ${s.R} − ${s.M}. Skriv svaret under streken.`];
   if(s.t==='m')return[`Hver gruppe fikk ${s.q} ${wd(s.q,p)}. Hvor mange ${many(p)} har vi delt ut til sammen?`,`Regn ut ${s.q} · ${d}, og skriv det under ${s.partial}.`];
@@ -1402,7 +1410,7 @@ function dvAsk(s){const d=DV.d,p=s.p,gr=`${d} grupper`,a0=DV.plan.a[0];
   return[s.zero?`Vi fikk ikke delt ut noen ${many(p)}.`:s.r?`${s.r} ${wd(s.r,p)} er igjen.`:`Ingen ${many(p)} er igjen.`,`Flytt ned neste siffer: skriv ${s.exp} i ruta som blinker.`]}
 function dvAns(s){const d=DV.d;
   if(s.t==='rr')return[`${s.exp} ${dKl(s.exp)} ble til overs. Skriv ${s.exp} i rest-ruta.`];
-  if(s.t==='q')return!s.partial?['Ingen å dele ut betyr 0 til hver gruppe. Skriv 0 i svaret.']:s.partial<d?[`${s.partial} er ikke nok til ${d} grupper. Skriv 0 i svaret.`]:[`${s.partial} : ${d} = ${s.q}`+(s.r?`, og ${s.r} til overs`:'')+`. Skriv ${s.q} i svaret.`];
+  if(s.t==='q')return!s.partial?['Ingen å dele ut betyr 0 til hver gruppe. Skriv 0 i svaret.']:s.partial<d?[`${s.partial} er ikke mange nok til ${d} grupper. Skriv 0 i svaret.`]:[`${s.partial} : ${d} = ${s.q}`+(s.r?`, og ${s.r} til overs`:'')+`. Skriv ${s.q} i svaret.`];
   if(s.full&&s.t==='m')return[`${s.q} · ${d} = ${s.m}`+(s.p?` ${many(s.p)}, altså ${s.M}`:'')+`. Skriv ${s.M} under ${s.R}.`];
   if(s.full&&s.t==='r')return[`${s.R} − ${s.M} = ${s.R2}. Skriv ${s.R2} under streken.`];
   if(s.t==='m')return[`${s.q} · ${d} = ${s.m}. Skriv ${s.m} under ${s.partial}.`];
@@ -1488,7 +1496,7 @@ async function goGather(){GO.busy=true;const{a,b}=GO;await sleep(500+b*260);
   GO.busy=false;goNext()}
 function goHl(p){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));if(p<0)return;$('gc'+p)?.classList.add('hl');for(const r of['car','A','B','ans'])GO.cells[r][p]?.el.classList.add('hl')}
 function goPrompt(p){const{a,b}=GO,d=p<3?dig(a,p):0,ci=goCi(p),has=p<String(a).length;goHl(p);goArrow(has?p:-1);
-  say(has?[`${HD[p]}: ${b} ${gW(b,'gruppe','grupper')} med ${d} ${wd(d,p)} i hver.`+(ci?` Husk ${ci} i minne.`:''),`Regn ut, og skriv det siste sifferet i den gule svarruta. Eller trykk «Vis meg neste steg».`,'Blir det 10 eller mer, trykker du på den grønne knappen.']
+  sayNeste(has?[`${HD[p]}: ${b} ${gW(b,'gruppe','grupper')} med ${d} ${wd(d,p)} i hver.`+(ci?` Husk ${ci} i minne.`:''),`Regn ut, og skriv det siste sifferet i den gule svarruta. Eller trykk «Vis meg neste steg».`,'Blir det 10 eller mer, trykker du på den grønne knappen.']
     :[`${HD[p]}: Her har vi bare minnetallet, ${ci} ${wd(ci,p)}.`,`Skriv svaret i den gule svarruta.`]);pulse(GO.cells.ans[p])}
 async function goStep(p){if(GO.busy||GO.done[p])return;GO.busy=true;goHl(p);goArrow(p<String(GO.a).length?p:-1);const{a,b}=GO,d=p<3?dig(a,p):0,n=b*d,ci=goCi(p),tot=n+ci;
   const has=p<String(a).length;say([`${HD[p]}: `+(has?`${b} · ${d} = ${n} ${wd(n,p)}`+(ci?`, pluss ${ci} i minne, blir ${tot}.`:'.'):`${ci} ${wd(ci,p)} fra minne.`)]);await sleepT(1600);
@@ -1503,7 +1511,7 @@ async function goEx(p,i){const col=$('gc'+p),fast=i>0,bl=[...col.querySelectorAl
   bl.forEach(x=>{x.classList.remove('grp');x.classList.add('gone')});await sleep(fast?250:650);place(cl,q.left,q.top,q.width,q.height);
     await sleep(fast?600:1050);cl.remove();nb.classList.remove('hide');bl.forEach(x=>x.remove())}
 function goNext(){const L=GO.mcols;for(let p=0;p<L;p++){const c=GO.cells.ans[p];if(!GO.done[p]){if(c.value!==null){goStep(p);return}goPrompt(p);return}
-    if(c.value===null){goHl(p);say([`Hvor mange ${many(p)} ligger igjen på matta?`,`Skriv tallet i den gule svarruta.`]);pulse(c);return}if(c.value!==dig(GO.P,p))return
+    if(c.value===null){goHl(p);sayNeste([`Hvor mange ${many(p)} ligger igjen på matta?`,`Skriv tallet i den gule svarruta.`]);pulse(c);return}if(c.value!==dig(GO.P,p))return
     const cc=GO.cells.car[p+1],ce=goCi(p+1);if(cc&&ce&&cc.value!==ce){goHl(p);cc.el.classList.add('hl');if(cc.value===null)say([`Vi vekslet til ${ce} ${wd(ce,p+1)}.`,`Skriv minnetallet i ruta over ${dig(GO.a,p+1)}-tallet.`]);pulse(cc);return}}}
 function goEval(){if(GO.ph!=='solve'||GO.busy)return;const P=GO.P,L=GO.mcols;let all=true,hint=null;
   for(let p=0;p<GO.C;p++){const c=GO.cells.ans[p],e=p<L?dig(P,p):null,t=$('gc'+p)?.querySelector('.tally');c.el.classList.remove('ok','bad');
@@ -1610,7 +1618,7 @@ function g2Steps(){const{a,b}=G2,c=G2.cells,A0=dig(a,0),A1=dig(a,1),B0=dig(b,0),
   return st}
 function g2Dim(){const c=G2.cells,i2=G2.steps.findIndex(x=>x.cell===c.d2[0]),ia=G2.steps.findIndex(x=>x.add),si=G2.si;c.c1.el.classList.toggle('dimc',si>=i2);c.c2.el.classList.toggle('dimc',ia>=0&&si>=ia)}
 function g2Go(){g2Dim();const st=G2.steps[G2.si];if(!st){g2Win();return}document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));st.cell.el.classList.add('hl');if(st.add)$('g2plus').classList.add('on');
-  g2Lit(st.lit);g2Arrow(st.ar);if(st.cell.value!==null){g2Check(st.cell);return}const pre=G2.note?[G2.note]:[];G2.note=null;say(pre.concat(st.pr));pulse(st.cell)}
+  g2Lit(st.lit);g2Arrow(st.ar);if(st.cell.value!==null){g2Check(st.cell);return}const pre=G2.note?[G2.note]:[];G2.note=null;sayNeste(pre.concat(st.pr));pulse(st.cell)}
 function g2Check(c){const st=G2.steps[G2.si];if(!st)return;const idx=G2.steps.findIndex(x=>x.cell===c);
   if(c!==st.cell){c.el.classList.remove('bad');if(c.value===null)return;if(idx<0){c.el.classList.add('bad');say(/q(c1|c2|ac)/.test(c.kind)?'Her trenger vi ikke noe minnetall. Visk det ut.':'Her skal det ikke stå noe. Visk det ut.');return}
     if(idx<G2.si){const e=G2.steps[idx].e;c.el.classList.toggle('ok',c.value===e);if(c.value!==e){c.el.classList.add('bad');say(`Den ruta var riktig. Skriv ${e} der igjen.`)}return}
@@ -1662,7 +1670,7 @@ const DEMOS={
   {id:'g_skriv2m',t:'Så skriver jeg tallet vi skal trekke fra, under. Enerne under enerne.',act:'B',par:1},
   {act:'solve'},
   {id:'g_oppstiltm',t:'Klossene viser det øverste tallet. Lappene viser hvor mange vi skal ta bort. Vi begynner med enerne.'},
-  {id:'m1_02',t:'Enerne: Vi har 8 og skal ta bort 5. Det har vi nok til!',v:'Enerne: Vi har åtte, og skal ta bort fem. Det har vi nok til!',act:'step:0',par:1},
+  {id:'m1_02',t:'Enerne: Vi har 8 og skal ta bort 5. Det har vi mange nok til!',v:'Enerne: Vi har åtte, og skal ta bort fem. Det har vi mange nok til!',act:'step:0',par:1},
   {id:'m1_03',t:'Jeg trykker bort 5 enere.',v:'Jeg trykker bort fem enere.',act:'tap'},
   {act:'done:0'},
   {id:'m1_04',t:'Det ligger igjen 3. Jeg skriver 3 i svaret.',v:'Det ligger igjen tre. Jeg skriver tre i svaret.',act:'ans:0'},
@@ -1671,7 +1679,7 @@ const DEMOS={
   {act:'done:1'},
   {id:'m1_07',t:'Det blir 4 tiere igjen. Jeg skriver 4.',v:'Det blir fire tiere igjen. Jeg skriver fire.',act:'ans:1'},
   {act:'won'},
-  {id:'m1_08',t:'68 − 25 = 43. Vi hadde nok i hver kolonne, så vi trengte ikke å veksle.',v:'Sekstiåtte minus tjuefem er førtitre. Vi hadde nok i hver kolonne, så vi trengte ikke å veksle.'}]},
+  {id:'m1_08',t:'68 − 25 = 43. Vi hadde mange nok i hver kolonne, så vi trengte ikke å veksle.',v:'Sekstiåtte minus tjuefem er førtitre. Vi hadde mange nok i hver kolonne, så vi trengte ikke å veksle.'}]},
  m2:{title:'Minus med veksling',op:'-',a:52,b:27,L:[
   {id:'m2_01',t:'Vi skal regne 52 − 27. Se hva vi gjør når vi har for få!',v:'Vi skal regne femtito minus tjuesju. Se hva vi gjør når vi har for få!'},
   {id:'g_skriv1',t:'Først skriver jeg det første tallet. Enerne skal stå helt til høyre.',act:'A',par:1},
@@ -1770,7 +1778,7 @@ Object.assign(DEMOS,{
   dL('d2_01','Vi skal regne 58 : 8. Går det opp? Det får vi se!','Vi skal regne femtiåtte delt på åtte. Går det opp? Det får vi se!'),
   dL('d2_02','Jeg skriver 58 og 8. Da får vi 58 klosser og 8 grupper.','Jeg skriver femtiåtte og åtte. Da får vi femtiåtte klosser og åtte grupper.'),
   dL('d2_03','Jeg deler ut én til hver gruppe, igjen og igjen.'),
-  dL('d2_04','Nå er det bare 2 klosser igjen. Det er ikke nok til at alle de 8 gruppene får én til. De blir til overs. Det kaller vi rest.','Nå er det bare to klosser igjen. Det er ikke nok til at alle de åtte gruppene får én til. De blir til overs. Det kaller vi rest.'),
+  dL('d2_04','Nå er det bare 2 klosser igjen. Det er ikke mange nok til at alle de 8 gruppene får én til. De blir til overs. Det kaller vi rest.','Nå er det bare to klosser igjen. Det er ikke mange nok til at alle de åtte gruppene får én til. De blir til overs. Det kaller vi rest.'),
   dL('d2_05','Hver gruppe fikk 7. Jeg skriver 7 i svaret og 2 i rest-ruta.','Hver gruppe fikk sju. Jeg skriver sju i svaret og to i rest-ruta.'),
   dL('d2_06','58 : 8 = 7 rest 2. Sjekk: 7 · 8 = 56, og 56 + 2 = 58.','Femtiåtte delt på åtte er sju, rest to. Sjekk: sju ganger åtte er femtiseks, og femtiseks pluss to er femtiåtte.')],
   async run(D,g){DL.mode='R';dSetup(58,8);const c=DL.cells;
@@ -1783,14 +1791,14 @@ Object.assign(DEMOS,{
  d3:{title:'Deling stilt opp',op:':',L:[
   dL('d3_01','Vi skal regne 372 : 3 med oppstilling. Vi deler 372 klosser på 3 grupper.','Vi skal regne tre hundre og syttito delt på tre med oppstilling. Vi deler tre hundre og syttito klosser på tre grupper.'),
   dL('d3_02','Jeg skriver 372 og 3. I haugen ligger 3 hundrere, 7 tiere og 2 enere.','Jeg skriver tre hundre og syttito og tre. I haugen ligger tre hundrere, sju tiere og to enere.'),
-  dL('d3_03','I deling begynner vi helt til venstre, med hundrerne. 3 hundrere delt på 3 grupper blir 1 hundrer til hver.','I deling begynner vi helt til venstre, med hundrerne. Tre hundrere delt på tre grupper blir én hundrer til hver.'),
+  dL('d3_03','I deling begynner vi helt til venstre, med hundrerne. Har vi mange nok hundrere til 3 grupper? Ja, 3. Det blir 1 hundrer til hver.','I deling begynner vi helt til venstre, med hundrerne. Har vi mange nok hundrere til tre grupper? Ja, tre. Det blir én hundrer til hver.'),
   dL('d3_04','Vi har delt ut 3 hundrere. Det er 300. Jeg skriver 300 under 372.','Vi har delt ut tre hundrere. Det er tre hundre. Jeg skriver tre hundre under tre hundre og syttito.'),
   dL('d3_05','372 − 300 = 72. Det er akkurat det som ligger igjen i haugen: 7 tiere og 2 enere.','Tre hundre og syttito minus tre hundre er syttito. Det er akkurat det som ligger igjen i haugen: sju tiere og to enere.'),
-  dL('d3_06','Nå tierne: 7 tiere delt på 3 grupper blir 2 tiere til hver.','Nå tierne: sju tiere delt på tre grupper blir to tiere til hver.'),
+  dL('d3_06','Så tar vi tierne. Har vi mange nok tiere til 3 grupper? Ja, 7. Det blir 2 tiere til hver.','Så tar vi tierne. Har vi mange nok tiere til tre grupper? Ja, sju. Det blir to tiere til hver.'),
   dL('d3_07','Vi har delt ut 6 tiere. Det er 60. Jeg skriver 60 under 72.','Vi har delt ut seks tiere. Det er seksti. Jeg skriver seksti under syttito.'),
   dL('d3_08','72 − 60 = 12. Det ligger igjen 1 tier og 2 enere.','Syttito minus seksti er tolv. Det ligger igjen én tier og to enere.'),
-  dL('d3_09','1 tier er ikke nok til 3 grupper. Da veksler vi den til 10 enere. Nå har vi 12 enere.','Én tier er ikke nok til tre grupper. Da veksler vi den til ti enere. Nå har vi tolv enere.'),
-  dL('d3_10','12 enere delt på 3 grupper blir 4 til hver.','Tolv enere delt på tre grupper blir fire til hver.'),
+  dL('d3_09','Har vi mange nok tiere igjen? Nei, bare 1. Da veksler vi den til 10 enere. Nå har vi 12 enere.','Har vi mange nok tiere igjen? Nei, bare én. Da veksler vi den til ti enere. Nå har vi tolv enere.'),
+  dL('d3_10','Har vi mange nok enere? Ja, 12. 12 enere delt på 3 grupper blir 4 til hver.','Har vi mange nok enere? Ja, tolv. Tolv enere delt på tre grupper blir fire til hver.'),
   dL('d3_11','Vi har delt ut 12. 12 − 12 = 0. Ingenting er igjen.','Vi har delt ut tolv. Tolv minus tolv er null. Ingenting er igjen.'),
   dL('d3_12','372 : 3 = 124. Hver gruppe fikk 1 hundrer, 2 tiere og 4 enere.','Tre hundre og syttito delt på tre er hundre og tjuefire. Hver gruppe fikk én hundrer, to tiere og fire enere.')],
   async run(D,g){S.dvFullSaved=DV.full;dvMeth(true,false);DL.mode='3';dvSetup(372,3);const c=DV.cells;
@@ -1891,7 +1899,7 @@ document.body.classList.add('menu');mRender();
 const XB=$('xchB');
 function xchMode(){const b=document.body.classList;if(S.demo||b.contains('menu'))return null;if(b.contains('go'))return 'go';if(b.contains('gange')||b.contains('del'))return null;return S.op==='-'?'-':'+'}
 function xchSync(){const m=xchMode(),row=$('xrow');row.hidden=!m;if(!m)return;
-  $('xchT').textContent=m==='-'?'Ikke nok – vi må veksle':'Det blir 10 eller mer – veksle';
+  $('xchT').textContent=m==='-'?'Ikke mange nok – vi må veksle':'Det blir 10 eller mer – veksle';
   let on=false;if(m==='go')on=GO.ph==='solve'&&!GO.won&&!GO.busy&&[...Array(GO.mcols||0).keys()].some(i=>!GO.done[i]);
   else on=S.phase==='solve'&&!S.won&&!S.busy&&!S.free&&[...Array(S.mcols||0).keys()].some(i=>!S.done[i]);XB.disabled=!on}
 setInterval(xchSync,250);
@@ -1899,7 +1907,7 @@ XB.onclick=()=>{const m=xchMode();if(!m||XB.disabled)return;XB.disabled=true;arr
   if(m==='go'){const p=[...Array(GO.mcols).keys()].find(i=>!GO.done[i]);if(p!==undefined)goStep(p);return}
   const p=[...Array(S.mcols).keys()].find(i=>!S.done[i]);if(p===undefined)return;const st=S.mat[p];
   if(m==='-'){const have=st.t+st.g-st.r;if(have<st.s){stepSub(p);return}
-    say([`Nei, vi har nok ${many(p)}.`,'Da trenger vi ikke å veksle.']);sleepT(400).then(()=>{if(!S.busy&&!S.done[p])stepSub(p)});return}
+    say([`Nei, vi har mange nok ${many(p)}.`,'Da trenger vi ikke å veksle.']);sleepT(400).then(()=>{if(!S.busy&&!S.done[p])stepSub(p)});return}
   if(p>=S.n){say('Her er det bare minnetallet. Det går rett ned i svaret.');sleepT(300).then(()=>{if(!S.busy&&!S.done[p])step(p)});return}
   const tot=st.c+st.a+st.b;if(tot>=10){step(p);return}
   say([`Nei, det blir bare ${tot} ${wd(tot,p)}.`,'Det er mindre enn 10, så vi trenger ikke å veksle.']);sleepT(400).then(()=>{if(!S.busy&&!S.done[p])step(p)})};
