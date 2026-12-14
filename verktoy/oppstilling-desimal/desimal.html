@@ -136,7 +136,7 @@ body.demo .harw,body.menu .harw{display:none}
     <div class="seg"><button id="m2" aria-pressed="true">2 siffer</button><button id="m3" aria-pressed="false">3 siffer</button><button id="mU" aria-pressed="false">Ulikt</button><button id="mS" aria-pressed="false">Skriv selv</button></div>
     <div class="seg"><button id="opP" aria-pressed="true">Pluss</button><button id="opM" aria-pressed="false">Minus</button><button id="opG" aria-pressed="false">Gange</button><button id="opD" aria-pressed="false">Deling</button></div>
     <div class="seg" id="dseg"><button id="dmO" aria-pressed="true">Tabellen</button><button id="dmR" aria-pressed="false">Med rest</button><button id="dm2" aria-pressed="false">2 siffer</button><button id="dm3" aria-pressed="false">3 siffer</button><button id="dmS" aria-pressed="false">Skriv selv</button></div>
-    <div class="seg" id="dvfseg"><button id="dvfH" aria-pressed="true">Hele tall</button><button id="dvfF" aria-pressed="false">Flytt ned</button></div>
+    <div class="seg" id="dvfseg"><button id="dvfH" aria-pressed="true">Hele verdien</button><button id="dvfF" aria-pressed="false">Flytt ned</button></div>
     <div class="seg" id="gseg"><button id="gmO" aria-pressed="true">1 siffer</button><button id="gm2" aria-pressed="false">2 siffer</button><button id="gm3" aria-pressed="false">3 siffer</button><button id="gm22" aria-pressed="false">2·2 siffer</button><button id="gmS" aria-pressed="false">Skriv selv</button></div>
   </div>
 </header>
@@ -153,7 +153,7 @@ body.demo .harw,body.menu .harw{display:none}
       <div class="mhead"><h2 id="mTitle">Pluss</h2><span>Velg oppgave</span></div>
       <div class="mlev" id="mLev"></div>
       <div class="mset" aria-label="Innstillinger">
-        <div id="mSetDel"><span class="ml">Oppstilling i deling</span><div class="mseg" role="group" aria-label="Oppstilling i deling"><button id="mHele">Hele tall</button><button id="mFlytt">Flytt ned</button></div><span class="md" id="mMetTxt"></span></div>
+        <div id="mSetDel"><span class="ml">Oppstilling i deling</span><div class="mseg" role="group" aria-label="Oppstilling i deling"><button id="mHele">Hele verdien</button><button id="mFlytt">Flytt ned</button></div><span class="md" id="mMetTxt"></span></div>
         <div id="mSetSide"><span class="ml">Skrivefeltet</span><div class="mseg" role="group" aria-label="Skrivefeltet"><button id="mV">Til venstre</button><button id="mH">Til høyre</button></div><span class="md">Til høyre passer for høyrehendte.</span></div>
         <div><span class="ml">Lyd</span><button class="mles" id="mLes"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span id="mLesT">Les opp</span></button><span class="md">Kristine leser hjelpen høyt.</span></div>
       </div>
@@ -945,11 +945,13 @@ function rForh(c){try{
   return false}
 // Sifrene i selve stykket (oppstillingen) regnes ikke med: der kommer det en ny instruks som skal leses.
 function rOppsett(c){const inn=o=>!!o&&(o===c||(typeof o==='object'&&Object.values(o).includes(c)));try{return[S.cells,GO.cells,G2.cells,DV.cells,DT.cells].some(k=>k&&(inn(k.A)||inn(k.B)))}catch(e){return false}}
+function rMidt(c){try{if(!isDV()||!DV.plan)return false;const s=DV.plan.st.find(x=>x.cell===c);return!!s&&(s.t==='m'||s.t==='r')&&s.len>1&&s.j<s.len-1}catch(e){return false}}
 function rSkriv(c){if(c.value===null||S.demo||!S.voice||rBuf){changed(c);return}
   if(rOppsett(c)){rMod=false;changed(c);return}
   let b;rBuf=[];try{changed(c)}finally{b=rBuf;rBuf=null}
   const sist=b.length?b[b.length-1]:[],ok=!document.querySelector('.cell.bad')&&(c.el.classList.contains('ok')||rForh(c));
   const nx=[...b].reverse().find(x=>x.neste);
+  if(ok&&rMidt(c)){rMod=true;const m=rMaa(sist);if(m.length)taleSay(m);return}
   if(ok&&nx){rMod=false;taleSay(nx.some(l=>R_ALT.test(l))?nx:['Riktig!'].concat(nx.filter(l=>!/^Riktig/.test(l))))}
   else if(ok){rMod=true;const m=rMaa(sist);taleSay(m.some(l=>R_ALT.test(l))?m:['Riktig!'].concat(m))}
   else{rMod=false;if(sist.length)taleSay(sist)}}
@@ -2370,10 +2372,10 @@ function mRender(){const ops=$('mOps');ops.innerHTML='';
   const db=document.createElement('button');db.type='button';db.className='demo';db.innerHTML=`<b>Demo</b><span class="ex">${mCur.demo.length} demoer</span><small>Se hvordan man gjør det, med lyd.</small>`;db.onclick=()=>mDemo(mCur);if(mCur.demo.length)L.append(db);
   $('mSetDel').hidden=mCur.k!==':';mSync()}
 function mSync(){const s=document.body.classList.contains('skrivV');$('mV').setAttribute('aria-pressed',s);$('mH').setAttribute('aria-pressed',!s);
-  $('mHele').setAttribute('aria-pressed',DV.full);$('mFlytt').setAttribute('aria-pressed',!DV.full);$('mMetTxt').textContent=DV.full?'Trekk fra hele tall: 84 − 80 = 4.':'Flytt ned neste siffer.';
+  $('mHele').setAttribute('aria-pressed',DV.full);$('mFlytt').setAttribute('aria-pressed',!DV.full);$('mMetTxt').textContent=DV.full?'Trekk fra hele verdien: 84 − 80 = 4.':'Flytt ned neste siffer.';
   $('mLes').setAttribute('aria-pressed',!!S.voice);$('mLesT').textContent=S.voice?'Les opp er på':'Les opp'}
 function mPill(o,txt,sub){const p=$('tPill');mColors(p,o);$('tSign').textContent=o.sign;$('tName').textContent=txt;$('tSub').textContent=sub||''}
-function mPillSub(){if(!mLvl)return;const dv=document.body.classList.contains('dv');$('tSub').textContent=dv?'· '+(DV.full?'Hele tall':'Flytt ned'):''}
+function mPillSub(){if(!mLvl)return;const dv=document.body.classList.contains('dv');$('tSub').textContent=dv?'· '+(DV.full?'Hele verdien':'Flytt ned'):''}
 function mGo(o,n,id){if(S.demo)stopDemo(true);document.body.classList.remove('menu');mLvl=[o,n];$(o.op).click();$(id).click();mPill(o,o.name+' · '+n);mPillSub();scrollTo(0,0);
   requestAnimationFrame(()=>{alignGrid();gReflow&&gReflow()})}
 function mDemo(o){const pk=$('demoPick');pk.querySelectorAll('.dg button').forEach(b=>b.hidden=!o.demo.includes(b.dataset.k));pk.hidden=false}
