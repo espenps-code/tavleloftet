@@ -547,6 +547,9 @@ const S={mode:'2',n:2,a:0,b:0,cols:3,mcols:2,done:[],busy:false,mat:[],cells:{ca
 // ---------- TALE: Kristine leser hjelpetekstene uten tall ----------
 // Nøkkel = linja med alle tall byttet til #. ~ fanger et ord (tier, enere, H ...).
 const TALE=[
+['Nå ganger vi # med sifferet # i #. Det står på tierplassen, så det betyr #.','Nå ganger vi med tierne.'],
+['Vi ganger altså med #, ikke med #. Da blir svaret # ganger større enn om vi ganget med #, og det får en # bakerst. Skriv # i den gule ruta først.','Det blir ti ganger mer. Derfor skriver vi null først.'],
+['Når vi ganger med tierne, blir det # ganger mer. Derfor kommer det en # helt til høyre.','Det blir ti ganger mer. Derfor skriver vi null først.'],
 ['# : # = #, og # til overs. Skriv # i svaret.','Del likt på gruppene. Det som ikke går opp, blir til overs. Skriv svaret.'],
 ['# : # = #. Skriv # i svaret.','Del likt på gruppene, og skriv hvor mange hver gruppe får.'],
 ['# : #: det er færre klosser enn grupper.','Her er det færre klosser enn grupper.'],
@@ -1593,7 +1596,7 @@ function g2Steps(){const{a,b}=G2,c=G2.cells,A0=dig(a,0),A1=dig(a,1),B0=dig(b,0),
   if(t1>=10)st.push({cell:c.d1[2],e:Math.floor(t1/10),lit:['f01'],ar:[c.B[0],c.A[1]],pr:['Skriv det som er igjen, i den gule ruta foran.'],hint:[`${t1}: Skriv ${Math.floor(t1/10)} i den gule ruta.`]});
   Object.assign(st[st.length-1],{fv2:['f01',`${B0} · ${A1*10} = ${B0*A1*10}`],strip:['S1',`${a} · ${B0} = ${d1}`],note:`Første delprodukt: ${a} · ${B0} = ${d1}.`});
   const p10=B1*A0,k2=Math.floor(p10/10),t2=B1*A1+k2;
-  st.push({cell:c.d2[0],e:0,lit:['f10','f11'],ar:null,pr:[`Nå ganger vi ${a} med tierne i ${b}: ${B1} ${wd(B1,1)}, altså ${B1*10}.`,'Da blir det ingen enere. Skriv 0 i den gule ruta.'],hint:[`Vi ganger med ${B1*10}, så enerne blir 0.`,'Skriv 0 i den gule ruta.']});
+  st.push({cell:c.d2[0],e:0,lit:['f10','f11'],ar:null,pr:[`Nå ganger vi ${a} med sifferet ${B1} i ${b}. Det står på tierplassen, så det betyr ${B1*10}.`,`Vi ganger altså med ${B1*10}, ikke med ${B1}. Da blir svaret 10 ganger større enn om vi ganget med ${B1}, og det får en 0 bakerst. Skriv 0 i den gule ruta først.`],hint:['Når vi ganger med tierne, blir det 10 ganger mer. Derfor kommer det en 0 helt til høyre.','Skriv 0 i den gule ruta.']});
   st.push({cell:c.d2[1],e:p10%10,lit:['f10'],ar:[c.B[1],c.A[0]],fv:['f10',`${B1*10} · ${A0} = ${p10*10}`],pr:[`${B1} · ${A0}: Skriv det siste sifferet i den gule ruta.`],hint:[`${B1} · ${A0} = ${p10}.`,`Skriv ${p10%10} i den gule ruta.`+(k2?` ${k2} skal i minne.`:'')]});
   if(k2)st.push({cell:c.c2,e:k2,lit:['f10'],ar:[c.B[1],c.A[0]],pr:[`${p10} er 10 eller mer.`,`Skriv minnetallet i den øverste minneruta over ${A1}-tallet.`],hint:[`Skriv ${k2} i den øverste minneruta over ${A1}-tallet.`]});
   st.push({cell:c.d2[2],e:t2%10,lit:['f11'],ar:[c.B[1],c.A[1]],pr:[`Så ${B1} · ${A1}`+(k2?`, og husk ${k2} i minne.`:'.'),'Skriv det siste sifferet i den gule ruta.'],hint:[`${B1} · ${A1} = ${B1*A1}`+(k2?`, og ${k2} i minne blir ${t2}.`:'.'),`Skriv ${t2%10} i den gule ruta.`]});
@@ -1733,7 +1736,7 @@ Object.assign(DEMOS,{
   dL('g2_02','Jeg skriver 47 og 36. Rektangelet blir 47 bredt og 36 høyt.','Jeg skriver førtisju og trettiseks. Rektangelet blir førtisju bredt og trettiseks høyt.'),
   dL('g2_03','Først ganger vi med enerne i 36. 6 · 7 = 42. Jeg skriver 2, og 4 i minne.','Først ganger vi med enerne i trettiseks. Seks ganger sju er førtito. Jeg skriver to, og fire i minne.'),
   dL('g2_04','6 · 4 = 24, pluss 4 i minne, er 28. Det blir 282.','Seks ganger fire er tjuefire, pluss fire i minne, er tjueåtte. Det blir to hundre og åttito.'),
-  dL('g2_05','Så ganger vi med tierne i 36. Det er 30, så vi skriver 0 på enerplassen først.','Så ganger vi med tierne i trettiseks. Det er tretti, så vi skriver null på enerplassen først.'),
+  dL('g2_05','Så ganger vi med sifferet 3 i 36. Det står på tierplassen og betyr 30, ti ganger mer enn 3. Derfor skriver vi 0 på enerplassen først.','Så ganger vi med sifferet tre i trettiseks. Det står på tier-plassen og betyr tretti, ti ganger mer enn tre. Derfor skriver vi null på enerplassen først.'),
   dL('g2_06','3 · 7 = 21. Jeg skriver 1, og 2 i minne.','Tre ganger sju er tjueen. Jeg skriver én, og to i minne.'),
   dL('g2_07','3 · 4 = 12, pluss 2 i minne, er 14. Det blir 1410.','Tre ganger fire er tolv, pluss to i minne, er fjorten. Det blir tusen fire hundre og ti.'),
   dL('g2_08','Til slutt legger vi sammen de to delene: 282 + 1410.','Til slutt legger vi sammen de to delene: to hundre og åttito pluss tusen fire hundre og ti.'),
