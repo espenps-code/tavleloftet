@@ -437,6 +437,10 @@ body.dv.dvlong .book{--cs:clamp(38px,7.6vw,56px)}
 svg.dvmk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:5}
 svg.dvmk rect{fill:var(--k);fill-opacity:.12;stroke:var(--k);stroke-width:3;animation:dvin .35s ease-out}
 svg.dvmk path{fill:none;stroke:var(--b);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:gdraw .6s .15s ease-out forwards}
+svg.dvmk path.cv{stroke:var(--c)}
+svg.dvmk marker path{stroke:none;stroke-dasharray:none;animation:none}
+svg.dvmk #dvah path{fill:var(--b)}
+svg.dvmk #dvah2 path{fill:var(--c)}
 @keyframes dvin{from{opacity:0}}
 .dvs .mcol{container-type:inline-size}.dvs .ls{display:none}
 @container (max-width:66px){.dvs .lf{display:none}.dvs .ls{display:inline}}
@@ -1304,7 +1308,7 @@ function dvPcs(pcs){const cs=pcs.map(o=>o.a!==undefined?DV.cells.A[o.a]:o.st.cel
 function dvMark(s){DV.mk=null;if(s){const B=DV.cells.B;
   if(s.t==='q')DV.mk={f:[[dvPcs(s.pcs),'b'],[[B],'a']]};
   else if(s.t==='rr')DV.mk={f:[[dvPcs(s.pcs),'b']]};
-  else if(s.t==='m')DV.mk={f:[[[s.qs.cell],'c'],[[B],'a']]};
+  else if(s.t==='m')DV.mk={f:[[[s.qs.cell],'c'],[[B],'a']],cv:[s.qs.cell,B]};
   else if(s.t==='r')DV.mk={f:[[dvPcs(s.pcs),'b'],[s.mg.map(o=>o.cell),'mut']]};
   else DV.mk={f:[[[DV.cells.A[s.aj]],'b']],ar:[DV.cells.A[s.aj],s.cell]}}
   const sv=$('dvsheet').querySelector('svg.dvmk');if(sv)sv.dataset.k='';dvMarkDraw()}
@@ -1313,8 +1317,9 @@ function dvMarkDraw(){const sh=$('dvsheet');let sv=sh.querySelector('svg.dvmk');
   const R=sh.getBoundingClientRect(),box=cs=>{const r=cs.map(c=>c.el.getBoundingClientRect());return{x:Math.min(...r.map(b=>b.left))-R.left,y:Math.min(...r.map(b=>b.top))-R.top,x2:Math.max(...r.map(b=>b.right))-R.left,y2:Math.max(...r.map(b=>b.bottom))-R.top}};
   const fr=DV.mk.f.map(([cs,c])=>{const b=box(cs);return`<rect x="${b.x+3}" y="${b.y+3}" width="${b.x2-b.x-6}" height="${b.y2-b.y-6}" rx="10" style="--k:var(--${c})"/>`}).join('');
   let ar='';if(DV.mk.ar){const f=box([DV.mk.ar[0]]),t=box([DV.mk.ar[1]]),x=(f.x+f.x2)/2;ar=`<path class="now" pathLength="1" d="M${x},${f.y2-2} L${x},${t.y+8}" marker-end="url(#dvah)"/>`}
+  if(DV.mk.cv){const f=box([DV.mk.cv[0]]),t=box([DV.mk.cv[1]]),x1=(f.x+f.x2)/2,x2=(t.x+t.x2)/2,y=Math.max(f.y2,t.y2)-6,up=Math.max(24,Math.abs(x1-x2)*.3);ar+=`<path class="now cv" pathLength="1" d="M${x1},${y} C${x1},${y+up} ${x2},${y+up} ${x2},${y}" marker-start="url(#dvah2)" marker-end="url(#dvah2)"/>`}
   const key=Math.round(R.width)+','+Math.round(R.height)+fr+ar;if(sv.dataset.k===key)return;sv.dataset.k=key;
-  sv.innerHTML=`<defs><marker id="dvah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--b)"/></marker></defs>${fr}${ar}`}
+  sv.innerHTML=`<defs><marker id="dvah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--b)"/></marker><marker id="dvah2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--c)"/></marker></defs>${fr}${ar}`}
 new ResizeObserver(()=>{if(isDV())requestAnimationFrame(dvMarkDraw)}).observe($('dvsheet'));
 function dvPlanFull(N,d){const a=String(N).split('').map(Number),n=a.length,st=[],ch=[],e=a[0]>=d?0:1,col=p=>1+n-p;let R=N,row=3,k=0,Rrow={};
   for(let j=0;j<n;j++)Rrow[n-1-j]={a:j};
@@ -1748,9 +1753,9 @@ Object.assign(DEMOS,{
   dL('g2_04','6 · 4 = 24, pluss 4 i minne, er 28. Det blir 282.','Seks ganger fire er tjuefire, pluss fire i minne, er tjueåtte. Det blir to hundre og åttito.'),
   dL('g2_05','Så ganger vi med sifferet 3 i 36. Det står på tierplassen og betyr 30, ti ganger mer enn 3. Derfor skriver vi 0 på enerplassen først.','Så ganger vi med sifferet tre i trettiseks. Det står på tier-plassen og betyr tretti, ti ganger mer enn tre. Derfor skriver vi null på enerplassen først.'),
   dL('g2_06','3 · 7 = 21. Jeg skriver 1, og 2 i minne.','Tre ganger sju er tjueen. Jeg skriver én, og to i minne.'),
-  dL('g2_07','3 · 4 = 12, pluss 2 i minne, er 14. Det blir 1410.','Tre ganger fire er tolv, pluss to i minne, er fjorten. Det blir tusen fire hundre og ti.'),
-  dL('g2_08','Til slutt legger vi sammen de to delene: 282 + 1410.','Til slutt legger vi sammen de to delene: to hundre og åttito pluss tusen fire hundre og ti.'),
-  dL('g2_09','47 · 36 = 1692. Hvert felt i rektangelet er en del av svaret.','Førtisju ganger trettiseks er tusen seks hundre og nittito. Hvert felt i rektangelet er en del av svaret.')],
+  dL('g2_07','3 · 4 = 12, pluss 2 i minne, er 14. Det blir 1410.','Tre ganger fire er tolv, pluss to i minne, er fjorten. Det blir ett tusen fire hundre og ti.'),
+  dL('g2_08','Til slutt legger vi sammen de to delene: 282 + 1410.','Til slutt legger vi sammen de to delene: to hundre og åttito pluss ett tusen fire hundre og ti.'),
+  dL('g2_09','47 · 36 = 1692. Hvert felt i rektangelet er en del av svaret.','Førtisju ganger trettiseks er ett tusen seks hundre og nittito. Hvert felt i rektangelet er en del av svaret.')],
   async run(D,g){G.mode='22';gNew();g2Setup(47,36);const c=G2.cells;
    const st=async n=>{for(let i=0;i<n&&alive(g);i++){await waitFor(()=>!G2.busy,g);const s=G2.steps[G2.si];if(!s)return;await writeDigit(s.cell,s.e,g)}};
    await say2(D,'g2_01',g);
