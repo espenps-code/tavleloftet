@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="nb"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Oppstilling med klosser</title>
+<title>Hele tall – Oppstilling med klosser</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -79,6 +79,9 @@ h1,h2,h3,.tpill b,.mops b,.mlev b,.mname b{font-family:'Fredoka','Atkinson Hyper
 .btn.ic[aria-pressed=true]{background:var(--tavle);border-color:var(--tavle);color:var(--paper)}
 #sideB{position:static!important;min-height:48px!important}
 #demoB{display:none}body.demo #demoB{display:inline-block}
+.mleft{display:flex;align-items:center;gap:14px}
+a.mtema{text-decoration:none;color:var(--ink)}
+.mikon{width:46px;height:46px;border-radius:12px;display:block;box-shadow:0 2px 0 var(--line)}
 body.menu .top,body.menu .main{display:none!important}
 #menu{display:none}
 body.menu #menu{display:flex;flex-direction:column;min-height:100vh;max-width:1240px;margin:auto;padding:16px max(3vw,14px) 20px;gap:14px}
@@ -140,7 +143,8 @@ body.demo .harw,body.menu .harw{display:none}
 
 <section id="menu" aria-label="Meny">
   <div class="mtop">
-    <a class="mlogo" href="./"><span class="mchalk" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L14 18.3 8.8 21l1-5.8-4.2-4.1 5.8-.8z" stroke="#F4B942" stroke-width="2.2"/><path d="M5 24h7" stroke="#5FD3BE" stroke-width="2.4"/><path d="M16 24h7" stroke="#F58F70" stroke-width="2.4"/></svg></span><span class="mname"><small>Tavleloftet</small><b>Oppstilling med klosser</b></span></a>
+    <span class="mleft"><a class="btn tback mtema" href="index.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Bytt tema</a>
+    <span class="mlogo"><img class="mikon" src="ikon-192.png" alt="" width="46" height="46"><span class="mname"><small>Oppstilling med klosser</small><b>Hele tall</b></span></span></span>
     <span class="mq">Hva vil du øve på i dag?</span>
   </div>
   <div class="mbody">
