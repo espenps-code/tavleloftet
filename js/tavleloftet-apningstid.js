@@ -41,7 +41,9 @@
     // I basen (basen.html) får en åpen oppgave bli ferdig før det stenges. De andre Lyslaget-sidene varsler og stenger som før.
     lyslaget:    { navn: 'Lyslaget',   sover: 'Robotene skal lade batteriene nå.', opptatt: /basen\.html$/.test(location.pathname) ? function () { return !!document.querySelector('#lag .overlegg, #side.apen'); } : undefined },
     // Sakuradalen: en åpen oppgave, fangst eller dyst får bli ferdig før det stenges.
-    sakuradalen: { navn: 'Sakuradalen', sover: 'Monstrene skal sove nå.', opptatt: function () { return !!document.querySelector('#lag .overlegg'); } }
+    sakuradalen: { navn: 'Sakuradalen', sover: 'Monstrene skal sove nå.', opptatt: function () { return !!document.querySelector('#lag .overlegg'); } },
+    // Opprykk (fotball): en åpen oppgave får bli ferdig før det stenges.
+    opprykk:     { navn: 'Opprykk', sover: 'Spillerne skal hvile nå.', opptatt: function () { return !!(window.OPPG && window.OPPG.aktiv()); } }
   };
   var T = TEKST[TL.verden] || { navn: TL.verdenNavn || 'Verdenen', sover: 'Nå er det pause.' };
   var CFG = window.TAVLELOFTET_FIREBASE, DB = CFG && CFG.databaseURL ? CFG.databaseURL.replace(/\/$/, '') : null;

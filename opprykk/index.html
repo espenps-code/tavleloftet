@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<script src="../js/tavleloftet-firebase.js"></script>
+<script src="../js/tavleloftet-elev.js" data-verden="opprykk"></script>
+<script src="../js/tavleloftet-apningstid.js"></script>
+<script src="../js/maal-opprykk.js"></script>
+<script src="../js/tavleloftet-framgang.js" data-verden="opprykk"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opprykk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚽%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../fonts/skrifter.css">
+<script src="oppgaver.js"></script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+<style>
+:root{--gress:#2f8f46;--gress-mork:#1f6b33;--ink:#1f3b2c;--kort:#fffdf6;--gull:#f2c230;--rod:#d8463b;--bla:#2b6cb0;--kant:#d9dfc8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:var(--ink);font-size:18px;line-height:1.4;background:linear-gradient(#cdeefa,#f3fbef)}
+h1,h2,h3{font-family:Fredoka,sans-serif;margin:0 0 8px;line-height:1.15}
+h2{font-size:1.4rem}h3{font-size:1.1rem}
+p{margin:0 0 10px}
+canvas#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:700;min-height:48px;background:var(--gress);color:#fff}
+button:disabled{background:#c3cbbb;color:#f3f5f0;cursor:not-allowed}
+button.sek{background:#e8eddc;color:var(--ink)}
+button.gull{background:var(--gull);color:#3a2a00}
+button.rod{background:var(--rod)}
+button:focus-visible,input:focus-visible{outline:4px solid #ffb300;outline-offset:2px}
+header{position:fixed;top:10px;left:10px;right:10px;display:flex;align-items:center;gap:8px;z-index:5;pointer-events:none;flex-wrap:wrap}
+header>*{pointer-events:auto}
+.skilt{background:var(--kort);border:3px solid var(--ink);border-radius:16px;padding:6px 12px;display:flex;align-items:center;gap:8px;min-width:0}
+.skilt .navn{font-family:Fredoka,sans-serif;font-weight:700;font-size:1.1rem;line-height:1.1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw}
+.skilt .liga{display:block;font-family:'Atkinson Hyperlegible',sans-serif;font-weight:400;font-size:.8rem}
+.brikke{background:var(--kort);border:3px solid var(--ink);border-radius:999px;padding:6px 12px;font-weight:700;white-space:nowrap}
+header .luft{flex:1}
+#gir{background:var(--kort);color:var(--ink);border:3px solid var(--ink);border-radius:50%;width:48px;padding:0;font-size:1.3rem}
+#tags button{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:var(--kort);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:6px 12px;min-height:44px;white-space:nowrap;font-size:.95rem;z-index:2;box-shadow:0 3px 0 rgba(31,59,44,.25)}
+#tags button.last{background:#eef0dc;border-style:dashed}
+@media(max-width:600px){#tags:not(.liste) .t{display:none}#tags:not(.liste) button{padding:6px 10px;font-size:1.05rem}}
+#tags.liste{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;z-index:2}
+#tags.liste button{position:static;transform:none}
+#panel{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;background:var(--kort);border:3px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;padding:16px;z-index:8;display:none}
+#panel.apen{display:block}
+@media(min-width:800px){#panel{left:auto;top:76px;right:12px;bottom:12px;width:410px;max-height:none;border-bottom:3px solid var(--ink);border-radius:22px}}
+.del{border-top:2px solid var(--kant);padding-top:12px;margin-top:12px}
+.rad{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.liten{font-size:.9rem;color:#4b6152}
+.proeve{background:#fff6d6;border:2px dashed #c99700;border-radius:12px;padding:8px 12px;font-size:.9rem;margin-bottom:12px}
+.klar{display:flex;gap:8px;margin:8px 0}
+.klar span{flex:1;height:18px;border-radius:9px;background:#dfe7d6}
+.klar span.pa{background:var(--gull)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stasjon{text-align:left;background:#fff;color:var(--ink);border:2px solid var(--kant);border-radius:16px;padding:12px;display:block;width:100%}
+.stasjon .ik{font-size:1.9rem;display:block}
+.stasjon small{display:block;font-weight:400;color:#4b6152;font-size:.8rem}
+.spiller{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--kant)}
+.spiller:last-child{border-bottom:0}
+.spiller .voks{flex:1;min-width:0}
+.spiller button{padding:8px 10px;font-size:.9rem}
+.pos{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.pos.K{background:#9a6412}.pos.F{background:var(--bla)}.pos.M{background:var(--gress)}.pos.A{background:var(--rod)}
+.styrke{font-weight:700;font-size:1.25rem;width:30px;text-align:center}
+.benk{opacity:.6}
+.merke{display:inline-block;background:#e9e2ff;color:#44307a;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 5px;text-align:center;border-bottom:1px solid var(--kant)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tr.meg td{background:#fff3c4;font-weight:700}
+tr.opp td:first-child{box-shadow:inset 5px 0 0 var(--gress)}
+.overlegg{position:fixed;inset:0;background:rgba(15,35,22,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.dialog{background:#fff;border-radius:22px;padding:22px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.svar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.svar button{font-size:1.5rem;min-height:68px;background:#e8eddc;color:var(--ink)}
+.svar button.feil{background:#f6c9c4}
+.stort{font-size:2.2rem;font-weight:700;text-align:center;margin:10px 0;font-family:Fredoka,sans-serif}
+.farger{display:flex;gap:8px;flex-wrap:wrap}
+.farger button{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #9aa58f}
+.farger button[aria-pressed="true"]{box-shadow:0 0 0 4px var(--ink)}
+input[type=text]{font:inherit;padding:12px;border-radius:12px;border:2px solid #9aa58f;width:100%}
+.nivaa{display:inline-flex;gap:4px;vertical-align:middle}
+.nivaa i{width:14px;height:14px;border-radius:50%;background:#dfe7d6;display:inline-block}
+.nivaa i.pa{background:var(--gress)}
+ul.logg{list-style:none;padding:0;margin:8px 0}
+ul.logg li{padding:4px 0}
+#laster{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Fredoka,sans-serif;font-size:1.3rem;z-index:1}
+@media (prefers-reduced-motion:no-preference){.dialog{animation:inn .18s ease-out}@keyframes inn{from{transform:translateY(12px);opacity:0}}}
+/* ---------- Treningsøkta ---------- */
+.okt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}
+.okt .stasjon{text-align:center;position:relative;border-width:3px;padding:10px 6px;font-size:.9rem;overflow-wrap:anywhere;hyphens:auto}
+.okt .stasjon small{font-size:.72rem}
+.okt .stasjon.gjort{background:#eaf6e3;border-color:var(--gress)}
+.okt .stasjon.gjort::after{content:'✓';position:absolute;top:4px;right:8px;color:var(--gress);font-size:1.3rem}
+.okt .bytt{display:block;margin:4px auto 0;font-size:.75rem;padding:2px 8px;min-height:30px;background:#e8eddc;color:var(--ink)}
+.klar span{display:grid;place-items:center;height:30px;font-size:1rem}
+.klar span.pa{background:var(--gull)}
+/* ---------- Oppgavevinduet ---------- */
+.dialog.oppg{max-width:560px;padding:16px 18px}
+.dialog.oppg.bred{max-width:900px}
+.overlegg.helskjerm{padding:0}
+.dialog.oppg.full{max-width:none;width:100%;height:100vh;height:100dvh;max-height:none;display:flex;flex-direction:column;padding:6px 6px 4px;border-radius:0}
+.dialog.full .o-topp{margin-bottom:0}.dialog.full .o-prog{margin:0 0 4px}
+.o-topp{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.o-ik{font-size:2rem}
+.o-tittel{flex:1;min-width:0}.o-tittel b{font-family:Fredoka,sans-serif;font-size:1.2rem;display:block}.o-tittel small{color:#4b6152}
+.o-lukk{min-height:44px;padding:6px 14px}
+.o-prog{display:flex;gap:6px;justify-content:center;margin:4px 0 10px;font-size:1.4rem;min-height:30px;align-items:center}
+.o-prog span{opacity:.22;filter:grayscale(1)}.o-prog span.pa{opacity:1;filter:none}.o-prog span.halv{opacity:.7;filter:none}
+.o-stykke{font-family:Fredoka,sans-serif;font-size:1.5rem;font-weight:700;opacity:1!important;filter:none!important}
+.o-oppg{background:#f6f9ef;border-radius:16px;padding:14px;margin-bottom:10px}
+.o-rad{display:flex;gap:10px;align-items:flex-start}
+.o-sporsmal{flex:1;font-family:Fredoka,sans-serif;font-size:2.3rem;font-weight:700;text-align:center;line-height:1.3}
+.o-sporsmal.lang{font-family:'Atkinson Hyperlegible',sans-serif;font-size:1.25rem;font-weight:400;text-align:left}
+.o-sporsmal b.ord,.o-ordkort h3{color:#7b3fa0}
+.o-boks{display:inline-block;min-width:1.6em;border:3px dashed #9aa58f;border-radius:10px;padding:0 .2em;color:#9aa58f}
+.o-les{min-height:44px;padding:6px 12px;flex:none}
+.o-hjelp{display:none;margin-top:10px;background:#fff8dc;border-radius:12px;padding:10px;font-size:1rem}
+.o-hjelp.apen{display:block}
+.o-prikker{display:block;font-size:1.3rem;letter-spacing:1px;margin-top:4px;word-break:break-all}
+.o-prikker s{opacity:.35}
+.o-grupper{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:1.05rem}
+.o-tall{font-family:Fredoka,sans-serif;font-size:2rem;font-weight:700;text-align:center;border:3px solid var(--ink);border-radius:14px;padding:4px;margin:0 auto 8px;max-width:220px;min-height:56px;background:#fff}
+.o-tast{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto}
+.o-tast button{font-size:1.5rem;min-height:58px}
+.o-under{margin-top:12px}
+.o-under .ok{color:var(--gress)}.o-under .nei,b.nei{color:#b4382e}
+.o-ordkort{border:3px solid #7b3fa0;border-radius:16px;padding:12px;margin-bottom:10px;background:#f6f0ff}
+.o-instr{flex:1;margin:0;font-size:1.1rem}
+.o-setning{font-size:1.6rem;line-height:2.2;margin:12px 0 4px}
+.o-setning.les{font-size:1.3rem;background:#fff;border-radius:10px;padding:4px 10px;line-height:1.6}
+.o-ord{background:#fff;color:var(--ink);border:2px solid #c9d1bd;border-radius:10px;padding:2px 8px;min-height:44px;font-size:1.5rem;font-weight:400}
+.o-ord.endret{border-color:#2b6cb0}.o-ord.feil{border-color:#d8463b;background:#fde8e5}.o-ord.rett{border-color:var(--gress);background:#eaf6e3}
+.o-pkt{font-size:1.6rem;margin-left:-4px}
+#oSkriv{font-size:1.3rem}
+.o-js{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.o-js{grid-template-columns:1.1fr 1fr}}
+.o-jsbilde{position:relative;padding:0;background:none;border-radius:14px;overflow:hidden;display:block;width:100%}
+.o-jsbilde img{width:100%;display:block}
+.o-jsbilde span{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.9);color:var(--ink);border-radius:10px;padding:2px 8px;font-size:.85rem}
+.o-jsstor{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:40;display:grid;place-items:center;padding:10px}
+.o-jsstor img{max-width:100%;max-height:88vh;border-radius:12px}.o-jsstor span{color:#fff}
+.o-jsliste{padding-left:1.6em;margin:8px 0}
+.o-jsliste li{margin-bottom:8px}
+.o-jsliste li.ok input{border-color:var(--gress)}.o-jsliste li.ukjent input{border-color:#e0a100}.o-jsliste li.feil input{border-color:#d8463b;background:#fde8e5}
+.o-jsliste.les li.ukjent::after{content:' ?';color:#c98a00;font-weight:700}
+.o-voksen{background:#eef3fb;border-radius:14px;padding:10px;margin-top:10px}
+.o-hold{position:relative;overflow:hidden}
+.o-holdfyll{position:absolute;inset:0;background:rgba(255,255,255,.35);transform:scaleX(0);transform-origin:left}
+.o-hold.holder .o-holdfyll{transform:scaleX(1);transition:transform var(--hold) linear}
+.o-holdtekst{position:relative}
+.o-iframe{position:relative;flex:1;min-height:0}
+.o-iframe iframe{width:100%;height:100%;border:0;border-radius:12px;background:#fff}
+.dialog.full #oInn{flex:1;min-height:0;display:flex;flex-direction:column}
+.o-mal{position:absolute;inset:0;background:rgba(15,35,22,.55);display:grid;place-content:center;gap:10px;border-radius:12px;text-align:center}
+.o-mal[hidden]{display:none}
+.o-mal .stort{color:#fff;font-size:3rem}
+.merker{display:flex;flex-wrap:wrap;gap:6px}
+.merker span{background:#f3ecff;border:2px solid #7b3fa0;border-radius:12px;padding:4px 8px;font-size:.85rem}
+.innst label{display:flex;gap:8px;align-items:center;padding:5px 0}
+.innst select{font:inherit;padding:6px;border-radius:8px;max-width:100%}
+.innst input[type=checkbox]{width:24px;height:24px}
+</style>
+</head>
+<body>
+<div id="laster">Bygger stadion …</div>
+<canvas id="scene" aria-label="3D-oversikt over klubbens anlegg"></canvas>
+<header id="topp"></header>
+<div id="tags" class="liste"></div>
+<aside id="panel" aria-live="polite"></aside>
+<div id="lag"></div>
+
+<script>
+/* =====================================================================
+   OPPRYKK – skreddersydd fotballverden
+   Del 1: regler og sider (denne blokka). Del 2: 3D-anlegget (lenger ned).
+   Oppgavene ligger i oppgaver.js (OPPG). Før hver kamp setter treneren opp
+   en økt på tre ulike stasjoner, så eleven ikke bare gjør én type oppgave.
+   Lagring bruker nøkler som starter med «opprykk-», slik at Tavleloftets
+   elevinnlogging tar sikkerhetskopi i skyen.
+   Balansen er laget for å vare fra januar til sommeren: med jevn innsats
+   (8–10 oppgaver om dagen, 3–4 dager i uka) nås toppligaen rundt mai.
+   ===================================================================== */
+
+/* ---------- Tall du kan skru på (balansen i spillet) ---------- */
+var OPPSETT = {
+  mynterPerOppgave: 5,        // mynter for én løst oppgave (ganges med stasjonens vekt)
+  oppgaverPerKamp: 3,         // treningsøkta før kamp har tre stasjoner
+  startmynter: 20,
+  lagStr: 7,                  // sjuerfotball: 7 på banen
+  salgsandel: 0.5,            // du får halve verdien når du selger
+  opprykksplasser: 1          // bare seieren gir opprykk (balansert så toppligaen nås rundt mai)
+};
+var LIGAER = [
+  {navn:'Løkkeligaen',   styrke:2.2},
+  {navn:'Bydelsligaen',  styrke:3.2},
+  {navn:'Kretsligaen',   styrke:4.3},
+  {navn:'Fylkesligaen',  styrke:5.4},
+  {navn:'Regionligaen',  styrke:6.5},
+  {navn:'Landsligaen',   styrke:7.6},
+  {navn:'Eliteligaen',   styrke:8.7},
+  {navn:'Stjerneligaen', styrke:9.6}
+];
+/* Områdene på anlegget. x og z er plasseringen i 3D-verdenen. */
+var OMRADER = [
+  {id:'stadion',   ik:'🏟️', navn:'Stadion',        x:0,   z:0,   h:10, om:'Her spilles kampene.'},
+  {id:'trening',   ik:'⚽', navn:'Treningsfeltet', x:38,  z:12,  h:4.5,  om:'Løs oppgaver og tjen mynter og treningspoeng.'},
+  {id:'garderobe', ik:'👕', navn:'Garderoben',     x:-4,  z:35,  h:5.5,  om:'Se troppen, tren spillere og selg spillere.'},
+  {id:'klubbhus',  ik:'🤝', navn:'Klubbhuset',     x:-40, z:12,  h:7.5,  om:'Åpner overgangsmarkedet, der du kjøper nye spillere.'},
+  {id:'kiosk',     ik:'🌭', navn:'Kiosken',        x:25,  z:37,  h:5.5,  om:'Gir ekstra mynter for hver løst oppgave.'},
+  {id:'akademi',   ik:'🌟', navn:'Akademiet',      x:37,  z:-28, h:5.5,  om:'Gir deg talenter som blir bedre mens du jobber.'},
+  {id:'pokalrom',  ik:'🏆', navn:'Pokalrommet',    x:-37, z:-29, h:10.5,  om:'Pokaler, og senere bibliotek, quiz og tidslinje.'}
+];
+/* Pris for nivå 1, 2 og 3. Pris 0 = du har det fra start. */
+var PRIS = {tribune:[25,60,120], gress:[25,60,120], trening:[0,60,120], garderobe:[0,60,120],
+            klubbhus:[30,60,120], kiosk:[40,70,130], akademi:[80,100,150], pokalrom:[60]};
+var BYGG = {
+  tribune:  {navn:'Tribune',     hva:['Trebenker','Tribune bak mål','To tribuner','Stor arena med flomlys'], gir:'Flere supportere og litt hjemmefordel.'},
+  gress:    {navn:'Gressmatte',  hva:['Humpete løkke','Klippet gress','Stripet matte','Proffmatte'], gir:'Bedre bane gir laget mer styrke.'},
+  trening:  {navn:'Treningsfelt',hva:['','Kjegler','Småmål','Fullt treningsanlegg'], gir:'Flere treningspoeng for hver oppgave.'},
+  garderobe:{navn:'Garderobe',   hva:['','Plass til 9','Plass til 11','Plass til 13'], gir:'Plass til flere spillere i troppen.'},
+  klubbhus: {navn:'Klubbhus',    hva:['','3 spillere på markedet','4 spillere','5 spillere'], gir:'Flere spillere å velge mellom på markedet.'},
+  kiosk:    {navn:'Kiosk',       hva:['','+1 mynt per oppgave','+2 mynter','+3 mynter'], gir:'Ekstra mynter for hver løst oppgave.'},
+  akademi:  {navn:'Akademi',     hva:['','Talenter på markedet','Talentene vokser raskere','Enda bedre talenter'], gir:'Talenter som utvikler seg.'},
+  pokalrom: {navn:'Pokalrom',    hva:['','Åpent'], gir:'Et sted å vise fram pokalene.'}
+};
+/* Treningsstasjonene og oppgavene står i oppgaver.js */
+var STASJONER = OPPG.STASJONER;
+function stasjon(id){return STASJONER.filter(function(s){return s.id===id})[0]}
+var FARGER = ['#d8463b','#2b6cb0','#2f8f46','#f2b632','#7b3fa0','#111827','#ffffff','#f28c28'];
+var FORNAVN = ['Aksel','Nora','Emil','Sara','Jonas','Ida','Oskar','Maja','Elias','Thea','Mats','Ella','Sander','Live','Henrik','Tuva','Noah','Frida','Isak','Selma','Amir','Leah','Kasper','Aisha','Storm','Vilde'];
+var ETTERNAVN = ['Berg','Dahl','Lie','Moen','Strand','Haugen','Solvik','Nygård','Bakken','Lund','Aas','Vik','Rønning','Foss','Holm','Myhre','Tangen','Sæther','Brekke','Eide'];
+var KLUBBER = ['Tindevik FK','Måkeberget IL','Rognlia BK','Steinsund FK','Havblikk IL','Furumo SK','Ørnefjell FK','Lyngholmen IL','Bjørkevoll FK','Nordtangen IL','Sølvbekken BK','Granstua SK','Vardefjell IL','Kvitsand FK','Elgtråkket IL'];
+
+/* ---------- Små hjelpere ---------- */
+function rnd(n){return Math.floor(Math.random()*n)}
+function velg(a){return a[rnd(a.length)]}
+function klem(x,a,b){return Math.max(a,Math.min(b,x))}
+function tall(x){return (Math.round(x*10)/10).toFixed(1).replace('.',',')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pois(l){var L=Math.exp(-l),k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1}
+function omr(id){return OMRADER.filter(function(o){return o.id===id})[0]}
+
+/* ---------- Spilltilstand og lagring ---------- */
+var S = null, apen = null, idTeller = 1;
+var NOKKEL = 'opprykk-spill';
+function lagre(){try{localStorage.setItem(NOKKEL, JSON.stringify(S))}catch(e){}}
+function hent(){try{var t=localStorage.getItem(NOKKEL);t=t?JSON.parse(t):null;if(t&&t.v===3){OPPG.init(t);return t}return null}catch(e){return null}}
+
+function pris(st){return 10 + st*st*8}
+function kjopspris(s){return pris(s.st)+(s.st<s.pot?15:0)}
+function nySpiller(pos, st, pot){
+  return {id:idTeller++, navn:velg(FORNAVN)+' '+velg(ETTERNAVN), pos:pos, st:st, pot:pot||st};
+}
+function nyTabell(){
+  var L = LIGAER[S.liga], navn = KLUBBER.slice().sort(function(){return Math.random()-.5}).slice(0,5);
+  S.tabell = navn.map(function(n){return {navn:n, styrke:L.styrke + (Math.random()*1.2-.6), p:0,k:0,mf:0,mm:0}});
+  S.tabell.push({navn:S.klubb.navn, meg:true, p:0,k:0,mf:0,mm:0});
+  S.runde = 0;
+}
+function nyttMarked(){
+  var b = LIGAER[S.liga].styrke, pos = ['K','F','M','A'], m = [], ant = 2 + Math.max(1,S.anlegg.klubbhus);
+  for(var i=0;i<ant;i++) m.push(nySpiller(velg(pos), klem(Math.round(b - 1.5 + Math.random()*2),1,10)));   // markedet gir sjelden store hopp
+  if(S.anlegg.akademi>=1){var ts = klem(Math.round(b-1.5),1,8); m[m.length-1] = nySpiller(velg(pos), ts, klem(ts+(S.anlegg.akademi>=3?3:2),1,10))}
+  S.marked = m;
+}
+function nyttSpill(navn, f1, f2, kaptein){
+  idTeller = 1;
+  var k = nySpiller('M',2); k.navn = kaptein||'Kapteinen'; k.kaptein = true; k.pot = 2;
+  S = {v:3, klubb:{navn:navn||'Min klubb', f1:f1||FARGER[0], f2:f2||FARGER[6]}, mynter:OPPSETT.startmynter, tp:0, kampklar:0,
+       liga:0, sesong:1, runde:0, oppg:0, tabell:[], marked:[], pokaler:[],
+       anlegg:{tribune:0,gress:0,trening:1,garderobe:1,klubbhus:0,kiosk:0,akademi:0,pokalrom:0},
+       tropp:[k,nySpiller('K',2),nySpiller('F',2),nySpiller('F',1),nySpiller('M',1),nySpiller('A',2),nySpiller('A',1),nySpiller('A',1,4)]};
+  OPPG.init(S); nyTabell(); nyttMarked(); lagre();
+}
+/* Kapteinen er eleven selv: blir +1 bedre for hvert nytt nivå eleven klarer i oppgavene */
+function kapteinVokser(){var k = S.tropp.filter(function(s){return s.kaptein})[0]; if(k && k.st < 10){k.st++; k.pot = Math.max(k.pot,k.st)} return k}
+
+/* ---------- Regler ---------- */
+function eier(id){return id==='stadion' || S.anlegg[id]>0}
+function troppMaks(){return [8,9,11,13][S.anlegg.garderobe]}
+function startelleve(){ // de 7 beste, men alltid med beste keeper hvis laget har en
+  var t = S.tropp.slice().sort(function(a,b){return b.st-a.st});
+  var k = t.filter(function(s){return s.pos==='K'})[0];
+  var ute = t.filter(function(s){return s!==k}).slice(0, OPPSETT.lagStr - (k?1:0));
+  return (k?[k]:[]).concat(ute);
+}
+function lagstyrke(){
+  var l = startelleve(); if(!l.length) return 0;
+  var snitt = l.reduce(function(a,s){return a+s.st},0)/OPPSETT.lagStr;
+  return snitt + S.anlegg.gress*0.15 + S.anlegg.tribune*0.1;
+}
+function supportere(){return 20 + S.anlegg.tribune*150 + S.liga*80 + S.pokaler.length*40}
+function treneKost(s){return (s.st+1)*10}   // trening er dyrt, så framgangen varer hele våren
+function meg(){return S.tabell.filter(function(t){return t.meg})[0]}
+function sortert(){return S.tabell.slice().sort(function(a,b){return b.p-a.p || (b.mf-b.mm)-(a.mf-a.mm) || b.mf-a.mf})}
+function rundeKamper(r){ // alle møter alle én gang (5 runder med 6 lag)
+  var andre = [1,2,3,4,5]; for(var i=0;i<r;i++) andre.push(andre.shift());
+  var a = [0].concat(andre);
+  return [[a[0],a[5]],[a[1],a[4]],[a[2],a[3]]];
+}
+function styrkeTil(t){return t.meg ? lagstyrke() : t.styrke}
+function spillEn(h,b){
+  var d = styrkeTil(h)-styrkeTil(b);
+  var hm = pois(klem(1.3 + d*0.55, .15, 5)), bm = pois(klem(1.1 - d*0.55, .15, 5));
+  [[h,hm,bm],[b,bm,hm]].forEach(function(x){var t=x[0];t.k++;t.mf+=x[1];t.mm+=x[2];t.p+= x[1]>x[2]?3 : x[1]===x[2]?1:0});
+  return {h:h,b:b,hm:hm,bm:bm};
+}
+function spillRunde(){
+  var rek = S.tabell, res = rundeKamper(S.runde).map(function(k){return spillEn(rek[k[0]],rek[k[1]])});
+  S.runde++; S.kampNr = (S.kampNr||0)+1; OPPG.lagPlan(S); nyttMarked();
+  var min = res.filter(function(r){return r.h.meg||r.b.meg})[0], slutt = null;
+  if(S.runde >= 5) slutt = sesongSlutt();
+  lagre();
+  return {min:min, alle:res, slutt:slutt};
+}
+function sesongSlutt(){
+  var plass = sortert().indexOf(meg())+1, liga = LIGAER[S.liga].navn, opp = false, mester = false;
+  if(plass===1) S.pokaler.push({liga:liga, sesong:S.sesong});
+  if(plass <= OPPSETT.opprykksplasser && S.liga < LIGAER.length-1){S.liga++; opp = true}
+  else if(plass===1) mester = true;
+  S.sesong++; nyTabell(); nyttMarked();
+  return {plass:plass, liga:liga, opp:opp, mester:mester, ny:LIGAER[S.liga].navn};
+}
+function belonning(id){ // kalles når en oppgave er løst. Store oppgaver (klossene, «Jeg ser») gir mer.
+  var v = (stasjon(id)||{}).vekt||1, m = (OPPSETT.mynterPerOppgave + S.anlegg.kiosk)*v, tp = S.anlegg.trening, vokst = [];
+  S.mynter += m; S.tp += tp; S.oppg++;
+  var iOkta = OPPG.kryssAv(S, id);
+  var hver = [6,5,4,3][S.anlegg.akademi];   // talenter vokser for hver 6., 5., 4. eller 3. oppgave
+  if(S.oppg % hver === 0) S.tropp.forEach(function(s){ if(!s.kaptein && s.st < s.pot){s.st++; vokst.push(s)} });
+  lagre();
+  return {m:m, tp:tp, vokst:vokst, iOkta:iOkta};
+}
+function bygg(id){
+  var n = S.anlegg[id], p = PRIS[id][n];
+  if(n >= PRIS[id].length || S.mynter < p) return false;
+  S.mynter -= p; S.anlegg[id]++;
+  if(id==='klubbhus' || id==='akademi') nyttMarked();
+  lagre(); return true;
+}
+
+/* =====================================================================
+   OPPGAVER – ligger i oppgaver.js. startOppgave() åpner en stasjon og
+   kaller ferdig(info) når eleven har gjort én hel oppgave der.
+   ===================================================================== */
+function startOppgave(st, ferdig){ OPPG.start(st.id, S, ferdig); }
+
+/* ---------- Småtegninger ---------- */
+function drakt(f1,f2,str){
+  return '<svg viewBox="0 0 60 60" width="'+(str||56)+'" height="'+(str||56)+'" aria-hidden="true"><path d="M18 6 L6 14 L11 25 L17 22 V54 H43 V22 L49 25 L54 14 L42 6 Q30 14 18 6Z" fill="'+f1+'" stroke="#1f3b2c" stroke-width="2.5" stroke-linejoin="round"/><rect x="26" y="11" width="8" height="42" fill="'+f2+'"/></svg>';
+}
+function nivaa(n,maks){var s='<span class="nivaa" role="img" aria-label="Nivå '+n+' av '+maks+'">';for(var i=0;i<maks;i++)s+='<i class="'+(i<n?'pa':'')+'"></i>';return s+'</span>'}
+function klarRad(){var s='<div class="klar" role="img" aria-label="'+S.kampklar+' av '+OPPSETT.oppgaverPerKamp+' stasjoner i økta er ferdige">';S.plan.forEach(function(p){s+='<span class="'+(p.ok?'pa':'')+'">'+stasjon(p.id).ik+'</span>'});return s+'</div>'}
+function oktHtml(){
+  return '<div class="okt">'+S.plan.map(function(p,i){var st = stasjon(p.id);
+    return '<div><button class="stasjon'+(p.ok?' gjort':'')+'" data-stasjon="'+st.id+'"><span class="ik" aria-hidden="true">'+st.ik+'</span>'+st.navn+'<small>'+st.fag+'</small></button>'+
+      (!p.ok && (p.id==='jegser'||p.id==='taktikk') ? '<button class="bytt" data-bytt="'+i+'">'+(p.id==='jegser'?'Ingen voksen her? Bytt':'Bytt')+'</button>' : '')+'</div>'}).join('')+'</div>';
+}
+
+/* ---------- Topplinje og merkelapper ---------- */
+function tegnTopp(){
+  document.getElementById('topp').innerHTML = '<div class="skilt">'+drakt(S.klubb.f1,S.klubb.f2,36)+
+    '<span class="navn">'+esc(S.klubb.navn)+'<span class="liga">'+LIGAER[S.liga].navn+' · sesong '+S.sesong+'</span></span></div><span class="luft"></span>'+
+    '<span class="brikke" title="Mynter">🪙 '+S.mynter+'</span><span class="brikke" title="Treningspoeng">💪 '+S.tp+'</span>'+
+    '<span class="brikke" title="Kampklar">⚽ '+S.kampklar+'/'+OPPSETT.oppgaverPerKamp+'</span><button id="gir" data-a="voksen" aria-label="Voksenmeny">⚙️</button>';
+}
+function tegnTags(){
+  document.getElementById('tags').innerHTML = OMRADER.map(function(o){
+    return eier(o.id) ? '<button data-omr="'+o.id+'" aria-label="'+o.navn+'">'+o.ik+'<span class="t"> '+o.navn+'</span></button>'
+                      : '<button class="last" data-omr="'+o.id+'" aria-label="'+o.navn+', til salgs for '+PRIS[o.id][0]+' mynter">🔒<span class="t"> Til salgs ·</span> 🪙'+PRIS[o.id][0]+'</button>'}).join('');
+}
+
+/* ---------- Panelet for hvert område ---------- */
+function byggRad(id){
+  var n = S.anlegg[id], maks = PRIS[id].length, b = BYGG[id], p = PRIS[id][n];
+  return '<div class="spiller"><span class="voks"><strong>'+b.navn+'</strong> '+nivaa(n,maks)+'<br><span class="liten">Nå: '+(b.hva[n]||'–')+(n<maks?'. Neste: '+b.hva[n+1]:'')+'</span></span>'+
+    (n>=maks?'<span class="merke">Ferdig</span>':'<button data-bygg="'+id+'"'+(S.mynter<p?' disabled':'')+'>Bygg ut 🪙'+p+'</button>')+'</div>';
+}
+function tabellHtml(){
+  return '<table><thead><tr><th>#</th><th>Lag</th><th>K</th><th>Mål</th><th>P</th></tr></thead><tbody>'+sortert().map(function(t,i){
+    return '<tr class="'+(t.meg?'meg ':'')+(i<OPPSETT.opprykksplasser?'opp':'')+'"><td>'+(i+1)+'</td><td>'+esc(t.navn)+'</td><td>'+t.k+'</td><td>'+t.mf+'–'+t.mm+'</td><td>'+t.p+'</td></tr>'}).join('')+
+    '</tbody></table><p class="liten" style="margin-top:8px">Grønn strek = opprykk (bare vinneren rykker opp). Alle møter alle én gang.</p>';
+}
+function spillerRad(s, knapper, ekstra){
+  return '<div class="spiller '+(ekstra||'')+'"><span class="pos '+s.pos+'" title="'+{K:'Keeper',F:'Forsvar',M:'Midtbane',A:'Angrep'}[s.pos]+'">'+s.pos+'</span>'+
+    '<span class="voks"><strong>'+esc(s.navn)+'</strong> '+(s.st<s.pot?'<span class="merke">Talent · kan bli '+s.pot+'</span>':'')+'</span>'+
+    '<span class="styrke" aria-label="Styrke '+s.st+'">'+s.st+'</span>'+knapper+'</div>';
+}
+var PANEL = {
+  stadion: function(){
+    var klar = S.kampklar >= OPPSETT.oppgaverPerKamp, k = rundeKamper(S.runde).filter(function(p){return S.tabell[p[0]].meg||S.tabell[p[1]].meg})[0];
+    var mot = S.tabell[k[0]].meg ? S.tabell[k[1]] : S.tabell[k[0]];
+    return '<p class="liten">👥 '+supportere()+' supportere · Lagstyrke '+tall(lagstyrke())+'</p>'+
+      '<h3>Neste kamp: runde '+(S.runde+1)+' av 5</h3><p>Mot <strong>'+esc(mot.navn)+'</strong> (styrke '+tall(mot.styrke)+')</p>'+
+      '<p class="liten">Gjør treningsøkta på treningsfeltet (tre stasjoner), så er laget kampklart.</p>'+klarRad()+
+      '<div class="rad"><button class="gull" data-a="kamp"'+(klar?'':' disabled')+'>⚽ Spill kamp</button><button class="sek" data-omr="trening">Gå til trening</button></div>'+
+      '<div class="del"><h3>Bygg ut stadion</h3>'+byggRad('tribune')+byggRad('gress')+'</div>'+
+      '<div class="del"><h3>'+LIGAER[S.liga].navn+'</h3>'+tabellHtml()+'</div>';
+  },
+  trening: function(){
+    var klar = S.kampklar >= OPPSETT.oppgaverPerKamp, av = S.innst.av||{};
+    return '<h3>📋 Treningsøkta før neste kamp</h3><p class="liten">Treneren har valgt tre stasjoner. Gjør alle tre, så er laget kampklart.</p>'+oktHtml()+
+      (klar?'<p><button class="gull" data-a="kamp">⚽ Laget er kampklart – spill kamp!</button></p>':'')+
+      '<div class="del"><h3>Ekstratrening</h3><p class="liten">Gir mynter og treningspoeng, men gjør ikke laget kampklart.</p>'+
+      '<div class="grid">'+STASJONER.filter(function(s){return !av[s.id]}).map(function(s){return '<button class="stasjon" data-stasjon="'+s.id+'"><span class="ik" aria-hidden="true">'+s.ik+'</span>'+s.navn+'<small>Nivå '+OPPG.nivaaNr(S,s.id)+' · '+esc(OPPG.nivaaTekst(S,s.id))+'</small></button>'}).join('')+'</div></div>'+
+      '<div class="del">'+byggRad('trening')+'</div>';
+  },
+  garderobe: function(){
+    var lag = startelleve(), kanSelge = S.tropp.length > OPPSETT.lagStr;
+    var rader = S.tropp.slice().sort(function(a,b){return (lag.indexOf(b)>=0)-(lag.indexOf(a)>=0) || b.st-a.st}).map(function(s){
+      var kost = treneKost(s), verdi = Math.round(pris(s.st)*OPPSETT.salgsandel);
+      if(s.kaptein) return spillerRad(s, '<span class="merke">©️ Kaptein · blir bedre når du lærer noe nytt</span>', lag.indexOf(s)<0?'benk':'');
+      return spillerRad(s, '<button class="sek" data-tren="'+s.id+'"'+(s.st>=10||S.tp<kost?' disabled':'')+' aria-label="Tren '+esc(s.navn)+' for '+kost+' treningspoeng">💪'+kost+'</button>'+
+        '<button class="sek" data-selg="'+s.id+'"'+(kanSelge?'':' disabled')+' aria-label="Selg '+esc(s.navn)+' for '+verdi+' mynter">Selg 🪙'+verdi+'</button>', lag.indexOf(s)<0?'benk':'');
+    }).join('');
+    return '<p class="liten">Troppen: '+S.tropp.length+' av '+troppMaks()+'. De 7 beste spiller kamp, resten sitter på benken (grå). K = keeper, F = forsvar, M = midtbane, A = angrep.</p>'+rader+
+      '<div class="del">'+byggRad('garderobe')+'</div>';
+  },
+  klubbhus: function(){
+    var full = S.tropp.length >= troppMaks();
+    return '<h3>Overgangsmarkedet</h3><p class="liten">Nye spillere kommer etter hver kamp. '+(full?'<strong>Troppen er full. Selg en spiller eller bygg ut garderoben.</strong>':'')+'</p>'+
+      (S.marked.length ? S.marked.map(function(s){var p = kjopspris(s);
+        return spillerRad(s,'<button data-kjop="'+s.id+'"'+(full||S.mynter<p?' disabled':'')+'>Kjøp 🪙'+p+'</button>')}).join('') : '<p>Markedet er tomt. Spill en kamp, så kommer det nye spillere.</p>')+
+      '<div class="del">'+byggRad('klubbhus')+'</div>';
+  },
+  kiosk: function(){return '<p>Kiosken selger pølser og vafler på kampdag. Nå gir hver løst oppgave <strong>'+(OPPSETT.mynterPerOppgave+S.anlegg.kiosk)+' mynter</strong>.</p><div class="del">'+byggRad('kiosk')+'</div>'},
+  akademi: function(){
+    var t = S.tropp.filter(function(s){return s.st<s.pot});
+    return '<p>Talenter blir +1 bedre for hver '+[6,5,4,3][S.anlegg.akademi]+'. oppgave du løser, helt til de når toppen sin. Du finner nye talenter på markedet i klubbhuset.</p>'+
+      '<h3>Talentene dine</h3>'+(t.length?t.map(function(s){return spillerRad(s,'')}).join(''):'<p class="liten">Ingen talenter i troppen akkurat nå.</p>')+'<div class="del">'+byggRad('akademi')+'</div>';
+  },
+  pokalrom: function(){
+    return (S.pokaler.length?'<ul class="logg">'+S.pokaler.map(function(p){return '<li>🏆 Vinner av '+esc(p.liga)+', sesong '+p.sesong+'</li>'}).join('')+'</ul>':'<p class="liten">Tomt ennå. Vinn en liga for å få den første pokalen.</p>')+
+      '<div class="del"><h3>🎖️ Merker for det du har lært ('+S.merker.length+')</h3>'+
+      (S.merker.length?'<div class="merker">'+S.merker.map(function(m){return '<span>'+stasjon(m.st).ik+' '+esc(m.tekst)+'</span>'}).join('')+'</div>':'<p class="liten">Du får et merke hver gang du klarer et nytt nivå på treningsfeltet. Da blir kapteinen din bedre også!</p>')+'</div>'+
+      '<div class="del"><h3>Nivåene dine</h3><ul class="logg">'+STASJONER.map(function(s){return '<li>'+s.ik+' '+s.navn+': nivå '+OPPG.nivaaNr(S,s.id)+' av '+OPPG.NIVAA[s.id].length+'</li>'}).join('')+'</ul></div>';
+  }
+};
+function tegnPanel(){
+  var p = document.getElementById('panel');
+  if(!apen){p.className=''; p.innerHTML=''; return}
+  var o = omr(apen), topp = '<div class="rad" style="margin-bottom:8px"><h2 style="flex:1;margin:0">'+o.ik+' '+o.navn+'</h2><button class="sek" data-a="tilbake">✕ Lukk</button></div>';
+  p.className = 'apen';
+  p.innerHTML = topp + (eier(o.id) ? PANEL[o.id]() :
+    '<p><strong>Til salgs.</strong> '+o.om+'</p><p class="stort">🪙 '+PRIS[o.id][0]+'</p><button data-bygg="'+o.id+'"'+(S.mynter<PRIS[o.id][0]?' disabled':'')+'>Kjøp '+o.navn.toLowerCase()+'</button>'+
+    (S.mynter<PRIS[o.id][0]?'<p class="liten" style="margin-top:8px">Du mangler '+(PRIS[o.id][0]-S.mynter)+' mynter. Løs oppgaver på treningsfeltet.</p>':''));
+}
+function tegn(){tegnTopp(); tegnTags(); tegnPanel(); if(window.sync3D) window.sync3D()}
+function apne(id){apen = id; tegnPanel(); document.getElementById('panel').scrollTop = 0; if(window.fokus3D) window.fokus3D(id)}
+
+/* ---------- Dialoger (bygd inn i siden) ---------- */
+function dialog(html, etter){
+  var l = document.getElementById('lag');
+  l.innerHTML = '<div class="overlegg"><div class="dialog" role="dialog" aria-modal="true">'+html+'</div></div>';
+  var d = l.querySelector('.dialog'); if(etter) etter(d);
+  var f = d.querySelector('button,input'); if(f) f.focus();
+}
+function lukk(){document.getElementById('lag').innerHTML=''; tegn()}
+function oppsettDialog(forste){
+  var f1 = S?S.klubb.f1:FARGER[0], f2 = S?S.klubb.f2:FARGER[6];
+  function rad(hvilken, valgt){return '<div class="farger" data-rad="'+hvilken+'">'+FARGER.map(function(c){return '<button style="background:'+c+'" data-farge="'+c+'" aria-pressed="'+(c===valgt)+'" aria-label="Farge '+c+'"></button>'}).join('')+'</div>'}
+  var kap = S ? (S.tropp.filter(function(s){return s.kaptein})[0]||{}).navn||'' : '';
+  dialog('<h2>'+(forste?'Velkommen, manager!':'Klubb og drakt')+'</h2>'+(forste?'<p>Start i Løkkeligaen og ta klubben helt opp til Stjerneligaen.</p>':'')+
+    '<label for="knavn"><strong>Hva heter klubben?</strong></label><input type="text" id="knavn" maxlength="24" autocapitalize="none" value="'+esc(S?S.klubb.navn:'')+'" placeholder="For eksempel Fjordvik FK">'+
+    '<label for="kapt" style="display:block;margin-top:12px"><strong>Hva heter kapteinen?</strong> <span class="liten">(Det er deg!)</span></label><input type="text" id="kapt" maxlength="16" autocapitalize="none" value="'+esc(kap)+'" placeholder="Fornavnet ditt eller et kallenavn">'+
+    '<p class="liten" id="navnMld" role="status" style="margin-top:6px"></p>'+
+    '<p style="margin-top:12px"><strong>Draktfarge</strong></p>'+rad('f1',f1)+'<p style="margin-top:12px"><strong>Stripe</strong></p>'+rad('f2',f2)+
+    '<div class="rad" style="margin-top:16px"><span id="dprove">'+drakt(f1,f2,64)+'</span><button data-ok>'+(forste?'Start':'Lagre')+'</button>'+(forste?'':'<button class="sek" data-a="lukk">Avbryt</button>')+'</div>',
+    function(el){
+      el.addEventListener('click', function(e){
+        var c = e.target.closest('[data-farge]');
+        if(c){var r = c.parentNode.dataset.rad; if(r==='f1') f1=c.dataset.farge; else f2=c.dataset.farge;
+          [].forEach.call(c.parentNode.children,function(b){b.setAttribute('aria-pressed', b===c)}); el.querySelector('#dprove').innerHTML = drakt(f1,f2,64); return}
+        if(e.target.closest('[data-ok]')){
+          var n = (el.querySelector('#knavn').value.trim().replace(/\s+/g,' ') || 'Fjordvik FK').replace(/\b(fk|il|sk|bk|if|ik)$/i, function(x){return x.toUpperCase()}), kn = el.querySelector('#kapt').value.trim() || 'Kapteinen';
+          // Navn skal ha stor forbokstav – en liten øvingsoppgave allerede før spillet starter
+          if(/^\p{Ll}/u.test(n) || /^\p{Ll}/u.test(kn)){
+            var mld = 'Navn skal ha stor forbokstav! Rett '+(/^\p{Ll}/u.test(n)?'klubbnavnet':'kapteinens navn')+', og trykk igjen.';
+            el.querySelector('#navnMld').innerHTML = '<b style="color:#b4382e">'+mld+'</b>'; OPPG.si(mld); return;
+          }
+          if(forste) nyttSpill(n,f1,f2,kn); else {S.klubb.navn=n;S.klubb.f1=f1;S.klubb.f2=f2;var m=meg(); if(m) m.navn=n; var k=S.tropp.filter(function(s){return s.kaptein})[0]; if(k) k.navn=kn; lagre()}
+          lukk();
+        }
+      });
+    });
+}
+function visKamp(){
+  var r = spillRunde(), m = r.min, hjemme = !!m.h.meg, mine = hjemme?m.hm:m.bm, deres = hjemme?m.bm:m.hm;
+  var tekst = mine>deres ? '🎉 Seier!' : mine===deres ? '🤝 Uavgjort' : 'Tap denne gangen';
+  var min = [], i; for(i=0;i<m.hm+m.bm;i++) min.push(1+rnd(60)); min.sort(function(a,b){return a-b});
+  var hvem = []; for(i=0;i<m.hm;i++) hvem.push('h'); for(i=0;i<m.bm;i++) hvem.push('b'); hvem.sort(function(){return Math.random()-.5});
+  var skyttere = startelleve().filter(function(s){return s.pos!=='K'});
+  var logg = min.map(function(mi,j){var mitt = (hvem[j]==='h')===hjemme;
+    return '<li>'+mi+'. min: ⚽ '+(mitt ? esc(velg(skyttere).navn)+' scorer for '+esc(S.klubb.navn)+'!' : 'Mål til '+esc(hjemme?m.b.navn:m.h.navn)+'.')+'</li>'}).join('');
+  var andre = r.alle.filter(function(x){return x!==m}).map(function(x){return '<li>'+esc(x.h.navn)+' '+x.hm+'–'+x.bm+' '+esc(x.b.navn)+'</li>'}).join('');
+  var slutt = '';
+  if(r.slutt){var s=r.slutt; slutt = '<div style="margin:12px 0;padding:12px;border-radius:14px;background:#fff3c4"><h3>Sesongen er ferdig: '+s.plass+'. plass i '+esc(s.liga)+'</h3><p>'+
+    (s.opp?'⬆️ <strong>Opprykk!</strong> Neste sesong spiller dere i '+esc(s.ny)+'.':s.mester?'🏆 Dere er mestere i den øverste ligaen!':'Dere blir i '+esc(s.ny)+' én sesong til. Tren mer og prøv igjen!')+(s.plass===1?' 🏆 Ny pokal i pokalrommet.':'')+'</p></div>';}
+  dialog('<h2>'+tekst+'</h2><p class="stort">'+esc(m.h.navn)+' '+m.hm+' – '+m.bm+' '+esc(m.b.navn)+'</p>'+(logg?'<ul class="logg">'+logg+'</ul>':'<p>Ingen mål i dag.</p>')+
+    '<h3>Andre kamper</h3><ul class="logg">'+andre+'</ul>'+slutt+'<button data-a="lukk">Videre</button>');
+}
+
+/* ---------- Voksenmenyen: stasjoner, nivåer og opplesing ---------- */
+function voksenMeny(){
+  var I = S.innst, av = I.av||{};
+  dialog('<h2>Innstillinger</h2><div class="innst">'+
+    '<p class="liten">Løste oppgaver totalt: '+S.oppg+' · Kamper: '+(S.kampNr||0)+' · Merker: '+S.merker.length+'</p>'+
+    '<h3>Stasjoner og nivå</h3>'+STASJONER.map(function(s){
+      return '<label><input type="checkbox" data-pa="'+s.id+'"'+(av[s.id]?'':' checked')+'> '+s.ik+' '+s.navn+'</label>'+
+        (s.id==='jegser'?'':'<label style="padding-left:32px"><select data-niv="'+s.id+'">'+OPPG.NIVAA[s.id].map(function(n,i){return '<option value="'+i+'"'+(S.ferd[s.id].niv===i?' selected':'')+'>'+(i+1)+'. '+esc(n)+'</option>'}).join('')+'</select></label>');
+    }).join('')+
+    '<h3 style="margin-top:12px">Støtte</h3>'+
+    '<label><input type="checkbox" data-i="lesOpp"'+(I.lesOpp?' checked':'')+'> Les oppgavene høyt automatisk</label>'+
+    '<label><input type="checkbox" data-i="klosseLes"'+(I.klosseLes?' checked':'')+'> Opplesing i klosseverktøyet (Skuddbanen)</label>'+
+    '<label><input type="checkbox" data-i="haandskrift"'+(I.haandskrift?' checked':'')+'> «Jeg ser» skrives for hånd på ark (den voksne godkjenner arket)</label>'+
+    '<label>«Jeg ser» i treningsøkta hver <select data-hver>'+[2,3,4,5,6].map(function(n){return '<option'+(I.jegserHver===n?' selected':'')+'>'+n+'</option>'}).join('')+'</select>. kamp</label>'+
+    '</div><div class="rad" style="margin-top:14px"><button data-a="lagre-innst">Lagre</button><button class="sek" data-a="lukk">Avbryt</button><button class="rod" data-a="nullstill">Nullstill spillet</button></div>',
+  function(el){
+    el.querySelector('[data-a="lagre-innst"]').onclick = function(){
+      var nyAv = {}; el.querySelectorAll('[data-pa]').forEach(function(c){ if(!c.checked) nyAv[c.dataset.pa] = true });
+      if(!STASJONER.some(function(s){return !nyAv[s.id] && s.gruppe==='matte'})) nyAv = {};   // minst én mattestasjon må være på
+      I.av = nyAv;
+      el.querySelectorAll('[data-niv]').forEach(function(s){ var f = S.ferd[s.dataset.niv], n = +s.value; if(f.niv!==n){f.niv=n; f.s=''; f.n=0} });
+      el.querySelectorAll('[data-i]').forEach(function(c){ I[c.dataset.i] = c.checked });
+      I.jegserHver = +el.querySelector('[data-hver]').value;
+      if(S.plan.some(function(p){return I.av[p.id] && !p.ok})) { var gjort = S.plan.filter(function(p){return p.ok}).length; OPPG.lagPlan(S); for(var i=0;i<gjort;i++) S.plan[i].ok = true; S.kampklar = gjort }
+      lagre(); lukk();
+    };
+  });
+}
+
+/* ---------- Klikk ---------- */
+function finn(liste,id){return liste.filter(function(s){return s.id===+id})[0]}
+function klikk(e){
+  var t = e.target.closest('button'); if(!t || t.disabled) return; var d = t.dataset;
+  if(d.omr){document.getElementById('lag').innerHTML=''; return apne(d.omr)}
+  if(d.a==='tilbake'){apen = null; tegnPanel(); if(window.fokus3D) window.fokus3D(null); return}
+  if(d.a==='lukk') return lukk();
+  if(d.a==='kamp') return visKamp();
+  if(d.a==='drakt') return oppsettDialog(false);
+  if(d.a==='voksen') return dialog('<h2>For voksne</h2><p>Hold knappen inne for å åpne innstillingene.</p><div class="rad"><button id="vHold">🔒 Hold inne</button><button class="sek" data-a="drakt">Endre navn og drakt</button><button class="sek" data-a="lukk">Lukk</button></div>',
+    function(el){OPPG.holdeknapp(el.querySelector('#vHold'), voksenMeny)});
+  if(d.bytt!==undefined){OPPG.byttUt(S, +d.bytt); return tegn()}
+  if(d.a==='nullstill') return dialog('<h2>Nullstille alt?</h2><p>Klubben, spillerne og anlegget blir borte. Dette kan ikke angres.</p><div class="rad"><button class="rod" data-a="nullstill-ja">Ja, nullstill</button><button class="sek" data-a="lukk">Nei, behold</button></div>');
+  if(d.a==='nullstill-ja'){try{localStorage.removeItem(NOKKEL)}catch(x){} S=null; apen=null; document.getElementById('panel').className=''; if(window.fokus3D) window.fokus3D(null); return oppsettDialog(true)}
+  if(d.stasjon){var st = stasjon(d.stasjon);
+    return startOppgave(st, function(info){var b = belonning(st.id), klar = S.kampklar>=OPPSETT.oppgaverPerKamp;
+      var neste = S.plan.filter(function(p){return !p.ok})[0], kap = S.tropp.filter(function(s){return s.kaptein})[0];
+      dialog('<h2>✅ Bra jobba!</h2><p class="stort">+'+b.m+' 🪙 &nbsp; +'+b.tp+' 💪</p>'+
+        (info.merke?'<div class="o-ordkort"><h3>🎖️ Nytt nivå!</h3><p>Du klarte «'+esc(info.merke.tekst)+'». Merket ligger i pokalrommet.</p>'+(kap?'<p>©️ Kapteinen '+esc(kap.navn)+' ble bedre: styrke '+kap.st+'.</p>':'')+'</div>':'')+
+        (b.vokst.length?'<p>📈 '+b.vokst.map(function(s){return esc(s.navn)+' er nå '+s.st}).join(', ')+'.</p>':'')+
+        (b.iOkta?'<p>'+(klar?'<strong>Treningsøkta er ferdig. Laget er kampklart!</strong>':'Én stasjon mindre i treningsøkta.')+'</p>':'<p class="liten">Dette var ekstratrening.</p>')+klarRad()+
+        '<div class="rad">'+(klar?'<button class="gull" data-a="kamp">⚽ Spill kamp</button>':neste?'<button data-stasjon="'+neste.id+'">Neste: '+stasjon(neste.id).ik+' '+stasjon(neste.id).navn+'</button>':'')+
+        '<button class="sek" data-omr="trening">Til treningsfeltet</button></div>');
+      if(info.merke) OPPG.si('Nytt nivå! Du klarte '+info.merke.tekst);
+      tegnTopp();
+    })}
+  if(d.tren){var s = finn(S.tropp,d.tren), k = treneKost(s); if(S.tp>=k && s.st<10){S.tp-=k; s.st++; if(s.pot<s.st) s.pot=s.st; lagre(); tegn()} return}
+  if(d.selg){var x = finn(S.tropp,d.selg); if(S.tropp.length>OPPSETT.lagStr){S.mynter += Math.round(pris(x.st)*OPPSETT.salgsandel); S.tropp.splice(S.tropp.indexOf(x),1); lagre(); tegn()} return}
+  if(d.kjop){var n = finn(S.marked,d.kjop), p = kjopspris(n); if(S.mynter>=p && S.tropp.length<troppMaks()){S.mynter-=p; S.tropp.push(n); S.marked.splice(S.marked.indexOf(n),1); lagre(); tegn()} return}
+  if(d.bygg){if(bygg(d.bygg)){if(window.sprett3D) window.sprett3D(apen||d.bygg); tegn()} return}
+}
+
+if(typeof document !== 'undefined'){
+  document.addEventListener('click', klikk);
+  S = hent();
+  if(S){S.tropp.concat(S.marked).forEach(function(s){idTeller = Math.max(idTeller, s.id+1)}); tegn()}
+  else oppsettDialog(true);
+}
+</script>
+
+<script type="module">
+/* =====================================================================
+   Del 2: 3D-anlegget. Samme oppskrift som Dinoparken: low poly, flate
+   farger, skråkamera uten perspektiv, og merkelapper som ligger oppå.
+   Hvert område tegnes på nytt når nivået endrer seg (se BYGGERE).
+   ===================================================================== */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const canvas = document.getElementById('scene'), laster = document.getElementById('laster');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true }); }
+catch(e){ laster.textContent = ''; throw e; }   // uten 3D vises områdene som vanlige knapper
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+const camera = new THREE.OrthographicCamera(-1,1,1,-1,0.1,900);
+camera.position.set(120,114,120);   // langt unna, så ingenting havner bak kameraet
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = .08;
+controls.enablePan = false;
+controls.minZoom = .8; controls.maxZoom = 3.6;
+controls.minPolarAngle = .5; controls.maxPolarAngle = 1.15;
+
+function resize(){
+  const w = innerWidth, h = innerHeight, a = w/h;
+  const v = a<1 ? Math.max(72, 92/a) : Math.max(72, 134/a);
+  camera.left = -v*a/2; camera.right = v*a/2; camera.top = v/2; camera.bottom = -v/2;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w,h,false);
+}
+addEventListener('resize', resize); resize();
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8fae7a, 1.2));
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.5);
+sun.position.set(34,56,20); sun.castShadow = true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera, { left:-72, right:72, top:72, bottom:-72, near:1, far:210 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun);
+
+/* ---------- Hjelpere ---------- */
+let seed = 7;
+const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed>>>15, 1|seed);
+  t = t + Math.imul(t ^ t>>>7, 61|t) ^ t; return ((t ^ t>>>14) >>> 0) / 4294967296; };
+const R = (a,b) => a + rand()*(b-a), en = a => a[Math.floor(rand()*a.length)];
+const PI = Math.PI, mats = {};
+const M = c => mats[c] || (mats[c] = new THREE.MeshStandardMaterial({ color:c, flatShading:true, roughness:.85 }));
+const lysMat = new THREE.MeshStandardMaterial({ color:0xfff7c2, emissive:0xffe08a, emissiveIntensity:.8, flatShading:true });
+const nettMat = new THREE.MeshStandardMaterial({ color:0xffffff, transparent:true, opacity:.35, roughness:1 });
+const glassMat = new THREE.MeshStandardMaterial({ color:0x9fd8f2, transparent:true, opacity:.55, roughness:.3 });
+function legg(p, geo, c, x, y, z){ const m = new THREE.Mesh(geo, c.isMaterial ? c : M(c)); m.position.set(x,y,z); m.castShadow = m.receiveShadow = true; p.add(m); return m; }
+const box  = (p,w,h,d,c,x,y,z) => legg(p, new THREE.BoxGeometry(w,h,d), c, x, y, z);
+const cyl  = (p,rt,rb,h,s,c,x,y,z) => legg(p, new THREE.CylinderGeometry(rt,rb,h,s), c, x, y, z);
+const kule = (p,r,c,x,y,z) => legg(p, new THREE.IcosahedronGeometry(r,0), c, x, y, z);
+const flat = m => { m.castShadow = false; return m; };
+const gruppe = (p,x,z,rot) => { const g = new THREE.Group(); g.position.set(x,0,z); g.rotation.y = rot||0; p.add(g); return g; };
+/* Saltak: møne langs lengden. l = lengde, d = dybde, rh = høyde på taket */
+function saltak(p, l, d, rh, c, x, y, z, rot){
+  const s = new THREE.Shape(); s.moveTo(-d/2-.45,0); s.lineTo(d/2+.45,0); s.lineTo(0,rh); s.closePath();
+  const geo = new THREE.ExtrudeGeometry(s, { depth:l+.7, bevelEnabled:false }); geo.translate(0,0,-(l+.7)/2);
+  const m = legg(p, geo, c, x, y, z); m.rotation.y = PI/2 + (rot||0); return m;
+}
+/* Skilt med tekst (tegnet på et lite lerret) */
+function skilt(p, tekst, w, h, x, y, z, rot, bg, fg){
+  const c = document.createElement('canvas'); c.width = 512; c.height = Math.max(32, Math.round(512*h/w));
+  const k = c.getContext('2d'); k.fillStyle = bg||'#fff7d6'; k.fillRect(0,0,c.width,c.height);
+  k.fillStyle = fg||'#1f3b2c'; k.textAlign = 'center'; k.textBaseline = 'middle';
+  let fs = c.height*.6; k.font = '700 '+fs+'px Fredoka, Arial, sans-serif';
+  const tw = k.measureText(tekst).width; if(tw > c.width*.88){ fs *= c.width*.88/tw; k.font = '700 '+fs+'px Fredoka, Arial, sans-serif'; }
+  k.fillText(tekst, c.width/2, c.height/2 + fs*.05);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshStandardMaterial({ map:t, roughness:.8 }));
+  m.position.set(x,y,z); m.rotation.y = rot||0; p.add(m); return m;
+}
+/* Mange like småting (tilskuere) tegnes samlet, så iPad-en ikke får for mye å gjøre */
+function sverm(g, pts, geo, farge){
+  if(!pts.length) return;
+  const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ flatShading:true, roughness:.9 }), pts.length), d = new THREE.Object3D(), c = new THREE.Color();
+  pts.forEach((p,i) => { d.position.set(p[0],p[1],p[2]); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, c.set(farge(i))); });
+  m.instanceColor.needsUpdate = true; g.add(m);
+}
+const GRESS = 0x8fcf6a, STI = 0xead6a0, LAAS = 0xb9bd8f, BETONG = 0xa7afb8, VEGG = 0xe4e7ea, TRE = 0x8a5a33, MORK = 0x3d4650;
+const HUD = [0xf2c9a0,0xd9a273,0x8d5a3b,0xf7dcc0], HAAR = [0x3b2a1a,0x6b4423,0xd9b45a,0x1c1c1c,0xa5522a];
+
+/* ---------- Natur ---------- */
+function gran(p, x, z, s){
+  const g = gruppe(p, x, z, rand()*PI); g.scale.setScalar(s);
+  cyl(g, .2, .32, 1.3, 6, 0x7a4f2d, 0, .65, 0);
+  [0x2f7a45,0x3a8a4c,0x4a9b55,0x5aab5e].forEach((c,i) => { const m = legg(g, new THREE.ConeGeometry(1.75-i*.38, 1.7, 7), c, R(-.07,.07), 1.75+i*.92, R(-.07,.07)); m.rotation.y = rand()*PI; });
+}
+function lauv(p, x, z, s){
+  const g = gruppe(p, x, z, rand()*PI); g.scale.setScalar(s);
+  cyl(g, .18, .3, 2.2, 6, TRE, 0, 1.1, 0);
+  const gr = legg(g, new THREE.CylinderGeometry(.08,.12,1.1,5), TRE, .45, 2, .1); gr.rotation.z = -.8;
+  const pal = en([[0x6fbf5a,0x58a94c,0x86cc66],[0x58a94c,0x4a9b55,0x79c468],[0x8cc95f,0x6fbf5a,0xa3d977]]);
+  [[0,3.1,0,1.45],[.95,2.6,.3,1],[-.8,2.7,-.35,1.1],[.15,3.9,-.2,.95],[-.2,2.6,.8,.85]].forEach((b,i) => {
+    const m = kule(g, b[3], pal[i%3], b[0], b[1], b[2]); m.scale.y = .86; m.rotation.set(rand()*3, rand()*3, 0); });
+}
+function busk(p, x, z){ const c = en([0x58a94c,0x4a9b55,0x6fbf5a]); kule(p, R(.55,.8), c, x, .4, z).scale.y = .7; kule(p, R(.35,.5), c, x+R(-.6,.6), .3, z+R(-.6,.6)).scale.y = .7; }
+function stein(p, x, z){ const m = legg(p, new THREE.DodecahedronGeometry(R(.4,.85),0), en([0xa9adb0,0x9a9fa3,0xb8bbb9]), x, .25, z); m.scale.y = .6; m.rotation.y = rand()*PI; }
+function blomster(p, x, z){ const c = en([0xff8fb1,0xffd84d,0xffffff,0xc79bff]); for(let i=0;i<6;i++) flat(kule(p, .16, c, x+R(-.9,.9), .16, z+R(-.9,.9))); }
+function lykt(p, x, z){ cyl(p,.08,.13,3.2,5,MORK,x,1.6,z); box(p,.6,.12,.6,MORK,x,3.3,z); flat(legg(p,new THREE.BoxGeometry(.4,.3,.4),lysMat,x,3.1,z)); }
+
+/* ---------- Havet, øya, stier og pynt ---------- */
+{ const hav = legg(scene, new THREE.CylinderGeometry(190,190,.4,28), new THREE.MeshStandardMaterial({color:0x7ecbea,roughness:.35,flatShading:true}), 0, -5, 0); hav.castShadow = hav.receiveShadow = false;
+  flat(cyl(scene, 65, 68, 3, 13, GRESS, 0, -1.5, 0)); flat(cyl(scene, 70, 74, 2.2, 13, 0xe6d6a0, 0, -3.9, 0));
+  for(let i=0;i<9;i++){ const a = rand()*PI*2, r = R(8,58), m = flat(cyl(scene, R(3,6), R(3,6), .06, 7, en([0x86c863,0x98d672]), Math.cos(a)*r, .03, Math.sin(a)*r)); m.rotation.y = rand(); } }
+const GD = OMRADER.find(o => o.id==='garderobe');   // veien med porten går fra garderoben og ut til brua
+const ledig = (x, z, luft) => !(Math.abs(x-(GD.x-1)) < 4.2+luft && z > GD.z) && !OMRADER.some(o => Math.hypot(o.x-x,o.z-z) < (o.id==='stadion'?28:9.5)+luft) &&
+  !OMRADER.some(o => { const l = Math.hypot(o.x,o.z)||1, t = (x*o.x+z*o.z)/(l*l); return t>0 && t<1 && Math.abs(x*o.z-z*o.x)/l < 2.2+luft; });
+OMRADER.forEach(o => { if(!o.x && !o.z) return;
+  const l = Math.hypot(o.x,o.z), rot = -Math.atan2(o.z,o.x), nx = -o.z/l, nz = o.x/l;
+  const s = flat(box(scene, l, .1, 2.6, STI, o.x/2, .05, o.z/2)); s.rotation.y = rot;
+  const k = flat(box(scene, l, .06, 3.1, 0xd9c48c, o.x/2, .03, o.z/2)); k.rotation.y = rot;
+  const r = l-10.5; lykt(scene, o.x/l*r + nx*2.1, o.z/l*r + nz*2.1); });
+function stro(antall, rMin, rMaks, luft, lag){ for(let i=0, n=0; i<antall*14 && n<antall; i++){
+  const a = rand()*PI*2, r = R(rMin,rMaks), x = Math.cos(a)*r, z = Math.sin(a)*r; if(!ledig(x,z,luft)) continue; n++; lag(x,z); } }
+stro(56, 24, 62, 1.2, (x,z) => rand()<.58 ? gran(scene,x,z,R(.8,1.35)) : lauv(scene,x,z,R(.85,1.3)));
+stro(22, 22, 62, .4, (x,z) => busk(scene,x,z));
+stro(13, 22, 63, .4, (x,z) => stein(scene,x,z));
+stro(15, 20, 62, .3, (x,z) => blomster(scene,x,z));
+
+/* ---------- Byggeklosser ---------- */
+function tomt(g, r, farge){ const t = flat(cyl(g, r, r+.4, .14, 9, farge, 0, .07, 0)); t.rotation.y = rand()*PI; flat(cyl(g, r+.7, r+1, .08, 9, 0xd9c48c, 0, .04, 0)).rotation.y = t.rotation.y; }
+function tilSalgs(g){
+  tomt(g, 6.5, LAAS);
+  for(let i=0;i<10;i++){ const a = i*PI/5; cyl(g,.1,.1,.9,5,TRE,Math.cos(a)*5.6,.45,Math.sin(a)*5.6); const r = box(g,3.5,.07,.07,0xf28c28,Math.cos(a+PI/10)*5.33,.75,Math.sin(a+PI/10)*5.33); r.rotation.y = -(a+PI/10)+PI/2; r.castShadow = false; }
+  const s = gruppe(g, 0, 0, PI/4); box(s,.2,2.4,.2,TRE,-1.5,1.2,0); box(s,.2,2.4,.2,TRE,1.5,1.2,0); box(s,3.9,1.7,.16,0xd8463b,0,2.5,0);
+  skilt(s,'TIL SALGS',3.6,1.4,0,2.5,.09,0); skilt(s,'TIL SALGS',3.6,1.4,0,2.5,-.09,PI);
+  [0,.24,.48].forEach((y,i) => { box(g,2.6,.2,.5,0xc79a5b,-2.6,.25+y,-2+i*.12).rotation.y = .3; });
+  legg(g, new THREE.ConeGeometry(1.3,1,7), 0xe3cf95, 2.8, .5, -2.6); box(g,.12,1.3,.12,TRE,3.4,.65,-1.6).rotation.z = .5;
+}
+function vindu(g, x, y, z, rot, w, h){ const v = gruppe(g, x, z, rot); v.position.y = y; w = w||.95; h = h||.95;
+  flat(box(v,w+.24,h+.24,.1,0xffffff,0,0,0)); flat(box(v,w,h,.14,0x7fc4e6,0,0,0)); flat(box(v,.07,h,.17,0xffffff,0,0,0)); flat(box(v,w+.36,.1,.24,0xffffff,0,-h/2-.14,.05)); }
+function dor(g, x, z, rot, c, w){ const d = gruppe(g, x, z, rot); w = w||1.15;
+  flat(box(d,w+.26,2.13,.1,0xffffff,0,1.07,0)); flat(box(d,w,2,.14,c||0x6b4f2c,0,1,0)); flat(kule(d,.07,0xf2c230,w/2-.2,1,.1)); box(d,w+.7,.16,.8,BETONG,0,.08,.45); }
+function hus(g, x, z, l, h, d, vegg, sokkel){ box(g,l+.3,.3,d+.3,BETONG,x,.15,z); box(g,l,h,d,vegg,x,h/2+.2,z); if(sokkel) box(g,l+.08,.7,d+.08,sokkel,x,.6,z); }
+function pipe(g, x, y, z){ box(g,.6,1.3,.6,0xb5523b,x,y,z); box(g,.75,.14,.75,MORK,x,y+.7,z); }
+function figur(g, x, z, f, s){ const p = gruppe(g, x, z, rand()*PI*2); p.scale.setScalar(s||1);
+  box(p,.5,.72,.34,f,0,.92,0); box(p,.5,.26,.36,0xffffff,0,.5,0); box(p,.17,.42,.2,HUD[1],-.14,.2,0); box(p,.17,.42,.2,HUD[1],.14,.2,0);
+  box(p,.14,.5,.18,f,-.33,.98,0); box(p,.14,.5,.18,f,.33,.98,0);
+  const hud = en(HUD); box(p,.36,.36,.36,hud,0,1.47,0); flat(box(p,.4,.14,.4,en(HAAR),0,1.7,-.01)); }
+function maal(g, x, z, bredde, rot, hoyde){ const m = gruppe(g, x, z, rot), h = hoyde||1.7;   // åpningen vender mot +x
+  box(m,.16,h,.16,0xffffff,0,h/2,-bredde/2); box(m,.16,h,.16,0xffffff,0,h/2,bredde/2); box(m,.16,.16,bredde+.16,0xffffff,0,h,0);
+  box(m,.1,.1,bredde,0xffffff,-1.1,.05,0); [-1,1].forEach(s => { const b = box(m,1.2,.08,.08,0xffffff,-.55,h-.42,s*bredde/2); b.rotation.z = -.62; });
+  const n = flat(legg(m, new THREE.BoxGeometry(1.05,h-.1,bredde), nettMat, -.58, h/2, 0)); n.receiveShadow = false; }
+function kjegle(g, x, z){ legg(g, new THREE.ConeGeometry(.3,.7,6), 0xf28c28, x, .45, z); flat(box(g,.6,.08,.6,0xf28c28,x,.06,z)); }
+function ball(g, x, z){ kule(g,.27,0xffffff,x,.4,z); }
+function flagg(g, x, y, z, f, h){ h = h||3.4; cyl(g,.07,.09,h,5,0xdfe3e6,x,y+h/2,z); kule(g,.12,0xf2c230,x,y+h+.08,z); const d = box(g,1.8,1.05,.07,f,x+.95,y+h-.6,z); flaggene.push(d); }
+function benk(g, x, z, rot, l){ const b = gruppe(g, x, z, rot); box(b,l,.12,.5,0xc79a5b,0,.55,0); box(b,l,.4,.1,0xc79a5b,0,.95,-.22); box(b,.12,.55,.45,MORK,-l/2+.3,.27,0); box(b,.12,.55,.45,MORK,l/2-.3,.27,0); }
+function innbytterbenk(g, x, z, rot, f){ const b = gruppe(g, x, z, rot); box(b,4.2,.14,.6,0xffffff,0,.5,0); box(b,4.4,1.5,.12,0xf2f4f6,0,.9,-.5); box(b,.12,1.5,1.1,0xf2f4f6,-2.2,.9,0); box(b,.12,1.5,1.1,0xf2f4f6,2.2,.9,0);
+  flat(legg(b,new THREE.BoxGeometry(4.6,.12,1.5),glassMat,0,1.72,.15)).rotation.x = .12; box(b,4.6,.14,.2,f,0,1.76,-.55); for(let i=0;i<4;i++) box(b,.42,.5,.3,f,-1.5+i,.86,0); }
+function gjerde(g, x1, z1, x2, z2, c){ const l = Math.hypot(x2-x1,z2-z1), rot = -Math.atan2(z2-z1,x2-x1), n = Math.max(2,Math.round(l/2));
+  for(let i=0;i<=n;i++) box(g,.14,.9,.14,c,x1+(x2-x1)*i/n,.45,z1+(z2-z1)*i/n);
+  [.8,.45].forEach(y => { flat(box(g,l,.09,.09,c,(x1+x2)/2,y,(z1+z2)/2)).rotation.y = rot; }); }
+function banelinjer(g, w, d, y){ const hv = (a,b,x,z) => flat(box(g,a,.03,b,0xffffff,x,y,z)); hv(w,.13,0,-d/2); hv(w,.13,0,d/2); hv(.13,d,-w/2,0); hv(.13,d,w/2,0); hv(.13,d,0,0);
+  const r = flat(legg(g, new THREE.RingGeometry(d*.14,d*.14+.14,16), 0xffffff, 0, y+.01, 0)); r.rotation.x = -PI/2; }
+function lysmast(g, x, z, h){ cyl(g,.22,.4,h,6,0x6c7680,x,h/2,z); box(g,.9,.2,.9,0x6c7680,x,.1,z);
+  const p = new THREE.Group(); p.position.set(x,h+.6,z); g.add(p); p.lookAt(g.position.x, 0, g.position.z);
+  box(p,3.4,2,.35,0x4b5560,0,0,0); for(let r=0;r<2;r++) for(let i=0;i<4;i++) flat(legg(p,new THREE.BoxGeometry(.62,.62,.2),lysMat,-1.2+i*.8,-.42+r*.84,.24)); }
+function buss(g, x, z, rot, f, f2){ const b = gruppe(g, x, z, rot); box(b,5.4,1.9,2,f,0,1.35,0); box(b,5.44,.3,2.04,f2,0,.9,0); flat(box(b,4.4,.7,2.06,0x2b3a4a,-.2,1.75,0)); flat(box(b,.1,.9,1.7,0x2b3a4a,2.7,1.65,0));
+  box(b,5.2,.12,1.8,0xf2f4f6,0,2.36,0); [[-1.7,1],[1.7,1],[-1.7,-1],[1.7,-1]].forEach(w => { cyl(b,.42,.42,.3,8,0x22282e,w[0],.42,w[1]).rotation.x = PI/2; }); flat(legg(b,new THREE.BoxGeometry(.12,.2,.3),lysMat,2.72,.9,.7)); flat(legg(b,new THREE.BoxGeometry(.12,.2,.3),lysMat,2.72,.9,-.7)); }
+/* Veien inn til klubben: parkering ved garderoben, port med klubbnavnet og bru ut til fastlandet */
+function innkjoring(g, f, f2){
+  const ASF = 0x666d75, x = -1, zs = 7.4, zp = 15, ze = 29.5;
+  flat(box(g, 10.5, .1, 4, ASF, x, .16, 5.7)); for(let i=0;i<=3;i++) flat(box(g, .12, .02, 1.5, 0xffffff, x-4.8+i*3.2, .22, 4.4));
+  flat(box(g, 4.4, .08, ze-zs, 0xd9d4c4, x, .09, (zs+ze)/2)); flat(box(g, 3.6, .1, ze-zs, ASF, x, .12, (zs+ze)/2));
+  for(let z=zs+1; z<ze+60; z+=2.4) flat(box(g, .14, .02, 1.2, 0xffffff, x, z<ze?.18:.33, z));
+  // brua
+  box(g, 4.4, .35, 150, 0xb98a4b, x, .1, ze+75); flat(box(g, 3.6, .06, 150, ASF, x, .3, ze+75));
+  [-1,1].forEach(s => { box(g, .14, .14, 150, 0xffffff, x+s*2.1, 1.05, ze+75); for(let z=ze+1; z<ze+150; z+=3) box(g, .16, .9, .16, 0xffffff, x+s*2.1, .65, z); });
+  for(let z=ze+6; z<ze+150; z+=12) [-1.6,1.6].forEach(dx => cyl(g, .35, .4, 5.4, 6, 0x8a6a45, x+dx, -2.7, z));
+  // porten
+  const p = gruppe(g, x, zp, 0);
+  [-1,1].forEach(s => { box(p, 1.3, .3, 1.3, BETONG, s*2.7, .15, 0); box(p, 1, 3.9, 1, 0xf4ecd8, s*2.7, 2.1, 0); box(p, 1.2, .45, 1.2, f, s*2.7, .85, 0); box(p, 1.25, .3, 1.25, f, s*2.7, 4.15, 0);
+    flat(legg(p, new THREE.BoxGeometry(.5,.5,.5), lysMat, s*2.7, 4.55, 0)); box(p, .7, .12, .7, MORK, s*2.7, 4.86, 0);
+    const blad = gruppe(p, s*2.15, 0, 0); blad.rotation.y = s*1.15;   // portbladene står åpne
+    for(let i=0;i<6;i++) flat(box(blad, .08, 2.1+(i%2)*.2, .08, MORK, s*(.15+i*.34), 1.25, 0)); flat(box(blad, 2, .1, .1, MORK, s*1, .45, 0)); flat(box(blad, 2, .1, .1, MORK, s*1, 2.1, 0));
+    gjerde(g, x+s*3.3, zp, x+s*10.5, zp, 0xffffff); busk(g, x+s*4.4, zp+1.2); });
+  box(p, 7, 1.15, .5, MORK, 0, 5.1, 0); box(p, 7.3, .2, .7, f, 0, 5.75, 0);
+  skilt(p, S.klubb.navn, 6.6, .95, 0, 5.1, .26, 0, '#1f3b2c', '#fff7d6'); skilt(p, S.klubb.navn, 6.6, .95, 0, 5.1, -.26, PI, '#1f3b2c', '#fff7d6');
+  flagg(p, -2.7, 4.9, 0, f, 2); flagg(p, 2.7, 4.9, 0, f2, 2); lykt(g, x+3, zp+7); lykt(g, x-3, zp-4);
+}
+function parasoll(g, x, z, c){ cyl(g,.05,.05,2.2,5,0xdfe3e6,x,1.1,z); const p = legg(g,new THREE.ConeGeometry(1.25,.6,8),c,x,2.3,z); cyl(g,.75,.75,.1,7,0xffffff,x,.82,z); cyl(g,.08,.08,.8,5,MORK,x,.4,z);
+  [0,2.1,4.2].forEach(a => box(g,.34,.4,.34,TRE,x+Math.cos(a)*1.05,.2,z+Math.sin(a)*1.05)); return p; }
+
+/* Én tribune. Radene går bakover (mot −z), banen ligger foran (+z). */
+function tribune(p, x, z, rot, len, rader, f, f2, o){
+  o = o||{}; const g = gruppe(p, x, z, rot), D = 1.1, HH = .62, dyp = rader*D, H = rader*HH, vh = H+1.7;
+  const seg = Math.max(2, Math.round(len/5.5)), gang = .75, sl = (len-(seg-1)*gang)/seg, folk = [], midt = Math.floor(rader/2);
+  for(let r=0;r<rader;r++){ const y = HH*(r+1), zc = -r*D-D/2;
+    box(g, len, y, D, BETONG, 0, y/2, zc);
+    const farge = (rader>=5 && (r===midt||r===midt-1)) ? f2 : f;
+    for(let s=0;s<seg;s++){ const xc = -len/2+sl/2+s*(sl+gang);
+      flat(box(g, sl, .16, .52, farge, xc, y+.08, zc+.12)); flat(box(g, sl, .44, .12, farge, xc, y+.3, zc-.2));
+      for(let i=.35;i<sl-.3;i+=.6) if(rand() < (o.fyll||.5)) folk.push([xc-sl/2+i, y+.52, zc+.05]); } }
+  for(let s=0;s<seg-1;s++) for(let r=0;r<rader;r++) flat(box(g, gang-.1, .05, D*.5, 0xdfe3e6, -len/2+sl+gang/2+s*(sl+gang), HH*(r+1)+.03, -r*D-D*.25));
+  sverm(g, folk, new THREE.BoxGeometry(.42,.56,.38), i => (i*7%10)<6 ? f : [0xffffff,0xf2c230,0x2b6cb0,0x333a44,0x7b3fa0][i%5]);
+  sverm(g, folk.map(q => [q[0],q[1]+.45,q[2]]), new THREE.BoxGeometry(.3,.3,.3), i => HUD[i*3%4]);
+  box(g, len, .75, .22, 0xf2f4f6, 0, .37, .2); box(g, len, .1, .3, MORK, 0, .78, .2);                      // rekkverk foran
+  box(g, len+.8, vh, .5, VEGG, 0, vh/2, -dyp-.25); box(g, len+.9, .45, .62, f, 0, vh-.1, -dyp-.25);          // bakvegg med klubbfarge øverst
+  [-1,1].forEach(s => { const sh = new THREE.Shape(); sh.moveTo(-.4,0); sh.lineTo(-.4,.95); sh.lineTo(dyp,vh); sh.lineTo(dyp,0); sh.closePath();
+    const m = legg(g, new THREE.ExtrudeGeometry(sh,{depth:.4,bevelEnabled:false}), VEGG, s*(len/2+.2)-.2, 0, 0); m.rotation.y = PI/2; });
+  if(o.fasade){ const zb = -dyp-.52;
+    flat(box(g, len-1.2, 1, .12, 0x35475a, 0, vh*.6, zb));
+    for(let xx=-len/2+.4; xx<=len/2-.3; xx+=3.2) box(g, .4, vh, .3, 0xf4f6f8, xx, vh/2, zb-.08);
+    for(let xx=-len/2+3.6; xx<=len/2-3.5; xx+=6.4){ flat(box(g, 1.9, 1.9, .14, 0x2b3a4a, xx, .95, zb)); flat(box(g, 2.3, .3, .5, f, xx, 2.05, zb-.2)); }
+    if(o.navn) skilt(g, o.navn, Math.min(len-3,13), 1.5, 0, vh+.95, zb-.06, PI, '#1f3b2c', '#fff7d6'), box(g, Math.min(len-3,13)+.4, 1.8, .2, MORK, 0, vh+.95, zb+.08); }
+  if(o.tak){ const td = dyp*.92, t = new THREE.Group(); t.position.set(0, vh+1.9, -dyp-.3); t.rotation.x = -.09; g.add(t);
+    box(t, len+1.6, .26, td, 0xeceff2, 0, 0, td/2); flat(box(t, len+1.6, .1, td, 0x56606b, 0, -.18, td/2)); box(t, len+1.6, .5, .3, f, 0, -.05, td+.1);
+    for(let xx=-len/2; xx<=len/2+.1; xx+=len/Math.round(len/4)){ flat(box(t, .22, .5, td, 0x56606b, xx, -.45, td/2)); box(g, .34, 1.9, .34, 0x56606b, xx, vh+.95, -dyp-.25);
+      const st = flat(box(g, .16, .16, dyp*.62, 0x56606b, xx, vh+1.15, -dyp*.7)); st.rotation.x = .42; } }
+  return { vh, dyp };
+}
+
+/* ---------- Ett byggverk per område. A = nivåene, f/f2 = klubbfargene ---------- */
+const BYGGERE = {
+  stadion(g, A, f, f2){
+    const gress = [0xa9bf78,0x86c063,0x5cb04f,0x3fa046][A.gress], t = A.tribune, av = 2.4;
+    if(t >= 3) flat(box(g, 49, .1, 42, 0xdcd6c6, -1.6, .05, -1.6)); else if(t === 2) flat(box(g, 40, .1, 32, 0xdcd6c6, -3, .05, -3));
+    flat(box(g, 28.4, .14, 20.4, [0x9cb56e,0x79b65a,0x55a549,0x3a9441][A.gress], 0, .1, 0));
+    flat(box(g, 24, .2, 16, gress, 0, .12, 0));
+    if(A.gress >= 2) for(let i=0;i<6;i++) flat(box(g, 2, .02, 16, A.gress>=3?0x4fb356:0x6dbd5c, -11+i*4, .225, 0));
+    if(A.gress >= 3) for(let i=0;i<4;i++) flat(box(g, 24, .015, 2, 0x37953f, 0, .228, -7+i*4));
+    if(A.gress === 0) for(let i=0;i<9;i++) flat(box(g, R(1,2.6), .02, R(.8,2.2), en([0xb9a36a,0xc4b077]), R(-10,10), .225, R(-6.5,6.5)));
+    const hv = (w,d,x,z) => flat(box(g,w,.03,d,0xffffff,x,.24,z));
+    hv(24,.16,0,-8); hv(24,.16,0,8); hv(.16,16,-12,0); hv(.16,16,12,0); hv(.16,16,0,0);
+    [-1,1].forEach(s => { hv(3.5,.16,s*10.25,-4.5); hv(3.5,.16,s*10.25,4.5); hv(.16,9.16,s*8.5,0); hv(1.4,.16,s*11.3,-2.2); hv(1.4,.16,s*11.3,2.2); hv(.16,4.56,s*10.6,0); hv(.3,.3,s*9.3,0);
+      maal(g, s*12.1, 0, 4, s<0?0:PI); [-8,8].forEach(z => { cyl(g,.04,.04,1.1,4,0xffffff,s*12,.65,z); flat(box(g,.4,.3,.04,f2,s*12-s*.2,1.05,z)); }); });
+    const ring = flat(legg(g, new THREE.RingGeometry(2.3,2.5,20), 0xffffff, 0, .25, 0)); ring.rotation.x = -PI/2;
+    [[-9.6,0],[-5,-4],[-5,4],[-.6,-2.5],[-.6,2.5],[5,-3.5],[5,3.5]].forEach(p => figur(g, p[0], p[1], f)); ball(g, 1.2, .6);
+    if(t === 0){ benk(g,-3,-9.6,0,4); benk(g,3.5,-9.6,0,4); gjerde(g,-13.5,-10.6,13.5,-10.6,0xc79a5b); gjerde(g,-13.5,-10.6,-13.5,9.5,0xc79a5b);
+      box(g,.16,2.6,.16,TRE,-11,1.3,-11.2); box(g,.16,2.6,.16,TRE,-8,1.3,-11.2); box(g,3.6,1.5,.14,0x2f3b35,-9.5,2.4,-11.2); skilt(g,'0 – 0',3.3,1.2,-9.5,2.4,-11.12,0,'#2f3b35','#ffffff');
+      figur(g,-2.2,-9.2,0x2b6cb0); figur(g,2.4,-9.3,0xf2c230); }
+    const rek = (x,z,l,rot) => { const n = Math.round(l/3); for(let i=0;i<n;i++){ const b = flat(box(g, l/n-.08, .62, .14, [f,0xffffff,0x2b6cb0,0xf2c230,f2,0x2f8f46][i%6], 0, .5, 0)); b.position.set(x+Math.cos(rot)*(-l/2+(i+.5)*l/n), .5, z-Math.sin(rot)*(-l/2+(i+.5)*l/n)); b.rotation.y = rot; } };
+    if(t >= 1){ innbytterbenk(g,-4.5,-9.2,0,f); innbytterbenk(g,4.5,-9.2,0,0x2b6cb0); }
+    if(t === 1) tribune(g, 0, -8-av, 0, 20, 4, f, f2, { fyll:.4 });
+    if(t === 2){ tribune(g, 0, -8-av, 0, 26, 6, f, f2, { fyll:.5, tak:true, fasade:true }); tribune(g, -12-av, 0, PI/2, 18, 4, f, f2, { fyll:.45 });
+      rek(0,9.2,24,0); rek(12.9,0,16,PI/2); lysmast(g,-16.5,-19,12); lysmast(g,16.5,-19,12);
+      const s = gruppe(g, 15.5, -12.5, -PI/4); box(s,.25,4,.25,MORK,-1.6,2,0); box(s,.25,4,.25,MORK,1.6,2,0); box(s,4.4,2.3,.3,0x16221c,0,4.6,0); skilt(s,'2 – 0',4,1.9,0,4.6,.16,0,'#16221c','#ffe27a'); }
+    if(t >= 3){
+      tribune(g, 0, -8-av, 0, 26, 8, f, f2, { fyll:.68, tak:true, fasade:true });
+      tribune(g, -12-av, 0, PI/2, 18, 8, f, f2, { fyll:.68, tak:true, fasade:true });
+      tribune(g, 12+av, 0, -PI/2, 18, 5, f, f2, { fyll:.6, fasade:true });
+      tribune(g, 0, 8+av, PI, 26, 5, f, f2, { fyll:.6, fasade:true, navn:S.klubb.navn });
+      rek(0,-9.15,14,0);
+      // hjørnetårn: de to bakerste er høye, og det innerste har storskjerm
+      [[-19.3,-15.3,10.5,true],[18.2,-15.3,8.6,false],[-19.3,13.6,8.6,false],[17.2,13.4,5.2,false]].forEach(k => {
+        const tt = gruppe(g, k[0], k[1], Math.atan2(-k[0],-k[1])), h = k[2];
+        box(tt,4.6,h,4.6,VEGG,0,h/2,0); box(tt,4.9,.5,4.9,f,0,h+.1,0); box(tt,5,.3,5,0x56606b,0,h+.5,0);
+        for(let y=1.6;y<h-1.4;y+=1.7) flat(box(tt,2.6,.8,.12,0x35475a,0,y,2.32)); flat(box(tt,1.5,1.9,.14,0x2b3a4a,0,.95,2.33));
+        if(k[3]){ box(tt,5.6,3.3,.4,0x16221c,0,h+2.5,1.4); skilt(tt,'⚽ 2 – 0',5.2,2.9,0,h+2.5,1.62,0,'#16221c','#ffe27a'); box(tt,.3,1.2,.3,MORK,-1.8,h+.9,1.4); box(tt,.3,1.2,.3,MORK,1.8,h+.9,1.4); } });
+      lysmast(g,-23.5,-19.5,15); lysmast(g,22,-19.5,14); lysmast(g,-23.5,17.5,14); lysmast(g,21.5,17.5,12);
+      flagg(g,-19.3,10.9,-15.3,f,3); flagg(g,18.2,9,-15.3,f2,3);
+      for(let i=0;i<5;i++){ figur(g, R(-9,9), R(18,20), en([f,0x2b6cb0,0xf2c230,0xffffff])); } lykt(g,-8,19.6); lykt(g,8,19.6); busk(g,-12,18.6); busk(g,12,18.6);
+    } else { flagg(g, 14.6, 0, -10.6, f); flagg(g, -14.6, 0, 10.4, f2); }
+  },
+  trening(g, A, f, f2){ const n = A.trening;
+    tomt(g, 9, 0xa8d77e); flat(box(g, 12.6, .14, 9, 0x57a94b, 0, .1, 0)); flat(box(g, 12, .16, 8.4, 0x6dbd5c, 0, .12, 0)); banelinjer(g, 12, 8.4, .21);
+    for(let i=0;i<3;i++) flat(box(g, 2, .02, 8.4, 0x79c468, -5+i*4, .205, 0));
+    gjerde(g,-6.6,-4.8,6.6,-4.8,0xffffff); gjerde(g,-6.6,-4.8,-6.6,2,0xffffff);
+    for(let i=0;i<3+n*2;i++) kjegle(g, -4.6+i*1.1, 2.7-(i%2)*1.3);
+    figur(g,-2,-1.5,f); figur(g,1.5,-.5,f); ball(g,-.3,-1); ball(g,2.6,-2.2);
+    if(n >= 2){ maal(g,-5.7,-1.4,2.8,0,1.5); maal(g,5.7,-1.4,2.8,PI,1.5);
+      [0,.6,1.2].forEach(d => { box(g,.42,1.25,.16,0xf2c230,2.6+d,.75,1.2); box(g,.3,.3,.16,0xf2c230,2.6+d,1.52,1.2); }); box(g,1.9,.14,.5,MORK,3.2,.07,1.2); figur(g,3.6,-1.9,f2===f?0xffffff:f2); }
+    if(n >= 3){ innbytterbenk(g,-1,-5.9,0,f); box(g,1.8,.7,1.1,0x4b5560,5.2,.55,3.6); [[0,0],[.6,0],[1.2,0],[.3,.5],[.9,.5]].forEach(d => kule(g,.27,0xffffff,4.6+d[0],1.15+d[1]*.8,3.6));
+      const r = gruppe(g,-5.6,3.2,.5); box(r,.12,1.8,.12,0xffffff,0,.9,-1); box(r,.12,1.8,.12,0xffffff,0,.9,1); box(r,.12,.12,2.1,0xffffff,0,1.8,0); flat(legg(r,new THREE.BoxGeometry(.06,1.7,2),nettMat,0,.9,0));
+      cyl(g,.1,.14,5,5,0x6c7680,6.9,2.5,-5); flat(legg(g,new THREE.BoxGeometry(1.2,.7,.25),lysMat,6.6,5,-4.7)).rotation.y = -PI/4; figur(g,3,2.2,f); figur(g,-3.6,.6,f); }
+  },
+  garderobe(g, A, f, f2){ const n = A.garderobe, l = 7.2+n*1.5, d = 4.6;
+    tomt(g, 8, STI); innkjoring(g, f, f2); hus(g, 0, -.6, l, 2.7, d, 0xf4ecd8, f); saltak(g, l, d, 1.7, 0xb5523b, 0, 2.9, -.6); box(g, l+.9, .16, .3, 0xffffff, 0, 2.86, d/2-.25); box(g, l+.9, .16, .3, 0xffffff, 0, 2.86, -d/2-.95);
+    dor(g, 0, d/2-.56, 0, f); box(g, 3.4, .75, .12, MORK, 0, 2.5, d/2-.52); skilt(g,'GARDEROBE',3.2,.6,0,2.5,d/2-.45,0);
+    for(let i=1;i<=Math.min(n+1,3);i++){ vindu(g, -i*1.75-.3, 1.75, d/2-.57, 0); vindu(g, i*1.75+.3, 1.75, d/2-.57, 0); }
+    vindu(g, l/2+.03, 1.75, -.6, PI/2); pipe(g, -l/2+1.5, 4.1, -1);
+    benk(g, l/2-1.6, 2.9, 0, 2.6); [0,.4,.9,1.4].forEach(dx => flat(box(g,.2,.14,.36,en([f,0x22282e,0xf2c230]),l/2-2.4+dx,.08,3.4)));
+    box(g,.5,1.1,.5,0x2f8f46,-l/2+.6,.55,2.4); cyl(g,.3,.3,.12,6,MORK,-l/2+.6,1.15,2.4); ball(g,-2.2,2.9);
+    if(n >= 2){ for(let i=0;i<4;i++){ const s = box(g,.06,.7,.9,MORK,-l/2-.9+i*.45,.4,-3.9); s.rotation.y = .2; } busk(g, l/2+1.3, 1.8); flagg(g, -l/2-1.2, 0, 2.6, f2); figur(g, 2.2, 2.9, f); }
+    if(n >= 3){ buss(g, -1.6, 5.7, 0, f, f2); box(g, 3, 2.3, 3, 0xf4ecd8, l/2+1.2, 1.35, -1.6); box(g, 3.4, .25, 3.4, 0xb5523b, l/2+1.2, 2.6, -1.6); vindu(g, l/2+1.2, 1.5, -.08, 0); figur(g, 4.6, 3.2, f); }
+  },
+  klubbhus(g, A, f, f2){ const n = A.klubbhus; if(!n) return tilSalgs(g);
+    tomt(g, 8, STI); hus(g, 0, -.5, 7.6, 3.3, 5.2, 0xf1f3f5, 0xc9d1d8); saltak(g, 7.6, 5.2, 2.3, 0xb5523b, 0, 3.5, -.5);
+    box(g, 8.5, .16, .3, 0xffffff, 0, 3.46, 2.4); dor(g, 0, 2.14, 0, 0x6b4f2c, 1.3); box(g, 5.4, .85, .12, f, 0, 2.95, 2.16); skilt(g, S.klubb.navn, 5.2, .7, 0, 2.95, 2.23, 0);
+    vindu(g,-2.5,1.8,2.13,0); vindu(g,2.5,1.8,2.13,0); vindu(g,3.83,1.8,-.5,PI/2); flat(cyl(g,.5,.5,.1,10,0x7fc4e6,0,4.6,2.16)).rotation.x = PI/2; flat(legg(g,new THREE.TorusGeometry(.5,.09,4,10),0xffffff,0,4.6,2.2));
+    pipe(g, 2.2, 5, -1.2); busk(g,-3.2,3.1); busk(g,3.2,3.1); flagg(g, 5.2, 0, 4, f); benk(g,-4.8,2.6,PI/2,2.2);
+    if(n >= 2){ hus(g, 5.6, -.2, 3.8, 2.5, 4.2, 0xe6eaee, 0xc9d1d8); box(g, 4.3, .22, 4.7, 0x8a949e, 5.6, 2.8, -.2);
+      [[3.6,1.9],[7.6,1.9]].forEach(p => box(g,.1,.8,.1,0xffffff,p[0],3.3,p[1])); flat(box(g,4.1,.08,.08,0xffffff,5.6,3.7,1.9)); flat(box(g,.08,.08,4.2,0xffffff,7.6,3.7,-.2));
+      const pp = gruppe(g,5.8,-.2,0); pp.position.y = 2.9; parasoll(pp,0,0,f); vindu(g,5.6,1.5,1.93,0); }
+    if(n >= 3){ box(g, 2.5, 7.4, 2.5, 0xf1f3f5, -3.3, 3.9, -2); box(g, 2.9, .3, 2.9, 0xc9d1d8, -3.3, 7.7, -2); legg(g, new THREE.ConeGeometry(2.1,2,4), 0xb5523b, -3.3, 8.8, -2).rotation.y = PI/4;
+      [[0,1.27,0],[1.27,0,PI/2]].forEach(k => { const u = flat(cyl(g,.75,.75,.08,12,0xffffff,-3.3+k[1],6.2,-2+k[0])); u.rotation.x = PI/2; u.rotation.z = k[2]; flat(box(g,k[1]?.06:.07,.55,k[1]?.07:.06,MORK,-3.3+k[1]*1.03,6.4,-2+k[0]*1.03)); });
+      flagg(g,-3.3,9.6,-2,f2,2.2); for(let i=0;i<5;i++) flat(box(g,1.3,.7,.7,0x4a9b55,-5.5+i*1.35,.45,4.4)); lykt(g,-6,3.6); }
+  },
+  kiosk(g, A, f, f2){ const n = A.kiosk; if(!n) return tilSalgs(g);
+    tomt(g, 7, STI); hus(g, 0, -.8, 3.8, 2.4, 3.1, 0xfff1cf, 0xd8463b); box(g, 4.2, .28, 3.5, 0xd8463b, 0, 2.78, -.8);
+    box(g, 3.9, .2, .9, TRE, 0, 1.25, 1.05); flat(box(g, 3, 1, .1, 0x3a2c22, 0, 1.9, .78));
+    for(let i=0;i<5;i++) flat(box(g, .84, .2, 2, i%2?0xffffff:0xd8463b, -1.68+i*.84, 2.52, 1.55)).rotation.x = .3;
+    box(g,.1,1.7,.1,0xffffff,-2,1.5,2.4); box(g,.1,1.7,.1,0xffffff,2,1.5,2.4);
+    box(g, 2.9, .9, .14, MORK, 0, 3.4, -.3); skilt(g,'KIOSK',2.7,.75,0,3.4,-.22,0,'#fff7d6','#d8463b');
+    [[-.9,0xd8463b],[-.4,0xf2c230],[.5,0xffffff]].forEach(k => cyl(g,.1,.1,.34,6,k[1],k[0],1.52,1.1)); box(g,.5,.3,.4,0xc79a5b,1.2,1.5,1.05);
+    box(g,.8,.7,.8,0xc79a5b,2.7,.35,-.6); box(g,.7,.6,.7,0xb98a4b,2.8,1,-.7); cyl(g,.34,.3,.9,7,0x2f8f46,-2.8,.45,1.6);
+    const sk = gruppe(g,-2.9,3,.4); box(sk,.08,1.4,.08,TRE,0,.7,-.3).rotation.x = .2; box(sk,.08,1.4,.08,TRE,0,.7,.3).rotation.x = -.2; flat(box(sk,1,1.1,.06,0x2f3b35,0,.8,0)).rotation.y = PI/2;
+    if(n >= 2){ const p = gruppe(g,0,-.8,0); p.position.y = 3.05; const br = box(p,2.6,.5,.9,0xe2b877,0,.3,0), po = cyl(p,.3,.3,3,8,0xc9553d,0,.6,0); po.rotation.z = PI/2; flat(box(p,2.2,.08,.12,0xf2c230,0,.92,0));
+      parasoll(g,-3.2,4.2,f); parasoll(g,1.4,4.6,0xf2c230); figur(g,.4,2.6,0x2b6cb0); }
+    if(n >= 3){ parasoll(g,4.4,2.6,0xd8463b); const v = gruppe(g,4.6,-2.6,-.5); box(v,1.8,1.1,1.1,0xffffff,0,.95,0); box(v,2,.2,1.3,0x7b3fa0,0,2.3,0); box(v,.08,1.2,.08,MORK,-.85,1.7,.5); box(v,.08,1.2,.08,MORK,.85,1.7,.5);
+      [-.6,.6].forEach(x => { cyl(v,.3,.3,.12,8,0x22282e,x,.3,.55).rotation.x = PI/2; }); legg(v,new THREE.ConeGeometry(.28,.7,6),0xe2b877,0,1.75,0).rotation.x = PI; kule(v,.3,0xff8fb1,0,2.05,0);
+      for(let i=0;i<7;i++) flat(legg(g,new THREE.BoxGeometry(.18,.18,.18),lysMat,-2+i*.66,3-.18*Math.sin(i/6*PI),2.4)); figur(g,-1.8,3.4,f); figur(g,2.9,3.6,0xf2c230); }
+  },
+  akademi(g, A, f, f2){ const n = A.akademi; if(!n) return tilSalgs(g);
+    tomt(g, 8.5, 0xa8d77e); flat(box(g, 9.4, .14, 6.6, 0x57a94b, 1, .1, 1.8)); flat(box(g, 8.8, .16, 6, 0x6dbd5c, 1, .12, 1.8));
+    const b = gruppe(g, 1, 1.8, 0); banelinjer(b, 8.8, 6, .21);
+    hus(g, -3.4, -3.8, 4.6, 2.5, 3.2, 0xe4eef8, f); saltak(g, 4.6, 3.2, 1.4, 0x4b6c8f, -3.4, 2.7, -3.8); dor(g, -4.4, -2.16, 0, f, 1); vindu(g,-2.6,1.6,-2.17,0);
+    box(g, 3.6, .7, .12, MORK, -3.4, 3.2, -2.15); skilt(g,'AKADEMIET',3.4,.55,-3.4,3.2,-2.08,0,'#fff7d6','#1f3b2c');
+    maal(g, -3.2, 1.8, 2.4, 0, 1.3); figur(g, 0, 1.2, f, .8); figur(g, 2.4, 2.8, f, .8); ball(g, 1, 2);
+    if(n >= 2){ maal(g, 5.2, 1.8, 2.4, PI, 1.3); for(let i=0;i<4;i++) kjegle(g, -.6+i*1.1, 4); figur(g, 3.6, .6, f2===f?0xffffff:f2, .8); figur(g, -1.4, 3, f, .8); gjerde(g,-3.6,5.2,5.6,5.2,0xffffff); lauv(g,6.6,-3,.8); }
+    if(n >= 3){ hus(g, 2.6, -4, 3.8, 4, 3, 0xd5e2f1, f); box(g, 4.2, .25, 3.4, 0x4b6c8f, 2.6, 4.35, -4); [1.6,3.2].forEach(y => { vindu(g,1.8,y,-2.47,0,.8,.8); vindu(g,3.4,y,-2.47,0,.8,.8); });
+      const s = legg(g, new THREE.OctahedronGeometry(.75,0), 0xf2c230, 2.6, 5.5, -4); s.scale.set(1,1.3,.5); cyl(g,.07,.07,.6,5,MORK,2.6,4.75,-4);
+      figur(g, 4.6, 3.2, f, .8); figur(g, -.4, .2, 0x22282e); ball(g, 3.2, 1.4); }
+  },
+  pokalrom(g, A, f, f2){ if(!A.pokalrom) return tilSalgs(g);
+    tomt(g, 7, STI); cyl(g, 5.3, 5.5, .3, 8, 0xd9d4c4, 0, .15, 0); cyl(g, 4.8, 5, .3, 8, 0xe6e1d2, 0, .45, 0);
+    cyl(g, 3.9, 3.9, 3.4, 8, 0xf3ead2, 0, 2.3, 0); cyl(g, 4.5, 4.3, .4, 8, 0xffffff, 0, 4.2, 0); legg(g, new THREE.ConeGeometry(4.7,2.4,8), 0x7b3fa0, 0, 5.6, 0); cyl(g, 4.75, 4.75, .14, 8, 0xf2c230, 0, 4.45, 0);
+    for(let i=0;i<8;i++){ const a = i*PI/4+PI/8, x = Math.cos(a)*4.25, z = Math.sin(a)*4.25; cyl(g,.26,.3,3.4,7,0xffffff,x,2.3,z); box(g,.75,.2,.75,0xffffff,x,.7,z); box(g,.7,.18,.7,0xffffff,x,3.95,z); }
+    const inn = gruppe(g, 0, 0, PI/4); flat(box(inn,1.6,2.4,.2,0x4a2f6b,0,1.8,3.82)); flat(box(inn,1.9,.25,.3,0xf2c230,0,3.1,3.85)); flat(box(inn,1.6,.08,5,0xb5303a,0,.62,6.2));
+    [-1,1].forEach(s => { vindu(inn, s*2.76, 2.5, 2.76, s*PI/4, .8, 1.2); cyl(inn,.07,.07,3.6,5,0xf2c230,s*1.9,2.3,6.2); flat(box(inn,.9,1.7,.06,s<0?f:f2,s*1.9,3,6.2)); });
+    cyl(g,.5,.7,.5,6,0x4a2f6b,0,7,0); cyl(g,.16,.3,.5,6,0xf2c230,0,7.5,0); cyl(g,.85,.3,1.1,7,0xf2c230,0,8.3,0);
+    [-1,1].forEach(s => { const h = legg(g, new THREE.TorusGeometry(.38,.08,5,8,PI), 0xf2c230, s*.8, 8.35, 0); h.rotation.z = -s*PI/2; }); kule(g,.45,0xffe27a,0,9.1,0);
+  }
+};
+
+/* ---------- Grupper, treffbokser og merkelapper ---------- */
+let flaggene = [];
+const G = {}, treff = [], signatur = {}, sprett = {};
+OMRADER.forEach(o => {
+  const g = G[o.id] = new THREE.Group(); g.position.set(o.x,0,o.z); scene.add(g);
+  const st = o.id==='stadion', b = new THREE.Mesh(new THREE.BoxGeometry(st?42:15, st?9:7, st?36:15));
+  b.position.set(st?-1.5:o.x, st?4.5:3.5, st?-1.5:o.z); b.visible = false; b.userData.id = o.id; scene.add(b); treff.push(b);
+});
+function tom(g){ g.traverse(o => { if(o.geometry) o.geometry.dispose(); if(o.material && o.material.map){ o.material.map.dispose(); o.material.dispose(); } }); g.clear(); }
+window.sync3D = function(){
+  if(!S) return;
+  OMRADER.forEach(o => {
+    const sig = (o.id==='stadion' ? S.anlegg.tribune+'-'+S.anlegg.gress : S.anlegg[o.id]) + S.klubb.f1 + S.klubb.f2 + (o.id==='stadion'||o.id==='klubbhus'||o.id==='garderobe' ? S.klubb.navn : '');
+    if(signatur[o.id] === sig) return;
+    signatur[o.id] = sig; seed = 100 + OMRADER.indexOf(o)*17;
+    tom(G[o.id]); BYGGERE[o.id](G[o.id], S.anlegg, S.klubb.f1, S.klubb.f2);
+  });
+  flaggene = flaggene.filter(f => { let p = f; while(p.parent) p = p.parent; return p === scene; });
+};
+window.sprett3D = id => { sprett[id==='tribune'||id==='gress'?'stadion':id] = performance.now(); };
+let maal3 = { x:0, z:0, zoom:1 }, flytter = false;
+window.fokus3D = id => { const o = id && OMRADER.find(o => o.id===id);
+  maal3 = o ? { x:o.x, z:o.z, zoom:o.id==='stadion'?1.45:2.3 } : { x:0, z:0, zoom:1 };
+  if(o && innerWidth < 800){   // på smal skjerm dekker panelet nedre del: løft området opp i den synlige delen
+    const dx = camera.position.x-controls.target.x, dz = camera.position.z-controls.target.z, l = Math.hypot(dx,dz)||1;
+    const d = .23*(camera.top-camera.bottom)/maal3.zoom/Math.cos(controls.getPolarAngle());
+    maal3.x += dx/l*d; maal3.z += dz/l*d;
+  }
+  flytter = true; };
+controls.addEventListener('start', () => { flytter = false; });
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let ned = null;
+canvas.addEventListener('pointerdown', ev => { ned = { x:ev.clientX, y:ev.clientY }; });
+canvas.addEventListener('pointerup', ev => {
+  if(ned && S && Math.hypot(ev.clientX-ned.x, ev.clientY-ned.y) < 6){
+    ndc.set(ev.clientX/innerWidth*2-1, -(ev.clientY/innerHeight)*2+1); ray.setFromCamera(ndc, camera);
+    const h = ray.intersectObjects(treff, false)[0];
+    if(h) apne(h.object.userData.id);
+  }
+  ned = null;
+});
+
+const tags = document.getElementById('tags'); tags.className = ''; laster.remove();
+const v3 = new THREE.Vector3();
+function plasserTags(){
+  const kn = tags.children;
+  for(let i=0;i<kn.length;i++){ const o = OMRADER[i]; if(!o) continue;
+    const h = o.id==='stadion' ? [3.5,5,9,13][S.anlegg.tribune] : (eier(o.id) ? o.h : 4.6);
+    v3.set(o.x, h, o.z).project(camera);
+    kn[i].style.transform = 'translate(-50%,-100%) translate('+((v3.x+1)/2*innerWidth).toFixed(1)+'px,'+((1-v3.y)/2*innerHeight).toFixed(1)+'px)';
+  }
+}
+window.sync3D();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for(const k in signatur) delete signatur[k]; window.sync3D(); });   // tegn skiltene på nytt når skriften er lastet
+const rolig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let forrige = 0;
+function bilde(t){
+  requestAnimationFrame(bilde);
+  const k = 1 - Math.exp(-Math.min(.1,(t-forrige)/1000)*5); forrige = t;   // lik fart uansett hvor rask enheten er
+  if(flytter){
+    const fx = (maal3.x-controls.target.x)*k, fz = (maal3.z-controls.target.z)*k;   // flytt kamera og siktepunkt like mye
+    controls.target.x += fx; controls.target.z += fz; camera.position.x += fx; camera.position.z += fz;
+    camera.zoom += (maal3.zoom-camera.zoom)*k; camera.updateProjectionMatrix();
+    if(Math.abs(maal3.x-controls.target.x)+Math.abs(maal3.z-controls.target.z)+Math.abs(maal3.zoom-camera.zoom) < .01) flytter = false;
+  }
+  for(const id in sprett){ const d = (t-sprett[id])/450; if(d >= 1){ G[id].scale.setScalar(1); delete sprett[id]; } else G[id].scale.setScalar(1 + Math.sin(d*PI)*.1); }
+  if(!rolig) flaggene.forEach((f,i) => { f.rotation.y = Math.sin(t/380+i)*.25; });
+  controls.update(); renderer.render(scene, camera);
+  if(S) plasserTags();
+}
+requestAnimationFrame(bilde);
+</script>
+</body>
+</html>

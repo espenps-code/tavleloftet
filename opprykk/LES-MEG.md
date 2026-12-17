@@ -1,0 +1,39 @@
+# Opprykk – skreddersydd fotballverden (17. desember 2026)
+
+Laget fra malen `maler/fotballverden` for én elev: rettskriving (stor/liten forbokstav),
+pluss og minus opp til 1000 med tierovergang og låning, gangetabellen og matteord
+(tilsammen, det dobbelte, halvparten). Eleven strever med å skrive for hånd og trenger
+støtte og motivasjon. Det skal vare fra januar til sommeren.
+
+## Filene
+- `index.html` – verdenen (regler, sider og 3D). Balansen står øverst.
+- `oppgaver.js` – alle oppgavene, nivåene og treningsøkta. Forklaring øverst i fila.
+- `logginn.html` – innlogging med elevkode.
+- `bilder/jegser-01..12.jpg` – tolv fotball-myldrebilder til Fotoveggen (Higgsfield, nano_banana_2, 17.12.2026).
+  Ordlista til hvert bilde står i `BILDER` i oppgaver.js. Nye bilder: legg til en linje der.
+- `../js/maal-opprykk.js` – målene til lærerrapporten.
+
+## Slik virker det
+- **Seks stasjoner:** 🥅 Skuddbanen (Oppstilling med klosser, 2 og 3 sifre), 👟 Pasningsfirkanten
+  (hoderegning), 🧤 Keeperhjørnet (gangetabellen), 🚧 Kjeglebanen (matteord), 📋 Taktikktavla
+  (stor og liten bokstav), 📸 Fotoveggen («Jeg ser», voksen godkjenner).
+- **Variasjon:** før hver kamp velger treneren tre stasjoner: alltid én norsk og to ulike matte.
+  Den som har ventet lengst kommer først. Bare økta gjør laget kampklart. Annen trening gir mynter.
+- **Nivå:** 8 riktige av de 10 siste på første forsøk gir neste nivå, et merke og en bedre kaptein
+  (kapteinen er eleven selv). Skuddbanen: 4 av 5 uten feil, eller 8 stykker. 25 % repetisjon.
+  Til sammen 8 + 9 + 28 + 6 + 6 nivåer.
+- **Balanse:** en bot som spiller optimalt når toppligaen (liga 8) etter 420–510 oppgaver.
+  En elev bruker lenger tid. Med 8–10 oppgaver om dagen, 3–4 dager i uka, blir det mai–juni.
+- **Voksenmeny:** tannhjulet, hold inne. Velg nivå per stasjon, slå av stasjoner, opplesing,
+  og «Jeg ser» for hånd på ark.
+
+## Klossene inne i verdenen
+Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer den med
+`window.__t` (mGo, setup, S.won). Verktøyet er ikke endret. Endres navnene i `__t`, må
+`skuddStart()` i `oppgaver.js` følge med. Virker bare når begge ligger på samme nettsted.
+
+## Ikke gjort ennå
+- Opplesingen bruker talesyntesen på enheten, ikke innleste klipp.
+- Databasereglene (`database-regler.json`) er oppdatert lokalt, men ikke lagt ut i Firebase.
+  Uten det kan det ikke lages elevkoder for Opprykk.
+- Ikke publisert, og ikke testet på ekte iPad.
