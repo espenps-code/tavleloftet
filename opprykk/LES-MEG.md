@@ -34,6 +34,14 @@ fiskevann med ender, fyrtårn ytterst på et nes, havn med brygge, sjøbod og b�
 to seilbåter og måker. Det som beveger seg ligger i `KLOKKE` og står stille ved «redusert bevegelse».
 Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra før: `_backup/2026-12-17-opprykk/opprykk-index-foer-kart.html`.
 
+## Fotballdrakt på klossene (17.12.2026, kveld)
+`klosser-fotball.css` legges inn i klosseverktøyet av oppgaver.js når Skuddbanen åpnes: gressbane med
+kritstreker, enere som baller, tiere som ballrekker, hundrere som ballnett, treneren i hjelpeboksen og
+resultattavle for stykket. `fotballOrd()` bytter noen ord (Banen, Treneren viser neste steg).
+Verktøyet selv (verktoy/oppstilling) er ikke endret. Designforslaget ligger på claude.ai-lerretet
+«Klosseoppgaver med fotballpreg». Minnetallet beholder verktøyets grønne farge, fordi hjelpetekstene
+sier «den grønne ruta».
+
 ## Opplesing med Kristine (17.12.2026, kveld)
 817 klipp i `lyd/`, lest inn med ElevenLabs (Kristine, eleven_v4, language_code no), alle som hele
 setninger med tall skrevet som ord. `lyd/lyd.json` kobler teksten (nøkkel fra `nokkel()` i oppgaver.js)
@@ -63,6 +71,7 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 - Databasereglene er lagt ut i Firebase (`firebase deploy --only database`, prosjekt tavleloftet).
 - Pushet til espenps-code/tavleloftet (commit 62363b4) og ute på tavleloftet.no/opprykk/.
 - Kart, fjell og skrivefelt pushet samme kveld (commit 52dee26).
+- Opplesing med Kristine og lytteside pushet samme kveld (commit d856643).
 - NB: I de fem felles filene (admin.html, elev/index.html, rapport.html, js/tavleloftet-elev.js,
   js/tavleloftet-apningstid.js) ble BARE Opprykk-linjene lagt inn i GitHub-versjonen. Dropbox-versjonene
   har i tillegg Galoppen og Dyrehagen, som ikke er publisert. Dropbox og GitHub er derfor ulike for disse filene.

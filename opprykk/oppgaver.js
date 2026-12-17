@@ -797,6 +797,14 @@
     }
     return { a: a, b: b, op: op };
   }
+  /* Fotballord i klosseverktøyet (stilen står i klosser-fotball.css) */
+  function fotballOrd(d) {
+    try {
+      var t = d.querySelector('.matc > .ttl'); if (t) t.textContent = 'Banen';
+      var kc = d.getElementById('keyC'); if (kc) kc.textContent = 'minnetall (vekslet)';
+      var hb = d.getElementById('hintB'); if (hb) hb.textContent = 'Treneren viser neste steg';
+    } catch (e) {}
+  }
   function skuddStart() {
     var S = NA.S, id = 'skudd', f = S.ferd[id], niv = velgNiv(S, id), st = skuddStykke(niv);
     var stykke = st.a + (st.op === '+' ? ' + ' : ' − ') + st.b;
@@ -814,9 +822,10 @@
         var d = w.document, css = d.createElement('style');
         css.textContent = '#menuB,#newB,#demoB{display:none!important}';
         d.head.appendChild(css);
+        var drakt = d.createElement('link'); drakt.rel = 'stylesheet'; drakt.href = new URL('klosser-fotball.css', location.href).href; d.head.appendChild(drakt);   // fotballdrakt på klossene
         T.mGo(T.MOPS[st.op === '+' ? 0 : 1], (String(st.a).length) + ' siffer', 'm' + String(st.a).length);
         if (S.innst.klosseLes && !T.S.voice) { var vb = d.getElementById('voiceB'); if (vb) vb.click(); }
-        setTimeout(function () { try { T.setup(st.a, st.b); startet = true; } catch (e) { feilmld(); } }, 120);
+        setTimeout(function () { try { T.setup(st.a, st.b); startet = true; fotballOrd(d); } catch (e) { feilmld(); } }, 120);
       } catch (e) { return feilmld(); }
       timer = setInterval(function () {
         if (!NA || !ifr.isConnected) { clearInterval(timer); return; }
