@@ -12,6 +12,7 @@
 <title>Opprykk</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚽%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../fonts/skrifter.css">
+<script src="sifferleser.js"></script>
 <script src="oppgaver.js"></script>
 <script type="importmap">
 {"imports":{
@@ -127,6 +128,19 @@ ul.logg li{padding:4px 0}
 .o-prikker s{opacity:.35}
 .o-grupper{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:1.05rem}
 .o-tall{font-family:Fredoka,sans-serif;font-size:2rem;font-weight:700;text-align:center;border:3px solid var(--ink);border-radius:14px;padding:4px;margin:0 auto 8px;max-width:220px;min-height:56px;background:#fff}
+.o-lest{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;min-height:58px;margin:0 auto 6px}
+.o-siffer{font-family:Fredoka,sans-serif;font-size:2rem;font-weight:700;color:#1f3b2c;padding:0 8px;line-height:1;min-width:48px;min-height:54px;border:3px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer}
+.o-lestinfo{flex-basis:100%;text-align:center;font-size:.8rem;color:#5b6b60}.o-lestinfo.nei{color:#b3261e;font-weight:700;font-size:.95rem}
+.o-flate{position:relative;max-width:420px;margin:0 auto;border:3px dashed #9bb8a3;border-radius:16px;background:#fff}
+.o-flate canvas{display:block;width:100%;height:150px;touch-action:none;cursor:crosshair;border-radius:14px}
+.o-flate::after{content:'';position:absolute;left:14px;right:14px;bottom:34px;border-bottom:2px solid #dfe8e1;pointer-events:none}
+.o-flatetekst[hidden],.o-velg[hidden]{display:none}
+.o-flatetekst{position:absolute;inset:0;display:grid;place-content:center;color:#9bb8a3;font-weight:700;pointer-events:none}
+.o-velg{max-width:420px;margin:8px auto 0;text-align:center}
+.o-velgrad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.o-velgrad button{color:#1f3b2c;padding:0;font-size:1.3rem;font-weight:700;min-height:46px;border-radius:10px;border:2px solid #cfd8d2;background:#fff}
+.o-velgrad button.alt{border-color:#f2c230;background:#fff8dc}.o-velgrad button.valgt{border-color:var(--ink)}
+.o-skrivknapper{justify-content:center;gap:10px;margin-top:10px}.o-skrivknapper button{min-height:52px;min-width:130px;font-size:1.1rem}
 .o-tast{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto}
 .o-tast button{font-size:1.5rem;min-height:58px}
 .o-under{margin-top:12px}
@@ -518,6 +532,7 @@ function voksenMeny(){
     '<h3 style="margin-top:12px">Støtte</h3>'+
     '<label><input type="checkbox" data-i="lesOpp"'+(I.lesOpp?' checked':'')+'> Les oppgavene høyt automatisk</label>'+
     '<label><input type="checkbox" data-i="klosseLes"'+(I.klosseLes?' checked':'')+'> Opplesing i klosseverktøyet (Skuddbanen)</label>'+
+    '<label><input type="checkbox" data-i="tastatur"'+(I.tastatur?' checked':'')+'> Talltastatur i stedet for å skrive svarene for hånd</label>'+
     '<label><input type="checkbox" data-i="haandskrift"'+(I.haandskrift?' checked':'')+'> «Jeg ser» skrives for hånd på ark (den voksne godkjenner arket)</label>'+
     '<label>«Jeg ser» i treningsøkta hver <select data-hver>'+[2,3,4,5,6].map(function(n){return '<option'+(I.jegserHver===n?' selected':'')+'>'+n+'</option>'}).join('')+'</select>. kamp</label>'+
     '</div><div class="rad" style="margin-top:14px"><button data-a="lagre-innst">Lagre</button><button class="sek" data-a="lukk">Avbryt</button><button class="rod" data-a="nullstill">Nullstill spillet</button></div>',
@@ -680,24 +695,156 @@ function stein(p, x, z){ const m = legg(p, new THREE.DodecahedronGeometry(R(.4,.
 function blomster(p, x, z){ const c = en([0xff8fb1,0xffd84d,0xffffff,0xc79bff]); for(let i=0;i<6;i++) flat(kule(p, .16, c, x+R(-.9,.9), .16, z+R(-.9,.9))); }
 function lykt(p, x, z){ cyl(p,.08,.13,3.2,5,MORK,x,1.6,z); box(p,.6,.12,.6,MORK,x,3.3,z); flat(legg(p,new THREE.BoxGeometry(.4,.3,.4),lysMat,x,3.1,z)); }
 
-/* ---------- Havet, øya, stier og pynt ---------- */
+/* ---------- Havet og øya ----------
+   Kystlinja er ujevn: et nes med fyrtårn, en vik med havn, et fjell med foss bak stadion.
+   kyst(a) gir hvor langt ut øya går i retningen a (radianer, atan2(z,x)). */
+const KLOKKE = [];   // småting som beveger seg (båter, måker, fossen)
+const vinkel = (a, c) => Math.atan2(Math.sin(a-c), Math.cos(a-c));
+const bump = (a, c, w, h) => { const d = vinkel(a, c); return h*Math.exp(-d*d/(2*w*w)); };
+function kyst(a){
+  let r = 65 + 2.6*Math.sin(3*a+.7) + 1.8*Math.sin(5*a+2.1) + 1.1*Math.sin(9*a+.4);
+  r += bump(a, -.15, .09, 15)     // neset med fyrtårnet
+     + bump(a, -1.62, .3, 17)     // fjellet bak stadion
+     + bump(a, 2.55, .22, 5)      // enga foran til venstre
+     - bump(a, .68, .1, 9);       // havnevika
+  const t = Math.exp(-(vinkel(a, 1.648)**2)/.02);   // der brua kommer inn, må kysten ligge fast
+  return r*(1-t) + 66*t;
+}
+function oyform(ekstra){
+  const s = new THREE.Shape();
+  for(let i=0;i<=240;i++){ const a = i/240*PI*2, r = kyst(a)+ekstra; i ? s.lineTo(Math.cos(a)*r, -Math.sin(a)*r) : s.moveTo(Math.cos(a)*r, -Math.sin(a)*r); }
+  return s;
+}
+function lag(ekstra, bunn, topp, farge){
+  const geo = new THREE.ExtrudeGeometry(oyform(ekstra), { depth:topp-bunn, bevelEnabled:false, curveSegments:1 });
+  geo.rotateX(-PI/2); geo.translate(0, bunn, 0);
+  const m = legg(scene, geo, farge, 0, 0, 0); m.castShadow = false; return m;
+}
+const innePaa = (x, z, kant) => Math.hypot(x,z) < kyst(Math.atan2(z,x)) - kant;
 { const hav = legg(scene, new THREE.CylinderGeometry(190,190,.4,28), new THREE.MeshStandardMaterial({color:0x7ecbea,roughness:.35,flatShading:true}), 0, -5, 0); hav.castShadow = hav.receiveShadow = false;
-  flat(cyl(scene, 65, 68, 3, 13, GRESS, 0, -1.5, 0)); flat(cyl(scene, 70, 74, 2.2, 13, 0xe6d6a0, 0, -3.9, 0));
-  for(let i=0;i<9;i++){ const a = rand()*PI*2, r = R(8,58), m = flat(cyl(scene, R(3,6), R(3,6), .06, 7, en([0x86c863,0x98d672]), Math.cos(a)*r, .03, Math.sin(a)*r)); m.rotation.y = rand(); } }
+  lag(7.5, -5.1, -4.68, 0xe6d6a0);      // sandgrunne rundt øya
+  lag(1.9, -4.9, -2.7, 0x8f8676);       // klippene, nederste hylle
+  lag(.9, -2.8, -.9, 0xa89c86);         // klippene, øverste hylle
+  lag(0, -1, 0, GRESS);                 // gresset på toppen
+  for(let i=0;i<9;i++){ const a = rand()*PI*2, r = R(8,58), m = flat(cyl(scene, R(3,6), R(3,6), .06, 7, en([0x86c863,0x98d672]), Math.cos(a)*r, .03, Math.sin(a)*r)); m.rotation.y = rand(); }
+  // steiner i vannkanten
+  for(let i=0;i<46;i++){ const a = rand()*PI*2, r = kyst(a)+R(2.2,6.5); if(Math.abs(vinkel(a,1.648))<.12 || Math.abs(vinkel(a,.68))<.14) continue;
+    const m = legg(scene, new THREE.DodecahedronGeometry(R(.7,1.6),0), en([0x9a9fa3,0x8f8676,0xa9adb0]), Math.cos(a)*r, -4.6, Math.sin(a)*r); m.scale.y = .7; m.rotation.y = rand()*PI; m.castShadow = false; }
+}
+
+/* Fjellet med snø, fossen og fiskevannet */
+const VANN = { x:2, z:-46, r:6 }, FJELL = [{ x:2, z:-66.5, r:13, h:17, s:1.3 }, { x:-11.5, z:-62, r:10, h:12, s:4.1 }, { x:14, z:-61, r:6.5, h:5.5, s:7.7 }];
+/* Et fjell: kjegle med mange flater som dyttes litt ut og inn, så fargen følger høyden:
+   gress nederst, stein i midten og snø på toppen (snøgrensen er ujevn). */
+function fjell(p, o){
+  const geo = new THREE.ConeGeometry(o.r, o.h, 16, 7, true), pos = geo.attributes.position, v = new THREE.Vector3();
+  for(let i=0;i<pos.count;i++){ v.fromBufferAttribute(pos,i);
+    const t = (v.y + o.h/2)/o.h, a = Math.atan2(v.z, v.x), rad = Math.hypot(v.x, v.z);
+    const n = Math.sin(a*3+o.s)*.55 + Math.sin(a*7+o.s*2)*.3 + Math.sin(a*11+t*6+o.s)*.15;   // hele tall i a, så sømmen lukker seg
+    if(t < .999){ const k = 1 + n*.16*(1-t*.4); v.x = Math.cos(a)*rad*k; v.z = Math.sin(a)*rad*k; v.y += (Math.sin(a*5+o.s*3)*.5)*o.h*.05*Math.sin(t*PI); }
+    else { v.x += .6; v.z -= .4; }
+    pos.setXYZ(i, v.x, v.y, v.z); }
+  const g = geo.toNonIndexed(); g.computeVertexNormals();
+  const p2 = g.attributes.position, farger = [], c = new THREE.Color();
+  for(let i=0;i<p2.count;i+=3){
+    const y = (p2.getY(i)+p2.getY(i+1)+p2.getY(i+2))/3, xm = (p2.getX(i)+p2.getX(i+1)+p2.getX(i+2))/3, zm = (p2.getZ(i)+p2.getZ(i+1)+p2.getZ(i+2))/3;
+    const t = (y + o.h/2)/o.h + Math.sin(Math.atan2(zm,xm)*6+o.s)*.05, lav = o.h < 8;
+    c.set(t > .74 && !lav ? 0xf7fafc : t > .38 && !lav ? (i/3%2 ? 0x9a958c : 0x8b867d) : (i/3%2 ? 0x6f9a5a : 0x79a663));
+    for(let k=0;k<3;k++) farger.push(c.r, c.g, c.b); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(farger, 3));
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors:true, flatShading:true, roughness:.9 }));
+  m.position.set(o.x, o.h/2 - .05, o.z); m.castShadow = m.receiveShadow = true; p.add(m); return m;
+}
+{ FJELL.forEach(o => fjell(scene, o));
+  for(let i=0, n=0; i<60 && n<14; i++){ const a = rand()*PI*2, f = FJELL[i%2], r = f.r + R(.5,3.5), x = f.x+Math.cos(a)*r, z = f.z+Math.sin(a)*r;
+    if(!innePaa(x, z, 3) || Math.hypot(x-VANN.x, z-VANN.z) < VANN.r+2 || FJELL.some(g => g!==f && Math.hypot(x-g.x, z-g.z) < g.r)) continue; n++; gran(scene, x, z, R(.7,1.05)); }
+  // vannet
+  flat(cyl(scene, VANN.r+1.1, VANN.r+1.3, .12, 12, 0xd9c48c, VANN.x, .06, VANN.z));
+  const vm = flat(cyl(scene, VANN.r, VANN.r, .14, 12, 0x5fb4df, VANN.x, .1, VANN.z)); vm.material = new THREE.MeshStandardMaterial({ color:0x5fb4df, roughness:.25, flatShading:true });
+  for(let i=0;i<7;i++){ const a = 1.6+i*.35, x = VANN.x+Math.cos(a)*(VANN.r+.4), z = VANN.z+Math.sin(a)*(VANN.r+.4); cyl(scene,.06,.06,1.4,4,0x6b8f3a,x,.7,z); flat(cyl(scene,.12,.12,.4,5,0x7a4f2d,x,1.4,z)); }
+  // ender som svømmer rundt
+  const ender = gruppe(scene, VANN.x, VANN.z, 0); ender.position.y = .2;
+  [[2.5,0],[3.4,.6],[2,2.8]].forEach(([r,a]) => { const d = gruppe(ender, Math.cos(a)*r, Math.sin(a)*r, -a); box(d,.55,.3,.35,0xffffff,0,.15,0); box(d,.26,.26,.26,0x3f8a4c,.3,.42,0); box(d,.18,.07,.12,0xf2a33a,.5,.4,0); });
+  KLOKKE.push(t => { ender.rotation.y = t/9000; });
+  // fossen: fra fjellsida og ned i vannet
+  const fall = gruppe(scene, VANN.x, VANN.z-VANN.r+.3, 0);
+  const fm = new THREE.MeshStandardMaterial({ color:0xd8f1ff, emissive:0x9fd8f2, emissiveIntensity:.25, transparent:true, opacity:.85, roughness:.2 });
+  const fs = legg(fall, new THREE.BoxGeometry(1.6,.16,9.2), fm, 0, 3.7, -3.75); fs.rotation.x = .83; fs.castShadow = false;
+  const skum = []; for(let i=0;i<6;i++) skum.push(flat(kule(fall, R(.35,.6), 0xffffff, R(-1.2,1.2), .35, R(-.4,.8))));
+  KLOKKE.push(t => { skum.forEach((k,i) => { const s = 1 + .25*Math.sin(t/180 + i*1.7); k.scale.set(s,s*.7,s); }); });
+}
+
+/* Fyrtårnet ytterst på neset */
+const FYR = { x:Math.cos(-.15)*74, z:Math.sin(-.15)*74 };
+{ const g = gruppe(scene, FYR.x, FYR.z, 0);
+  cyl(g, 2, 2.2, .5, 8, BETONG, 0, .25, 0);
+  [0xffffff,0xd8463b,0xffffff,0xd8463b].forEach((c,i) => cyl(g, 1.35-i*.12, 1.45-i*.12, 2.3, 8, c, 0, 1.65+i*2.3, 0));
+  cyl(g, 1.25, 1.25, .25, 8, MORK, 0, 10.1, 0);
+  const lys = flat(legg(g, new THREE.CylinderGeometry(.8,.8,1.3,8), lysMat, 0, 10.9, 0));
+  legg(g, new THREE.ConeGeometry(1.15,1.2,8), 0xd8463b, 0, 12.15, 0);
+  const strale = new THREE.Mesh(new THREE.ConeGeometry(1.4,9,10,1,true), new THREE.MeshBasicMaterial({ color:0xfff3b0, transparent:true, opacity:.22, depthWrite:false, side:THREE.DoubleSide }));
+  strale.geometry.translate(0,-4.5,0); strale.rotation.z = PI/2; const rot = gruppe(g,0,0,0); rot.position.y = 10.9; rot.add(strale);
+  KLOKKE.push(t => { rot.rotation.y = t/1400; });
+  const hy = gruppe(g, -4.2, 2.6, -.3); hus(hy, 0, 0, 3.2, 2.2, 2.6, 0xf4ecd8); saltak(hy, 3.2, 2.6, 1.3, 0xd8463b, 0, 2.4, 0, 0); dor(hy, 0, 1.36, 0, 0x2b6cb0, .9);
+  for(let i=0;i<5;i++) stein(g, R(-3,3), R(-4,-1.5));
+}
+
+/* Havna i vika: brygge, sjøbod og båter som duver */
+const HAVN = (() => { const a = .68, r = kyst(a); return { a, r, x:Math.cos(a)*(r-1.5), z:Math.sin(a)*(r-1.5) }; })();
+function baat(p, f, seil){ const b = new THREE.Group(); p.add(b);
+  box(b, 3.4, .7, 1.4, f, 0, .35, 0); legg(b, new THREE.ConeGeometry(.99,1.2,4), f, 2.25, .35, 0).rotation.set(PI/4, 0, -PI/2);
+  box(b, 3.2, .12, 1.2, 0xc79a5b, 0, .75, 0);
+  if(seil){ cyl(b, .06, .06, 4, 5, 0xffffff, -.2, 2.7, 0); const sh = new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(0,3.4); sh.lineTo(-2.4,0); sh.closePath();
+    const s = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshStandardMaterial({ color:0xfffbf0, side:THREE.DoubleSide, roughness:.7 })); s.position.set(-.3,1,0); b.add(s); }
+  else { box(b, 1.1, .8, .9, 0xffffff, -.4, 1.2, 0); flat(box(b, .2, .5, .7, 0x7fc4e6, .17, 1.3, 0)); }
+  return b; }
+{ const g = gruppe(scene, HAVN.x, HAVN.z, -HAVN.a); const L = 15;
+  box(g, L, .3, 2.4, 0xb98a4b, L/2, .05, 0);
+  for(let x=1.5; x<L; x+=3) [-1,1].forEach(s => cyl(g, .22, .26, 5.6, 6, 0x8a6a45, x, -2.7, s*1.05));
+  for(let x=2; x<L; x+=4) [-1,1].forEach(s => cyl(g, .12, .12, .5, 5, MORK, x, .45, s*1.1));
+  const bod = gruppe(g, -3.4, 3.6, 0); hus(bod, 0, 0, 3.6, 2.4, 2.8, 0xb5523b); saltak(bod, 3.6, 2.8, 1.2, 0x5d6670, 0, 2.6, 0, 0); dor(bod, 0, 1.46, 0, 0xffffff, .9);
+  box(g, .8, .6, .8, 0xc79a5b, 1.2, .5, -.6); box(g, .8, .6, .8, 0xc79a5b, 1.2, 1.1, -.6).rotation.y = .4;
+  const b1 = gruppe(g, 6, 0, 0), b2 = gruppe(g, 11, 0, 0);
+  const s1 = baat(b1, 0x2b6cb0, false); s1.position.set(0, -4.65, 2.4);
+  const s2 = baat(b2, 0xf2c230, true); s2.position.set(0, -4.65, -2.5);
+  KLOKKE.push(t => { s1.position.y = -4.65 + Math.sin(t/700)*.12; s1.rotation.x = Math.sin(t/900)*.05; s2.position.y = -4.65 + Math.sin(t/650+1)*.12; s2.rotation.x = Math.sin(t/820+2)*.06; });
+}
+
+/* Småøyer, seilbåter og måker */
+[[.32,88,1.2],[2.75,86,1],[-2.95,90,1.4],[-.75,92,.9]].forEach(([a,r,s],i) => {
+  const g = gruppe(scene, Math.cos(a)*r, Math.sin(a)*r, rand()*PI); g.scale.setScalar(s);
+  flat(cyl(g, 6.5, 7.5, .3, 9, 0xe6d6a0, 0, -4.75, 0)); cyl(g, 4, 5, 3.6, 8, 0x8f8676, 0, -3, 0); flat(cyl(g, 4, 4, .3, 8, GRESS, 0, -1.05, 0));
+  if(i%2) gran(g, .5, .4, .9); else { lauv(g, -.8, .5, .8); busk(g, 1.6, -1, 0); }
+  stein(g, 3, 2.5); if(i===2){ const sel = gruppe(g, 5, -2, .5); sel.position.y = -4.4; box(sel, 1.4, .6, .7, 0x8d8378, 0, .3, 0); box(sel, .5, .5, .5, 0x8d8378, .8, .65, 0); }
+});
+for(let i=0;i<2;i++){ const p = gruppe(scene, 0, 0, 0), b = baat(p, [0xd8463b,0xffffff][i], true), r = 100+i*9, v = .000045*(i?-1:1), a0 = i*2.4;
+  b.position.set(r, -4.65, 0); b.rotation.y = i ? 0 : PI;
+  KLOKKE.push(t => { p.rotation.y = a0 + t*v; b.position.y = -4.65 + Math.sin(t/600+i)*.15; }); }
+{ const mat = M(0xffffff);
+  for(let i=0;i<5;i++){ const p = gruppe(scene, 0, 0, 0), m = gruppe(p, 0, 0, 0), r = R(28,62), h = R(17,24), v = R(.00012,.0002)*(i%2?1:-1), a0 = rand()*PI*2;
+    m.position.set(r, h, 0); m.rotation.y = v>0 ? 0 : PI;
+    const v1 = legg(m, new THREE.BoxGeometry(.18,.08,1.1), mat, 0, 0, .5), v2 = legg(m, new THREE.BoxGeometry(.18,.08,1.1), mat, 0, 0, -.5); box(m, .5, .16, .18, 0xffffff, 0, 0, 0);
+    KLOKKE.push(t => { p.rotation.y = a0 + t*v; const s = Math.sin(t/160+i)*.35; v1.rotation.x = s; v2.rotation.x = -s; m.position.y = h + Math.sin(t/900+i)*.8; }); } }
+
 const GD = OMRADER.find(o => o.id==='garderobe');   // veien med porten går fra garderoben og ut til brua
-const ledig = (x, z, luft) => !(Math.abs(x-(GD.x-1)) < 4.2+luft && z > GD.z) && !OMRADER.some(o => Math.hypot(o.x-x,o.z-z) < (o.id==='stadion'?28:9.5)+luft) &&
+const FRITT = [{ x:VANN.x, z:VANN.z, r:VANN.r+3 }, ...FJELL.map(f => ({ x:f.x, z:f.z, r:f.r+1.5 })), { x:FYR.x, z:FYR.z, r:6.5 }, { x:HAVN.x, z:HAVN.z, r:6 }];
+const ledig = (x, z, luft) => innePaa(x, z, 2.5+luft) && !FRITT.some(f => Math.hypot(f.x-x,f.z-z) < f.r+luft) &&
+  !(Math.abs(x-(GD.x-1)) < 4.2+luft && z > GD.z) && !OMRADER.some(o => Math.hypot(o.x-x,o.z-z) < (o.id==='stadion'?28:9.5)+luft) &&
   !OMRADER.some(o => { const l = Math.hypot(o.x,o.z)||1, t = (x*o.x+z*o.z)/(l*l); return t>0 && t<1 && Math.abs(x*o.z-z*o.x)/l < 2.2+luft; });
 OMRADER.forEach(o => { if(!o.x && !o.z) return;
   const l = Math.hypot(o.x,o.z), rot = -Math.atan2(o.z,o.x), nx = -o.z/l, nz = o.x/l;
   const s = flat(box(scene, l, .1, 2.6, STI, o.x/2, .05, o.z/2)); s.rotation.y = rot;
   const k = flat(box(scene, l, .06, 3.1, 0xd9c48c, o.x/2, .03, o.z/2)); k.rotation.y = rot;
   const r = l-10.5; lykt(scene, o.x/l*r + nx*2.1, o.z/l*r + nz*2.1); });
+// stier til vannet, fyret og havna (uten lykter)
+[[VANN.x, VANN.z+VANN.r+1], [FYR.x-3, FYR.z], [HAVN.x, HAVN.z]].forEach(([x,z]) => {
+  const l = Math.hypot(x,z), rot = -Math.atan2(z,x), s = flat(box(scene, l-27, .08, 2, STI, x/l*(l+27)/2, .045, z/l*(l+27)/2)); s.rotation.y = rot; });
 function stro(antall, rMin, rMaks, luft, lag){ for(let i=0, n=0; i<antall*14 && n<antall; i++){
   const a = rand()*PI*2, r = R(rMin,rMaks), x = Math.cos(a)*r, z = Math.sin(a)*r; if(!ledig(x,z,luft)) continue; n++; lag(x,z); } }
-stro(56, 24, 62, 1.2, (x,z) => rand()<.58 ? gran(scene,x,z,R(.8,1.35)) : lauv(scene,x,z,R(.85,1.3)));
-stro(22, 22, 62, .4, (x,z) => busk(scene,x,z));
-stro(13, 22, 63, .4, (x,z) => stein(scene,x,z));
-stro(15, 20, 62, .3, (x,z) => blomster(scene,x,z));
+stro(66, 24, 80, 1.2, (x,z) => rand()<.58 ? gran(scene,x,z,R(.8,1.35)) : lauv(scene,x,z,R(.85,1.3)));
+stro(26, 22, 80, .4, (x,z) => busk(scene,x,z));
+stro(16, 22, 80, .4, (x,z) => stein(scene,x,z));
+stro(18, 20, 80, .3, (x,z) => blomster(scene,x,z));
 
 /* ---------- Byggeklosser ---------- */
 function tomt(g, r, farge){ const t = flat(cyl(g, r, r+.4, .14, 9, farge, 0, .07, 0)); t.rotation.y = rand()*PI; flat(cyl(g, r+.7, r+1, .08, 9, 0xd9c48c, 0, .04, 0)).rotation.y = t.rotation.y; }
@@ -973,6 +1120,7 @@ function bilde(t){
   }
   for(const id in sprett){ const d = (t-sprett[id])/450; if(d >= 1){ G[id].scale.setScalar(1); delete sprett[id]; } else G[id].scale.setScalar(1 + Math.sin(d*PI)*.1); }
   if(!rolig) flaggene.forEach((f,i) => { f.rotation.y = Math.sin(t/380+i)*.25; });
+  if(!rolig) KLOKKE.forEach(f => f(t));
   controls.update(); renderer.render(scene, camera);
   if(S) plasserTags();
 }

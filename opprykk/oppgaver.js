@@ -101,7 +101,7 @@
     if (!S.ferd.kjegler.sett) S.ferd.kjegler.sett = {};
     if (!S.ferd.jegser.ferdig) S.ferd.jegser.ferdig = [];
     S.innst = S.innst || {};
-    var std = { lesOpp: true, klosseLes: true, haandskrift: false, av: {}, jegserHver: 4 };
+    var std = { lesOpp: true, klosseLes: true, haandskrift: false, tastatur: false, av: {}, jegserHver: 4 };
     for (var k in std) if (!(k in S.innst)) S.innst[k] = std[k];
     S.merker = S.merker || [];
     S.brukt = S.brukt || {};              // stasjon → kampnummer den sist var med i økta
@@ -205,7 +205,79 @@
   function lesKnapp(tekst) { return '<button class="sek o-les" data-les="' + esc(tekst) + '" aria-label="Les opp">🔊</button>'; }
   function koblLes(el) { el.querySelectorAll('[data-les]').forEach(function (b) { b.onclick = function () { si(b.dataset.les); }; }); }
 
-  /* Talltastatur (lettere enn å skrive for hånd, og eleven øver likevel på å finne sifrene) */
+  /* Svarfeltet: skrivefelt der eleven skriver svaret med fingeren eller penn (standard),
+     eller talltastatur hvis den voksne har valgt det i innstillingene. */
+  function svarfelt(el, onSvar) {
+    if (NA.S.innst.tastatur || !window.SIFFER) tastatur(el, onSvar); else skrivefelt(el, onSvar);
+  }
+
+  /* Skrivefelt: sifrene leses med sifferleser.js (samme nevrale nett som Oppstilling med klosser).
+     Det maskinen leser, vises over feltet. Leste den feil, trykker eleven på sifferet og velger riktig. */
+  function skrivefelt(el, onSvar) {
+    var streker = [], cur = null, lest = [], tid = null, pennSett = false;
+    el.innerHTML = '<div class="o-lest" id="oTall" aria-live="polite"></div>' +
+      '<div class="o-flate"><canvas id="oFlate" aria-label="Skriv svaret her"></canvas><span class="o-flatetekst" id="oFlateTekst">Skriv svaret her ✏️</span></div>' +
+      '<div class="o-velg" id="oVelg" hidden></div>' +
+      '<div class="rad o-skrivknapper"><button class="sek" data-t="visk">↺ Visk ut</button><button class="gull" data-t="OK">OK ✓</button></div>';
+    var cv = $('oFlate'), ok = el.querySelector('[data-t="OK"]'), ctx = cv.getContext('2d');
+    var str = function () {
+      var r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      if (cv.width !== Math.round(r.width * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+      ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, r.width, r.height);
+      ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = ctx.fillStyle = '#1f3b2c';
+      streker.concat(cur ? [cur] : []).forEach(function (s) {
+        ctx.beginPath(); if (s.length === 1) { ctx.arc(s[0][0], s[0][1], 3, 0, 7); ctx.fill(); return; }
+        ctx.moveTo(s[0][0], s[0][1]); s.forEach(function (q) { ctx.lineTo(q[0], q[1]); }); ctx.stroke(); });
+      $('oFlateTekst').hidden = streker.length > 0 || !!cur;
+    };
+    var visLest = function () {
+      $('oTall').innerHTML = lest.length ? lest.map(function (g, i) { return '<button class="o-siffer" data-i="' + i + '" aria-label="Sifferet ' + g.d + '. Trykk for å rette">' + g.d + '</button>'; }).join('') +
+        '<span class="o-lestinfo">Trykk på et siffer hvis det ble lest feil</span>' : '<span class="o-lestinfo">Her ser du det du skriver</span>';
+      $('oTall').querySelectorAll('[data-i]').forEach(function (b) { b.onclick = function () { velgSiffer(+b.dataset.i); }; });
+    };
+    var velgSiffer = function (i) {
+      var v = $('oVelg'), g = lest[i]; v.hidden = false;
+      v.innerHTML = '<span class="liten">Hvilket siffer skrev du?</span><div class="o-velgrad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(function (d) {
+        return '<button class="' + (g.alt.indexOf(d) > 0 ? 'alt' : '') + (d === g.d ? ' valgt' : '') + '" data-d="' + d + '">' + d + '</button>'; }).join('') + '</div>';
+      v.querySelectorAll('[data-d]').forEach(function (b) { b.onclick = function () { g.d = +b.dataset.d; g.rettet = true; v.hidden = true; visLest(); }; });
+    };
+    var les = function () {
+      clearTimeout(tid); tid = null;
+      var nye = streker.length ? window.SIFFER.les(streker) : [];
+      lest = nye.map(function (g, i) { return lest[i] && lest[i].rettet && nye.length === lest.length ? lest[i] : g; });   // behold det eleven har rettet
+      $('oVelg').hidden = true; visLest();
+    };
+    var tom = function () { streker = []; cur = null; lest = []; $('oVelg').hidden = true; str(); visLest(); };
+    var punkt = function (e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    cv.addEventListener('pointerdown', function (e) {
+      if (ok.disabled) return;
+      if (e.pointerType === 'pen') pennSett = true; else if (pennSett && e.pointerType === 'touch') return;   // håndflata på skjermen teller ikke når eleven bruker penn
+      e.preventDefault(); clearTimeout(tid); try { cv.setPointerCapture(e.pointerId); } catch (x) {}
+      cur = [punkt(e)]; str();
+    });
+    cv.addEventListener('pointermove', function (e) { if (!cur) return; e.preventDefault(); var q = punkt(e), l = cur[cur.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > 1.5) { cur.push(q); str(); } });
+    var slutt = function () { if (!cur) return; streker.push(cur); cur = null; str(); clearTimeout(tid); tid = setTimeout(les, 450); };
+    cv.addEventListener('pointerup', slutt); cv.addEventListener('pointercancel', slutt);
+    var trykk = function (k) {
+      if (ok.disabled) return;
+      if (k === 'visk') { tom(); return; }
+      if (k === 'OK') {
+        if (tid) les();
+        if (!lest.length) { si('Skriv svaret i feltet først.'); $('oTall').innerHTML = '<span class="o-lestinfo nei">Skriv svaret i feltet først.</span>'; return; }
+        onSvar(+lest.map(function (g) { return g.d; }).join(''), tom);
+      }
+    };
+    el.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { trykk(b.dataset.t); }; });
+    var tast = function (e) {
+      if (!NA || !el.isConnected) { document.removeEventListener('keydown', tast); return; }
+      if (e.key === 'Enter') trykk('OK'); else if (e.key === 'Escape') trykk('visk');
+    };
+    document.addEventListener('keydown', tast);
+    requestAnimationFrame(function () { str(); visLest(); });
+    addEventListener('resize', function rs() { if (!el.isConnected) { removeEventListener('resize', rs); return; } cv.width = 0; str(); });
+  }
+
+  /* Talltastatur: valg for elever som ikke skal skrive for hånd */
   function tastatur(el, onSvar) {
     var verdi = '';
     el.innerHTML = '<div class="o-tall" id="oTall" aria-live="polite">&nbsp;</div><div class="o-tast">' +
@@ -241,7 +313,7 @@
       koblLes(inn);
       $('oVis').onclick = function () { $('oHjelp').innerHTML = o.hint; $('oHjelp').classList.add('apen'); si($('oHjelp').innerText); };
       autoLes(S, o.les);
-      tastatur($('oTast'), function (v, tom) {
+      svarfelt($('oTast'), function (v, tom) {
         if (v === o.svar) {
           var m = registrer(S, id, niv, forsok === 0); if (m) merke = m;
           feil[nr] = forsok > 0; nr++; lagre();

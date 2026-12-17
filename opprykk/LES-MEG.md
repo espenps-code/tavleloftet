@@ -7,6 +7,7 @@ støtte og motivasjon. Det skal vare fra januar til sommeren.
 
 ## Filene
 - `index.html` – verdenen (regler, sider og 3D). Balansen står øverst.
+- `sifferleser.js` – kjenner igjen håndskrevne siffer (fra Oppstilling med klosser).
 - `oppgaver.js` – alle oppgavene, nivåene og treningsøkta. Forklaring øverst i fila.
 - `logginn.html` – innlogging med elevkode.
 - `bilder/jegser-01..12.jpg` – tolv fotball-myldrebilder til Fotoveggen (Higgsfield, nano_banana_2, 17.12.2026).
@@ -27,6 +28,19 @@ støtte og motivasjon. Det skal vare fra januar til sommeren.
 - **Voksenmeny:** tannhjulet, hold inne. Velg nivå per stasjon, slå av stasjoner, opplesing,
   og «Jeg ser» for hånd på ark.
 
+## Kartet (17.12.2026, kveld)
+Øya har ujevn kyst med klipper (`kyst(a)` i 3D-delen av index.html), fjell (`fjell()`: ujevn kjegle med gress, stein og snø etter høyden) og foss ned i et
+fiskevann med ender, fyrtårn ytterst på et nes, havn med brygge, sjøbod og båter, fire småøyer,
+to seilbåter og måker. Det som beveger seg ligger i `KLOKKE` og står stille ved «redusert bevegelse».
+Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra før: `_backup/2026-12-17-opprykk/opprykk-index-foer-kart.html`.
+
+## Skrivefelt i stedet for talltastatur (17.12.2026, kveld)
+Pasningsfirkanten, Keeperhjørnet og Kjeglebanen har et skrivefelt der eleven skriver svaret med
+finger eller penn. `sifferleser.js` er det samme nevrale nettet som i Oppstilling med klosser (kopiert
+uendret derfra). Det maskinen leser, vises over feltet. Leste den feil, trykker eleven på sifferet og
+velger riktig. Den voksne kan slå på talltastaturet igjen i innstillingene («Talltastatur i stedet for
+å skrive svarene for hånd»). Kopier fra før: `_backup/2026-12-17-opprykk/*-foer-skrivefelt.*`.
+
 ## Klossene inne i verdenen
 Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer den med
 `window.__t` (mGo, setup, S.won). Verktøyet er ikke endret. Endres navnene i `__t`, må
@@ -34,6 +48,11 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 
 ## Ikke gjort ennå
 - Opplesingen bruker talesyntesen på enheten, ikke innleste klipp.
-- Databasereglene (`database-regler.json`) er oppdatert lokalt, men ikke lagt ut i Firebase.
-  Uten det kan det ikke lages elevkoder for Opprykk.
-- Ikke publisert, og ikke testet på ekte iPad.
+- Ikke testet på ekte iPad, og ikke testet med en ekte elevkode.
+
+## Publisert 17.12.2026
+- Databasereglene er lagt ut i Firebase (`firebase deploy --only database`, prosjekt tavleloftet).
+- Pushet til espenps-code/tavleloftet (commit 62363b4) og ute på tavleloftet.no/opprykk/.
+- NB: I de fem felles filene (admin.html, elev/index.html, rapport.html, js/tavleloftet-elev.js,
+  js/tavleloftet-apningstid.js) ble BARE Opprykk-linjene lagt inn i GitHub-versjonen. Dropbox-versjonene
+  har i tillegg Galoppen og Dyrehagen, som ikke er publisert. Dropbox og GitHub er derfor ulike for disse filene.
