@@ -826,19 +826,50 @@ for(let i=0;i<2;i++){ const p = gruppe(scene, 0, 0, 0), b = baat(p, [0xd8463b,0x
     const v1 = legg(m, new THREE.BoxGeometry(.18,.08,1.1), mat, 0, 0, .5), v2 = legg(m, new THREE.BoxGeometry(.18,.08,1.1), mat, 0, 0, -.5); box(m, .5, .16, .18, 0xffffff, 0, 0, 0);
     KLOKKE.push(t => { p.rotation.y = a0 + t*v; const s = Math.sin(t/160+i)*.35; v1.rotation.x = s; v2.rotation.x = -s; m.position.y = h + Math.sin(t/900+i)*.8; }); } }
 
+const VEIPKT = [];   // punkter langs alle veier [x, z, halv bredde], så trær og busker holder seg unna
 const GD = OMRADER.find(o => o.id==='garderobe');   // veien med porten går fra garderoben og ut til brua
 const FRITT = [{ x:VANN.x, z:VANN.z, r:VANN.r+3 }, ...FJELL.map(f => ({ x:f.x, z:f.z, r:f.r+1.5 })), { x:FYR.x, z:FYR.z, r:6.5 }, { x:HAVN.x, z:HAVN.z, r:6 }];
 const ledig = (x, z, luft) => innePaa(x, z, 2.5+luft) && !FRITT.some(f => Math.hypot(f.x-x,f.z-z) < f.r+luft) &&
   !(Math.abs(x-(GD.x-1)) < 4.2+luft && z > GD.z) && !OMRADER.some(o => Math.hypot(o.x-x,o.z-z) < (o.id==='stadion'?28:9.5)+luft) &&
-  !OMRADER.some(o => { const l = Math.hypot(o.x,o.z)||1, t = (x*o.x+z*o.z)/(l*l); return t>0 && t<1 && Math.abs(x*o.z-z*o.x)/l < 2.2+luft; });
-OMRADER.forEach(o => { if(!o.x && !o.z) return;
-  const l = Math.hypot(o.x,o.z), rot = -Math.atan2(o.z,o.x), nx = -o.z/l, nz = o.x/l;
-  const s = flat(box(scene, l, .1, 2.6, STI, o.x/2, .05, o.z/2)); s.rotation.y = rot;
-  const k = flat(box(scene, l, .06, 3.1, 0xd9c48c, o.x/2, .03, o.z/2)); k.rotation.y = rot;
-  const r = l-10.5; lykt(scene, o.x/l*r + nx*2.1, o.z/l*r + nz*2.1); });
-// stier til vannet, fyret og havna (uten lykter)
-[[VANN.x, VANN.z+VANN.r+1], [FYR.x-3, FYR.z], [HAVN.x, HAVN.z]].forEach(([x,z]) => {
-  const l = Math.hypot(x,z), rot = -Math.atan2(z,x), s = flat(box(scene, l-27, .08, 2, STI, x/l*(l+27)/2, .045, z/l*(l+27)/2)); s.rotation.y = rot; });
+  !VEIPKT.some(([vx,vz,vb]) => Math.abs(vx-x) < vb+1+luft && Math.hypot(vx-x,vz-z) < vb+1+luft);
+/* Veinettet: svingete veier fra stadion til hvert bygg, en ringvei mellom alle byggene,
+   og stier til vannet, fyret og havna. Hver vei er en glatt kurve (CatmullRom) lagt som et flatt bånd. */
+const veiMat = {};
+const VM = c => veiMat[c] || (veiMat[c] = new THREE.MeshStandardMaterial({ color:c, flatShading:true, roughness:.9, side:THREE.DoubleSide }));
+function baand(P, b, y, c){
+  const pos = [], idx = [];
+  P.forEach((p, i) => { const q = P[Math.min(i+1, P.length-1)], o = P[Math.max(i-1, 0)]; let tx = q.x-o.x, tz = q.z-o.z; const l = Math.hypot(tx,tz)||1; tx /= l; tz /= l;
+    pos.push(p.x - tz*b/2, y, p.z + tx*b/2, p.x + tz*b/2, y, p.z - tx*b/2);
+    if(i){ const k = i*2; idx.push(k-2, k-1, k, k-1, k+1, k); } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, VM(c)); m.receiveShadow = true; scene.add(m); return m;
+}
+const kurve = pkt => { const c = new THREE.CatmullRomCurve3(pkt.map(([x,z]) => new THREE.Vector3(x,0,z)), false, 'centripetal'); return c.getSpacedPoints(Math.max(10, Math.ceil(c.getLength()))); };
+function vei(P, b, kant){ if(kant) baand(P, b+.6, .065, 0xd9c48c); baand(P, b, .1, STI); P.forEach(p => VEIPKT.push([p.x, p.z, b/2])); return P; }
+/* Finn en bue mellom a og b som ikke går gjennom vannet, fjellene, stadion eller andre bygg */
+function bue(a, b, buk, unntak){
+  const mx = (a[0]+b[0])/2, mz = (a[1]+b[1])/2, l = Math.hypot(b[0]-a[0], b[1]-a[1]), nx = -(b[1]-a[1])/l, nz = (b[0]-a[0])/l;
+  for(const f of [buk, -buk*.6, buk*.5, buk*1.5, -buk, buk*.2, 0]){
+    const k = [mx + nx*l*f, mz + nz*l*f], P = kurve([a, [(a[0]+k[0])/2 + nx*l*f*.3, (a[1]+k[1])/2 + nz*l*f*.3], k, [(k[0]+b[0])/2 - nx*l*f*.2, (k[1]+b[1])/2 - nz*l*f*.2], b]);
+    const ok = P.every((p, i) => { const ende = i < 6 || i > P.length-7;
+      return innePaa(p.x, p.z, 4) && !FRITT.some(o => Math.hypot(o.x-p.x, o.z-p.z) < o.r+1) &&
+        (ende || !OMRADER.some(o => !unntak.includes(o) && Math.hypot(o.x-p.x, o.z-p.z) < (o.id==='stadion' ? 22 : 7.5))); });
+    if(ok) return P;
+  }
+  return kurve([a, b]);
+}
+const STAD = OMRADER.find(o => o.id==='stadion'), BYGGENE = OMRADER.filter(o => o !== STAD);
+// fra stadion ut til hvert bygg, med en lykt ved enden
+BYGGENE.forEach((o, i) => { const l = Math.hypot(o.x,o.z), sx = o.x/l*21, sz = o.z/l*21;
+  const P = vei(bue([sx, sz], [o.x, o.z], (i%2 ? .16 : -.16), [STAD, o]), 2.6, true);
+  const j = Math.floor(P.length*.78), p = P[j], q = P[j+1], tl = Math.hypot(q.x-p.x, q.z-p.z)||1; lykt(scene, p.x - (q.z-p.z)/tl*2.2, p.z + (q.x-p.x)/tl*2.2); });
+// ringveien mellom byggene, i rekkefølge rundt øya
+const RING = BYGGENE.slice().sort((a, b) => Math.atan2(a.z,a.x) - Math.atan2(b.z,b.x));
+RING.forEach((o, i) => { const n = RING[(i+1) % RING.length]; vei(bue([o.x, o.z], [n.x, n.z], .18, [o, n]), 2.1, true); });
+// stier til vannet, fyret og havna (smalere, uten kant)
+[[VANN.x, VANN.z+VANN.r+1], [FYR.x-3, FYR.z], [HAVN.x, HAVN.z]].forEach(([x,z], i) => {
+  const c = BYGGENE.reduce((m, o) => Math.hypot(o.x-x,o.z-z) < Math.hypot(m.x-x,m.z-z) ? o : m);   // fra nærmeste bygg
+  vei(bue([c.x, c.z], [x, z], i%2 ? .2 : -.2, [c]), 1.7, false); });
 function stro(antall, rMin, rMaks, luft, lag){ for(let i=0, n=0; i<antall*14 && n<antall; i++){
   const a = rand()*PI*2, r = R(rMin,rMaks), x = Math.cos(a)*r, z = Math.sin(a)*r; if(!ledig(x,z,luft)) continue; n++; lag(x,z); } }
 stro(66, 24, 80, 1.2, (x,z) => rand()<.58 ? gran(scene,x,z,R(.8,1.35)) : lauv(scene,x,z,R(.85,1.3)));

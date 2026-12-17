@@ -472,8 +472,15 @@
   }
   function tak(niv) { return [10, 10, 20, 20, 100, 1000][niv]; }
   function B(o) { return '<b class="ord">' + o + '</b>'; }
-  function kjegler(niv, f) {
-    var ord = kjOrdFor(niv), nye = ord.filter(function (o) { return !f.sett[o]; }), o = nye.length ? nye[0] : velg(ord);
+  /* Hver kombinasjon av nivå og matteord har KJ_VAR faste varianter (tallene, navnene og tingene
+     trekkes med et fast frø). Da kan alle oppgavene være lest inn av Kristine (lyd/kj-*.mp3). */
+  var KJ_VAR = 12;
+  function fro(n) { return function () { n |= 0; n = n + 0x6D2B79F5 | 0; var t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function kjegler(niv, f, tvingO, tvingV) {
+    var ord = kjOrdFor(niv), nye = ord.filter(function (o) { return !f.sett[o]; }), o = tvingO || (nye.length ? nye[0] : velg(ord));
+    var kjv = tvingV !== undefined ? tvingV : rnd(KJ_VAR), kjr = Math.random;
+    Math.random = fro(niv * 100003 + Object.keys(ORDKORT).indexOf(o) * 1009 + kjv * 17 + 1);
+    try {
     var maks = tak(niv), a, b, svar, tekst, n1 = velg(NAVN), n2 = velg(NAVN.filter(function (x) { return x !== n1; })), ting = velg(TING), bilde = '';
     var em = function (n, e) { return n <= 20 ? new Array(n + 1).join(e || ting[2]) : ''; };
     var fl = function (n) { return n === 1 ? ting[0] : ting[1]; };
@@ -530,6 +537,7 @@
         ]);
         bilde = b <= 10 ? grupper(a, b) : ''; break;
     }
+    } finally { Math.random = kjr; }
     var nyttOrd = !f.sett[o];
     var kort = '';
     if (nyttOrd) {
@@ -862,5 +870,5 @@
   OPPG.si = si; OPPG.nokkel = nokkel;
 
   /* For testing i node: generatorene uten skjerm */
-  OPPG._test = { pasning: pasning, keeper: keeper, kjegler: kjegler, skuddStykke: skuddStykke, lagSetning: lagSetning, feilVersjon: feilVersjon, jsFeil: jsFeil, mente: mente, laan: laan };
+  OPPG._test = { KJ_VAR: KJ_VAR, ORDKORT: ORDKORT, kjOrdFor: kjOrdFor, pasning: pasning, keeper: keeper, kjegler: kjegler, skuddStykke: skuddStykke, lagSetning: lagSetning, feilVersjon: feilVersjon, jsFeil: jsFeil, mente: mente, laan: laan };
 })();

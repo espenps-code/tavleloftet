@@ -34,6 +34,14 @@ fiskevann med ender, fyrtårn ytterst på et nes, havn med brygge, sjøbod og b�
 to seilbåter og måker. Det som beveger seg ligger i `KLOKKE` og står stille ved «redusert bevegelse».
 Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra før: `_backup/2026-12-17-opprykk/opprykk-index-foer-kart.html`.
 
+## Kjeglebanen med stemme og nye veier (17.12.2026, kveld)
+- Kjeglebanen trekker fra faste varianter: KJ_VAR = 12 per nivå og matteord (tall, navn og ting
+  trekkes med et fast frø i `kjegler()`). Alle 362 er lest inn (`lyd/kj-*.mp3`). Endres tekstene
+  eller KJ_VAR, må `lydliste.js` kjøres og klippene leses inn på nytt.
+- Kartet: svingete veier (CatmullRom-bånd) fra stadion til hvert bygg, en ringvei mellom byggene og
+  stier til vannet, fyret og havna. `bue()` finner en bue som ikke går gjennom vann, fjell eller bygg.
+  Trær holder seg unna veiene via `VEIPKT`. Kopi fra før: `_backup/.../opprykk-index-foer-veier.html`.
+
 ## Fotballdrakt på klossene (17.12.2026, kveld)
 `klosser-fotball.css` legges inn i klosseverktøyet av oppgaver.js når Skuddbanen åpnes: gressbane med
 kritstreker, enere som baller, tiere som ballrekker, hundrere som ballnett, treneren i hjelpeboksen og
@@ -72,6 +80,7 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 - Pushet til espenps-code/tavleloftet (commit 62363b4) og ute på tavleloftet.no/opprykk/.
 - Kart, fjell og skrivefelt pushet samme kveld (commit 52dee26).
 - Opplesing med Kristine og lytteside pushet samme kveld (commit d856643).
+- Fotballdrakt på klossene (72cf276) og fem nye klipp (1416695) pushet samme kveld.
 - NB: I de fem felles filene (admin.html, elev/index.html, rapport.html, js/tavleloftet-elev.js,
   js/tavleloftet-apningstid.js) ble BARE Opprykk-linjene lagt inn i GitHub-versjonen. Dropbox-versjonene
   har i tillegg Galoppen og Dyrehagen, som ikke er publisert. Dropbox og GitHub er derfor ulike for disse filene.
