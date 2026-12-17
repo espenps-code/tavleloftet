@@ -67,7 +67,7 @@
   "fil": "jegser-storJ.mp3",
   "nokkel": "husk stor j i jeg det er først i setningen",
   "vis": "Husk stor J i «Jeg». Det er først i setningen!",
-  "manus": "Husk stor J i Jeg. Det er først i setningen!"
+  "manus": "Husk stor bokstav i ordet jeg. Det står først i setningen."
  },
  {
   "gruppe": "Faste setninger",
@@ -88,14 +88,14 @@
   "fil": "jegser-instr.mp3",
   "nokkel": "se godt på bildet skriv fem setninger som begynner med jeg ser husk stor j og punktum",
   "vis": "Se godt på bildet. Skriv fem setninger som begynner med «Jeg ser». Husk stor J og punktum.",
-  "manus": "Se godt på bildet. Skriv fem setninger som begynner med Jeg ser. Husk stor J og punktum."
+  "manus": "Se godt på bildet. Skriv fem setninger som begynner med jeg ser. Husk stor bokstav først, og punktum til slutt."
  },
  {
   "gruppe": "Faste setninger",
   "fil": "jegser-ark.mp3",
   "nokkel": "se godt på bildet skriv fem setninger på arket ditt alle begynner med jeg ser husk stor j og punktum vis arket til en voksen når du er ferdig",
   "vis": "Se godt på bildet. Skriv fem setninger på arket ditt. Alle begynner med «Jeg ser». Husk stor J og punktum. Vis arket til en voksen når du er ferdig.",
-  "manus": "Se godt på bildet. Skriv fem setninger på arket ditt. Alle begynner med Jeg ser. Husk stor J og punktum. Vis arket til en voksen når du er ferdig."
+  "manus": "Se godt på bildet. Skriv fem setninger på arket ditt. Alle setningene begynner med jeg ser. Husk stor bokstav først, og punktum til slutt. Vis arket til en voksen når du er ferdig."
  },
  {
   "gruppe": "Faste setninger",
@@ -116,14 +116,14 @@
   "fil": "navn-klubb.mp3",
   "nokkel": "navn skal ha stor forbokstav rett klubbnavnet og trykk igjen",
   "vis": "Navn skal ha stor forbokstav! Rett klubbnavnet, og trykk igjen.",
-  "manus": "Navn skal ha stor forbokstav! Rett klubbnavnet, og trykk igjen."
+  "manus": "Navn skal ha stor forbokstav. Rett navnet på klubben, og trykk en gang til."
  },
  {
   "gruppe": "Faste setninger",
   "fil": "navn-kaptein.mp3",
   "nokkel": "navn skal ha stor forbokstav rett kapteinens navn og trykk igjen",
   "vis": "Navn skal ha stor forbokstav! Rett kapteinens navn, og trykk igjen.",
-  "manus": "Navn skal ha stor forbokstav! Rett kapteinens navn, og trykk igjen."
+  "manus": "Navn skal ha stor forbokstav. Rett navnet på kapteinen, og trykk en gang til."
  },
  {
   "gruppe": "Faste setninger",
