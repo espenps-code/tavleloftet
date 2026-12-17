@@ -1,0 +1,5721 @@
+[
+ {
+  "gruppe": "Faste setninger",
+  "fil": "taktikk-01.mp3",
+  "nokkel": "hvilket ord skal ha stor forbokstav trykk på det",
+  "vis": "Hvilket ord skal ha stor forbokstav? Trykk på det.",
+  "manus": "Hvilket ord skal ha stor forbokstav? Trykk på det."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "taktikk-02.mp3",
+  "nokkel": "første ord og navn på personer skal ha stor forbokstav trykk på ordene som er feil",
+  "vis": "Første ord og navn på personer skal ha stor forbokstav. Trykk på ordene som er feil.",
+  "manus": "Første ord og navn på personer skal ha stor forbokstav. Trykk på ordene som er feil."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "taktikk-03.mp3",
+  "nokkel": "navn på personer steder og klubber skal ha stor forbokstav trykk på ordene som er feil",
+  "vis": "Navn på personer, steder og klubber skal ha stor forbokstav. Trykk på ordene som er feil.",
+  "manus": "Navn på personer, steder og klubber skal ha stor forbokstav. Trykk på ordene som er feil."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "taktikk-04.mp3",
+  "nokkel": "noen ord har stor bokstav som skal være liten og noen har liten som skal være stor trykk for å rette",
+  "vis": "Noen ord har stor bokstav som skal være liten, og noen har liten som skal være stor. Trykk for å rette.",
+  "manus": "Noen ord har stor bokstav som skal være liten, og noen har liten som skal være stor. Trykk for å rette."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "taktikk-05.mp3",
+  "nokkel": "her er det to setninger husk stor bokstav etter punktum trykk på ordene som er feil",
+  "vis": "Her er det to setninger. Husk stor bokstav etter punktum! Trykk på ordene som er feil.",
+  "manus": "Her er det to setninger. Husk stor bokstav etter punktum! Trykk på ordene som er feil."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "taktikk-06.mp3",
+  "nokkel": "skriv setningen riktig stor bokstav der det skal være og punktum til slutt",
+  "vis": "Skriv setningen riktig: stor bokstav der det skal være, og punktum til slutt.",
+  "manus": "Skriv setningen riktig: stor bokstav der det skal være, og punktum til slutt."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "taktikk-regel.mp3",
+  "nokkel": "stor forbokstav først i en setning og på navn personer steder klubber liten forbokstav vanlige ord ukedager og måneder lørdag mai og jeg midt i en setning",
+  "vis": "Stor forbokstav: først i en setning, og på navn (personer, steder, klubber). Liten forbokstav: vanlige ord, ukedager og måneder (lørdag, mai) og «jeg» midt i en setning.",
+  "manus": "Stor forbokstav: først i en setning, og på navn på personer, steder og klubber. Liten forbokstav: vanlige ord, ukedager og måneder, som lørdag og mai, og ordet jeg midt i en setning."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "jegser-tom.mp3",
+  "nokkel": "skriv en setning her",
+  "vis": "Skriv en setning her.",
+  "manus": "Skriv en setning her."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "jegser-jegser.mp3",
+  "nokkel": "setningen skal begynne med jeg ser",
+  "vis": "Setningen skal begynne med «Jeg ser».",
+  "manus": "Setningen skal begynne med Jeg ser."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "jegser-storJ.mp3",
+  "nokkel": "husk stor j i jeg det er først i setningen",
+  "vis": "Husk stor J i «Jeg». Det er først i setningen!",
+  "manus": "Husk stor J i Jeg. Det er først i setningen!"
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "jegser-punktum.mp3",
+  "nokkel": "husk punktum til slutt",
+  "vis": "Husk punktum til slutt.",
+  "manus": "Husk punktum til slutt."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "jegser-like.mp3",
+  "nokkel": "to setninger er like skriv noe nytt du ser",
+  "vis": "To setninger er like. Skriv noe nytt du ser.",
+  "manus": "To setninger er like. Skriv noe nytt du ser."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "jegser-instr.mp3",
+  "nokkel": "se godt på bildet skriv fem setninger som begynner med jeg ser husk stor j og punktum",
+  "vis": "Se godt på bildet. Skriv fem setninger som begynner med «Jeg ser». Husk stor J og punktum.",
+  "manus": "Se godt på bildet. Skriv fem setninger som begynner med Jeg ser. Husk stor J og punktum."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "jegser-ark.mp3",
+  "nokkel": "se godt på bildet skriv fem setninger på arket ditt alle begynner med jeg ser husk stor j og punktum vis arket til en voksen når du er ferdig",
+  "vis": "Se godt på bildet. Skriv fem setninger på arket ditt. Alle begynner med «Jeg ser». Husk stor J og punktum. Vis arket til en voksen når du er ferdig.",
+  "manus": "Se godt på bildet. Skriv fem setninger på arket ditt. Alle begynner med Jeg ser. Husk stor J og punktum. Vis arket til en voksen når du er ferdig."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "jegser-vis.mp3",
+  "nokkel": "bra jobba vis setningene til en voksen",
+  "vis": "Bra jobba! Vis setningene til en voksen.",
+  "manus": "Bra jobba! Vis setningene til en voksen."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "skriv-forst.mp3",
+  "nokkel": "skriv svaret i feltet først",
+  "vis": "Skriv svaret i feltet først.",
+  "manus": "Skriv svaret i feltet først."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "navn-klubb.mp3",
+  "nokkel": "navn skal ha stor forbokstav rett klubbnavnet og trykk igjen",
+  "vis": "Navn skal ha stor forbokstav! Rett klubbnavnet, og trykk igjen.",
+  "manus": "Navn skal ha stor forbokstav! Rett klubbnavnet, og trykk igjen."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "navn-kaptein.mp3",
+  "nokkel": "navn skal ha stor forbokstav rett kapteinens navn og trykk igjen",
+  "vis": "Navn skal ha stor forbokstav! Rett kapteinens navn, og trykk igjen.",
+  "manus": "Navn skal ha stor forbokstav! Rett kapteinens navn, og trykk igjen."
+ },
+ {
+  "gruppe": "Faste setninger",
+  "fil": "nytt-niva.mp3",
+  "nokkel": "nytt nivå du har fått et nytt merke",
+  "vis": "Nytt nivå! Du har fått et nytt merke.",
+  "manus": "Nytt nivå! Du har fått et nytt merke."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordkort-tilsammen.mp3",
+  "nokkel": "tilsammen betyr at vi legger alt sammen vi regner pluss 3 baller og 2 baller er 5 baller tilsammen",
+  "vis": "Tilsammen betyr at vi legger alt sammen. Vi regner pluss. 3 baller og 2 baller er 5 baller tilsammen.",
+  "manus": "Tilsammen betyr at vi legger alt sammen. Vi regner pluss. Tre baller og to baller er fem baller tilsammen."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordhjelp-tilsammen.mp3",
+  "nokkel": "tilsammen tilsammen betyr at vi legger alt sammen vi regner pluss",
+  "vis": "tilsammen: Tilsammen betyr at vi legger alt sammen. Vi regner pluss.",
+  "manus": "Tilsammen betyr at vi legger alt sammen. Vi regner pluss."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordkort-igjen.mp3",
+  "nokkel": "igjen betyr det som er til overs når noe er tatt bort vi regner minus du har 5 baller og gir bort 2 da har du 3 igjen",
+  "vis": "Igjen betyr det som er til overs når noe er tatt bort. Vi regner minus. Du har 5 baller og gir bort 2. Da har du 3 igjen.",
+  "manus": "Igjen betyr det som er til overs når noe er tatt bort. Vi regner minus. Du har fem baller og gir bort to. Da har du tre igjen."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordhjelp-igjen.mp3",
+  "nokkel": "igjen igjen betyr det som er til overs når noe er tatt bort vi regner minus",
+  "vis": "igjen: Igjen betyr det som er til overs når noe er tatt bort. Vi regner minus.",
+  "manus": "Igjen betyr det som er til overs når noe er tatt bort. Vi regner minus."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordkort-dobbelt.mp3",
+  "nokkel": "det dobbelte betyr to ganger så mange vi tar tallet en gang til det dobbelte av 3 er 6 fordi 3 pluss 3 er 6",
+  "vis": "Det dobbelte betyr to ganger så mange. Vi tar tallet en gang til. Det dobbelte av 3 er 6, fordi 3 pluss 3 er 6.",
+  "manus": "Det dobbelte betyr to ganger så mange. Vi tar tallet en gang til. Det dobbelte av tre er seks, fordi tre pluss tre er seks."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordhjelp-dobbelt.mp3",
+  "nokkel": "det dobbelte det dobbelte betyr to ganger så mange vi tar tallet en gang til",
+  "vis": "det dobbelte: Det dobbelte betyr to ganger så mange. Vi tar tallet en gang til.",
+  "manus": "Det dobbelte betyr to ganger så mange. Vi tar tallet en gang til."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordkort-halvparten.mp3",
+  "nokkel": "halvparten betyr at vi deler i to like store deler halvparten av 6 er 3 fordi 3 pluss 3 er 6",
+  "vis": "Halvparten betyr at vi deler i to like store deler. Halvparten av 6 er 3, fordi 3 pluss 3 er 6.",
+  "manus": "Halvparten betyr at vi deler i to like store deler. Halvparten av seks er tre, fordi tre pluss tre er seks."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordhjelp-halvparten.mp3",
+  "nokkel": "halvparten halvparten betyr at vi deler i to like store deler",
+  "vis": "halvparten: Halvparten betyr at vi deler i to like store deler.",
+  "manus": "Halvparten betyr at vi deler i to like store deler."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordkort-flere.mp3",
+  "nokkel": "hvor mange flere spør om forskjellen vi tar det største tallet minus det minste 7 er 2 flere enn 5",
+  "vis": "«Hvor mange flere» spør om forskjellen. Vi tar det største tallet minus det minste. 7 er 2 flere enn 5.",
+  "manus": "Hvor mange flere spør om forskjellen. Vi tar det største tallet minus det minste. Sju er to flere enn fem."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordhjelp-flere.mp3",
+  "nokkel": "flere enn hvor mange flere spør om forskjellen vi tar det største tallet minus det minste",
+  "vis": "flere enn: «Hvor mange flere» spør om forskjellen. Vi tar det største tallet minus det minste.",
+  "manus": "Hvor mange flere spør om forskjellen. Vi tar det største tallet minus det minste."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordkort-faerre.mp3",
+  "nokkel": "hvor mange færre spør også om forskjellen vi tar det største tallet minus det minste 4 er 3 færre enn 7",
+  "vis": "«Hvor mange færre» spør også om forskjellen. Vi tar det største tallet minus det minste. 4 er 3 færre enn 7.",
+  "manus": "Hvor mange færre spør også om forskjellen. Vi tar det største tallet minus det minste. Fire er tre færre enn sju."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordhjelp-faerre.mp3",
+  "nokkel": "færre enn hvor mange færre spør også om forskjellen vi tar det største tallet minus det minste",
+  "vis": "færre enn: «Hvor mange færre» spør også om forskjellen. Vi tar det største tallet minus det minste.",
+  "manus": "Hvor mange færre spør også om forskjellen. Vi tar det største tallet minus det minste."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordkort-hver.mp3",
+  "nokkel": "hver betyr at alle gruppene har like mange da kan vi gange 3 lag med 4 spillere på hvert lag er 3 ganger 4 er 12 spillere",
+  "vis": "«Hver» betyr at alle gruppene har like mange. Da kan vi gange. 3 lag med 4 spillere på hvert lag er 3 ganger 4 er 12 spillere.",
+  "manus": "Hver betyr at alle gruppene har like mange. Da kan vi gange. Tre lag med fire spillere på hvert lag. Det er tre ganger fire, altså tolv spillere."
+ },
+ {
+  "gruppe": "Matteord",
+  "fil": "ordhjelp-hver.mp3",
+  "nokkel": "hver hver betyr at alle gruppene har like mange da kan vi gange",
+  "vis": "hver: «Hver» betyr at alle gruppene har like mange. Da kan vi gange.",
+  "manus": "Hver betyr at alle gruppene har like mange. Da kan vi gange."
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x2.mp3",
+  "nokkel": "1 ganger 2 er",
+  "vis": "1 ganger 2 er",
+  "manus": "Hva er én ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x2.mp3",
+  "nokkel": "2 ganger 2 er",
+  "vis": "2 ganger 2 er",
+  "manus": "Hva er to ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x2.mp3",
+  "nokkel": "3 ganger 2 er",
+  "vis": "3 ganger 2 er",
+  "manus": "Hva er tre ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x2.mp3",
+  "nokkel": "4 ganger 2 er",
+  "vis": "4 ganger 2 er",
+  "manus": "Hva er fire ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x2.mp3",
+  "nokkel": "5 ganger 2 er",
+  "vis": "5 ganger 2 er",
+  "manus": "Hva er fem ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x2.mp3",
+  "nokkel": "6 ganger 2 er",
+  "vis": "6 ganger 2 er",
+  "manus": "Hva er seks ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x2.mp3",
+  "nokkel": "7 ganger 2 er",
+  "vis": "7 ganger 2 er",
+  "manus": "Hva er sju ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x2.mp3",
+  "nokkel": "8 ganger 2 er",
+  "vis": "8 ganger 2 er",
+  "manus": "Hva er åtte ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x2.mp3",
+  "nokkel": "9 ganger 2 er",
+  "vis": "9 ganger 2 er",
+  "manus": "Hva er ni ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x2.mp3",
+  "nokkel": "10 ganger 2 er",
+  "vis": "10 ganger 2 er",
+  "manus": "Hva er ti ganger to?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x10.mp3",
+  "nokkel": "1 ganger 10 er",
+  "vis": "1 ganger 10 er",
+  "manus": "Hva er én ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x10.mp3",
+  "nokkel": "2 ganger 10 er",
+  "vis": "2 ganger 10 er",
+  "manus": "Hva er to ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x10.mp3",
+  "nokkel": "3 ganger 10 er",
+  "vis": "3 ganger 10 er",
+  "manus": "Hva er tre ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x10.mp3",
+  "nokkel": "4 ganger 10 er",
+  "vis": "4 ganger 10 er",
+  "manus": "Hva er fire ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x10.mp3",
+  "nokkel": "5 ganger 10 er",
+  "vis": "5 ganger 10 er",
+  "manus": "Hva er fem ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x10.mp3",
+  "nokkel": "6 ganger 10 er",
+  "vis": "6 ganger 10 er",
+  "manus": "Hva er seks ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x10.mp3",
+  "nokkel": "7 ganger 10 er",
+  "vis": "7 ganger 10 er",
+  "manus": "Hva er sju ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x10.mp3",
+  "nokkel": "8 ganger 10 er",
+  "vis": "8 ganger 10 er",
+  "manus": "Hva er åtte ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x10.mp3",
+  "nokkel": "9 ganger 10 er",
+  "vis": "9 ganger 10 er",
+  "manus": "Hva er ni ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x10.mp3",
+  "nokkel": "10 ganger 10 er",
+  "vis": "10 ganger 10 er",
+  "manus": "Hva er ti ganger ti?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x5.mp3",
+  "nokkel": "1 ganger 5 er",
+  "vis": "1 ganger 5 er",
+  "manus": "Hva er én ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x5.mp3",
+  "nokkel": "2 ganger 5 er",
+  "vis": "2 ganger 5 er",
+  "manus": "Hva er to ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x5.mp3",
+  "nokkel": "3 ganger 5 er",
+  "vis": "3 ganger 5 er",
+  "manus": "Hva er tre ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x5.mp3",
+  "nokkel": "4 ganger 5 er",
+  "vis": "4 ganger 5 er",
+  "manus": "Hva er fire ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x5.mp3",
+  "nokkel": "5 ganger 5 er",
+  "vis": "5 ganger 5 er",
+  "manus": "Hva er fem ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x5.mp3",
+  "nokkel": "6 ganger 5 er",
+  "vis": "6 ganger 5 er",
+  "manus": "Hva er seks ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x5.mp3",
+  "nokkel": "7 ganger 5 er",
+  "vis": "7 ganger 5 er",
+  "manus": "Hva er sju ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x5.mp3",
+  "nokkel": "8 ganger 5 er",
+  "vis": "8 ganger 5 er",
+  "manus": "Hva er åtte ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x5.mp3",
+  "nokkel": "9 ganger 5 er",
+  "vis": "9 ganger 5 er",
+  "manus": "Hva er ni ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x5.mp3",
+  "nokkel": "10 ganger 5 er",
+  "vis": "10 ganger 5 er",
+  "manus": "Hva er ti ganger fem?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x3.mp3",
+  "nokkel": "1 ganger 3 er",
+  "vis": "1 ganger 3 er",
+  "manus": "Hva er én ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x3.mp3",
+  "nokkel": "2 ganger 3 er",
+  "vis": "2 ganger 3 er",
+  "manus": "Hva er to ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x3.mp3",
+  "nokkel": "3 ganger 3 er",
+  "vis": "3 ganger 3 er",
+  "manus": "Hva er tre ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x3.mp3",
+  "nokkel": "4 ganger 3 er",
+  "vis": "4 ganger 3 er",
+  "manus": "Hva er fire ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x3.mp3",
+  "nokkel": "5 ganger 3 er",
+  "vis": "5 ganger 3 er",
+  "manus": "Hva er fem ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x3.mp3",
+  "nokkel": "6 ganger 3 er",
+  "vis": "6 ganger 3 er",
+  "manus": "Hva er seks ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x3.mp3",
+  "nokkel": "7 ganger 3 er",
+  "vis": "7 ganger 3 er",
+  "manus": "Hva er sju ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x3.mp3",
+  "nokkel": "8 ganger 3 er",
+  "vis": "8 ganger 3 er",
+  "manus": "Hva er åtte ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x3.mp3",
+  "nokkel": "9 ganger 3 er",
+  "vis": "9 ganger 3 er",
+  "manus": "Hva er ni ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x3.mp3",
+  "nokkel": "10 ganger 3 er",
+  "vis": "10 ganger 3 er",
+  "manus": "Hva er ti ganger tre?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x4.mp3",
+  "nokkel": "1 ganger 4 er",
+  "vis": "1 ganger 4 er",
+  "manus": "Hva er én ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x4.mp3",
+  "nokkel": "2 ganger 4 er",
+  "vis": "2 ganger 4 er",
+  "manus": "Hva er to ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x4.mp3",
+  "nokkel": "3 ganger 4 er",
+  "vis": "3 ganger 4 er",
+  "manus": "Hva er tre ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x4.mp3",
+  "nokkel": "4 ganger 4 er",
+  "vis": "4 ganger 4 er",
+  "manus": "Hva er fire ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x4.mp3",
+  "nokkel": "5 ganger 4 er",
+  "vis": "5 ganger 4 er",
+  "manus": "Hva er fem ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x4.mp3",
+  "nokkel": "6 ganger 4 er",
+  "vis": "6 ganger 4 er",
+  "manus": "Hva er seks ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x4.mp3",
+  "nokkel": "7 ganger 4 er",
+  "vis": "7 ganger 4 er",
+  "manus": "Hva er sju ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x4.mp3",
+  "nokkel": "8 ganger 4 er",
+  "vis": "8 ganger 4 er",
+  "manus": "Hva er åtte ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x4.mp3",
+  "nokkel": "9 ganger 4 er",
+  "vis": "9 ganger 4 er",
+  "manus": "Hva er ni ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x4.mp3",
+  "nokkel": "10 ganger 4 er",
+  "vis": "10 ganger 4 er",
+  "manus": "Hva er ti ganger fire?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x6.mp3",
+  "nokkel": "1 ganger 6 er",
+  "vis": "1 ganger 6 er",
+  "manus": "Hva er én ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x6.mp3",
+  "nokkel": "2 ganger 6 er",
+  "vis": "2 ganger 6 er",
+  "manus": "Hva er to ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x6.mp3",
+  "nokkel": "3 ganger 6 er",
+  "vis": "3 ganger 6 er",
+  "manus": "Hva er tre ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x6.mp3",
+  "nokkel": "4 ganger 6 er",
+  "vis": "4 ganger 6 er",
+  "manus": "Hva er fire ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x6.mp3",
+  "nokkel": "5 ganger 6 er",
+  "vis": "5 ganger 6 er",
+  "manus": "Hva er fem ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x6.mp3",
+  "nokkel": "6 ganger 6 er",
+  "vis": "6 ganger 6 er",
+  "manus": "Hva er seks ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x6.mp3",
+  "nokkel": "7 ganger 6 er",
+  "vis": "7 ganger 6 er",
+  "manus": "Hva er sju ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x6.mp3",
+  "nokkel": "8 ganger 6 er",
+  "vis": "8 ganger 6 er",
+  "manus": "Hva er åtte ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x6.mp3",
+  "nokkel": "9 ganger 6 er",
+  "vis": "9 ganger 6 er",
+  "manus": "Hva er ni ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x6.mp3",
+  "nokkel": "10 ganger 6 er",
+  "vis": "10 ganger 6 er",
+  "manus": "Hva er ti ganger seks?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x9.mp3",
+  "nokkel": "1 ganger 9 er",
+  "vis": "1 ganger 9 er",
+  "manus": "Hva er én ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x9.mp3",
+  "nokkel": "2 ganger 9 er",
+  "vis": "2 ganger 9 er",
+  "manus": "Hva er to ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x9.mp3",
+  "nokkel": "3 ganger 9 er",
+  "vis": "3 ganger 9 er",
+  "manus": "Hva er tre ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x9.mp3",
+  "nokkel": "4 ganger 9 er",
+  "vis": "4 ganger 9 er",
+  "manus": "Hva er fire ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x9.mp3",
+  "nokkel": "5 ganger 9 er",
+  "vis": "5 ganger 9 er",
+  "manus": "Hva er fem ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x9.mp3",
+  "nokkel": "6 ganger 9 er",
+  "vis": "6 ganger 9 er",
+  "manus": "Hva er seks ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x9.mp3",
+  "nokkel": "7 ganger 9 er",
+  "vis": "7 ganger 9 er",
+  "manus": "Hva er sju ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x9.mp3",
+  "nokkel": "8 ganger 9 er",
+  "vis": "8 ganger 9 er",
+  "manus": "Hva er åtte ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x9.mp3",
+  "nokkel": "9 ganger 9 er",
+  "vis": "9 ganger 9 er",
+  "manus": "Hva er ni ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x9.mp3",
+  "nokkel": "10 ganger 9 er",
+  "vis": "10 ganger 9 er",
+  "manus": "Hva er ti ganger ni?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x8.mp3",
+  "nokkel": "1 ganger 8 er",
+  "vis": "1 ganger 8 er",
+  "manus": "Hva er én ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x8.mp3",
+  "nokkel": "2 ganger 8 er",
+  "vis": "2 ganger 8 er",
+  "manus": "Hva er to ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x8.mp3",
+  "nokkel": "3 ganger 8 er",
+  "vis": "3 ganger 8 er",
+  "manus": "Hva er tre ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x8.mp3",
+  "nokkel": "4 ganger 8 er",
+  "vis": "4 ganger 8 er",
+  "manus": "Hva er fire ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x8.mp3",
+  "nokkel": "5 ganger 8 er",
+  "vis": "5 ganger 8 er",
+  "manus": "Hva er fem ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x8.mp3",
+  "nokkel": "6 ganger 8 er",
+  "vis": "6 ganger 8 er",
+  "manus": "Hva er seks ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x8.mp3",
+  "nokkel": "7 ganger 8 er",
+  "vis": "7 ganger 8 er",
+  "manus": "Hva er sju ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x8.mp3",
+  "nokkel": "8 ganger 8 er",
+  "vis": "8 ganger 8 er",
+  "manus": "Hva er åtte ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x8.mp3",
+  "nokkel": "9 ganger 8 er",
+  "vis": "9 ganger 8 er",
+  "manus": "Hva er ni ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x8.mp3",
+  "nokkel": "10 ganger 8 er",
+  "vis": "10 ganger 8 er",
+  "manus": "Hva er ti ganger åtte?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x7.mp3",
+  "nokkel": "1 ganger 7 er",
+  "vis": "1 ganger 7 er",
+  "manus": "Hva er én ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x7.mp3",
+  "nokkel": "2 ganger 7 er",
+  "vis": "2 ganger 7 er",
+  "manus": "Hva er to ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x7.mp3",
+  "nokkel": "3 ganger 7 er",
+  "vis": "3 ganger 7 er",
+  "manus": "Hva er tre ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x7.mp3",
+  "nokkel": "4 ganger 7 er",
+  "vis": "4 ganger 7 er",
+  "manus": "Hva er fire ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x7.mp3",
+  "nokkel": "5 ganger 7 er",
+  "vis": "5 ganger 7 er",
+  "manus": "Hva er fem ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x7.mp3",
+  "nokkel": "6 ganger 7 er",
+  "vis": "6 ganger 7 er",
+  "manus": "Hva er seks ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x7.mp3",
+  "nokkel": "7 ganger 7 er",
+  "vis": "7 ganger 7 er",
+  "manus": "Hva er sju ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x7.mp3",
+  "nokkel": "8 ganger 7 er",
+  "vis": "8 ganger 7 er",
+  "manus": "Hva er åtte ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x7.mp3",
+  "nokkel": "9 ganger 7 er",
+  "vis": "9 ganger 7 er",
+  "manus": "Hva er ni ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x7.mp3",
+  "nokkel": "10 ganger 7 er",
+  "vis": "10 ganger 7 er",
+  "manus": "Hva er ti ganger sju?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-1x1.mp3",
+  "nokkel": "1 ganger 1 er",
+  "vis": "1 ganger 1 er",
+  "manus": "Hva er én ganger én?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-2x1.mp3",
+  "nokkel": "2 ganger 1 er",
+  "vis": "2 ganger 1 er",
+  "manus": "Hva er to ganger én?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-3x1.mp3",
+  "nokkel": "3 ganger 1 er",
+  "vis": "3 ganger 1 er",
+  "manus": "Hva er tre ganger én?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-4x1.mp3",
+  "nokkel": "4 ganger 1 er",
+  "vis": "4 ganger 1 er",
+  "manus": "Hva er fire ganger én?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-5x1.mp3",
+  "nokkel": "5 ganger 1 er",
+  "vis": "5 ganger 1 er",
+  "manus": "Hva er fem ganger én?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-6x1.mp3",
+  "nokkel": "6 ganger 1 er",
+  "vis": "6 ganger 1 er",
+  "manus": "Hva er seks ganger én?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-7x1.mp3",
+  "nokkel": "7 ganger 1 er",
+  "vis": "7 ganger 1 er",
+  "manus": "Hva er sju ganger én?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-8x1.mp3",
+  "nokkel": "8 ganger 1 er",
+  "vis": "8 ganger 1 er",
+  "manus": "Hva er åtte ganger én?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-9x1.mp3",
+  "nokkel": "9 ganger 1 er",
+  "vis": "9 ganger 1 er",
+  "manus": "Hva er ni ganger én?"
+ },
+ {
+  "gruppe": "Gangestykker",
+  "fil": "gange-10x1.mp3",
+  "nokkel": "10 ganger 1 er",
+  "vis": "10 ganger 1 er",
+  "manus": "Hva er ti ganger én?"
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-1-1.mp3",
+  "nokkel": "2 hva 6 8",
+  "vis": "2, hva, 6, 8",
+  "manus": "Hvilket tall mangler? To, ... seks, åtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-1-2.mp3",
+  "nokkel": "2 4 hva 8",
+  "vis": "2, 4, hva, 8",
+  "manus": "Hvilket tall mangler? To, fire, ... åtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-1-3.mp3",
+  "nokkel": "2 4 6 hva",
+  "vis": "2, 4, 6, hva",
+  "manus": "Hvilket tall mangler? To, fire, seks, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-2-1.mp3",
+  "nokkel": "4 hva 8 10",
+  "vis": "4, hva, 8, 10",
+  "manus": "Hvilket tall mangler? Fire, ... åtte, ti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-2-2.mp3",
+  "nokkel": "4 6 hva 10",
+  "vis": "4, 6, hva, 10",
+  "manus": "Hvilket tall mangler? Fire, seks, ... ti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-2-3.mp3",
+  "nokkel": "4 6 8 hva",
+  "vis": "4, 6, 8, hva",
+  "manus": "Hvilket tall mangler? Fire, seks, åtte, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-3-1.mp3",
+  "nokkel": "6 hva 10 12",
+  "vis": "6, hva, 10, 12",
+  "manus": "Hvilket tall mangler? Seks, ... ti, tolv."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-3-2.mp3",
+  "nokkel": "6 8 hva 12",
+  "vis": "6, 8, hva, 12",
+  "manus": "Hvilket tall mangler? Seks, åtte, ... tolv."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-3-3.mp3",
+  "nokkel": "6 8 10 hva",
+  "vis": "6, 8, 10, hva",
+  "manus": "Hvilket tall mangler? Seks, åtte, ti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-4-1.mp3",
+  "nokkel": "8 hva 12 14",
+  "vis": "8, hva, 12, 14",
+  "manus": "Hvilket tall mangler? Åtte, ... tolv, fjorten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-4-2.mp3",
+  "nokkel": "8 10 hva 14",
+  "vis": "8, 10, hva, 14",
+  "manus": "Hvilket tall mangler? Åtte, ti, ... fjorten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-4-3.mp3",
+  "nokkel": "8 10 12 hva",
+  "vis": "8, 10, 12, hva",
+  "manus": "Hvilket tall mangler? Åtte, ti, tolv, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-5-1.mp3",
+  "nokkel": "10 hva 14 16",
+  "vis": "10, hva, 14, 16",
+  "manus": "Hvilket tall mangler? Ti, ... fjorten, seksten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-5-2.mp3",
+  "nokkel": "10 12 hva 16",
+  "vis": "10, 12, hva, 16",
+  "manus": "Hvilket tall mangler? Ti, tolv, ... seksten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-5-3.mp3",
+  "nokkel": "10 12 14 hva",
+  "vis": "10, 12, 14, hva",
+  "manus": "Hvilket tall mangler? Ti, tolv, fjorten, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-6-1.mp3",
+  "nokkel": "12 hva 16 18",
+  "vis": "12, hva, 16, 18",
+  "manus": "Hvilket tall mangler? Tolv, ... seksten, atten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-6-2.mp3",
+  "nokkel": "12 14 hva 18",
+  "vis": "12, 14, hva, 18",
+  "manus": "Hvilket tall mangler? Tolv, fjorten, ... atten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-6-3.mp3",
+  "nokkel": "12 14 16 hva",
+  "vis": "12, 14, 16, hva",
+  "manus": "Hvilket tall mangler? Tolv, fjorten, seksten, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-7-1.mp3",
+  "nokkel": "14 hva 18 20",
+  "vis": "14, hva, 18, 20",
+  "manus": "Hvilket tall mangler? Fjorten, ... atten, tjue."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-7-2.mp3",
+  "nokkel": "14 16 hva 20",
+  "vis": "14, 16, hva, 20",
+  "manus": "Hvilket tall mangler? Fjorten, seksten, ... tjue."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-2-7-3.mp3",
+  "nokkel": "14 16 18 hva",
+  "vis": "14, 16, 18, hva",
+  "manus": "Hvilket tall mangler? Fjorten, seksten, atten, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-1-1.mp3",
+  "nokkel": "10 hva 30 40",
+  "vis": "10, hva, 30, 40",
+  "manus": "Hvilket tall mangler? Ti, ... tretti, førti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-1-2.mp3",
+  "nokkel": "10 20 hva 40",
+  "vis": "10, 20, hva, 40",
+  "manus": "Hvilket tall mangler? Ti, tjue, ... førti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-1-3.mp3",
+  "nokkel": "10 20 30 hva",
+  "vis": "10, 20, 30, hva",
+  "manus": "Hvilket tall mangler? Ti, tjue, tretti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-2-1.mp3",
+  "nokkel": "20 hva 40 50",
+  "vis": "20, hva, 40, 50",
+  "manus": "Hvilket tall mangler? Tjue, ... førti, femti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-2-2.mp3",
+  "nokkel": "20 30 hva 50",
+  "vis": "20, 30, hva, 50",
+  "manus": "Hvilket tall mangler? Tjue, tretti, ... femti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-2-3.mp3",
+  "nokkel": "20 30 40 hva",
+  "vis": "20, 30, 40, hva",
+  "manus": "Hvilket tall mangler? Tjue, tretti, førti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-3-1.mp3",
+  "nokkel": "30 hva 50 60",
+  "vis": "30, hva, 50, 60",
+  "manus": "Hvilket tall mangler? Tretti, ... femti, seksti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-3-2.mp3",
+  "nokkel": "30 40 hva 60",
+  "vis": "30, 40, hva, 60",
+  "manus": "Hvilket tall mangler? Tretti, førti, ... seksti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-3-3.mp3",
+  "nokkel": "30 40 50 hva",
+  "vis": "30, 40, 50, hva",
+  "manus": "Hvilket tall mangler? Tretti, førti, femti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-4-1.mp3",
+  "nokkel": "40 hva 60 70",
+  "vis": "40, hva, 60, 70",
+  "manus": "Hvilket tall mangler? Førti, ... seksti, sytti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-4-2.mp3",
+  "nokkel": "40 50 hva 70",
+  "vis": "40, 50, hva, 70",
+  "manus": "Hvilket tall mangler? Førti, femti, ... sytti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-4-3.mp3",
+  "nokkel": "40 50 60 hva",
+  "vis": "40, 50, 60, hva",
+  "manus": "Hvilket tall mangler? Førti, femti, seksti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-5-1.mp3",
+  "nokkel": "50 hva 70 80",
+  "vis": "50, hva, 70, 80",
+  "manus": "Hvilket tall mangler? Femti, ... sytti, åtti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-5-2.mp3",
+  "nokkel": "50 60 hva 80",
+  "vis": "50, 60, hva, 80",
+  "manus": "Hvilket tall mangler? Femti, seksti, ... åtti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-5-3.mp3",
+  "nokkel": "50 60 70 hva",
+  "vis": "50, 60, 70, hva",
+  "manus": "Hvilket tall mangler? Femti, seksti, sytti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-6-1.mp3",
+  "nokkel": "60 hva 80 90",
+  "vis": "60, hva, 80, 90",
+  "manus": "Hvilket tall mangler? Seksti, ... åtti, nitti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-6-2.mp3",
+  "nokkel": "60 70 hva 90",
+  "vis": "60, 70, hva, 90",
+  "manus": "Hvilket tall mangler? Seksti, sytti, ... nitti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-6-3.mp3",
+  "nokkel": "60 70 80 hva",
+  "vis": "60, 70, 80, hva",
+  "manus": "Hvilket tall mangler? Seksti, sytti, åtti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-7-1.mp3",
+  "nokkel": "70 hva 90 100",
+  "vis": "70, hva, 90, 100",
+  "manus": "Hvilket tall mangler? Sytti, ... nitti, hundre."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-7-2.mp3",
+  "nokkel": "70 80 hva 100",
+  "vis": "70, 80, hva, 100",
+  "manus": "Hvilket tall mangler? Sytti, åtti, ... hundre."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-10-7-3.mp3",
+  "nokkel": "70 80 90 hva",
+  "vis": "70, 80, 90, hva",
+  "manus": "Hvilket tall mangler? Sytti, åtti, nitti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-1-1.mp3",
+  "nokkel": "5 hva 15 20",
+  "vis": "5, hva, 15, 20",
+  "manus": "Hvilket tall mangler? Fem, ... femten, tjue."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-1-2.mp3",
+  "nokkel": "5 10 hva 20",
+  "vis": "5, 10, hva, 20",
+  "manus": "Hvilket tall mangler? Fem, ti, ... tjue."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-1-3.mp3",
+  "nokkel": "5 10 15 hva",
+  "vis": "5, 10, 15, hva",
+  "manus": "Hvilket tall mangler? Fem, ti, femten, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-2-1.mp3",
+  "nokkel": "10 hva 20 25",
+  "vis": "10, hva, 20, 25",
+  "manus": "Hvilket tall mangler? Ti, ... tjue, tjuefem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-2-2.mp3",
+  "nokkel": "10 15 hva 25",
+  "vis": "10, 15, hva, 25",
+  "manus": "Hvilket tall mangler? Ti, femten, ... tjuefem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-2-3.mp3",
+  "nokkel": "10 15 20 hva",
+  "vis": "10, 15, 20, hva",
+  "manus": "Hvilket tall mangler? Ti, femten, tjue, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-3-1.mp3",
+  "nokkel": "15 hva 25 30",
+  "vis": "15, hva, 25, 30",
+  "manus": "Hvilket tall mangler? Femten, ... tjuefem, tretti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-3-2.mp3",
+  "nokkel": "15 20 hva 30",
+  "vis": "15, 20, hva, 30",
+  "manus": "Hvilket tall mangler? Femten, tjue, ... tretti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-3-3.mp3",
+  "nokkel": "15 20 25 hva",
+  "vis": "15, 20, 25, hva",
+  "manus": "Hvilket tall mangler? Femten, tjue, tjuefem, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-4-1.mp3",
+  "nokkel": "20 hva 30 35",
+  "vis": "20, hva, 30, 35",
+  "manus": "Hvilket tall mangler? Tjue, ... tretti, trettifem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-4-2.mp3",
+  "nokkel": "20 25 hva 35",
+  "vis": "20, 25, hva, 35",
+  "manus": "Hvilket tall mangler? Tjue, tjuefem, ... trettifem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-4-3.mp3",
+  "nokkel": "20 25 30 hva",
+  "vis": "20, 25, 30, hva",
+  "manus": "Hvilket tall mangler? Tjue, tjuefem, tretti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-5-1.mp3",
+  "nokkel": "25 hva 35 40",
+  "vis": "25, hva, 35, 40",
+  "manus": "Hvilket tall mangler? Tjuefem, ... trettifem, førti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-5-2.mp3",
+  "nokkel": "25 30 hva 40",
+  "vis": "25, 30, hva, 40",
+  "manus": "Hvilket tall mangler? Tjuefem, tretti, ... førti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-5-3.mp3",
+  "nokkel": "25 30 35 hva",
+  "vis": "25, 30, 35, hva",
+  "manus": "Hvilket tall mangler? Tjuefem, tretti, trettifem, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-6-1.mp3",
+  "nokkel": "30 hva 40 45",
+  "vis": "30, hva, 40, 45",
+  "manus": "Hvilket tall mangler? Tretti, ... førti, førtifem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-6-2.mp3",
+  "nokkel": "30 35 hva 45",
+  "vis": "30, 35, hva, 45",
+  "manus": "Hvilket tall mangler? Tretti, trettifem, ... førtifem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-6-3.mp3",
+  "nokkel": "30 35 40 hva",
+  "vis": "30, 35, 40, hva",
+  "manus": "Hvilket tall mangler? Tretti, trettifem, førti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-7-1.mp3",
+  "nokkel": "35 hva 45 50",
+  "vis": "35, hva, 45, 50",
+  "manus": "Hvilket tall mangler? Trettifem, ... førtifem, femti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-7-2.mp3",
+  "nokkel": "35 40 hva 50",
+  "vis": "35, 40, hva, 50",
+  "manus": "Hvilket tall mangler? Trettifem, førti, ... femti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-5-7-3.mp3",
+  "nokkel": "35 40 45 hva",
+  "vis": "35, 40, 45, hva",
+  "manus": "Hvilket tall mangler? Trettifem, førti, førtifem, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-1-1.mp3",
+  "nokkel": "3 hva 9 12",
+  "vis": "3, hva, 9, 12",
+  "manus": "Hvilket tall mangler? Tre, ... ni, tolv."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-1-2.mp3",
+  "nokkel": "3 6 hva 12",
+  "vis": "3, 6, hva, 12",
+  "manus": "Hvilket tall mangler? Tre, seks, ... tolv."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-1-3.mp3",
+  "nokkel": "3 6 9 hva",
+  "vis": "3, 6, 9, hva",
+  "manus": "Hvilket tall mangler? Tre, seks, ni, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-2-1.mp3",
+  "nokkel": "6 hva 12 15",
+  "vis": "6, hva, 12, 15",
+  "manus": "Hvilket tall mangler? Seks, ... tolv, femten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-2-2.mp3",
+  "nokkel": "6 9 hva 15",
+  "vis": "6, 9, hva, 15",
+  "manus": "Hvilket tall mangler? Seks, ni, ... femten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-2-3.mp3",
+  "nokkel": "6 9 12 hva",
+  "vis": "6, 9, 12, hva",
+  "manus": "Hvilket tall mangler? Seks, ni, tolv, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-3-1.mp3",
+  "nokkel": "9 hva 15 18",
+  "vis": "9, hva, 15, 18",
+  "manus": "Hvilket tall mangler? Ni, ... femten, atten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-3-2.mp3",
+  "nokkel": "9 12 hva 18",
+  "vis": "9, 12, hva, 18",
+  "manus": "Hvilket tall mangler? Ni, tolv, ... atten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-3-3.mp3",
+  "nokkel": "9 12 15 hva",
+  "vis": "9, 12, 15, hva",
+  "manus": "Hvilket tall mangler? Ni, tolv, femten, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-4-1.mp3",
+  "nokkel": "12 hva 18 21",
+  "vis": "12, hva, 18, 21",
+  "manus": "Hvilket tall mangler? Tolv, ... atten, tjueen."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-4-2.mp3",
+  "nokkel": "12 15 hva 21",
+  "vis": "12, 15, hva, 21",
+  "manus": "Hvilket tall mangler? Tolv, femten, ... tjueen."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-4-3.mp3",
+  "nokkel": "12 15 18 hva",
+  "vis": "12, 15, 18, hva",
+  "manus": "Hvilket tall mangler? Tolv, femten, atten, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-5-1.mp3",
+  "nokkel": "15 hva 21 24",
+  "vis": "15, hva, 21, 24",
+  "manus": "Hvilket tall mangler? Femten, ... tjueen, tjuefire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-5-2.mp3",
+  "nokkel": "15 18 hva 24",
+  "vis": "15, 18, hva, 24",
+  "manus": "Hvilket tall mangler? Femten, atten, ... tjuefire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-5-3.mp3",
+  "nokkel": "15 18 21 hva",
+  "vis": "15, 18, 21, hva",
+  "manus": "Hvilket tall mangler? Femten, atten, tjueen, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-6-1.mp3",
+  "nokkel": "18 hva 24 27",
+  "vis": "18, hva, 24, 27",
+  "manus": "Hvilket tall mangler? Atten, ... tjuefire, tjuesju."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-6-2.mp3",
+  "nokkel": "18 21 hva 27",
+  "vis": "18, 21, hva, 27",
+  "manus": "Hvilket tall mangler? Atten, tjueen, ... tjuesju."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-6-3.mp3",
+  "nokkel": "18 21 24 hva",
+  "vis": "18, 21, 24, hva",
+  "manus": "Hvilket tall mangler? Atten, tjueen, tjuefire, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-7-1.mp3",
+  "nokkel": "21 hva 27 30",
+  "vis": "21, hva, 27, 30",
+  "manus": "Hvilket tall mangler? Tjueen, ... tjuesju, tretti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-7-2.mp3",
+  "nokkel": "21 24 hva 30",
+  "vis": "21, 24, hva, 30",
+  "manus": "Hvilket tall mangler? Tjueen, tjuefire, ... tretti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-3-7-3.mp3",
+  "nokkel": "21 24 27 hva",
+  "vis": "21, 24, 27, hva",
+  "manus": "Hvilket tall mangler? Tjueen, tjuefire, tjuesju, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-1-1.mp3",
+  "nokkel": "4 hva 12 16",
+  "vis": "4, hva, 12, 16",
+  "manus": "Hvilket tall mangler? Fire, ... tolv, seksten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-1-2.mp3",
+  "nokkel": "4 8 hva 16",
+  "vis": "4, 8, hva, 16",
+  "manus": "Hvilket tall mangler? Fire, åtte, ... seksten."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-1-3.mp3",
+  "nokkel": "4 8 12 hva",
+  "vis": "4, 8, 12, hva",
+  "manus": "Hvilket tall mangler? Fire, åtte, tolv, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-2-1.mp3",
+  "nokkel": "8 hva 16 20",
+  "vis": "8, hva, 16, 20",
+  "manus": "Hvilket tall mangler? Åtte, ... seksten, tjue."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-2-2.mp3",
+  "nokkel": "8 12 hva 20",
+  "vis": "8, 12, hva, 20",
+  "manus": "Hvilket tall mangler? Åtte, tolv, ... tjue."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-2-3.mp3",
+  "nokkel": "8 12 16 hva",
+  "vis": "8, 12, 16, hva",
+  "manus": "Hvilket tall mangler? Åtte, tolv, seksten, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-3-1.mp3",
+  "nokkel": "12 hva 20 24",
+  "vis": "12, hva, 20, 24",
+  "manus": "Hvilket tall mangler? Tolv, ... tjue, tjuefire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-3-2.mp3",
+  "nokkel": "12 16 hva 24",
+  "vis": "12, 16, hva, 24",
+  "manus": "Hvilket tall mangler? Tolv, seksten, ... tjuefire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-3-3.mp3",
+  "nokkel": "12 16 20 hva",
+  "vis": "12, 16, 20, hva",
+  "manus": "Hvilket tall mangler? Tolv, seksten, tjue, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-4-1.mp3",
+  "nokkel": "16 hva 24 28",
+  "vis": "16, hva, 24, 28",
+  "manus": "Hvilket tall mangler? Seksten, ... tjuefire, tjueåtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-4-2.mp3",
+  "nokkel": "16 20 hva 28",
+  "vis": "16, 20, hva, 28",
+  "manus": "Hvilket tall mangler? Seksten, tjue, ... tjueåtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-4-3.mp3",
+  "nokkel": "16 20 24 hva",
+  "vis": "16, 20, 24, hva",
+  "manus": "Hvilket tall mangler? Seksten, tjue, tjuefire, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-5-1.mp3",
+  "nokkel": "20 hva 28 32",
+  "vis": "20, hva, 28, 32",
+  "manus": "Hvilket tall mangler? Tjue, ... tjueåtte, trettito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-5-2.mp3",
+  "nokkel": "20 24 hva 32",
+  "vis": "20, 24, hva, 32",
+  "manus": "Hvilket tall mangler? Tjue, tjuefire, ... trettito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-5-3.mp3",
+  "nokkel": "20 24 28 hva",
+  "vis": "20, 24, 28, hva",
+  "manus": "Hvilket tall mangler? Tjue, tjuefire, tjueåtte, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-6-1.mp3",
+  "nokkel": "24 hva 32 36",
+  "vis": "24, hva, 32, 36",
+  "manus": "Hvilket tall mangler? Tjuefire, ... trettito, trettiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-6-2.mp3",
+  "nokkel": "24 28 hva 36",
+  "vis": "24, 28, hva, 36",
+  "manus": "Hvilket tall mangler? Tjuefire, tjueåtte, ... trettiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-6-3.mp3",
+  "nokkel": "24 28 32 hva",
+  "vis": "24, 28, 32, hva",
+  "manus": "Hvilket tall mangler? Tjuefire, tjueåtte, trettito, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-7-1.mp3",
+  "nokkel": "28 hva 36 40",
+  "vis": "28, hva, 36, 40",
+  "manus": "Hvilket tall mangler? Tjueåtte, ... trettiseks, førti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-7-2.mp3",
+  "nokkel": "28 32 hva 40",
+  "vis": "28, 32, hva, 40",
+  "manus": "Hvilket tall mangler? Tjueåtte, trettito, ... førti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-4-7-3.mp3",
+  "nokkel": "28 32 36 hva",
+  "vis": "28, 32, 36, hva",
+  "manus": "Hvilket tall mangler? Tjueåtte, trettito, trettiseks, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-1-1.mp3",
+  "nokkel": "6 hva 18 24",
+  "vis": "6, hva, 18, 24",
+  "manus": "Hvilket tall mangler? Seks, ... atten, tjuefire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-1-2.mp3",
+  "nokkel": "6 12 hva 24",
+  "vis": "6, 12, hva, 24",
+  "manus": "Hvilket tall mangler? Seks, tolv, ... tjuefire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-1-3.mp3",
+  "nokkel": "6 12 18 hva",
+  "vis": "6, 12, 18, hva",
+  "manus": "Hvilket tall mangler? Seks, tolv, atten, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-2-1.mp3",
+  "nokkel": "12 hva 24 30",
+  "vis": "12, hva, 24, 30",
+  "manus": "Hvilket tall mangler? Tolv, ... tjuefire, tretti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-2-2.mp3",
+  "nokkel": "12 18 hva 30",
+  "vis": "12, 18, hva, 30",
+  "manus": "Hvilket tall mangler? Tolv, atten, ... tretti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-2-3.mp3",
+  "nokkel": "12 18 24 hva",
+  "vis": "12, 18, 24, hva",
+  "manus": "Hvilket tall mangler? Tolv, atten, tjuefire, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-3-1.mp3",
+  "nokkel": "18 hva 30 36",
+  "vis": "18, hva, 30, 36",
+  "manus": "Hvilket tall mangler? Atten, ... tretti, trettiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-3-2.mp3",
+  "nokkel": "18 24 hva 36",
+  "vis": "18, 24, hva, 36",
+  "manus": "Hvilket tall mangler? Atten, tjuefire, ... trettiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-3-3.mp3",
+  "nokkel": "18 24 30 hva",
+  "vis": "18, 24, 30, hva",
+  "manus": "Hvilket tall mangler? Atten, tjuefire, tretti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-4-1.mp3",
+  "nokkel": "24 hva 36 42",
+  "vis": "24, hva, 36, 42",
+  "manus": "Hvilket tall mangler? Tjuefire, ... trettiseks, førtito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-4-2.mp3",
+  "nokkel": "24 30 hva 42",
+  "vis": "24, 30, hva, 42",
+  "manus": "Hvilket tall mangler? Tjuefire, tretti, ... førtito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-4-3.mp3",
+  "nokkel": "24 30 36 hva",
+  "vis": "24, 30, 36, hva",
+  "manus": "Hvilket tall mangler? Tjuefire, tretti, trettiseks, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-5-1.mp3",
+  "nokkel": "30 hva 42 48",
+  "vis": "30, hva, 42, 48",
+  "manus": "Hvilket tall mangler? Tretti, ... førtito, førtiåtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-5-2.mp3",
+  "nokkel": "30 36 hva 48",
+  "vis": "30, 36, hva, 48",
+  "manus": "Hvilket tall mangler? Tretti, trettiseks, ... førtiåtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-5-3.mp3",
+  "nokkel": "30 36 42 hva",
+  "vis": "30, 36, 42, hva",
+  "manus": "Hvilket tall mangler? Tretti, trettiseks, førtito, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-6-1.mp3",
+  "nokkel": "36 hva 48 54",
+  "vis": "36, hva, 48, 54",
+  "manus": "Hvilket tall mangler? Trettiseks, ... førtiåtte, femtifire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-6-2.mp3",
+  "nokkel": "36 42 hva 54",
+  "vis": "36, 42, hva, 54",
+  "manus": "Hvilket tall mangler? Trettiseks, førtito, ... femtifire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-6-3.mp3",
+  "nokkel": "36 42 48 hva",
+  "vis": "36, 42, 48, hva",
+  "manus": "Hvilket tall mangler? Trettiseks, førtito, førtiåtte, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-7-1.mp3",
+  "nokkel": "42 hva 54 60",
+  "vis": "42, hva, 54, 60",
+  "manus": "Hvilket tall mangler? Førtito, ... femtifire, seksti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-7-2.mp3",
+  "nokkel": "42 48 hva 60",
+  "vis": "42, 48, hva, 60",
+  "manus": "Hvilket tall mangler? Førtito, førtiåtte, ... seksti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-6-7-3.mp3",
+  "nokkel": "42 48 54 hva",
+  "vis": "42, 48, 54, hva",
+  "manus": "Hvilket tall mangler? Førtito, førtiåtte, femtifire, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-1-1.mp3",
+  "nokkel": "9 hva 27 36",
+  "vis": "9, hva, 27, 36",
+  "manus": "Hvilket tall mangler? Ni, ... tjuesju, trettiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-1-2.mp3",
+  "nokkel": "9 18 hva 36",
+  "vis": "9, 18, hva, 36",
+  "manus": "Hvilket tall mangler? Ni, atten, ... trettiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-1-3.mp3",
+  "nokkel": "9 18 27 hva",
+  "vis": "9, 18, 27, hva",
+  "manus": "Hvilket tall mangler? Ni, atten, tjuesju, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-2-1.mp3",
+  "nokkel": "18 hva 36 45",
+  "vis": "18, hva, 36, 45",
+  "manus": "Hvilket tall mangler? Atten, ... trettiseks, førtifem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-2-2.mp3",
+  "nokkel": "18 27 hva 45",
+  "vis": "18, 27, hva, 45",
+  "manus": "Hvilket tall mangler? Atten, tjuesju, ... førtifem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-2-3.mp3",
+  "nokkel": "18 27 36 hva",
+  "vis": "18, 27, 36, hva",
+  "manus": "Hvilket tall mangler? Atten, tjuesju, trettiseks, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-3-1.mp3",
+  "nokkel": "27 hva 45 54",
+  "vis": "27, hva, 45, 54",
+  "manus": "Hvilket tall mangler? Tjuesju, ... førtifem, femtifire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-3-2.mp3",
+  "nokkel": "27 36 hva 54",
+  "vis": "27, 36, hva, 54",
+  "manus": "Hvilket tall mangler? Tjuesju, trettiseks, ... femtifire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-3-3.mp3",
+  "nokkel": "27 36 45 hva",
+  "vis": "27, 36, 45, hva",
+  "manus": "Hvilket tall mangler? Tjuesju, trettiseks, førtifem, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-4-1.mp3",
+  "nokkel": "36 hva 54 63",
+  "vis": "36, hva, 54, 63",
+  "manus": "Hvilket tall mangler? Trettiseks, ... femtifire, sekstitre."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-4-2.mp3",
+  "nokkel": "36 45 hva 63",
+  "vis": "36, 45, hva, 63",
+  "manus": "Hvilket tall mangler? Trettiseks, førtifem, ... sekstitre."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-4-3.mp3",
+  "nokkel": "36 45 54 hva",
+  "vis": "36, 45, 54, hva",
+  "manus": "Hvilket tall mangler? Trettiseks, førtifem, femtifire, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-5-1.mp3",
+  "nokkel": "45 hva 63 72",
+  "vis": "45, hva, 63, 72",
+  "manus": "Hvilket tall mangler? Førtifem, ... sekstitre, syttito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-5-2.mp3",
+  "nokkel": "45 54 hva 72",
+  "vis": "45, 54, hva, 72",
+  "manus": "Hvilket tall mangler? Førtifem, femtifire, ... syttito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-5-3.mp3",
+  "nokkel": "45 54 63 hva",
+  "vis": "45, 54, 63, hva",
+  "manus": "Hvilket tall mangler? Førtifem, femtifire, sekstitre, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-6-1.mp3",
+  "nokkel": "54 hva 72 81",
+  "vis": "54, hva, 72, 81",
+  "manus": "Hvilket tall mangler? Femtifire, ... syttito, åttien."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-6-2.mp3",
+  "nokkel": "54 63 hva 81",
+  "vis": "54, 63, hva, 81",
+  "manus": "Hvilket tall mangler? Femtifire, sekstitre, ... åttien."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-6-3.mp3",
+  "nokkel": "54 63 72 hva",
+  "vis": "54, 63, 72, hva",
+  "manus": "Hvilket tall mangler? Femtifire, sekstitre, syttito, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-7-1.mp3",
+  "nokkel": "63 hva 81 90",
+  "vis": "63, hva, 81, 90",
+  "manus": "Hvilket tall mangler? Sekstitre, ... åttien, nitti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-7-2.mp3",
+  "nokkel": "63 72 hva 90",
+  "vis": "63, 72, hva, 90",
+  "manus": "Hvilket tall mangler? Sekstitre, syttito, ... nitti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-9-7-3.mp3",
+  "nokkel": "63 72 81 hva",
+  "vis": "63, 72, 81, hva",
+  "manus": "Hvilket tall mangler? Sekstitre, syttito, åttien, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-1-1.mp3",
+  "nokkel": "8 hva 24 32",
+  "vis": "8, hva, 24, 32",
+  "manus": "Hvilket tall mangler? Åtte, ... tjuefire, trettito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-1-2.mp3",
+  "nokkel": "8 16 hva 32",
+  "vis": "8, 16, hva, 32",
+  "manus": "Hvilket tall mangler? Åtte, seksten, ... trettito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-1-3.mp3",
+  "nokkel": "8 16 24 hva",
+  "vis": "8, 16, 24, hva",
+  "manus": "Hvilket tall mangler? Åtte, seksten, tjuefire, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-2-1.mp3",
+  "nokkel": "16 hva 32 40",
+  "vis": "16, hva, 32, 40",
+  "manus": "Hvilket tall mangler? Seksten, ... trettito, førti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-2-2.mp3",
+  "nokkel": "16 24 hva 40",
+  "vis": "16, 24, hva, 40",
+  "manus": "Hvilket tall mangler? Seksten, tjuefire, ... førti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-2-3.mp3",
+  "nokkel": "16 24 32 hva",
+  "vis": "16, 24, 32, hva",
+  "manus": "Hvilket tall mangler? Seksten, tjuefire, trettito, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-3-1.mp3",
+  "nokkel": "24 hva 40 48",
+  "vis": "24, hva, 40, 48",
+  "manus": "Hvilket tall mangler? Tjuefire, ... førti, førtiåtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-3-2.mp3",
+  "nokkel": "24 32 hva 48",
+  "vis": "24, 32, hva, 48",
+  "manus": "Hvilket tall mangler? Tjuefire, trettito, ... førtiåtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-3-3.mp3",
+  "nokkel": "24 32 40 hva",
+  "vis": "24, 32, 40, hva",
+  "manus": "Hvilket tall mangler? Tjuefire, trettito, førti, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-4-1.mp3",
+  "nokkel": "32 hva 48 56",
+  "vis": "32, hva, 48, 56",
+  "manus": "Hvilket tall mangler? Trettito, ... førtiåtte, femtiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-4-2.mp3",
+  "nokkel": "32 40 hva 56",
+  "vis": "32, 40, hva, 56",
+  "manus": "Hvilket tall mangler? Trettito, førti, ... femtiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-4-3.mp3",
+  "nokkel": "32 40 48 hva",
+  "vis": "32, 40, 48, hva",
+  "manus": "Hvilket tall mangler? Trettito, førti, førtiåtte, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-5-1.mp3",
+  "nokkel": "40 hva 56 64",
+  "vis": "40, hva, 56, 64",
+  "manus": "Hvilket tall mangler? Førti, ... femtiseks, sekstifire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-5-2.mp3",
+  "nokkel": "40 48 hva 64",
+  "vis": "40, 48, hva, 64",
+  "manus": "Hvilket tall mangler? Førti, førtiåtte, ... sekstifire."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-5-3.mp3",
+  "nokkel": "40 48 56 hva",
+  "vis": "40, 48, 56, hva",
+  "manus": "Hvilket tall mangler? Førti, førtiåtte, femtiseks, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-6-1.mp3",
+  "nokkel": "48 hva 64 72",
+  "vis": "48, hva, 64, 72",
+  "manus": "Hvilket tall mangler? Førtiåtte, ... sekstifire, syttito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-6-2.mp3",
+  "nokkel": "48 56 hva 72",
+  "vis": "48, 56, hva, 72",
+  "manus": "Hvilket tall mangler? Førtiåtte, femtiseks, ... syttito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-6-3.mp3",
+  "nokkel": "48 56 64 hva",
+  "vis": "48, 56, 64, hva",
+  "manus": "Hvilket tall mangler? Førtiåtte, femtiseks, sekstifire, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-7-1.mp3",
+  "nokkel": "56 hva 72 80",
+  "vis": "56, hva, 72, 80",
+  "manus": "Hvilket tall mangler? Femtiseks, ... syttito, åtti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-7-2.mp3",
+  "nokkel": "56 64 hva 80",
+  "vis": "56, 64, hva, 80",
+  "manus": "Hvilket tall mangler? Femtiseks, sekstifire, ... åtti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-8-7-3.mp3",
+  "nokkel": "56 64 72 hva",
+  "vis": "56, 64, 72, hva",
+  "manus": "Hvilket tall mangler? Femtiseks, sekstifire, syttito, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-1-1.mp3",
+  "nokkel": "7 hva 21 28",
+  "vis": "7, hva, 21, 28",
+  "manus": "Hvilket tall mangler? Sju, ... tjueen, tjueåtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-1-2.mp3",
+  "nokkel": "7 14 hva 28",
+  "vis": "7, 14, hva, 28",
+  "manus": "Hvilket tall mangler? Sju, fjorten, ... tjueåtte."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-1-3.mp3",
+  "nokkel": "7 14 21 hva",
+  "vis": "7, 14, 21, hva",
+  "manus": "Hvilket tall mangler? Sju, fjorten, tjueen, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-2-1.mp3",
+  "nokkel": "14 hva 28 35",
+  "vis": "14, hva, 28, 35",
+  "manus": "Hvilket tall mangler? Fjorten, ... tjueåtte, trettifem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-2-2.mp3",
+  "nokkel": "14 21 hva 35",
+  "vis": "14, 21, hva, 35",
+  "manus": "Hvilket tall mangler? Fjorten, tjueen, ... trettifem."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-2-3.mp3",
+  "nokkel": "14 21 28 hva",
+  "vis": "14, 21, 28, hva",
+  "manus": "Hvilket tall mangler? Fjorten, tjueen, tjueåtte, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-3-1.mp3",
+  "nokkel": "21 hva 35 42",
+  "vis": "21, hva, 35, 42",
+  "manus": "Hvilket tall mangler? Tjueen, ... trettifem, førtito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-3-2.mp3",
+  "nokkel": "21 28 hva 42",
+  "vis": "21, 28, hva, 42",
+  "manus": "Hvilket tall mangler? Tjueen, tjueåtte, ... førtito."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-3-3.mp3",
+  "nokkel": "21 28 35 hva",
+  "vis": "21, 28, 35, hva",
+  "manus": "Hvilket tall mangler? Tjueen, tjueåtte, trettifem, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-4-1.mp3",
+  "nokkel": "28 hva 42 49",
+  "vis": "28, hva, 42, 49",
+  "manus": "Hvilket tall mangler? Tjueåtte, ... førtito, førtini."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-4-2.mp3",
+  "nokkel": "28 35 hva 49",
+  "vis": "28, 35, hva, 49",
+  "manus": "Hvilket tall mangler? Tjueåtte, trettifem, ... førtini."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-4-3.mp3",
+  "nokkel": "28 35 42 hva",
+  "vis": "28, 35, 42, hva",
+  "manus": "Hvilket tall mangler? Tjueåtte, trettifem, førtito, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-5-1.mp3",
+  "nokkel": "35 hva 49 56",
+  "vis": "35, hva, 49, 56",
+  "manus": "Hvilket tall mangler? Trettifem, ... førtini, femtiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-5-2.mp3",
+  "nokkel": "35 42 hva 56",
+  "vis": "35, 42, hva, 56",
+  "manus": "Hvilket tall mangler? Trettifem, førtito, ... femtiseks."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-5-3.mp3",
+  "nokkel": "35 42 49 hva",
+  "vis": "35, 42, 49, hva",
+  "manus": "Hvilket tall mangler? Trettifem, førtito, førtini, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-6-1.mp3",
+  "nokkel": "42 hva 56 63",
+  "vis": "42, hva, 56, 63",
+  "manus": "Hvilket tall mangler? Førtito, ... femtiseks, sekstitre."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-6-2.mp3",
+  "nokkel": "42 49 hva 63",
+  "vis": "42, 49, hva, 63",
+  "manus": "Hvilket tall mangler? Førtito, førtini, ... sekstitre."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-6-3.mp3",
+  "nokkel": "42 49 56 hva",
+  "vis": "42, 49, 56, hva",
+  "manus": "Hvilket tall mangler? Førtito, førtini, femtiseks, ...."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-7-1.mp3",
+  "nokkel": "49 hva 63 70",
+  "vis": "49, hva, 63, 70",
+  "manus": "Hvilket tall mangler? Førtini, ... sekstitre, sytti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-7-2.mp3",
+  "nokkel": "49 56 hva 70",
+  "vis": "49, 56, hva, 70",
+  "manus": "Hvilket tall mangler? Førtini, femtiseks, ... sytti."
+ },
+ {
+  "gruppe": "Tallrekker",
+  "fil": "rekke-7-7-3.mp3",
+  "nokkel": "49 56 63 hva",
+  "vis": "49, 56, 63, hva",
+  "manus": "Hvilket tall mangler? Førtini, femtiseks, sekstitre, ...."
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-1-til-10.mp3",
+  "nokkel": "1 pluss hva er 10",
+  "vis": "1 pluss hva er 10",
+  "manus": "Én pluss hva er ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-2-til-10.mp3",
+  "nokkel": "2 pluss hva er 10",
+  "vis": "2 pluss hva er 10",
+  "manus": "To pluss hva er ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-3-til-10.mp3",
+  "nokkel": "3 pluss hva er 10",
+  "vis": "3 pluss hva er 10",
+  "manus": "Tre pluss hva er ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-4-til-10.mp3",
+  "nokkel": "4 pluss hva er 10",
+  "vis": "4 pluss hva er 10",
+  "manus": "Fire pluss hva er ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-5-til-10.mp3",
+  "nokkel": "5 pluss hva er 10",
+  "vis": "5 pluss hva er 10",
+  "manus": "Fem pluss hva er ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-6-til-10.mp3",
+  "nokkel": "6 pluss hva er 10",
+  "vis": "6 pluss hva er 10",
+  "manus": "Seks pluss hva er ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-7-til-10.mp3",
+  "nokkel": "7 pluss hva er 10",
+  "vis": "7 pluss hva er 10",
+  "manus": "Sju pluss hva er ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-8-til-10.mp3",
+  "nokkel": "8 pluss hva er 10",
+  "vis": "8 pluss hva er 10",
+  "manus": "Åtte pluss hva er ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-9-til-10.mp3",
+  "nokkel": "9 pluss hva er 10",
+  "vis": "9 pluss hva er 10",
+  "manus": "Ni pluss hva er ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-2p9.mp3",
+  "nokkel": "2 pluss 9 er",
+  "vis": "2 pluss 9 er",
+  "manus": "Hva er to pluss ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-3p8.mp3",
+  "nokkel": "3 pluss 8 er",
+  "vis": "3 pluss 8 er",
+  "manus": "Hva er tre pluss åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-3p9.mp3",
+  "nokkel": "3 pluss 9 er",
+  "vis": "3 pluss 9 er",
+  "manus": "Hva er tre pluss ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-4p7.mp3",
+  "nokkel": "4 pluss 7 er",
+  "vis": "4 pluss 7 er",
+  "manus": "Hva er fire pluss sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-4p8.mp3",
+  "nokkel": "4 pluss 8 er",
+  "vis": "4 pluss 8 er",
+  "manus": "Hva er fire pluss åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-4p9.mp3",
+  "nokkel": "4 pluss 9 er",
+  "vis": "4 pluss 9 er",
+  "manus": "Hva er fire pluss ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-5p6.mp3",
+  "nokkel": "5 pluss 6 er",
+  "vis": "5 pluss 6 er",
+  "manus": "Hva er fem pluss seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-5p7.mp3",
+  "nokkel": "5 pluss 7 er",
+  "vis": "5 pluss 7 er",
+  "manus": "Hva er fem pluss sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-5p8.mp3",
+  "nokkel": "5 pluss 8 er",
+  "vis": "5 pluss 8 er",
+  "manus": "Hva er fem pluss åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-5p9.mp3",
+  "nokkel": "5 pluss 9 er",
+  "vis": "5 pluss 9 er",
+  "manus": "Hva er fem pluss ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-6p5.mp3",
+  "nokkel": "6 pluss 5 er",
+  "vis": "6 pluss 5 er",
+  "manus": "Hva er seks pluss fem?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-6p6.mp3",
+  "nokkel": "6 pluss 6 er",
+  "vis": "6 pluss 6 er",
+  "manus": "Hva er seks pluss seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-6p7.mp3",
+  "nokkel": "6 pluss 7 er",
+  "vis": "6 pluss 7 er",
+  "manus": "Hva er seks pluss sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-6p8.mp3",
+  "nokkel": "6 pluss 8 er",
+  "vis": "6 pluss 8 er",
+  "manus": "Hva er seks pluss åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-6p9.mp3",
+  "nokkel": "6 pluss 9 er",
+  "vis": "6 pluss 9 er",
+  "manus": "Hva er seks pluss ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-7p4.mp3",
+  "nokkel": "7 pluss 4 er",
+  "vis": "7 pluss 4 er",
+  "manus": "Hva er sju pluss fire?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-7p5.mp3",
+  "nokkel": "7 pluss 5 er",
+  "vis": "7 pluss 5 er",
+  "manus": "Hva er sju pluss fem?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-7p6.mp3",
+  "nokkel": "7 pluss 6 er",
+  "vis": "7 pluss 6 er",
+  "manus": "Hva er sju pluss seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-7p7.mp3",
+  "nokkel": "7 pluss 7 er",
+  "vis": "7 pluss 7 er",
+  "manus": "Hva er sju pluss sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-7p8.mp3",
+  "nokkel": "7 pluss 8 er",
+  "vis": "7 pluss 8 er",
+  "manus": "Hva er sju pluss åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-7p9.mp3",
+  "nokkel": "7 pluss 9 er",
+  "vis": "7 pluss 9 er",
+  "manus": "Hva er sju pluss ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-8p3.mp3",
+  "nokkel": "8 pluss 3 er",
+  "vis": "8 pluss 3 er",
+  "manus": "Hva er åtte pluss tre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-8p4.mp3",
+  "nokkel": "8 pluss 4 er",
+  "vis": "8 pluss 4 er",
+  "manus": "Hva er åtte pluss fire?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-8p5.mp3",
+  "nokkel": "8 pluss 5 er",
+  "vis": "8 pluss 5 er",
+  "manus": "Hva er åtte pluss fem?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-8p6.mp3",
+  "nokkel": "8 pluss 6 er",
+  "vis": "8 pluss 6 er",
+  "manus": "Hva er åtte pluss seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-8p7.mp3",
+  "nokkel": "8 pluss 7 er",
+  "vis": "8 pluss 7 er",
+  "manus": "Hva er åtte pluss sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-8p8.mp3",
+  "nokkel": "8 pluss 8 er",
+  "vis": "8 pluss 8 er",
+  "manus": "Hva er åtte pluss åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-8p9.mp3",
+  "nokkel": "8 pluss 9 er",
+  "vis": "8 pluss 9 er",
+  "manus": "Hva er åtte pluss ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-9p2.mp3",
+  "nokkel": "9 pluss 2 er",
+  "vis": "9 pluss 2 er",
+  "manus": "Hva er ni pluss to?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-9p3.mp3",
+  "nokkel": "9 pluss 3 er",
+  "vis": "9 pluss 3 er",
+  "manus": "Hva er ni pluss tre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-9p4.mp3",
+  "nokkel": "9 pluss 4 er",
+  "vis": "9 pluss 4 er",
+  "manus": "Hva er ni pluss fire?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-9p5.mp3",
+  "nokkel": "9 pluss 5 er",
+  "vis": "9 pluss 5 er",
+  "manus": "Hva er ni pluss fem?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-9p6.mp3",
+  "nokkel": "9 pluss 6 er",
+  "vis": "9 pluss 6 er",
+  "manus": "Hva er ni pluss seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-9p7.mp3",
+  "nokkel": "9 pluss 7 er",
+  "vis": "9 pluss 7 er",
+  "manus": "Hva er ni pluss sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-9p8.mp3",
+  "nokkel": "9 pluss 8 er",
+  "vis": "9 pluss 8 er",
+  "manus": "Hva er ni pluss åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-9p9.mp3",
+  "nokkel": "9 pluss 9 er",
+  "vis": "9 pluss 9 er",
+  "manus": "Hva er ni pluss ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-11m2.mp3",
+  "nokkel": "11 minus 2 er",
+  "vis": "11 minus 2 er",
+  "manus": "Hva er elleve minus to?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-11m3.mp3",
+  "nokkel": "11 minus 3 er",
+  "vis": "11 minus 3 er",
+  "manus": "Hva er elleve minus tre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-11m4.mp3",
+  "nokkel": "11 minus 4 er",
+  "vis": "11 minus 4 er",
+  "manus": "Hva er elleve minus fire?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-11m5.mp3",
+  "nokkel": "11 minus 5 er",
+  "vis": "11 minus 5 er",
+  "manus": "Hva er elleve minus fem?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-11m6.mp3",
+  "nokkel": "11 minus 6 er",
+  "vis": "11 minus 6 er",
+  "manus": "Hva er elleve minus seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-11m7.mp3",
+  "nokkel": "11 minus 7 er",
+  "vis": "11 minus 7 er",
+  "manus": "Hva er elleve minus sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-11m8.mp3",
+  "nokkel": "11 minus 8 er",
+  "vis": "11 minus 8 er",
+  "manus": "Hva er elleve minus åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-11m9.mp3",
+  "nokkel": "11 minus 9 er",
+  "vis": "11 minus 9 er",
+  "manus": "Hva er elleve minus ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-12m3.mp3",
+  "nokkel": "12 minus 3 er",
+  "vis": "12 minus 3 er",
+  "manus": "Hva er tolv minus tre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-12m4.mp3",
+  "nokkel": "12 minus 4 er",
+  "vis": "12 minus 4 er",
+  "manus": "Hva er tolv minus fire?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-12m5.mp3",
+  "nokkel": "12 minus 5 er",
+  "vis": "12 minus 5 er",
+  "manus": "Hva er tolv minus fem?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-12m6.mp3",
+  "nokkel": "12 minus 6 er",
+  "vis": "12 minus 6 er",
+  "manus": "Hva er tolv minus seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-12m7.mp3",
+  "nokkel": "12 minus 7 er",
+  "vis": "12 minus 7 er",
+  "manus": "Hva er tolv minus sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-12m8.mp3",
+  "nokkel": "12 minus 8 er",
+  "vis": "12 minus 8 er",
+  "manus": "Hva er tolv minus åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-12m9.mp3",
+  "nokkel": "12 minus 9 er",
+  "vis": "12 minus 9 er",
+  "manus": "Hva er tolv minus ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-13m4.mp3",
+  "nokkel": "13 minus 4 er",
+  "vis": "13 minus 4 er",
+  "manus": "Hva er tretten minus fire?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-13m5.mp3",
+  "nokkel": "13 minus 5 er",
+  "vis": "13 minus 5 er",
+  "manus": "Hva er tretten minus fem?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-13m6.mp3",
+  "nokkel": "13 minus 6 er",
+  "vis": "13 minus 6 er",
+  "manus": "Hva er tretten minus seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-13m7.mp3",
+  "nokkel": "13 minus 7 er",
+  "vis": "13 minus 7 er",
+  "manus": "Hva er tretten minus sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-13m8.mp3",
+  "nokkel": "13 minus 8 er",
+  "vis": "13 minus 8 er",
+  "manus": "Hva er tretten minus åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-13m9.mp3",
+  "nokkel": "13 minus 9 er",
+  "vis": "13 minus 9 er",
+  "manus": "Hva er tretten minus ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-14m5.mp3",
+  "nokkel": "14 minus 5 er",
+  "vis": "14 minus 5 er",
+  "manus": "Hva er fjorten minus fem?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-14m6.mp3",
+  "nokkel": "14 minus 6 er",
+  "vis": "14 minus 6 er",
+  "manus": "Hva er fjorten minus seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-14m7.mp3",
+  "nokkel": "14 minus 7 er",
+  "vis": "14 minus 7 er",
+  "manus": "Hva er fjorten minus sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-14m8.mp3",
+  "nokkel": "14 minus 8 er",
+  "vis": "14 minus 8 er",
+  "manus": "Hva er fjorten minus åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-14m9.mp3",
+  "nokkel": "14 minus 9 er",
+  "vis": "14 minus 9 er",
+  "manus": "Hva er fjorten minus ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-15m6.mp3",
+  "nokkel": "15 minus 6 er",
+  "vis": "15 minus 6 er",
+  "manus": "Hva er femten minus seks?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-15m7.mp3",
+  "nokkel": "15 minus 7 er",
+  "vis": "15 minus 7 er",
+  "manus": "Hva er femten minus sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-15m8.mp3",
+  "nokkel": "15 minus 8 er",
+  "vis": "15 minus 8 er",
+  "manus": "Hva er femten minus åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-15m9.mp3",
+  "nokkel": "15 minus 9 er",
+  "vis": "15 minus 9 er",
+  "manus": "Hva er femten minus ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-16m7.mp3",
+  "nokkel": "16 minus 7 er",
+  "vis": "16 minus 7 er",
+  "manus": "Hva er seksten minus sju?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-16m8.mp3",
+  "nokkel": "16 minus 8 er",
+  "vis": "16 minus 8 er",
+  "manus": "Hva er seksten minus åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-16m9.mp3",
+  "nokkel": "16 minus 9 er",
+  "vis": "16 minus 9 er",
+  "manus": "Hva er seksten minus ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-17m8.mp3",
+  "nokkel": "17 minus 8 er",
+  "vis": "17 minus 8 er",
+  "manus": "Hva er sytten minus åtte?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-17m9.mp3",
+  "nokkel": "17 minus 9 er",
+  "vis": "17 minus 9 er",
+  "manus": "Hva er sytten minus ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-18m9.mp3",
+  "nokkel": "18 minus 9 er",
+  "vis": "18 minus 9 er",
+  "manus": "Hva er atten minus ni?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-10p10.mp3",
+  "nokkel": "10 pluss 10 er",
+  "vis": "10 pluss 10 er",
+  "manus": "Hva er ti pluss ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-10p20.mp3",
+  "nokkel": "10 pluss 20 er",
+  "vis": "10 pluss 20 er",
+  "manus": "Hva er ti pluss tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-10p30.mp3",
+  "nokkel": "10 pluss 30 er",
+  "vis": "10 pluss 30 er",
+  "manus": "Hva er ti pluss tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-10p40.mp3",
+  "nokkel": "10 pluss 40 er",
+  "vis": "10 pluss 40 er",
+  "manus": "Hva er ti pluss førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-10p50.mp3",
+  "nokkel": "10 pluss 50 er",
+  "vis": "10 pluss 50 er",
+  "manus": "Hva er ti pluss femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-10p60.mp3",
+  "nokkel": "10 pluss 60 er",
+  "vis": "10 pluss 60 er",
+  "manus": "Hva er ti pluss seksti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-10p70.mp3",
+  "nokkel": "10 pluss 70 er",
+  "vis": "10 pluss 70 er",
+  "manus": "Hva er ti pluss sytti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-10p80.mp3",
+  "nokkel": "10 pluss 80 er",
+  "vis": "10 pluss 80 er",
+  "manus": "Hva er ti pluss åtti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20p10.mp3",
+  "nokkel": "20 pluss 10 er",
+  "vis": "20 pluss 10 er",
+  "manus": "Hva er tjue pluss ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20p20.mp3",
+  "nokkel": "20 pluss 20 er",
+  "vis": "20 pluss 20 er",
+  "manus": "Hva er tjue pluss tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20p30.mp3",
+  "nokkel": "20 pluss 30 er",
+  "vis": "20 pluss 30 er",
+  "manus": "Hva er tjue pluss tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20p40.mp3",
+  "nokkel": "20 pluss 40 er",
+  "vis": "20 pluss 40 er",
+  "manus": "Hva er tjue pluss førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20p50.mp3",
+  "nokkel": "20 pluss 50 er",
+  "vis": "20 pluss 50 er",
+  "manus": "Hva er tjue pluss femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20p60.mp3",
+  "nokkel": "20 pluss 60 er",
+  "vis": "20 pluss 60 er",
+  "manus": "Hva er tjue pluss seksti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20p70.mp3",
+  "nokkel": "20 pluss 70 er",
+  "vis": "20 pluss 70 er",
+  "manus": "Hva er tjue pluss sytti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20p80.mp3",
+  "nokkel": "20 pluss 80 er",
+  "vis": "20 pluss 80 er",
+  "manus": "Hva er tjue pluss åtti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30p10.mp3",
+  "nokkel": "30 pluss 10 er",
+  "vis": "30 pluss 10 er",
+  "manus": "Hva er tretti pluss ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30p20.mp3",
+  "nokkel": "30 pluss 20 er",
+  "vis": "30 pluss 20 er",
+  "manus": "Hva er tretti pluss tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30p30.mp3",
+  "nokkel": "30 pluss 30 er",
+  "vis": "30 pluss 30 er",
+  "manus": "Hva er tretti pluss tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30p40.mp3",
+  "nokkel": "30 pluss 40 er",
+  "vis": "30 pluss 40 er",
+  "manus": "Hva er tretti pluss førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30p50.mp3",
+  "nokkel": "30 pluss 50 er",
+  "vis": "30 pluss 50 er",
+  "manus": "Hva er tretti pluss femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30p60.mp3",
+  "nokkel": "30 pluss 60 er",
+  "vis": "30 pluss 60 er",
+  "manus": "Hva er tretti pluss seksti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30p70.mp3",
+  "nokkel": "30 pluss 70 er",
+  "vis": "30 pluss 70 er",
+  "manus": "Hva er tretti pluss sytti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40p10.mp3",
+  "nokkel": "40 pluss 10 er",
+  "vis": "40 pluss 10 er",
+  "manus": "Hva er førti pluss ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40p20.mp3",
+  "nokkel": "40 pluss 20 er",
+  "vis": "40 pluss 20 er",
+  "manus": "Hva er førti pluss tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40p30.mp3",
+  "nokkel": "40 pluss 30 er",
+  "vis": "40 pluss 30 er",
+  "manus": "Hva er førti pluss tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40p40.mp3",
+  "nokkel": "40 pluss 40 er",
+  "vis": "40 pluss 40 er",
+  "manus": "Hva er førti pluss førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40p50.mp3",
+  "nokkel": "40 pluss 50 er",
+  "vis": "40 pluss 50 er",
+  "manus": "Hva er førti pluss femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40p60.mp3",
+  "nokkel": "40 pluss 60 er",
+  "vis": "40 pluss 60 er",
+  "manus": "Hva er førti pluss seksti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50p10.mp3",
+  "nokkel": "50 pluss 10 er",
+  "vis": "50 pluss 10 er",
+  "manus": "Hva er femti pluss ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50p20.mp3",
+  "nokkel": "50 pluss 20 er",
+  "vis": "50 pluss 20 er",
+  "manus": "Hva er femti pluss tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50p30.mp3",
+  "nokkel": "50 pluss 30 er",
+  "vis": "50 pluss 30 er",
+  "manus": "Hva er femti pluss tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50p40.mp3",
+  "nokkel": "50 pluss 40 er",
+  "vis": "50 pluss 40 er",
+  "manus": "Hva er femti pluss førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50p50.mp3",
+  "nokkel": "50 pluss 50 er",
+  "vis": "50 pluss 50 er",
+  "manus": "Hva er femti pluss femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60p10.mp3",
+  "nokkel": "60 pluss 10 er",
+  "vis": "60 pluss 10 er",
+  "manus": "Hva er seksti pluss ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60p20.mp3",
+  "nokkel": "60 pluss 20 er",
+  "vis": "60 pluss 20 er",
+  "manus": "Hva er seksti pluss tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60p30.mp3",
+  "nokkel": "60 pluss 30 er",
+  "vis": "60 pluss 30 er",
+  "manus": "Hva er seksti pluss tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60p40.mp3",
+  "nokkel": "60 pluss 40 er",
+  "vis": "60 pluss 40 er",
+  "manus": "Hva er seksti pluss førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70p10.mp3",
+  "nokkel": "70 pluss 10 er",
+  "vis": "70 pluss 10 er",
+  "manus": "Hva er sytti pluss ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70p20.mp3",
+  "nokkel": "70 pluss 20 er",
+  "vis": "70 pluss 20 er",
+  "manus": "Hva er sytti pluss tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70p30.mp3",
+  "nokkel": "70 pluss 30 er",
+  "vis": "70 pluss 30 er",
+  "manus": "Hva er sytti pluss tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80p10.mp3",
+  "nokkel": "80 pluss 10 er",
+  "vis": "80 pluss 10 er",
+  "manus": "Hva er åtti pluss ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80p20.mp3",
+  "nokkel": "80 pluss 20 er",
+  "vis": "80 pluss 20 er",
+  "manus": "Hva er åtti pluss tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20m10.mp3",
+  "nokkel": "20 minus 10 er",
+  "vis": "20 minus 10 er",
+  "manus": "Hva er tjue minus ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30m10.mp3",
+  "nokkel": "30 minus 10 er",
+  "vis": "30 minus 10 er",
+  "manus": "Hva er tretti minus ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30m20.mp3",
+  "nokkel": "30 minus 20 er",
+  "vis": "30 minus 20 er",
+  "manus": "Hva er tretti minus tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40m10.mp3",
+  "nokkel": "40 minus 10 er",
+  "vis": "40 minus 10 er",
+  "manus": "Hva er førti minus ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40m20.mp3",
+  "nokkel": "40 minus 20 er",
+  "vis": "40 minus 20 er",
+  "manus": "Hva er førti minus tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40m30.mp3",
+  "nokkel": "40 minus 30 er",
+  "vis": "40 minus 30 er",
+  "manus": "Hva er førti minus tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50m10.mp3",
+  "nokkel": "50 minus 10 er",
+  "vis": "50 minus 10 er",
+  "manus": "Hva er femti minus ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50m20.mp3",
+  "nokkel": "50 minus 20 er",
+  "vis": "50 minus 20 er",
+  "manus": "Hva er femti minus tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50m30.mp3",
+  "nokkel": "50 minus 30 er",
+  "vis": "50 minus 30 er",
+  "manus": "Hva er femti minus tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50m40.mp3",
+  "nokkel": "50 minus 40 er",
+  "vis": "50 minus 40 er",
+  "manus": "Hva er femti minus førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60m10.mp3",
+  "nokkel": "60 minus 10 er",
+  "vis": "60 minus 10 er",
+  "manus": "Hva er seksti minus ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60m20.mp3",
+  "nokkel": "60 minus 20 er",
+  "vis": "60 minus 20 er",
+  "manus": "Hva er seksti minus tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60m30.mp3",
+  "nokkel": "60 minus 30 er",
+  "vis": "60 minus 30 er",
+  "manus": "Hva er seksti minus tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60m40.mp3",
+  "nokkel": "60 minus 40 er",
+  "vis": "60 minus 40 er",
+  "manus": "Hva er seksti minus førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60m50.mp3",
+  "nokkel": "60 minus 50 er",
+  "vis": "60 minus 50 er",
+  "manus": "Hva er seksti minus femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70m10.mp3",
+  "nokkel": "70 minus 10 er",
+  "vis": "70 minus 10 er",
+  "manus": "Hva er sytti minus ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70m20.mp3",
+  "nokkel": "70 minus 20 er",
+  "vis": "70 minus 20 er",
+  "manus": "Hva er sytti minus tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70m30.mp3",
+  "nokkel": "70 minus 30 er",
+  "vis": "70 minus 30 er",
+  "manus": "Hva er sytti minus tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70m40.mp3",
+  "nokkel": "70 minus 40 er",
+  "vis": "70 minus 40 er",
+  "manus": "Hva er sytti minus førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70m50.mp3",
+  "nokkel": "70 minus 50 er",
+  "vis": "70 minus 50 er",
+  "manus": "Hva er sytti minus femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70m60.mp3",
+  "nokkel": "70 minus 60 er",
+  "vis": "70 minus 60 er",
+  "manus": "Hva er sytti minus seksti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80m10.mp3",
+  "nokkel": "80 minus 10 er",
+  "vis": "80 minus 10 er",
+  "manus": "Hva er åtti minus ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80m20.mp3",
+  "nokkel": "80 minus 20 er",
+  "vis": "80 minus 20 er",
+  "manus": "Hva er åtti minus tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80m30.mp3",
+  "nokkel": "80 minus 30 er",
+  "vis": "80 minus 30 er",
+  "manus": "Hva er åtti minus tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80m40.mp3",
+  "nokkel": "80 minus 40 er",
+  "vis": "80 minus 40 er",
+  "manus": "Hva er åtti minus førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80m50.mp3",
+  "nokkel": "80 minus 50 er",
+  "vis": "80 minus 50 er",
+  "manus": "Hva er åtti minus femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80m60.mp3",
+  "nokkel": "80 minus 60 er",
+  "vis": "80 minus 60 er",
+  "manus": "Hva er åtti minus seksti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80m70.mp3",
+  "nokkel": "80 minus 70 er",
+  "vis": "80 minus 70 er",
+  "manus": "Hva er åtti minus sytti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-90m10.mp3",
+  "nokkel": "90 minus 10 er",
+  "vis": "90 minus 10 er",
+  "manus": "Hva er nitti minus ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-90m20.mp3",
+  "nokkel": "90 minus 20 er",
+  "vis": "90 minus 20 er",
+  "manus": "Hva er nitti minus tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-90m30.mp3",
+  "nokkel": "90 minus 30 er",
+  "vis": "90 minus 30 er",
+  "manus": "Hva er nitti minus tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-90m40.mp3",
+  "nokkel": "90 minus 40 er",
+  "vis": "90 minus 40 er",
+  "manus": "Hva er nitti minus førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-90m50.mp3",
+  "nokkel": "90 minus 50 er",
+  "vis": "90 minus 50 er",
+  "manus": "Hva er nitti minus femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-90m60.mp3",
+  "nokkel": "90 minus 60 er",
+  "vis": "90 minus 60 er",
+  "manus": "Hva er nitti minus seksti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-90m70.mp3",
+  "nokkel": "90 minus 70 er",
+  "vis": "90 minus 70 er",
+  "manus": "Hva er nitti minus sytti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-90m80.mp3",
+  "nokkel": "90 minus 80 er",
+  "vis": "90 minus 80 er",
+  "manus": "Hva er nitti minus åtti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100m10.mp3",
+  "nokkel": "100 minus 10 er",
+  "vis": "100 minus 10 er",
+  "manus": "Hva er hundre minus ti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100m20.mp3",
+  "nokkel": "100 minus 20 er",
+  "vis": "100 minus 20 er",
+  "manus": "Hva er hundre minus tjue?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100m30.mp3",
+  "nokkel": "100 minus 30 er",
+  "vis": "100 minus 30 er",
+  "manus": "Hva er hundre minus tretti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100m40.mp3",
+  "nokkel": "100 minus 40 er",
+  "vis": "100 minus 40 er",
+  "manus": "Hva er hundre minus førti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100m50.mp3",
+  "nokkel": "100 minus 50 er",
+  "vis": "100 minus 50 er",
+  "manus": "Hva er hundre minus femti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100m60.mp3",
+  "nokkel": "100 minus 60 er",
+  "vis": "100 minus 60 er",
+  "manus": "Hva er hundre minus seksti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100m70.mp3",
+  "nokkel": "100 minus 70 er",
+  "vis": "100 minus 70 er",
+  "manus": "Hva er hundre minus sytti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100m80.mp3",
+  "nokkel": "100 minus 80 er",
+  "vis": "100 minus 80 er",
+  "manus": "Hva er hundre minus åtti?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-10-til-100.mp3",
+  "nokkel": "10 pluss hva er 100",
+  "vis": "10 pluss hva er 100",
+  "manus": "Ti pluss hva er hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-20-til-100.mp3",
+  "nokkel": "20 pluss hva er 100",
+  "vis": "20 pluss hva er 100",
+  "manus": "Tjue pluss hva er hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-30-til-100.mp3",
+  "nokkel": "30 pluss hva er 100",
+  "vis": "30 pluss hva er 100",
+  "manus": "Tretti pluss hva er hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-40-til-100.mp3",
+  "nokkel": "40 pluss hva er 100",
+  "vis": "40 pluss hva er 100",
+  "manus": "Førti pluss hva er hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-50-til-100.mp3",
+  "nokkel": "50 pluss hva er 100",
+  "vis": "50 pluss hva er 100",
+  "manus": "Femti pluss hva er hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-60-til-100.mp3",
+  "nokkel": "60 pluss hva er 100",
+  "vis": "60 pluss hva er 100",
+  "manus": "Seksti pluss hva er hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-70-til-100.mp3",
+  "nokkel": "70 pluss hva er 100",
+  "vis": "70 pluss hva er 100",
+  "manus": "Sytti pluss hva er hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-80-til-100.mp3",
+  "nokkel": "80 pluss hva er 100",
+  "vis": "80 pluss hva er 100",
+  "manus": "Åtti pluss hva er hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-90-til-100.mp3",
+  "nokkel": "90 pluss hva er 100",
+  "vis": "90 pluss hva er 100",
+  "manus": "Nitti pluss hva er hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100p100.mp3",
+  "nokkel": "100 pluss 100 er",
+  "vis": "100 pluss 100 er",
+  "manus": "Hva er hundre pluss hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100p200.mp3",
+  "nokkel": "100 pluss 200 er",
+  "vis": "100 pluss 200 er",
+  "manus": "Hva er hundre pluss to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100p300.mp3",
+  "nokkel": "100 pluss 300 er",
+  "vis": "100 pluss 300 er",
+  "manus": "Hva er hundre pluss tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100p400.mp3",
+  "nokkel": "100 pluss 400 er",
+  "vis": "100 pluss 400 er",
+  "manus": "Hva er hundre pluss fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100p500.mp3",
+  "nokkel": "100 pluss 500 er",
+  "vis": "100 pluss 500 er",
+  "manus": "Hva er hundre pluss fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100p600.mp3",
+  "nokkel": "100 pluss 600 er",
+  "vis": "100 pluss 600 er",
+  "manus": "Hva er hundre pluss seks hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100p700.mp3",
+  "nokkel": "100 pluss 700 er",
+  "vis": "100 pluss 700 er",
+  "manus": "Hva er hundre pluss sju hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-100p800.mp3",
+  "nokkel": "100 pluss 800 er",
+  "vis": "100 pluss 800 er",
+  "manus": "Hva er hundre pluss åtte hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-200p100.mp3",
+  "nokkel": "200 pluss 100 er",
+  "vis": "200 pluss 100 er",
+  "manus": "Hva er to hundre pluss hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-200p200.mp3",
+  "nokkel": "200 pluss 200 er",
+  "vis": "200 pluss 200 er",
+  "manus": "Hva er to hundre pluss to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-200p300.mp3",
+  "nokkel": "200 pluss 300 er",
+  "vis": "200 pluss 300 er",
+  "manus": "Hva er to hundre pluss tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-200p400.mp3",
+  "nokkel": "200 pluss 400 er",
+  "vis": "200 pluss 400 er",
+  "manus": "Hva er to hundre pluss fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-200p500.mp3",
+  "nokkel": "200 pluss 500 er",
+  "vis": "200 pluss 500 er",
+  "manus": "Hva er to hundre pluss fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-200p600.mp3",
+  "nokkel": "200 pluss 600 er",
+  "vis": "200 pluss 600 er",
+  "manus": "Hva er to hundre pluss seks hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-200p700.mp3",
+  "nokkel": "200 pluss 700 er",
+  "vis": "200 pluss 700 er",
+  "manus": "Hva er to hundre pluss sju hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-200p800.mp3",
+  "nokkel": "200 pluss 800 er",
+  "vis": "200 pluss 800 er",
+  "manus": "Hva er to hundre pluss åtte hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-300p100.mp3",
+  "nokkel": "300 pluss 100 er",
+  "vis": "300 pluss 100 er",
+  "manus": "Hva er tre hundre pluss hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-300p200.mp3",
+  "nokkel": "300 pluss 200 er",
+  "vis": "300 pluss 200 er",
+  "manus": "Hva er tre hundre pluss to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-300p300.mp3",
+  "nokkel": "300 pluss 300 er",
+  "vis": "300 pluss 300 er",
+  "manus": "Hva er tre hundre pluss tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-300p400.mp3",
+  "nokkel": "300 pluss 400 er",
+  "vis": "300 pluss 400 er",
+  "manus": "Hva er tre hundre pluss fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-300p500.mp3",
+  "nokkel": "300 pluss 500 er",
+  "vis": "300 pluss 500 er",
+  "manus": "Hva er tre hundre pluss fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-300p600.mp3",
+  "nokkel": "300 pluss 600 er",
+  "vis": "300 pluss 600 er",
+  "manus": "Hva er tre hundre pluss seks hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-300p700.mp3",
+  "nokkel": "300 pluss 700 er",
+  "vis": "300 pluss 700 er",
+  "manus": "Hva er tre hundre pluss sju hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-400p100.mp3",
+  "nokkel": "400 pluss 100 er",
+  "vis": "400 pluss 100 er",
+  "manus": "Hva er fire hundre pluss hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-400p200.mp3",
+  "nokkel": "400 pluss 200 er",
+  "vis": "400 pluss 200 er",
+  "manus": "Hva er fire hundre pluss to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-400p300.mp3",
+  "nokkel": "400 pluss 300 er",
+  "vis": "400 pluss 300 er",
+  "manus": "Hva er fire hundre pluss tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-400p400.mp3",
+  "nokkel": "400 pluss 400 er",
+  "vis": "400 pluss 400 er",
+  "manus": "Hva er fire hundre pluss fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-400p500.mp3",
+  "nokkel": "400 pluss 500 er",
+  "vis": "400 pluss 500 er",
+  "manus": "Hva er fire hundre pluss fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-400p600.mp3",
+  "nokkel": "400 pluss 600 er",
+  "vis": "400 pluss 600 er",
+  "manus": "Hva er fire hundre pluss seks hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-500p100.mp3",
+  "nokkel": "500 pluss 100 er",
+  "vis": "500 pluss 100 er",
+  "manus": "Hva er fem hundre pluss hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-500p200.mp3",
+  "nokkel": "500 pluss 200 er",
+  "vis": "500 pluss 200 er",
+  "manus": "Hva er fem hundre pluss to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-500p300.mp3",
+  "nokkel": "500 pluss 300 er",
+  "vis": "500 pluss 300 er",
+  "manus": "Hva er fem hundre pluss tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-500p400.mp3",
+  "nokkel": "500 pluss 400 er",
+  "vis": "500 pluss 400 er",
+  "manus": "Hva er fem hundre pluss fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-500p500.mp3",
+  "nokkel": "500 pluss 500 er",
+  "vis": "500 pluss 500 er",
+  "manus": "Hva er fem hundre pluss fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-600p100.mp3",
+  "nokkel": "600 pluss 100 er",
+  "vis": "600 pluss 100 er",
+  "manus": "Hva er seks hundre pluss hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-600p200.mp3",
+  "nokkel": "600 pluss 200 er",
+  "vis": "600 pluss 200 er",
+  "manus": "Hva er seks hundre pluss to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-600p300.mp3",
+  "nokkel": "600 pluss 300 er",
+  "vis": "600 pluss 300 er",
+  "manus": "Hva er seks hundre pluss tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-600p400.mp3",
+  "nokkel": "600 pluss 400 er",
+  "vis": "600 pluss 400 er",
+  "manus": "Hva er seks hundre pluss fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-700p100.mp3",
+  "nokkel": "700 pluss 100 er",
+  "vis": "700 pluss 100 er",
+  "manus": "Hva er sju hundre pluss hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-700p200.mp3",
+  "nokkel": "700 pluss 200 er",
+  "vis": "700 pluss 200 er",
+  "manus": "Hva er sju hundre pluss to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-700p300.mp3",
+  "nokkel": "700 pluss 300 er",
+  "vis": "700 pluss 300 er",
+  "manus": "Hva er sju hundre pluss tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-800p100.mp3",
+  "nokkel": "800 pluss 100 er",
+  "vis": "800 pluss 100 er",
+  "manus": "Hva er åtte hundre pluss hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-800p200.mp3",
+  "nokkel": "800 pluss 200 er",
+  "vis": "800 pluss 200 er",
+  "manus": "Hva er åtte hundre pluss to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-200m100.mp3",
+  "nokkel": "200 minus 100 er",
+  "vis": "200 minus 100 er",
+  "manus": "Hva er to hundre minus hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-300m100.mp3",
+  "nokkel": "300 minus 100 er",
+  "vis": "300 minus 100 er",
+  "manus": "Hva er tre hundre minus hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-300m200.mp3",
+  "nokkel": "300 minus 200 er",
+  "vis": "300 minus 200 er",
+  "manus": "Hva er tre hundre minus to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-400m100.mp3",
+  "nokkel": "400 minus 100 er",
+  "vis": "400 minus 100 er",
+  "manus": "Hva er fire hundre minus hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-400m200.mp3",
+  "nokkel": "400 minus 200 er",
+  "vis": "400 minus 200 er",
+  "manus": "Hva er fire hundre minus to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-400m300.mp3",
+  "nokkel": "400 minus 300 er",
+  "vis": "400 minus 300 er",
+  "manus": "Hva er fire hundre minus tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-500m100.mp3",
+  "nokkel": "500 minus 100 er",
+  "vis": "500 minus 100 er",
+  "manus": "Hva er fem hundre minus hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-500m200.mp3",
+  "nokkel": "500 minus 200 er",
+  "vis": "500 minus 200 er",
+  "manus": "Hva er fem hundre minus to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-500m300.mp3",
+  "nokkel": "500 minus 300 er",
+  "vis": "500 minus 300 er",
+  "manus": "Hva er fem hundre minus tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-500m400.mp3",
+  "nokkel": "500 minus 400 er",
+  "vis": "500 minus 400 er",
+  "manus": "Hva er fem hundre minus fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-600m100.mp3",
+  "nokkel": "600 minus 100 er",
+  "vis": "600 minus 100 er",
+  "manus": "Hva er seks hundre minus hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-600m200.mp3",
+  "nokkel": "600 minus 200 er",
+  "vis": "600 minus 200 er",
+  "manus": "Hva er seks hundre minus to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-600m300.mp3",
+  "nokkel": "600 minus 300 er",
+  "vis": "600 minus 300 er",
+  "manus": "Hva er seks hundre minus tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-600m400.mp3",
+  "nokkel": "600 minus 400 er",
+  "vis": "600 minus 400 er",
+  "manus": "Hva er seks hundre minus fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-600m500.mp3",
+  "nokkel": "600 minus 500 er",
+  "vis": "600 minus 500 er",
+  "manus": "Hva er seks hundre minus fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-700m100.mp3",
+  "nokkel": "700 minus 100 er",
+  "vis": "700 minus 100 er",
+  "manus": "Hva er sju hundre minus hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-700m200.mp3",
+  "nokkel": "700 minus 200 er",
+  "vis": "700 minus 200 er",
+  "manus": "Hva er sju hundre minus to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-700m300.mp3",
+  "nokkel": "700 minus 300 er",
+  "vis": "700 minus 300 er",
+  "manus": "Hva er sju hundre minus tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-700m400.mp3",
+  "nokkel": "700 minus 400 er",
+  "vis": "700 minus 400 er",
+  "manus": "Hva er sju hundre minus fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-700m500.mp3",
+  "nokkel": "700 minus 500 er",
+  "vis": "700 minus 500 er",
+  "manus": "Hva er sju hundre minus fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-700m600.mp3",
+  "nokkel": "700 minus 600 er",
+  "vis": "700 minus 600 er",
+  "manus": "Hva er sju hundre minus seks hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-800m100.mp3",
+  "nokkel": "800 minus 100 er",
+  "vis": "800 minus 100 er",
+  "manus": "Hva er åtte hundre minus hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-800m200.mp3",
+  "nokkel": "800 minus 200 er",
+  "vis": "800 minus 200 er",
+  "manus": "Hva er åtte hundre minus to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-800m300.mp3",
+  "nokkel": "800 minus 300 er",
+  "vis": "800 minus 300 er",
+  "manus": "Hva er åtte hundre minus tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-800m400.mp3",
+  "nokkel": "800 minus 400 er",
+  "vis": "800 minus 400 er",
+  "manus": "Hva er åtte hundre minus fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-800m500.mp3",
+  "nokkel": "800 minus 500 er",
+  "vis": "800 minus 500 er",
+  "manus": "Hva er åtte hundre minus fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-800m600.mp3",
+  "nokkel": "800 minus 600 er",
+  "vis": "800 minus 600 er",
+  "manus": "Hva er åtte hundre minus seks hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-800m700.mp3",
+  "nokkel": "800 minus 700 er",
+  "vis": "800 minus 700 er",
+  "manus": "Hva er åtte hundre minus sju hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-900m100.mp3",
+  "nokkel": "900 minus 100 er",
+  "vis": "900 minus 100 er",
+  "manus": "Hva er ni hundre minus hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-900m200.mp3",
+  "nokkel": "900 minus 200 er",
+  "vis": "900 minus 200 er",
+  "manus": "Hva er ni hundre minus to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-900m300.mp3",
+  "nokkel": "900 minus 300 er",
+  "vis": "900 minus 300 er",
+  "manus": "Hva er ni hundre minus tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-900m400.mp3",
+  "nokkel": "900 minus 400 er",
+  "vis": "900 minus 400 er",
+  "manus": "Hva er ni hundre minus fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-900m500.mp3",
+  "nokkel": "900 minus 500 er",
+  "vis": "900 minus 500 er",
+  "manus": "Hva er ni hundre minus fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-900m600.mp3",
+  "nokkel": "900 minus 600 er",
+  "vis": "900 minus 600 er",
+  "manus": "Hva er ni hundre minus seks hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-900m700.mp3",
+  "nokkel": "900 minus 700 er",
+  "vis": "900 minus 700 er",
+  "manus": "Hva er ni hundre minus sju hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-900m800.mp3",
+  "nokkel": "900 minus 800 er",
+  "vis": "900 minus 800 er",
+  "manus": "Hva er ni hundre minus åtte hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-1000m100.mp3",
+  "nokkel": "1000 minus 100 er",
+  "vis": "1000 minus 100 er",
+  "manus": "Hva er tusen minus hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-1000m200.mp3",
+  "nokkel": "1000 minus 200 er",
+  "vis": "1000 minus 200 er",
+  "manus": "Hva er tusen minus to hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-1000m300.mp3",
+  "nokkel": "1000 minus 300 er",
+  "vis": "1000 minus 300 er",
+  "manus": "Hva er tusen minus tre hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-1000m400.mp3",
+  "nokkel": "1000 minus 400 er",
+  "vis": "1000 minus 400 er",
+  "manus": "Hva er tusen minus fire hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-1000m500.mp3",
+  "nokkel": "1000 minus 500 er",
+  "vis": "1000 minus 500 er",
+  "manus": "Hva er tusen minus fem hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-1000m600.mp3",
+  "nokkel": "1000 minus 600 er",
+  "vis": "1000 minus 600 er",
+  "manus": "Hva er tusen minus seks hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-1000m700.mp3",
+  "nokkel": "1000 minus 700 er",
+  "vis": "1000 minus 700 er",
+  "manus": "Hva er tusen minus sju hundre?"
+ },
+ {
+  "gruppe": "Pasningsfirkanten",
+  "fil": "pas-1000m800.mp3",
+  "nokkel": "1000 minus 800 er",
+  "vis": "1000 minus 800 er",
+  "manus": "Hva er tusen minus åtte hundre?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-0.mp3",
+  "nokkel": "svaret er 0",
+  "vis": "Svaret er 0",
+  "manus": "Svaret er null."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-1.mp3",
+  "nokkel": "svaret er 1",
+  "vis": "Svaret er 1",
+  "manus": "Svaret er én."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-2.mp3",
+  "nokkel": "svaret er 2",
+  "vis": "Svaret er 2",
+  "manus": "Svaret er to."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-3.mp3",
+  "nokkel": "svaret er 3",
+  "vis": "Svaret er 3",
+  "manus": "Svaret er tre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-4.mp3",
+  "nokkel": "svaret er 4",
+  "vis": "Svaret er 4",
+  "manus": "Svaret er fire."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-5.mp3",
+  "nokkel": "svaret er 5",
+  "vis": "Svaret er 5",
+  "manus": "Svaret er fem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-6.mp3",
+  "nokkel": "svaret er 6",
+  "vis": "Svaret er 6",
+  "manus": "Svaret er seks."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-7.mp3",
+  "nokkel": "svaret er 7",
+  "vis": "Svaret er 7",
+  "manus": "Svaret er sju."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-8.mp3",
+  "nokkel": "svaret er 8",
+  "vis": "Svaret er 8",
+  "manus": "Svaret er åtte."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-9.mp3",
+  "nokkel": "svaret er 9",
+  "vis": "Svaret er 9",
+  "manus": "Svaret er ni."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-10.mp3",
+  "nokkel": "svaret er 10",
+  "vis": "Svaret er 10",
+  "manus": "Svaret er ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-11.mp3",
+  "nokkel": "svaret er 11",
+  "vis": "Svaret er 11",
+  "manus": "Svaret er elleve."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-12.mp3",
+  "nokkel": "svaret er 12",
+  "vis": "Svaret er 12",
+  "manus": "Svaret er tolv."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-13.mp3",
+  "nokkel": "svaret er 13",
+  "vis": "Svaret er 13",
+  "manus": "Svaret er tretten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-14.mp3",
+  "nokkel": "svaret er 14",
+  "vis": "Svaret er 14",
+  "manus": "Svaret er fjorten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-15.mp3",
+  "nokkel": "svaret er 15",
+  "vis": "Svaret er 15",
+  "manus": "Svaret er femten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-16.mp3",
+  "nokkel": "svaret er 16",
+  "vis": "Svaret er 16",
+  "manus": "Svaret er seksten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-17.mp3",
+  "nokkel": "svaret er 17",
+  "vis": "Svaret er 17",
+  "manus": "Svaret er sytten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-18.mp3",
+  "nokkel": "svaret er 18",
+  "vis": "Svaret er 18",
+  "manus": "Svaret er atten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-19.mp3",
+  "nokkel": "svaret er 19",
+  "vis": "Svaret er 19",
+  "manus": "Svaret er nitten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-20.mp3",
+  "nokkel": "svaret er 20",
+  "vis": "Svaret er 20",
+  "manus": "Svaret er tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-21.mp3",
+  "nokkel": "svaret er 21",
+  "vis": "Svaret er 21",
+  "manus": "Svaret er tjueen."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-22.mp3",
+  "nokkel": "svaret er 22",
+  "vis": "Svaret er 22",
+  "manus": "Svaret er tjueto."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-23.mp3",
+  "nokkel": "svaret er 23",
+  "vis": "Svaret er 23",
+  "manus": "Svaret er tjuetre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-24.mp3",
+  "nokkel": "svaret er 24",
+  "vis": "Svaret er 24",
+  "manus": "Svaret er tjuefire."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-25.mp3",
+  "nokkel": "svaret er 25",
+  "vis": "Svaret er 25",
+  "manus": "Svaret er tjuefem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-26.mp3",
+  "nokkel": "svaret er 26",
+  "vis": "Svaret er 26",
+  "manus": "Svaret er tjueseks."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-27.mp3",
+  "nokkel": "svaret er 27",
+  "vis": "Svaret er 27",
+  "manus": "Svaret er tjuesju."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-28.mp3",
+  "nokkel": "svaret er 28",
+  "vis": "Svaret er 28",
+  "manus": "Svaret er tjueåtte."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-29.mp3",
+  "nokkel": "svaret er 29",
+  "vis": "Svaret er 29",
+  "manus": "Svaret er tjueni."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-30.mp3",
+  "nokkel": "svaret er 30",
+  "vis": "Svaret er 30",
+  "manus": "Svaret er tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-31.mp3",
+  "nokkel": "svaret er 31",
+  "vis": "Svaret er 31",
+  "manus": "Svaret er trettien."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-32.mp3",
+  "nokkel": "svaret er 32",
+  "vis": "Svaret er 32",
+  "manus": "Svaret er trettito."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-33.mp3",
+  "nokkel": "svaret er 33",
+  "vis": "Svaret er 33",
+  "manus": "Svaret er trettitre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-34.mp3",
+  "nokkel": "svaret er 34",
+  "vis": "Svaret er 34",
+  "manus": "Svaret er trettifire."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-35.mp3",
+  "nokkel": "svaret er 35",
+  "vis": "Svaret er 35",
+  "manus": "Svaret er trettifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-36.mp3",
+  "nokkel": "svaret er 36",
+  "vis": "Svaret er 36",
+  "manus": "Svaret er trettiseks."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-37.mp3",
+  "nokkel": "svaret er 37",
+  "vis": "Svaret er 37",
+  "manus": "Svaret er trettisju."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-38.mp3",
+  "nokkel": "svaret er 38",
+  "vis": "Svaret er 38",
+  "manus": "Svaret er trettiåtte."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-39.mp3",
+  "nokkel": "svaret er 39",
+  "vis": "Svaret er 39",
+  "manus": "Svaret er trettini."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-40.mp3",
+  "nokkel": "svaret er 40",
+  "vis": "Svaret er 40",
+  "manus": "Svaret er førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-41.mp3",
+  "nokkel": "svaret er 41",
+  "vis": "Svaret er 41",
+  "manus": "Svaret er førtien."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-42.mp3",
+  "nokkel": "svaret er 42",
+  "vis": "Svaret er 42",
+  "manus": "Svaret er førtito."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-43.mp3",
+  "nokkel": "svaret er 43",
+  "vis": "Svaret er 43",
+  "manus": "Svaret er førtitre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-44.mp3",
+  "nokkel": "svaret er 44",
+  "vis": "Svaret er 44",
+  "manus": "Svaret er førtifire."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-45.mp3",
+  "nokkel": "svaret er 45",
+  "vis": "Svaret er 45",
+  "manus": "Svaret er førtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-46.mp3",
+  "nokkel": "svaret er 46",
+  "vis": "Svaret er 46",
+  "manus": "Svaret er førtiseks."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-47.mp3",
+  "nokkel": "svaret er 47",
+  "vis": "Svaret er 47",
+  "manus": "Svaret er førtisju."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-48.mp3",
+  "nokkel": "svaret er 48",
+  "vis": "Svaret er 48",
+  "manus": "Svaret er førtiåtte."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-49.mp3",
+  "nokkel": "svaret er 49",
+  "vis": "Svaret er 49",
+  "manus": "Svaret er førtini."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-50.mp3",
+  "nokkel": "svaret er 50",
+  "vis": "Svaret er 50",
+  "manus": "Svaret er femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-51.mp3",
+  "nokkel": "svaret er 51",
+  "vis": "Svaret er 51",
+  "manus": "Svaret er femtien."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-52.mp3",
+  "nokkel": "svaret er 52",
+  "vis": "Svaret er 52",
+  "manus": "Svaret er femtito."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-53.mp3",
+  "nokkel": "svaret er 53",
+  "vis": "Svaret er 53",
+  "manus": "Svaret er femtitre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-54.mp3",
+  "nokkel": "svaret er 54",
+  "vis": "Svaret er 54",
+  "manus": "Svaret er femtifire."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-55.mp3",
+  "nokkel": "svaret er 55",
+  "vis": "Svaret er 55",
+  "manus": "Svaret er femtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-56.mp3",
+  "nokkel": "svaret er 56",
+  "vis": "Svaret er 56",
+  "manus": "Svaret er femtiseks."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-57.mp3",
+  "nokkel": "svaret er 57",
+  "vis": "Svaret er 57",
+  "manus": "Svaret er femtisju."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-58.mp3",
+  "nokkel": "svaret er 58",
+  "vis": "Svaret er 58",
+  "manus": "Svaret er femtiåtte."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-59.mp3",
+  "nokkel": "svaret er 59",
+  "vis": "Svaret er 59",
+  "manus": "Svaret er femtini."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-60.mp3",
+  "nokkel": "svaret er 60",
+  "vis": "Svaret er 60",
+  "manus": "Svaret er seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-61.mp3",
+  "nokkel": "svaret er 61",
+  "vis": "Svaret er 61",
+  "manus": "Svaret er sekstien."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-62.mp3",
+  "nokkel": "svaret er 62",
+  "vis": "Svaret er 62",
+  "manus": "Svaret er sekstito."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-63.mp3",
+  "nokkel": "svaret er 63",
+  "vis": "Svaret er 63",
+  "manus": "Svaret er sekstitre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-64.mp3",
+  "nokkel": "svaret er 64",
+  "vis": "Svaret er 64",
+  "manus": "Svaret er sekstifire."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-65.mp3",
+  "nokkel": "svaret er 65",
+  "vis": "Svaret er 65",
+  "manus": "Svaret er sekstifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-66.mp3",
+  "nokkel": "svaret er 66",
+  "vis": "Svaret er 66",
+  "manus": "Svaret er sekstiseks."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-67.mp3",
+  "nokkel": "svaret er 67",
+  "vis": "Svaret er 67",
+  "manus": "Svaret er sekstisju."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-68.mp3",
+  "nokkel": "svaret er 68",
+  "vis": "Svaret er 68",
+  "manus": "Svaret er sekstiåtte."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-69.mp3",
+  "nokkel": "svaret er 69",
+  "vis": "Svaret er 69",
+  "manus": "Svaret er sekstini."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-70.mp3",
+  "nokkel": "svaret er 70",
+  "vis": "Svaret er 70",
+  "manus": "Svaret er sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-71.mp3",
+  "nokkel": "svaret er 71",
+  "vis": "Svaret er 71",
+  "manus": "Svaret er syttien."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-72.mp3",
+  "nokkel": "svaret er 72",
+  "vis": "Svaret er 72",
+  "manus": "Svaret er syttito."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-73.mp3",
+  "nokkel": "svaret er 73",
+  "vis": "Svaret er 73",
+  "manus": "Svaret er syttitre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-74.mp3",
+  "nokkel": "svaret er 74",
+  "vis": "Svaret er 74",
+  "manus": "Svaret er syttifire."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-75.mp3",
+  "nokkel": "svaret er 75",
+  "vis": "Svaret er 75",
+  "manus": "Svaret er syttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-76.mp3",
+  "nokkel": "svaret er 76",
+  "vis": "Svaret er 76",
+  "manus": "Svaret er syttiseks."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-77.mp3",
+  "nokkel": "svaret er 77",
+  "vis": "Svaret er 77",
+  "manus": "Svaret er syttisju."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-78.mp3",
+  "nokkel": "svaret er 78",
+  "vis": "Svaret er 78",
+  "manus": "Svaret er syttiåtte."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-79.mp3",
+  "nokkel": "svaret er 79",
+  "vis": "Svaret er 79",
+  "manus": "Svaret er syttini."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-80.mp3",
+  "nokkel": "svaret er 80",
+  "vis": "Svaret er 80",
+  "manus": "Svaret er åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-81.mp3",
+  "nokkel": "svaret er 81",
+  "vis": "Svaret er 81",
+  "manus": "Svaret er åttien."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-82.mp3",
+  "nokkel": "svaret er 82",
+  "vis": "Svaret er 82",
+  "manus": "Svaret er åttito."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-83.mp3",
+  "nokkel": "svaret er 83",
+  "vis": "Svaret er 83",
+  "manus": "Svaret er åttitre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-84.mp3",
+  "nokkel": "svaret er 84",
+  "vis": "Svaret er 84",
+  "manus": "Svaret er åttifire."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-85.mp3",
+  "nokkel": "svaret er 85",
+  "vis": "Svaret er 85",
+  "manus": "Svaret er åttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-86.mp3",
+  "nokkel": "svaret er 86",
+  "vis": "Svaret er 86",
+  "manus": "Svaret er åttiseks."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-87.mp3",
+  "nokkel": "svaret er 87",
+  "vis": "Svaret er 87",
+  "manus": "Svaret er åttisju."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-88.mp3",
+  "nokkel": "svaret er 88",
+  "vis": "Svaret er 88",
+  "manus": "Svaret er åttiåtte."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-89.mp3",
+  "nokkel": "svaret er 89",
+  "vis": "Svaret er 89",
+  "manus": "Svaret er åttini."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-90.mp3",
+  "nokkel": "svaret er 90",
+  "vis": "Svaret er 90",
+  "manus": "Svaret er nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-91.mp3",
+  "nokkel": "svaret er 91",
+  "vis": "Svaret er 91",
+  "manus": "Svaret er nittien."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-92.mp3",
+  "nokkel": "svaret er 92",
+  "vis": "Svaret er 92",
+  "manus": "Svaret er nittito."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-93.mp3",
+  "nokkel": "svaret er 93",
+  "vis": "Svaret er 93",
+  "manus": "Svaret er nittitre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-94.mp3",
+  "nokkel": "svaret er 94",
+  "vis": "Svaret er 94",
+  "manus": "Svaret er nittifire."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-95.mp3",
+  "nokkel": "svaret er 95",
+  "vis": "Svaret er 95",
+  "manus": "Svaret er nittifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-96.mp3",
+  "nokkel": "svaret er 96",
+  "vis": "Svaret er 96",
+  "manus": "Svaret er nittiseks."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-97.mp3",
+  "nokkel": "svaret er 97",
+  "vis": "Svaret er 97",
+  "manus": "Svaret er nittisju."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-98.mp3",
+  "nokkel": "svaret er 98",
+  "vis": "Svaret er 98",
+  "manus": "Svaret er nittiåtte."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-99.mp3",
+  "nokkel": "svaret er 99",
+  "vis": "Svaret er 99",
+  "manus": "Svaret er nittini."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-100.mp3",
+  "nokkel": "svaret er 100",
+  "vis": "Svaret er 100",
+  "manus": "Svaret er hundre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-105.mp3",
+  "nokkel": "svaret er 105",
+  "vis": "Svaret er 105",
+  "manus": "Svaret er hundre og fem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-110.mp3",
+  "nokkel": "svaret er 110",
+  "vis": "Svaret er 110",
+  "manus": "Svaret er hundre og ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-115.mp3",
+  "nokkel": "svaret er 115",
+  "vis": "Svaret er 115",
+  "manus": "Svaret er hundre og femten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-120.mp3",
+  "nokkel": "svaret er 120",
+  "vis": "Svaret er 120",
+  "manus": "Svaret er hundre og tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-125.mp3",
+  "nokkel": "svaret er 125",
+  "vis": "Svaret er 125",
+  "manus": "Svaret er hundre og tjuefem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-130.mp3",
+  "nokkel": "svaret er 130",
+  "vis": "Svaret er 130",
+  "manus": "Svaret er hundre og tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-135.mp3",
+  "nokkel": "svaret er 135",
+  "vis": "Svaret er 135",
+  "manus": "Svaret er hundre og trettifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-140.mp3",
+  "nokkel": "svaret er 140",
+  "vis": "Svaret er 140",
+  "manus": "Svaret er hundre og førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-145.mp3",
+  "nokkel": "svaret er 145",
+  "vis": "Svaret er 145",
+  "manus": "Svaret er hundre og førtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-150.mp3",
+  "nokkel": "svaret er 150",
+  "vis": "Svaret er 150",
+  "manus": "Svaret er hundre og femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-155.mp3",
+  "nokkel": "svaret er 155",
+  "vis": "Svaret er 155",
+  "manus": "Svaret er hundre og femtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-160.mp3",
+  "nokkel": "svaret er 160",
+  "vis": "Svaret er 160",
+  "manus": "Svaret er hundre og seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-165.mp3",
+  "nokkel": "svaret er 165",
+  "vis": "Svaret er 165",
+  "manus": "Svaret er hundre og sekstifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-170.mp3",
+  "nokkel": "svaret er 170",
+  "vis": "Svaret er 170",
+  "manus": "Svaret er hundre og sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-175.mp3",
+  "nokkel": "svaret er 175",
+  "vis": "Svaret er 175",
+  "manus": "Svaret er hundre og syttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-180.mp3",
+  "nokkel": "svaret er 180",
+  "vis": "Svaret er 180",
+  "manus": "Svaret er hundre og åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-185.mp3",
+  "nokkel": "svaret er 185",
+  "vis": "Svaret er 185",
+  "manus": "Svaret er hundre og åttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-190.mp3",
+  "nokkel": "svaret er 190",
+  "vis": "Svaret er 190",
+  "manus": "Svaret er hundre og nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-195.mp3",
+  "nokkel": "svaret er 195",
+  "vis": "Svaret er 195",
+  "manus": "Svaret er hundre og nittifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-200.mp3",
+  "nokkel": "svaret er 200",
+  "vis": "Svaret er 200",
+  "manus": "Svaret er to hundre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-205.mp3",
+  "nokkel": "svaret er 205",
+  "vis": "Svaret er 205",
+  "manus": "Svaret er to hundre og fem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-210.mp3",
+  "nokkel": "svaret er 210",
+  "vis": "Svaret er 210",
+  "manus": "Svaret er to hundre og ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-215.mp3",
+  "nokkel": "svaret er 215",
+  "vis": "Svaret er 215",
+  "manus": "Svaret er to hundre og femten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-220.mp3",
+  "nokkel": "svaret er 220",
+  "vis": "Svaret er 220",
+  "manus": "Svaret er to hundre og tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-225.mp3",
+  "nokkel": "svaret er 225",
+  "vis": "Svaret er 225",
+  "manus": "Svaret er to hundre og tjuefem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-230.mp3",
+  "nokkel": "svaret er 230",
+  "vis": "Svaret er 230",
+  "manus": "Svaret er to hundre og tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-235.mp3",
+  "nokkel": "svaret er 235",
+  "vis": "Svaret er 235",
+  "manus": "Svaret er to hundre og trettifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-240.mp3",
+  "nokkel": "svaret er 240",
+  "vis": "Svaret er 240",
+  "manus": "Svaret er to hundre og førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-245.mp3",
+  "nokkel": "svaret er 245",
+  "vis": "Svaret er 245",
+  "manus": "Svaret er to hundre og førtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-250.mp3",
+  "nokkel": "svaret er 250",
+  "vis": "Svaret er 250",
+  "manus": "Svaret er to hundre og femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-255.mp3",
+  "nokkel": "svaret er 255",
+  "vis": "Svaret er 255",
+  "manus": "Svaret er to hundre og femtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-260.mp3",
+  "nokkel": "svaret er 260",
+  "vis": "Svaret er 260",
+  "manus": "Svaret er to hundre og seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-265.mp3",
+  "nokkel": "svaret er 265",
+  "vis": "Svaret er 265",
+  "manus": "Svaret er to hundre og sekstifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-270.mp3",
+  "nokkel": "svaret er 270",
+  "vis": "Svaret er 270",
+  "manus": "Svaret er to hundre og sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-275.mp3",
+  "nokkel": "svaret er 275",
+  "vis": "Svaret er 275",
+  "manus": "Svaret er to hundre og syttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-280.mp3",
+  "nokkel": "svaret er 280",
+  "vis": "Svaret er 280",
+  "manus": "Svaret er to hundre og åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-285.mp3",
+  "nokkel": "svaret er 285",
+  "vis": "Svaret er 285",
+  "manus": "Svaret er to hundre og åttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-290.mp3",
+  "nokkel": "svaret er 290",
+  "vis": "Svaret er 290",
+  "manus": "Svaret er to hundre og nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-295.mp3",
+  "nokkel": "svaret er 295",
+  "vis": "Svaret er 295",
+  "manus": "Svaret er to hundre og nittifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-300.mp3",
+  "nokkel": "svaret er 300",
+  "vis": "Svaret er 300",
+  "manus": "Svaret er tre hundre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-305.mp3",
+  "nokkel": "svaret er 305",
+  "vis": "Svaret er 305",
+  "manus": "Svaret er tre hundre og fem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-310.mp3",
+  "nokkel": "svaret er 310",
+  "vis": "Svaret er 310",
+  "manus": "Svaret er tre hundre og ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-315.mp3",
+  "nokkel": "svaret er 315",
+  "vis": "Svaret er 315",
+  "manus": "Svaret er tre hundre og femten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-320.mp3",
+  "nokkel": "svaret er 320",
+  "vis": "Svaret er 320",
+  "manus": "Svaret er tre hundre og tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-325.mp3",
+  "nokkel": "svaret er 325",
+  "vis": "Svaret er 325",
+  "manus": "Svaret er tre hundre og tjuefem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-330.mp3",
+  "nokkel": "svaret er 330",
+  "vis": "Svaret er 330",
+  "manus": "Svaret er tre hundre og tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-335.mp3",
+  "nokkel": "svaret er 335",
+  "vis": "Svaret er 335",
+  "manus": "Svaret er tre hundre og trettifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-340.mp3",
+  "nokkel": "svaret er 340",
+  "vis": "Svaret er 340",
+  "manus": "Svaret er tre hundre og førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-345.mp3",
+  "nokkel": "svaret er 345",
+  "vis": "Svaret er 345",
+  "manus": "Svaret er tre hundre og førtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-350.mp3",
+  "nokkel": "svaret er 350",
+  "vis": "Svaret er 350",
+  "manus": "Svaret er tre hundre og femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-355.mp3",
+  "nokkel": "svaret er 355",
+  "vis": "Svaret er 355",
+  "manus": "Svaret er tre hundre og femtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-360.mp3",
+  "nokkel": "svaret er 360",
+  "vis": "Svaret er 360",
+  "manus": "Svaret er tre hundre og seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-365.mp3",
+  "nokkel": "svaret er 365",
+  "vis": "Svaret er 365",
+  "manus": "Svaret er tre hundre og sekstifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-370.mp3",
+  "nokkel": "svaret er 370",
+  "vis": "Svaret er 370",
+  "manus": "Svaret er tre hundre og sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-375.mp3",
+  "nokkel": "svaret er 375",
+  "vis": "Svaret er 375",
+  "manus": "Svaret er tre hundre og syttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-380.mp3",
+  "nokkel": "svaret er 380",
+  "vis": "Svaret er 380",
+  "manus": "Svaret er tre hundre og åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-385.mp3",
+  "nokkel": "svaret er 385",
+  "vis": "Svaret er 385",
+  "manus": "Svaret er tre hundre og åttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-390.mp3",
+  "nokkel": "svaret er 390",
+  "vis": "Svaret er 390",
+  "manus": "Svaret er tre hundre og nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-395.mp3",
+  "nokkel": "svaret er 395",
+  "vis": "Svaret er 395",
+  "manus": "Svaret er tre hundre og nittifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-400.mp3",
+  "nokkel": "svaret er 400",
+  "vis": "Svaret er 400",
+  "manus": "Svaret er fire hundre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-405.mp3",
+  "nokkel": "svaret er 405",
+  "vis": "Svaret er 405",
+  "manus": "Svaret er fire hundre og fem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-410.mp3",
+  "nokkel": "svaret er 410",
+  "vis": "Svaret er 410",
+  "manus": "Svaret er fire hundre og ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-415.mp3",
+  "nokkel": "svaret er 415",
+  "vis": "Svaret er 415",
+  "manus": "Svaret er fire hundre og femten."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-420.mp3",
+  "nokkel": "svaret er 420",
+  "vis": "Svaret er 420",
+  "manus": "Svaret er fire hundre og tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-425.mp3",
+  "nokkel": "svaret er 425",
+  "vis": "Svaret er 425",
+  "manus": "Svaret er fire hundre og tjuefem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-430.mp3",
+  "nokkel": "svaret er 430",
+  "vis": "Svaret er 430",
+  "manus": "Svaret er fire hundre og tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-435.mp3",
+  "nokkel": "svaret er 435",
+  "vis": "Svaret er 435",
+  "manus": "Svaret er fire hundre og trettifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-440.mp3",
+  "nokkel": "svaret er 440",
+  "vis": "Svaret er 440",
+  "manus": "Svaret er fire hundre og førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-445.mp3",
+  "nokkel": "svaret er 445",
+  "vis": "Svaret er 445",
+  "manus": "Svaret er fire hundre og førtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-450.mp3",
+  "nokkel": "svaret er 450",
+  "vis": "Svaret er 450",
+  "manus": "Svaret er fire hundre og femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-455.mp3",
+  "nokkel": "svaret er 455",
+  "vis": "Svaret er 455",
+  "manus": "Svaret er fire hundre og femtifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-460.mp3",
+  "nokkel": "svaret er 460",
+  "vis": "Svaret er 460",
+  "manus": "Svaret er fire hundre og seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-465.mp3",
+  "nokkel": "svaret er 465",
+  "vis": "Svaret er 465",
+  "manus": "Svaret er fire hundre og sekstifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-470.mp3",
+  "nokkel": "svaret er 470",
+  "vis": "Svaret er 470",
+  "manus": "Svaret er fire hundre og sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-475.mp3",
+  "nokkel": "svaret er 475",
+  "vis": "Svaret er 475",
+  "manus": "Svaret er fire hundre og syttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-480.mp3",
+  "nokkel": "svaret er 480",
+  "vis": "Svaret er 480",
+  "manus": "Svaret er fire hundre og åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-485.mp3",
+  "nokkel": "svaret er 485",
+  "vis": "Svaret er 485",
+  "manus": "Svaret er fire hundre og åttifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-490.mp3",
+  "nokkel": "svaret er 490",
+  "vis": "Svaret er 490",
+  "manus": "Svaret er fire hundre og nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-495.mp3",
+  "nokkel": "svaret er 495",
+  "vis": "Svaret er 495",
+  "manus": "Svaret er fire hundre og nittifem."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-500.mp3",
+  "nokkel": "svaret er 500",
+  "vis": "Svaret er 500",
+  "manus": "Svaret er fem hundre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-510.mp3",
+  "nokkel": "svaret er 510",
+  "vis": "Svaret er 510",
+  "manus": "Svaret er fem hundre og ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-520.mp3",
+  "nokkel": "svaret er 520",
+  "vis": "Svaret er 520",
+  "manus": "Svaret er fem hundre og tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-530.mp3",
+  "nokkel": "svaret er 530",
+  "vis": "Svaret er 530",
+  "manus": "Svaret er fem hundre og tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-540.mp3",
+  "nokkel": "svaret er 540",
+  "vis": "Svaret er 540",
+  "manus": "Svaret er fem hundre og førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-550.mp3",
+  "nokkel": "svaret er 550",
+  "vis": "Svaret er 550",
+  "manus": "Svaret er fem hundre og femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-560.mp3",
+  "nokkel": "svaret er 560",
+  "vis": "Svaret er 560",
+  "manus": "Svaret er fem hundre og seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-570.mp3",
+  "nokkel": "svaret er 570",
+  "vis": "Svaret er 570",
+  "manus": "Svaret er fem hundre og sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-580.mp3",
+  "nokkel": "svaret er 580",
+  "vis": "Svaret er 580",
+  "manus": "Svaret er fem hundre og åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-590.mp3",
+  "nokkel": "svaret er 590",
+  "vis": "Svaret er 590",
+  "manus": "Svaret er fem hundre og nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-600.mp3",
+  "nokkel": "svaret er 600",
+  "vis": "Svaret er 600",
+  "manus": "Svaret er seks hundre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-610.mp3",
+  "nokkel": "svaret er 610",
+  "vis": "Svaret er 610",
+  "manus": "Svaret er seks hundre og ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-620.mp3",
+  "nokkel": "svaret er 620",
+  "vis": "Svaret er 620",
+  "manus": "Svaret er seks hundre og tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-630.mp3",
+  "nokkel": "svaret er 630",
+  "vis": "Svaret er 630",
+  "manus": "Svaret er seks hundre og tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-640.mp3",
+  "nokkel": "svaret er 640",
+  "vis": "Svaret er 640",
+  "manus": "Svaret er seks hundre og førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-650.mp3",
+  "nokkel": "svaret er 650",
+  "vis": "Svaret er 650",
+  "manus": "Svaret er seks hundre og femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-660.mp3",
+  "nokkel": "svaret er 660",
+  "vis": "Svaret er 660",
+  "manus": "Svaret er seks hundre og seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-670.mp3",
+  "nokkel": "svaret er 670",
+  "vis": "Svaret er 670",
+  "manus": "Svaret er seks hundre og sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-680.mp3",
+  "nokkel": "svaret er 680",
+  "vis": "Svaret er 680",
+  "manus": "Svaret er seks hundre og åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-690.mp3",
+  "nokkel": "svaret er 690",
+  "vis": "Svaret er 690",
+  "manus": "Svaret er seks hundre og nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-700.mp3",
+  "nokkel": "svaret er 700",
+  "vis": "Svaret er 700",
+  "manus": "Svaret er sju hundre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-710.mp3",
+  "nokkel": "svaret er 710",
+  "vis": "Svaret er 710",
+  "manus": "Svaret er sju hundre og ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-720.mp3",
+  "nokkel": "svaret er 720",
+  "vis": "Svaret er 720",
+  "manus": "Svaret er sju hundre og tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-730.mp3",
+  "nokkel": "svaret er 730",
+  "vis": "Svaret er 730",
+  "manus": "Svaret er sju hundre og tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-740.mp3",
+  "nokkel": "svaret er 740",
+  "vis": "Svaret er 740",
+  "manus": "Svaret er sju hundre og førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-750.mp3",
+  "nokkel": "svaret er 750",
+  "vis": "Svaret er 750",
+  "manus": "Svaret er sju hundre og femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-760.mp3",
+  "nokkel": "svaret er 760",
+  "vis": "Svaret er 760",
+  "manus": "Svaret er sju hundre og seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-770.mp3",
+  "nokkel": "svaret er 770",
+  "vis": "Svaret er 770",
+  "manus": "Svaret er sju hundre og sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-780.mp3",
+  "nokkel": "svaret er 780",
+  "vis": "Svaret er 780",
+  "manus": "Svaret er sju hundre og åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-790.mp3",
+  "nokkel": "svaret er 790",
+  "vis": "Svaret er 790",
+  "manus": "Svaret er sju hundre og nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-800.mp3",
+  "nokkel": "svaret er 800",
+  "vis": "Svaret er 800",
+  "manus": "Svaret er åtte hundre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-810.mp3",
+  "nokkel": "svaret er 810",
+  "vis": "Svaret er 810",
+  "manus": "Svaret er åtte hundre og ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-820.mp3",
+  "nokkel": "svaret er 820",
+  "vis": "Svaret er 820",
+  "manus": "Svaret er åtte hundre og tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-830.mp3",
+  "nokkel": "svaret er 830",
+  "vis": "Svaret er 830",
+  "manus": "Svaret er åtte hundre og tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-840.mp3",
+  "nokkel": "svaret er 840",
+  "vis": "Svaret er 840",
+  "manus": "Svaret er åtte hundre og førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-850.mp3",
+  "nokkel": "svaret er 850",
+  "vis": "Svaret er 850",
+  "manus": "Svaret er åtte hundre og femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-860.mp3",
+  "nokkel": "svaret er 860",
+  "vis": "Svaret er 860",
+  "manus": "Svaret er åtte hundre og seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-870.mp3",
+  "nokkel": "svaret er 870",
+  "vis": "Svaret er 870",
+  "manus": "Svaret er åtte hundre og sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-880.mp3",
+  "nokkel": "svaret er 880",
+  "vis": "Svaret er 880",
+  "manus": "Svaret er åtte hundre og åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-890.mp3",
+  "nokkel": "svaret er 890",
+  "vis": "Svaret er 890",
+  "manus": "Svaret er åtte hundre og nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-900.mp3",
+  "nokkel": "svaret er 900",
+  "vis": "Svaret er 900",
+  "manus": "Svaret er ni hundre."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-910.mp3",
+  "nokkel": "svaret er 910",
+  "vis": "Svaret er 910",
+  "manus": "Svaret er ni hundre og ti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-920.mp3",
+  "nokkel": "svaret er 920",
+  "vis": "Svaret er 920",
+  "manus": "Svaret er ni hundre og tjue."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-930.mp3",
+  "nokkel": "svaret er 930",
+  "vis": "Svaret er 930",
+  "manus": "Svaret er ni hundre og tretti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-940.mp3",
+  "nokkel": "svaret er 940",
+  "vis": "Svaret er 940",
+  "manus": "Svaret er ni hundre og førti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-950.mp3",
+  "nokkel": "svaret er 950",
+  "vis": "Svaret er 950",
+  "manus": "Svaret er ni hundre og femti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-960.mp3",
+  "nokkel": "svaret er 960",
+  "vis": "Svaret er 960",
+  "manus": "Svaret er ni hundre og seksti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-970.mp3",
+  "nokkel": "svaret er 970",
+  "vis": "Svaret er 970",
+  "manus": "Svaret er ni hundre og sytti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-980.mp3",
+  "nokkel": "svaret er 980",
+  "vis": "Svaret er 980",
+  "manus": "Svaret er ni hundre og åtti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-990.mp3",
+  "nokkel": "svaret er 990",
+  "vis": "Svaret er 990",
+  "manus": "Svaret er ni hundre og nitti."
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-1000.mp3",
+  "nokkel": "svaret er 1000",
+  "vis": "Svaret er 1000",
+  "manus": "Svaret er tusen."
+ }
+]

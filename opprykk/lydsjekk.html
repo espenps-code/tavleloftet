@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lydsjekk – Opprykk</title>
+<link href="../fonts/skrifter.css" rel="stylesheet">
+<style>
+  body{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;color:#1f3b2c;background:#fffdf6;max-width:900px;margin:0 auto;padding:20px;line-height:1.45}
+  h1{font:700 30px Fredoka,sans-serif;margin:0 0 6px} h2{font:700 22px Fredoka,sans-serif;margin:28px 0 6px;border-bottom:3px solid #1f3b2c;padding-bottom:4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  h2 button,.verktoy button{font:600 15px 'Atkinson Hyperlegible',sans-serif;border:2px solid #1f3b2c;border-radius:10px;background:#fff;padding:6px 10px;cursor:pointer}
+  .rad{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #e6dfc8}
+  .rad button.spill{flex:none;min-width:52px;min-height:44px;border:3px solid #1f3b2c;border-radius:12px;background:#fff3cf;font-size:20px;cursor:pointer}
+  .rad span{flex:1}.rad small{display:block;color:#7a8a80;font-family:monospace;font-size:12px}
+  .rad label{flex:none;font-size:14px;color:#b4382e;cursor:pointer}
+  .spiller{background:#bfeac4!important}
+  .rad.feil{background:#fde3df}
+  .boks{background:#fff3cf;border:3px solid #e0a21f;border-radius:14px;padding:10px 14px}
+  .verktoy{position:sticky;top:0;background:#fffdf6;padding:8px 0;border-bottom:2px solid #e6dfc8;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2}
+  textarea{width:100%;min-height:70px;font-family:monospace;font-size:13px}
+</style></head><body>
+<h1>Lydsjekk – Opprykk</h1>
+<p class="boks">Her ligger alle klippene Kristine har lest inn til Opprykk. Trykk <b>Ctrl + F5</b> først, så du ikke hører gamle klipp.
+<b>Hør særlig på de faste setningene og matteordene</b>, og noen stikkprøver i de store gruppene. Hør etter svensk tonefall og feil uttale.
+Kryss av <b>«Feil»</b> på klipp som må leses inn på nytt. Lista nederst kan du kopiere og sende til Claude.</p>
+<div class="verktoy"><span id="ant"></span><button id="stopp">⏹ Stopp</button></div>
+<div id="liste">Laster …</div>
+<h2>Klipp som er merket feil</h2>
+<textarea id="feilliste" readonly placeholder="Ingen merket ennå"></textarea>
+<script>
+var A = new Audio(), FEIL = JSON.parse(localStorage.getItem('opprykk-lydfeil') || '{}'), L = [], kø = [], aktiv = null;
+function marker(b) { if (aktiv) aktiv.classList.remove('spiller'); aktiv = b; if (b) b.classList.add('spiller'); }
+function spill(i, b) { A.src = 'lyd/' + L[i].fil + '?v=' + Date.now(); A.play(); marker(b); }
+A.onended = function () { marker(null); if (kø.length) { var n = kø.shift(); spill(n, document.querySelector('[data-i="' + n + '"]')); } };
+document.getElementById('stopp').onclick = function () { kø = []; A.pause(); marker(null); };
+function visFeil() {
+  var f = L.filter(function (x) { return FEIL[x.fil]; });
+  document.getElementById('feilliste').value = f.map(function (x) { return x.fil + '  (' + x.manus + ')'; }).join('\n');
+  document.getElementById('ant').textContent = L.length + ' klipp · ' + f.length + ' merket feil';
+}
+fetch('lyd-manus.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+  L = d; var h = '', g = null;
+  L.forEach(function (x, i) {
+    if (x.gruppe !== g) { g = x.gruppe; h += '<h2>' + g + ' <button data-g="' + g + '">▶ Spill alle i gruppen</button></h2>'; }
+    h += '<div class="rad' + (FEIL[x.fil] ? ' feil' : '') + '"><button class="spill" data-i="' + i + '" aria-label="Spill">▶</button><span>' + x.manus.replace(/</g, '&lt;') +
+      '<small>' + x.fil + ' · på skjermen: ' + x.vis.replace(/</g, '&lt;') + '</small></span><label><input type="checkbox" data-f="' + x.fil + '"' + (FEIL[x.fil] ? ' checked' : '') + '> Feil</label></div>';
+  });
+  var el = document.getElementById('liste'); el.innerHTML = h; visFeil();
+  el.onclick = function (e) {
+    var b = e.target.closest('[data-i]'); if (b) { kø = []; spill(+b.dataset.i, b); return; }
+    var gb = e.target.closest('[data-g]');
+    if (gb) { kø = []; L.forEach(function (x, i) { if (x.gruppe === gb.dataset.g) kø.push(i); }); var n = kø.shift(); spill(n, document.querySelector('[data-i="' + n + '"]')); }
+  };
+  el.onchange = function (e) {
+    var c = e.target.closest('[data-f]'); if (!c) return;
+    if (c.checked) FEIL[c.dataset.f] = 1; else delete FEIL[c.dataset.f];
+    c.closest('.rad').classList.toggle('feil', c.checked);
+    localStorage.setItem('opprykk-lydfeil', JSON.stringify(FEIL)); visFeil();
+  };
+});
+</script>
+</body></html>

@@ -34,6 +34,15 @@ fiskevann med ender, fyrtårn ytterst på et nes, havn med brygge, sjøbod og b�
 to seilbåter og måker. Det som beveger seg ligger i `KLOKKE` og står stille ved «redusert bevegelse».
 Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra før: `_backup/2026-12-17-opprykk/opprykk-index-foer-kart.html`.
 
+## Opplesing med Kristine (17.12.2026, kveld)
+817 klipp i `lyd/`, lest inn med ElevenLabs (Kristine, eleven_v4, language_code no), alle som hele
+setninger med tall skrevet som ord. `lyd/lyd.json` kobler teksten (nøkkel fra `nokkel()` i oppgaver.js)
+til fila. Tekster uten klipp (regnefortellinger i Kjeglebanen, hjelpetekster med tall, de store
+hoderegningsnivåene) leses med talesyntesen på enheten. `lyd-manus.json` er klipplista med manus,
+og `lydsjekk.html` er lyttesiden. Skriptene `lydliste.js` (lager lista) og `innles.py` (leser inn)
+ligger i `_backup/2026-12-17-opprykk/`. «Nytt nivå!» sier nå «Du har fått et nytt merke» i stedet
+for navnet på nivået.
+
 ## Skrivefelt i stedet for talltastatur (17.12.2026, kveld)
 Pasningsfirkanten, Keeperhjørnet og Kjeglebanen har et skrivefelt der eleven skriver svaret med
 finger eller penn. `sifferleser.js` er det samme nevrale nettet som i Oppstilling med klosser (kopiert
@@ -53,6 +62,7 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 ## Publisert 17.12.2026
 - Databasereglene er lagt ut i Firebase (`firebase deploy --only database`, prosjekt tavleloftet).
 - Pushet til espenps-code/tavleloftet (commit 62363b4) og ute på tavleloftet.no/opprykk/.
+- Kart, fjell og skrivefelt pushet samme kveld (commit 52dee26).
 - NB: I de fem felles filene (admin.html, elev/index.html, rapport.html, js/tavleloftet-elev.js,
   js/tavleloftet-apningstid.js) ble BARE Opprykk-linjene lagt inn i GitHub-versjonen. Dropbox-versjonene
   har i tillegg Galoppen og Dyrehagen, som ikke er publisert. Dropbox og GitHub er derfor ulike for disse filene.

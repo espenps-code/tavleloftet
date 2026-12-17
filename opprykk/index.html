@@ -573,7 +573,7 @@ function klikk(e){
         (b.iOkta?'<p>'+(klar?'<strong>Treningsøkta er ferdig. Laget er kampklart!</strong>':'Én stasjon mindre i treningsøkta.')+'</p>':'<p class="liten">Dette var ekstratrening.</p>')+klarRad()+
         '<div class="rad">'+(klar?'<button class="gull" data-a="kamp">⚽ Spill kamp</button>':neste?'<button data-stasjon="'+neste.id+'">Neste: '+stasjon(neste.id).ik+' '+stasjon(neste.id).navn+'</button>':'')+
         '<button class="sek" data-omr="trening">Til treningsfeltet</button></div>');
-      if(info.merke) OPPG.si('Nytt nivå! Du klarte '+info.merke.tekst);
+      if(info.merke) OPPG.si('Nytt nivå! Du har fått et nytt merke.');
       tegnTopp();
     })}
   if(d.tren){var s = finn(S.tropp,d.tren), k = treneKost(s); if(S.tp>=k && s.st<10){S.tp-=k; s.st++; if(s.pot<s.st) s.pot=s.st; lagre(); tegn()} return}

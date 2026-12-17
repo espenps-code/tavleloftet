@@ -57,23 +57,53 @@
   function lagre() { if (window.lagre) window.lagre(); }
   function logg(maal, riktig) { try { if (window.TLFramgang) window.TLFramgang.logg(maal, riktig); } catch (e) {} }
 
-  /* ---------- Opplesing (talesyntese på enheten) ---------- */
-  var stemme = null;
+  /* ---------- Opplesing ----------
+     Faste tekster er lest inn av Kristine (ElevenLabs) og ligger i lyd/. lyd/lyd.json kobler
+     teksten (som nøkkel, se nokkel()) til en lydfil. Tekster uten innlest klipp leses med
+     talesyntesen på enheten. Klipplista med manus ligger i lyd-manus.json. */
+  var stemme = null, LYD = null, spiller = null, laast = true;
   function finnStemme() {
     try { var v = speechSynthesis.getVoices(); stemme = v.filter(function (x) { return /^(nb|no|nn)/i.test(x.lang); })[0] || null; } catch (e) {}
   }
   try { finnStemme(); speechSynthesis.onvoiceschanged = finnStemme; } catch (e) {}
-  function si(tekst) {
+  try { fetch('lyd/lyd.json').then(function (r) { return r.json(); }).then(function (d) { LYD = d; }).catch(function () {}); } catch (e) {}
+  try { spiller = new Audio(); spiller.preload = 'auto'; } catch (e) {}
+  /* iPad spiller bare lyd som er startet av et trykk. Første trykk spiller et lite stille klipp,
+     så samme lydspiller kan brukes senere uten trykk (f.eks. når neste oppgave leses opp). */
+  function stilleKlipp() {
+    var n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = function (o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  }
+  try {
+    document.addEventListener('pointerdown', function lås() {
+      if (!laast || !spiller) return; laast = false; document.removeEventListener('pointerdown', lås, true);
+      try { if (!spiller.src) { spiller.src = stilleKlipp(); var p = spiller.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+    }, true);
+  } catch (e) {}
+  function rens(tekst) {
+    return String(tekst).replace(/<[^>]+>/g, ' ').replace(/☐/g, 'hva').replace(/·/g, ' ganger ').replace(/−/g, ' minus ').replace(/\+/g, ' pluss ').replace(/=/g, ' er ')
+      .replace(/[\u{1F000}-\u{1FAFF}☀-➿]/gu, '').replace(/\s+/g, ' ').trim();
+  }
+  function nokkel(t) { return rens(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
+  function tale(t) {
     try {
-      var t = String(tekst).replace(/<[^>]+>/g, ' ').replace(/☐/g, 'hva').replace(/·/g, ' ganger ').replace(/−/g, ' minus ')
-        .replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, '').replace(/\s+/g, ' ').trim();
-      if (!t) return;
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(t); u.lang = 'nb-NO'; u.rate = 0.9; if (stemme) u.voice = stemme;
       speechSynthesis.speak(u);
     } catch (e) {}
   }
-  function stille() { try { speechSynthesis.cancel(); } catch (e) {} }
+  function si(tekst) {
+    try {
+      var t = rens(tekst); if (!t) return;
+      stille();
+      var fil = LYD && LYD[nokkel(t)];
+      if (fil && spiller) { spiller.src = 'lyd/' + fil; var p = spiller.play(); if (p && p.catch) p.catch(function () { tale(t); }); return; }
+      tale(t);
+    } catch (e) {}
+  }
+  function stille() { try { speechSynthesis.cancel(); } catch (e) {} try { if (spiller) spiller.pause(); } catch (e) {} }
   function autoLes(S, tekst) { if (S.innst && S.innst.lesOpp) si(tekst); }
 
   /* =====================================================================
@@ -311,7 +341,7 @@
         '<div id="oHjelp" class="o-hjelp"></div></div><div id="oTast"></div>' +
         '<div class="rad o-under"><button class="sek" id="oVis">💡 Vis meg</button><span class="liten" id="oMld" role="status"></span></div>';
       koblLes(inn);
-      $('oVis').onclick = function () { $('oHjelp').innerHTML = o.hint; $('oHjelp').classList.add('apen'); si($('oHjelp').innerText); };
+      $('oVis').onclick = function () { $('oHjelp').innerHTML = o.hint; $('oHjelp').classList.add('apen'); si(o.hintLes || $('oHjelp').innerText); };
       autoLes(S, o.les);
       svarfelt($('oTast'), function (v, tom) {
         if (v === o.svar) {
@@ -354,7 +384,7 @@
               else { do { a = mellom(2, 10) * 10; b = mellom(1, 8) * 10; } while (b >= a); svar = a - b; }
         tekst = a + (plus ? ' + ' : ' − ') + b;
         hint = 'Tenk tiere: ' + a / 10 + (plus ? ' + ' : ' − ') + b / 10 + ' = ' + svar / 10 + '. Da blir det ' + svar / 10 + ' tiere = ' + svar + '.'; break;
-      case 4: do { a = mellom(11, 89); b = mellom(2, 9); } while (a % 10 + b < 10 || a % 10 === 0 || a + b >= 100);
+      case 4: do { a = mellom(11, 89); b = mellom(2, 9); } while (a % 10 + b <= 10 || a % 10 === 0 || a + b >= 100);
         svar = a + b; tekst = a + ' + ' + b;
         hint = 'Fyll opp til neste tier: ' + a + ' + ' + (10 - a % 10) + ' = ' + (a + 10 - a % 10) + '. Så ' + (b - (10 - a % 10)) + ' til.'; break;
       case 5: do { a = mellom(21, 98); b = mellom(2, 9); } while (a % 10 >= b || a % 10 === 0);
@@ -508,7 +538,7 @@
       f.sett[o] = true; lagre();
     }
     var K2 = ORDKORT[o];
-    return { vis: tekst, lang: true, les: tekst, svar: svar, ordkort: kort,
+    return { vis: tekst, lang: true, les: tekst, svar: svar, ordkort: kort, hintLes: ORDKORT[o].ord + ': ' + ORDKORT[o].forkl,
              hint: '<b>' + K2.ord + ':</b> ' + K2.forkl + (bilde && niv <= 3 ? '<br><span class="o-prikker">' + bilde + '</span>' : '') };
   }
 
@@ -820,7 +850,7 @@
     else if (id === 'skudd') skuddStart();
   };
   OPPG.aktiv = function () { return !!NA; };
-  OPPG.si = si;
+  OPPG.si = si; OPPG.nokkel = nokkel;
 
   /* For testing i node: generatorene uten skjerm */
   OPPG._test = { pasning: pasning, keeper: keeper, kjegler: kjegler, skuddStykke: skuddStykke, lagSetning: lagSetning, feilVersjon: feilVersjon, jsFeil: jsFeil, mente: mente, laan: laan };
