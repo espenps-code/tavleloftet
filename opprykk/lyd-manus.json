@@ -133,6 +133,146 @@
   "manus": "Nytt nivå! Du har fått et nytt merke."
  },
  {
+  "gruppe": "Kampen",
+  "fil": "kamp-start.mp3",
+  "nokkel": "dommeren blåser kampen er i gang",
+  "vis": "Dommeren blåser. Kampen er i gang!",
+  "manus": "Dommeren blåser. Kampen er i gang!"
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-pause.mp3",
+  "nokkel": "pause lagene går i garderoben",
+  "vis": "Pause! Lagene går i garderoben.",
+  "manus": "Pause! Lagene går i garderoben."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-andre.mp3",
+  "nokkel": "andre omgang er i gang",
+  "vis": "Andre omgang er i gang!",
+  "manus": "Andre omgang er i gang!"
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-slutt.mp3",
+  "nokkel": "dommeren blåser av kampen er slutt",
+  "vis": "Dommeren blåser av. Kampen er slutt!",
+  "manus": "Dommeren blåser av. Kampen er slutt!"
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-vimaal.mp3",
+  "nokkel": "mål for et skudd",
+  "vis": "Mål! For et skudd!",
+  "manus": "Mål! For et skudd!"
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-demmaal.mp3",
+  "nokkel": "mål for motstanderne opp igjen",
+  "vis": "Mål for motstanderne. Opp igjen!",
+  "manus": "Mål for motstanderne. Opp igjen!"
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-redning.mp3",
+  "nokkel": "redning keeperen tok ballen",
+  "vis": "Redning! Keeperen tok ballen.",
+  "manus": "Redning! Keeperen tok ballen."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-stolpe.mp3",
+  "nokkel": "i stolpen det var nære",
+  "vis": "I stolpen! Det var nære!",
+  "manus": "I stolpen! Det var nære!"
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-utenfor.mp3",
+  "nokkel": "skuddet gikk like utenfor",
+  "vis": "Skuddet gikk like utenfor.",
+  "manus": "Skuddet gikk like utenfor."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-frispark.mp3",
+  "nokkel": "frispark til oss løs stykket så skyter vi",
+  "vis": "Frispark til oss! Løs stykket, så skyter vi.",
+  "manus": "Frispark til oss! Løs stykket, så skyter vi."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-straffe.mp3",
+  "nokkel": "straffe til oss løs stykket så skyter vi",
+  "vis": "Straffe til oss! Løs stykket, så skyter vi.",
+  "manus": "Straffe til oss! Løs stykket, så skyter vi."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-corner.mp3",
+  "nokkel": "corner til oss løs stykket så skyter vi",
+  "vis": "Corner til oss! Løs stykket, så skyter vi.",
+  "manus": "Corner til oss! Løs stykket, så skyter vi."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-alene.mp3",
+  "nokkel": "alene med keeperen løs stykket så skyter vi",
+  "vis": "Alene med keeperen! Løs stykket, så skyter vi.",
+  "manus": "Alene med keeperen! Løs stykket, så skyter vi."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-rettMaal.mp3",
+  "nokkel": "riktig og ballen går i mål",
+  "vis": "Riktig! Og ballen går i mål!",
+  "manus": "Riktig! Og ballen går i mål!"
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-rettRedning.mp3",
+  "nokkel": "riktig et kjempeskudd men keeperen reddet",
+  "vis": "Riktig! Et kjempeskudd, men keeperen reddet.",
+  "manus": "Riktig! Et kjempeskudd, men keeperen reddet."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-feil1.mp3",
+  "nokkel": "ikke helt prøv igjen",
+  "vis": "Ikke helt. Prøv igjen!",
+  "manus": "Ikke helt. Prøv igjen!"
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-feil2.mp3",
+  "nokkel": "skuddet gikk utenfor vi får nye sjanser",
+  "vis": "Skuddet gikk utenfor. Vi får nye sjanser.",
+  "manus": "Skuddet gikk utenfor. Vi får nye sjanser."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-seier.mp3",
+  "nokkel": "vi vant så bra",
+  "vis": "Vi vant! Så bra!",
+  "manus": "Vi vant! Så bra!"
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-uavgjort.mp3",
+  "nokkel": "uavgjort et poeng til oss",
+  "vis": "Uavgjort. Et poeng til oss.",
+  "manus": "Uavgjort. Et poeng til oss."
+ },
+ {
+  "gruppe": "Kampen",
+  "fil": "kamp-tap.mp3",
+  "nokkel": "vi tapte denne gangen tren mer så slår vi tilbake",
+  "vis": "Vi tapte denne gangen. Tren mer, så slår vi tilbake!",
+  "manus": "Vi tapte denne gangen. Tren mer, så slår vi tilbake!"
+ },
+ {
   "gruppe": "Matteord",
   "fil": "ordkort-tilsammen.mp3",
   "nokkel": "tilsammen betyr at vi legger alt sammen vi regner pluss 3 baller og 2 baller er 5 baller tilsammen",

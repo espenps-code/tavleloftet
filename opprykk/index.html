@@ -76,6 +76,18 @@ th,td{padding:7px 5px;text-align:center;border-bottom:1px solid var(--kant)}
 th:nth-child(2),td:nth-child(2){text-align:left}
 tr.meg td{background:#fff3c4;font-weight:700}
 tr.opp td:first-child{box-shadow:inset 5px 0 0 var(--gress)}
+/* Kampen på stadion */
+body.kamp-pagar #panel,body.kamp-pagar #tags,body.kamp-pagar #topp{display:none!important}
+.kamp-ui{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(640px,calc(100vw - 20px));max-height:calc(100vh - 24px);overflow:auto;background:var(--kort);border:3px solid var(--ink);border-radius:22px;padding:12px 16px;z-index:15;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.kamp-tavle{display:flex;align-items:center;gap:10px;background:#13251b;color:#fff;border-radius:14px;padding:8px 14px;font-family:Fredoka,sans-serif}
+.kamp-lag{flex:1;font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kamp-lag:nth-of-type(3){text-align:right}
+.kamp-stilling{font-size:1.9rem;font-weight:700;color:#f2c230;white-space:nowrap}
+.kamp-klokke{background:#0b1912;border-radius:8px;padding:2px 8px;font-weight:600;min-width:2.6em;text-align:center}
+.kamp-kom{font-size:1.15rem;font-weight:700;margin:10px 2px 4px;min-height:1.5em}
+.kamp-oppg{border-top:2px dashed var(--kant);padding-top:8px;margin-top:6px}
+.kamp-svar{font-size:1.2rem}
+.kamp-knapper{justify-content:flex-end;gap:8px;margin-top:6px}
+@media(min-width:800px){.kamp-ui{left:auto;right:12px;top:76px;bottom:auto;transform:none;width:410px}}
 .overlegg{position:fixed;inset:0;background:rgba(15,35,22,.6);display:grid;place-items:center;padding:16px;z-index:20}
 .dialog{background:#fff;border-radius:22px;padding:22px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
 .svar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -326,14 +338,6 @@ function spillEn(h,b){
   [[h,hm,bm],[b,bm,hm]].forEach(function(x){var t=x[0];t.k++;t.mf+=x[1];t.mm+=x[2];t.p+= x[1]>x[2]?3 : x[1]===x[2]?1:0});
   return {h:h,b:b,hm:hm,bm:bm};
 }
-function spillRunde(){
-  var rek = S.tabell, res = rundeKamper(S.runde).map(function(k){return spillEn(rek[k[0]],rek[k[1]])});
-  S.runde++; S.kampNr = (S.kampNr||0)+1; OPPG.lagPlan(S); nyttMarked();
-  var min = res.filter(function(r){return r.h.meg||r.b.meg})[0], slutt = null;
-  if(S.runde >= 5) slutt = sesongSlutt();
-  lagre();
-  return {min:min, alle:res, slutt:slutt};
-}
 function sesongSlutt(){
   var plass = sortert().indexOf(meg())+1, liga = LIGAER[S.liga].navn, opp = false, mester = false;
   if(plass===1) S.pokaler.push({liga:liga, sesong:S.sesong});
@@ -504,21 +508,133 @@ function oppsettDialog(forste){
       });
     });
 }
-function visKamp(){
-  var r = spillRunde(), m = r.min, hjemme = !!m.h.meg, mine = hjemme?m.hm:m.bm, deres = hjemme?m.bm:m.hm;
-  var tekst = mine>deres ? '🎉 Seier!' : mine===deres ? '🤝 Uavgjort' : 'Tap denne gangen';
-  var min = [], i; for(i=0;i<m.hm+m.bm;i++) min.push(1+rnd(60)); min.sort(function(a,b){return a-b});
-  var hvem = []; for(i=0;i<m.hm;i++) hvem.push('h'); for(i=0;i<m.bm;i++) hvem.push('b'); hvem.sort(function(){return Math.random()-.5});
-  var skyttere = startelleve().filter(function(s){return s.pos!=='K'});
-  var logg = min.map(function(mi,j){var mitt = (hvem[j]==='h')===hjemme;
-    return '<li>'+mi+'. min: ⚽ '+(mitt ? esc(velg(skyttere).navn)+' scorer for '+esc(S.klubb.navn)+'!' : 'Mål til '+esc(hjemme?m.b.navn:m.h.navn)+'.')+'</li>'}).join('');
-  var andre = r.alle.filter(function(x){return x!==m}).map(function(x){return '<li>'+esc(x.h.navn)+' '+x.hm+'–'+x.bm+' '+esc(x.b.navn)+'</li>'}).join('');
-  var slutt = '';
-  if(r.slutt){var s=r.slutt; slutt = '<div style="margin:12px 0;padding:12px;border-radius:14px;background:#fff3c4"><h3>Sesongen er ferdig: '+s.plass+'. plass i '+esc(s.liga)+'</h3><p>'+
-    (s.opp?'⬆️ <strong>Opprykk!</strong> Neste sesong spiller dere i '+esc(s.ny)+'.':s.mester?'🏆 Dere er mestere i den øverste ligaen!':'Dere blir i '+esc(s.ny)+' én sesong til. Tren mer og prøv igjen!')+(s.plass===1?' 🏆 Ny pokal i pokalrommet.':'')+'</p></div>';}
-  dialog('<h2>'+tekst+'</h2><p class="stort">'+esc(m.h.navn)+' '+m.hm+' – '+m.bm+' '+esc(m.b.navn)+'</p>'+(logg?'<ul class="logg">'+logg+'</ul>':'<p>Ingen mål i dag.</p>')+
-    '<h3>Andre kamper</h3><ul class="logg">'+andre+'</ul>'+slutt+'<button data-a="lukk">Videre</button>');
+/* ---------- Kampen ----------
+   startKamp() spiller de andre kampene i runden og trekker grunnmålene i vår kamp. Selve kampen vises
+   på stadion (kamp3D i 3D-delen) med klokke, kommentarer og 2–3 sjanser der eleven løser et stykke.
+   Riktig svar gir som regel mål. fullforKamp() fører resultatet i tabellen. Lukkes siden midt i
+   kampen, føres den ved neste åpning (sjanser som ikke er tatt, telles som bom). */
+var KOM = {
+  start:'Dommeren blåser. Kampen er i gang!', pause:'Pause! Lagene går i garderoben.', andre:'Andre omgang er i gang!',
+  slutt:'Dommeren blåser av. Kampen er slutt!', vimaal:'Mål! For et skudd!', demmaal:'Mål for motstanderne. Opp igjen!',
+  redning:'Redning! Keeperen tok ballen.', stolpe:'I stolpen! Det var nære!', utenfor:'Skuddet gikk like utenfor.',
+  frispark:'Frispark til oss! Løs stykket, så skyter vi.', straffe:'Straffe til oss! Løs stykket, så skyter vi.',
+  corner:'Corner til oss! Løs stykket, så skyter vi.', alene:'Alene med keeperen! Løs stykket, så skyter vi.',
+  rettMaal:'Riktig! Og ballen går i mål!', rettRedning:'Riktig! Et kjempeskudd, men keeperen reddet.',
+  feil1:'Ikke helt. Prøv igjen!', feil2:'Skuddet gikk utenfor. Vi får nye sjanser.',
+  seier:'Vi vant! Så bra!', uavgjort:'Uavgjort. Et poeng til oss.', tap:'Vi tapte denne gangen. Tren mer, så slår vi tilbake!'
+};
+function startKamp(){
+  var rek = S.tabell, andre = [], hi = 0, bi = 0;
+  rundeKamper(S.runde).forEach(function(k){ var h = rek[k[0]], b = rek[k[1]];
+    if(h.meg || b.meg){ hi = k[0]; bi = k[1]; } else { var r = spillEn(h,b); andre.push({h:h.navn, b:b.navn, hm:r.hm, bm:r.bm}); } });
+  var h = rek[hi], b = rek[bi], megH = !!h.meg, d = styrkeTil(h)-styrkeTil(b);
+  var lh = klem(1.3 + d*0.55, .15, 5), lb = klem(1.1 - d*0.55, .15, 5), lm = megH ? lh : lb, ld = megH ? lb : lh;
+  S.kamp = {hi:hi, bi:bi, megH:megH, mine:pois(Math.max(.15, lm-.6)), deres:pois(ld), sjanser:Math.random()<.35?3:2, sjanseMaal:0, losteSjanser:0, tatt:0, andre:andre};
+  S.runde++; S.kampNr = (S.kampNr||0)+1; OPPG.lagPlan(S); nyttMarked(); lagre();
+  return S.kamp;
 }
+function fullforKamp(){
+  var k = S.kamp; if(!k) return null;
+  var h = S.tabell[k.hi], b = S.tabell[k.bi], mine = k.mine + k.sjanseMaal, hm = k.megH ? mine : k.deres, bm = k.megH ? k.deres : mine;
+  [[h,hm,bm],[b,bm,hm]].forEach(function(x){var t=x[0];t.k++;t.mf+=x[1];t.mm+=x[2];t.p+= x[1]>x[2]?3 : x[1]===x[2]?1:0});
+  var res = {h:h.navn, b:b.navn, hm:hm, bm:bm, mine:mine, deres:k.deres, andre:k.andre, sjanser:k.sjanser, loste:k.losteSjanser, slutt:null};
+  S.kamp = null;
+  if(S.runde >= 5) res.slutt = sesongSlutt();
+  lagre(); return res;
+}
+function kampPlan(k){   // hendelsene i kampen, sortert på minutt
+  var h = [], brukt = {}, min = function(a,b){ var m; do { m = a + rnd(b-a+1); } while(brukt[m] || brukt[m-1] || brukt[m+1]); brukt[m] = 1; return m; };
+  var i; for(i=0;i<k.mine;i++) h.push({m:min(3,88), t:'vimaal'});
+  for(i=0;i<k.deres;i++) h.push({m:min(3,88), t:'demmaal'});
+  for(i=0;i<k.sjanser;i++) h.push({m:i===0?min(10,40):i===1?min(50,80):min(20,85), t:'sjanse', s:velg(['frispark','straffe','corner','alene'])});
+  for(i=0;i<3+rnd(3);i++) h.push({m:min(4,87), t:velg(['redning','stolpe','utenfor']), side:rnd(2)});
+  return h.sort(function(a,b){return a.m-b.m});
+}
+function visKamp(){
+  if(S.kamp) fullforKamp();   // en kamp som ble avbrutt, føres først
+  var k = startKamp(), plan = kampPlan(k), vi = esc(S.klubb.navn), mot = esc(S.tabell[k.megH ? k.bi : k.hi].navn);
+  var mine = 0, deres = 0, minutt = 0, fart = 1, stopp = false, ferdig = false, nesteI = 0, pauseVist = false;
+  document.body.classList.add('kamp-pagar');
+  var l = document.getElementById('lag');
+  l.innerHTML = '<div class="kamp-ui" role="region" aria-label="Kampen"><div class="kamp-tavle"><span class="kamp-lag">'+vi+'</span><span class="kamp-stilling" id="kStill">0 – 0</span><span class="kamp-lag">'+mot+'</span><span class="kamp-klokke" id="kKlokke">0\'</span></div>'+
+    '<p class="kamp-kom" id="kKom" aria-live="polite"></p><div id="kSjanse"></div>'+
+    '<div class="rad kamp-knapper"><button class="sek" id="kFart">⏩ Spol fram</button><button class="sek" id="kLes" aria-label="Les opp">🔊</button></div></div>';
+  var $k = function(id){ return document.getElementById(id); };
+  var kom = function(n, ekstra){ $k('kKom').textContent = KOM[n] + (ekstra ? ' ' + ekstra : ''); OPPG.si(KOM[n]); $k('kLes').onclick = function(){ OPPG.si(KOM[n]); }; };
+  var still = function(){ $k('kStill').textContent = mine + ' – ' + deres; };   // tavla viser alltid oss til venstre
+  $k('kFart').onclick = function(){ fart = fart === 1 ? 4 : 1; this.textContent = fart === 1 ? '⏩ Spol fram' : '▶ Vanlig fart'; };
+  if(window.kamp3D) window.kamp3D.start(S.klubb.f1, motFarge(S.klubb.f1, S.klubb.f2));
+  kom('start');
+  var steg = function(){
+    if(ferdig || !document.body.classList.contains('kamp-pagar')) return;
+    if(stopp) return setTimeout(steg, 200);
+    var e = plan[nesteI];
+    if(e && e.m <= minutt){ nesteI++; stopp = true; return hendelse(e); }
+    if(minutt === 45 && !pauseVist){ pauseVist = true; stopp = true; kom('pause'); if(window.kamp3D) window.kamp3D.avspark();
+      return setTimeout(function(){ kom('andre'); stopp = false; setTimeout(steg, 600); }, 3200/fart); }
+    if(minutt >= 90){ return slutt(); }
+    minutt++; $k('kKlokke').textContent = minutt + '\'';
+    setTimeout(steg, 650/fart);
+  };
+  var hendelse = function(e){
+    var videre = function(){ stopp = false; setTimeout(steg, 500/fart); };
+    if(e.t === 'vimaal' || e.t === 'demmaal'){
+      var vaar = e.t === 'vimaal';
+      var anim = function(cb){ if(window.kamp3D) window.kamp3D.angrep(vaar ? 0 : 1, 'maal', cb); else setTimeout(cb, 1500); };
+      anim(function(){ if(vaar) mine++; else deres++; still(); kom(e.t); setTimeout(videre, 2600/fart); });
+      return;
+    }
+    if(e.t === 'sjanse') return sjanse(e, videre);
+    if(window.kamp3D) window.kamp3D.angrep(e.side, e.t, function(){ kom(e.t); setTimeout(videre, 1800/fart); });
+    else { kom(e.t); setTimeout(videre, 1800/fart); }
+  };
+  var sjanse = function(e, videre){
+    var o = OPPG.sjanse(S, k.tatt), forsok = 0; k.tatt++; lagre();
+    if(window.kamp3D) window.kamp3D.dodball(e.s);
+    kom(e.s);
+    var el = $k('kSjanse');
+    el.innerHTML = '<div class="kamp-oppg"><div class="o-rad"><div class="o-sporsmal">'+o.vis+'</div><button class="sek o-les" id="kLesO" aria-label="Les opp">🔊</button></div><div id="kSvar"></div><p class="liten" id="kMld" role="status"></p></div>';
+    $k('kLesO').onclick = function(){ OPPG.si(o.les); };
+    setTimeout(function(){ if(el.isConnected && el.innerHTML) OPPG.si(o.les); }, 3300);
+    OPPG.svarfelt($k('kSvar'), S, function(v, tom){
+      if(v === o.svar){
+        k.losteSjanser++; S.oppg = (S.oppg||0) + 1;
+        var inn = Math.random() < .75; if(inn) k.sjanseMaal++; lagre();
+        el.innerHTML = '';
+        var etter = function(){ if(inn){ mine++; still(); } kom(inn ? 'rettMaal' : 'rettRedning'); setTimeout(videre, 2600/fart); };
+        if(window.kamp3D) window.kamp3D.skudd(inn ? 'maal' : 'redning', etter); else etter();
+        return;
+      }
+      forsok++;
+      if(forsok === 1){ tom(); kom('feil1'); $k('kMld').innerHTML = '<b class="nei">Ikke helt. Prøv igjen!</b>'; return; }
+      el.innerHTML = '<p class="kamp-svar">Svaret er <b>'+o.svar+'</b>.</p>'; OPPG.si('Svaret er ' + o.svar);
+      setTimeout(function(){ el.innerHTML = '';
+        var etter = function(){ kom('feil2'); setTimeout(videre, 2400/fart); };
+        if(window.kamp3D) window.kamp3D.skudd('utenfor', etter); else etter(); }, 2200);
+    });
+  };
+  var slutt = function(){
+    ferdig = true; kom('slutt');
+    setTimeout(function(){
+      var r = fullforKamp(); avsluttKamp();
+      var tekst = r.mine > r.deres ? '🎉 Seier!' : r.mine === r.deres ? '🤝 Uavgjort' : 'Tap denne gangen';
+      OPPG.si(KOM[r.mine > r.deres ? 'seier' : r.mine === r.deres ? 'uavgjort' : 'tap']);
+      var andre = r.andre.map(function(x){return '<li>'+esc(x.h)+' '+x.hm+'–'+x.bm+' '+esc(x.b)+'</li>'}).join('');
+      var sl = '';
+      if(r.slutt){var s=r.slutt; sl = '<div style="margin:12px 0;padding:12px;border-radius:14px;background:#fff3c4"><h3>Sesongen er ferdig: '+s.plass+'. plass i '+esc(s.liga)+'</h3><p>'+
+        (s.opp?'⬆️ <strong>Opprykk!</strong> Neste sesong spiller dere i '+esc(s.ny)+'.':s.mester?'🏆 Dere er mestere i den øverste ligaen!':'Dere blir i '+esc(s.ny)+' én sesong til. Tren mer og prøv igjen!')+(s.plass===1?' 🏆 Ny pokal i pokalrommet.':'')+'</p></div>';}
+      dialog('<h2>'+tekst+'</h2><p class="stort">'+esc(r.h)+' '+r.hm+' – '+r.bm+' '+esc(r.b)+'</p>'+
+        '<p>Du løste <strong>'+r.loste+' av '+r.sjanser+'</strong> sjanser i kampen.</p>'+
+        '<h3>Andre kamper</h3><ul class="logg">'+andre+'</ul>'+sl+'<button data-a="lukk">Videre</button>');
+    }, 2200/fart);
+  };
+  setTimeout(steg, 1800);
+}
+function avsluttKamp(){ document.body.classList.remove('kamp-pagar'); if(window.kamp3D) window.kamp3D.slutt(); }
+function motFarge(f1, f2){   // en draktfarge som skiller seg tydelig fra vår egen
+  var rgb = function(h){ h = String(h).replace('#',''); return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)}); }, a = rgb(f1);
+  var c = ['#2b6cb0','#f2c230','#ffffff','#7a3fb0','#1f2a33','#d8463b','#2f8f46'].filter(function(x){ var b = rgb(x); return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]) > 190; });
+  return c[(S.runde + S.sesong) % c.length]; }
 
 /* ---------- Voksenmenyen: stasjoner, nivåer og opplesing ---------- */
 function voksenMeny(){
@@ -585,7 +701,7 @@ function klikk(e){
 if(typeof document !== 'undefined'){
   document.addEventListener('click', klikk);
   S = hent();
-  if(S){S.tropp.concat(S.marked).forEach(function(s){idTeller = Math.max(idTeller, s.id+1)}); tegn()}
+  if(S){S.tropp.concat(S.marked).forEach(function(s){idTeller = Math.max(idTeller, s.id+1)}); if(S.kamp) fullforKamp(); tegn()}
   else oppsettDialog(true);
 }
 </script>
@@ -896,13 +1012,13 @@ function pipe(g, x, y, z){ box(g,.6,1.3,.6,0xb5523b,x,y,z); box(g,.75,.14,.75,MO
 function figur(g, x, z, f, s){ const p = gruppe(g, x, z, rand()*PI*2); p.scale.setScalar(s||1);
   box(p,.5,.72,.34,f,0,.92,0); box(p,.5,.26,.36,0xffffff,0,.5,0); box(p,.17,.42,.2,HUD[1],-.14,.2,0); box(p,.17,.42,.2,HUD[1],.14,.2,0);
   box(p,.14,.5,.18,f,-.33,.98,0); box(p,.14,.5,.18,f,.33,.98,0);
-  const hud = en(HUD); box(p,.36,.36,.36,hud,0,1.47,0); flat(box(p,.4,.14,.4,en(HAAR),0,1.7,-.01)); }
+  const hud = en(HUD); box(p,.36,.36,.36,hud,0,1.47,0); flat(box(p,.4,.14,.4,en(HAAR),0,1.7,-.01)); return p; }
 function maal(g, x, z, bredde, rot, hoyde){ const m = gruppe(g, x, z, rot), h = hoyde||1.7;   // åpningen vender mot +x
   box(m,.16,h,.16,0xffffff,0,h/2,-bredde/2); box(m,.16,h,.16,0xffffff,0,h/2,bredde/2); box(m,.16,.16,bredde+.16,0xffffff,0,h,0);
   box(m,.1,.1,bredde,0xffffff,-1.1,.05,0); [-1,1].forEach(s => { const b = box(m,1.2,.08,.08,0xffffff,-.55,h-.42,s*bredde/2); b.rotation.z = -.62; });
   const n = flat(legg(m, new THREE.BoxGeometry(1.05,h-.1,bredde), nettMat, -.58, h/2, 0)); n.receiveShadow = false; }
 function kjegle(g, x, z){ legg(g, new THREE.ConeGeometry(.3,.7,6), 0xf28c28, x, .45, z); flat(box(g,.6,.08,.6,0xf28c28,x,.06,z)); }
-function ball(g, x, z){ kule(g,.27,0xffffff,x,.4,z); }
+function ball(g, x, z){ return kule(g,.27,0xffffff,x,.4,z); }
 function flagg(g, x, y, z, f, h){ h = h||3.4; cyl(g,.07,.09,h,5,0xdfe3e6,x,y+h/2,z); kule(g,.12,0xf2c230,x,y+h+.08,z); const d = box(g,1.8,1.05,.07,f,x+.95,y+h-.6,z); flaggene.push(d); }
 function benk(g, x, z, rot, l){ const b = gruppe(g, x, z, rot); box(b,l,.12,.5,0xc79a5b,0,.55,0); box(b,l,.4,.1,0xc79a5b,0,.95,-.22); box(b,.12,.55,.45,MORK,-l/2+.3,.27,0); box(b,.12,.55,.45,MORK,l/2-.3,.27,0); }
 function innbytterbenk(g, x, z, rot, f){ const b = gruppe(g, x, z, rot); box(b,4.2,.14,.6,0xffffff,0,.5,0); box(b,4.4,1.5,.12,0xf2f4f6,0,.9,-.5); box(b,.12,1.5,1.1,0xf2f4f6,-2.2,.9,0); box(b,.12,1.5,1.1,0xf2f4f6,2.2,.9,0);
@@ -985,7 +1101,7 @@ const BYGGERE = {
     [-1,1].forEach(s => { hv(3.5,.16,s*10.25,-4.5); hv(3.5,.16,s*10.25,4.5); hv(.16,9.16,s*8.5,0); hv(1.4,.16,s*11.3,-2.2); hv(1.4,.16,s*11.3,2.2); hv(.16,4.56,s*10.6,0); hv(.3,.3,s*9.3,0);
       maal(g, s*12.1, 0, 4, s<0?0:PI); [-8,8].forEach(z => { cyl(g,.04,.04,1.1,4,0xffffff,s*12,.65,z); flat(box(g,.4,.3,.04,f2,s*12-s*.2,1.05,z)); }); });
     const ring = flat(legg(g, new THREE.RingGeometry(2.3,2.5,20), 0xffffff, 0, .25, 0)); ring.rotation.x = -PI/2;
-    [[-9.6,0],[-5,-4],[-5,4],[-.6,-2.5],[-.6,2.5],[5,-3.5],[5,3.5]].forEach(p => figur(g, p[0], p[1], f)); ball(g, 1.2, .6);
+    g.userData.statiske = [[-9.6,0],[-5,-4],[-5,4],[-.6,-2.5],[-.6,2.5],[5,-3.5],[5,3.5]].map(p => figur(g, p[0], p[1], f)).concat([ball(g, 1.2, .6)]);   // gjemmes mens en kamp spilles
     if(t === 0){ benk(g,-3,-9.6,0,4); benk(g,3.5,-9.6,0,4); gjerde(g,-13.5,-10.6,13.5,-10.6,0xc79a5b); gjerde(g,-13.5,-10.6,-13.5,9.5,0xc79a5b);
       box(g,.16,2.6,.16,TRE,-11,1.3,-11.2); box(g,.16,2.6,.16,TRE,-8,1.3,-11.2); box(g,3.6,1.5,.14,0x2f3b35,-9.5,2.4,-11.2); skilt(g,'0 – 0',3.3,1.2,-9.5,2.4,-11.12,0,'#2f3b35','#ffffff');
       figur(g,-2.2,-9.2,0x2b6cb0); figur(g,2.4,-9.3,0xf2c230); }
@@ -1114,6 +1230,74 @@ window.fokus3D = id => { const o = id && OMRADER.find(o => o.id===id);
   flytter = true; };
 controls.addEventListener('start', () => { flytter = false; });
 
+/* ---------- Kampen på stadion ----------
+   To lag à 7 (vi angriper mot +x), og en ball som følger et lite manus: korte pasninger mens klokka går,
+   og angrep, skudd og dødballer når kampen (i den vanlige skriptdelen) ber om det. */
+const OPPST = [[-10.6,0],[-6.5,-3.6],[-6.5,3.6],[-2.5,-4.8],[-2.5,0],[-2.5,4.8],[2,0]];
+let K = null;
+function kampMal(x, z, v, cb, hoy){ K.vei.push({ x, z, v:v||9, hoy:hoy||0 }); if(cb) K.vei[K.vei.length-1].cb = cb; }
+window.kamp3D = {
+  start(f1, f2){
+    const g = G.stadion; (g.userData.statiske||[]).forEach(o => o.visible = false);
+    const kg = new THREE.Group(); g.add(kg);
+    const lag = [f1, f2].map((f, s) => OPPST.map(([x,z], i) => { const p = figur(kg, s ? -x : x, z, i===0 ? (s ? 0x22282e : 0xf2c230) : f);
+      return { p, hx: s ? -x : x, hz: z, x: s ? -x : x, z, s, i }; }));
+    const b = kule(kg, .3, 0xffffff, 0, .4, 0); flat(b);
+    K = { kg, lag, b, bx:0, bz:0, by:.4, vei:[], fri:true, jubel:0, jubelLag:0, nesteFri:0 };
+    maal3 = { x:0, z:0, zoom:2.1 }; flytter = true;
+  },
+  avspark(){ if(!K) return; K.vei = []; K.bx = 0; K.bz = 0; K.lag.forEach(l => l.forEach(m => { m.x = m.hx; m.z = m.hz; })); },
+  // side 0 = oss (mot +x), 1 = dem (mot -x). utfall: maal | redning | stolpe | utenfor
+  angrep(side, utfall, cb){ if(!K) return cb && cb();
+    const r = side ? -1 : 1; K.fri = false; K.vei = [];
+    kampMal(r*3, R(-5,5), 10); kampMal(r*7, R(-4,4), 10);
+    this.skudd(utfall, cb, side);
+  },
+  dodball(type){ if(!K) return; const x = type==='straffe' ? 8.6 : type==='corner' ? 11.6 : type==='alene' ? 7 : 6.2, z = type==='corner' ? -7.6 : type==='frispark' ? R(-3,3) : 0;
+    K.fri = false; K.vei = []; K.bx = x; K.bz = z; K.by = .4; K.dod = { x, z }; },
+  skudd(utfall, cb, side){ if(!K) return cb && cb();
+    const r = side ? -1 : 1, z = utfall==='maal' ? R(-1.3,1.3) : utfall==='redning' ? R(-1,1) : utfall==='stolpe' ? (Math.random()<.5?-2:2) : (Math.random()<.5?-3.4:3.4);
+    K.skuddZ = z; K.skuddSide = side||0;
+    if(utfall==='maal') kampMal(r*12.9, z, 22, null, 1.1);
+    else if(utfall==='redning') kampMal(r*11.2, z, 22, null, .9);
+    else if(utfall==='stolpe'){ kampMal(r*12.1, z, 22, null, 1.4); kampMal(r*9, z*2, 12); }
+    else kampMal(r*13.4, z, 22, null, 1.6);
+    kampMal(K.vei[K.vei.length-1].x, K.vei[K.vei.length-1].z, 1, () => {
+      if(utfall==='maal'){ K.jubel = performance.now(); K.jubelLag = side||0; }
+      setTimeout(() => { if(!K) return; K.dod = null; K.skuddZ = null; K.bx = 0; K.bz = 0; K.by = .4; K.fri = true; cb && cb(); }, 1400);
+    });
+  },
+  slutt(){ if(!K) return; G.stadion.remove(K.kg); tom(K.kg); (G.stadion.userData.statiske||[]).forEach(o => o.visible = true); K = null; window.fokus3D(null); }
+};
+function kampSteg(t, dt){
+  if(!K) return;
+  if(K.fri && t > K.nesteFri){ K.nesteFri = t + R(700, 1300); K.vei = []; kampMal(R(-8,8), R(-6,6), 7); }
+  const m = K.vei[0];
+  if(m){ const dx = m.x-K.bx, dz = m.z-K.bz, d = Math.hypot(dx,dz), st = rolig ? d : m.v*dt;
+    if(m.d0 === undefined) m.d0 = d || 1;
+    if(d <= st){ K.bx = m.x; K.bz = m.z; K.by = .4; K.vei.shift(); if(m.cb) m.cb(); }
+    else { K.bx += dx/d*st; K.bz += dz/d*st; K.by = .4 + Math.sin((1-d/m.d0)*PI)*m.hoy*1.6; }
+  }
+  K.b.position.set(K.bx, K.by, K.bz); K.b.rotation.x += dt*6; K.b.rotation.z += dt*4;
+  const jubler = t - K.jubel < 1800;
+  K.lag.forEach((l, s) => {
+    // nærmeste utespiller på hvert lag går mot ballen, de andre holder formen og flytter seg litt med spillet
+    let n = null, nd = 1e9; l.forEach(mm => { if(mm.i===0) return; const d = Math.hypot(mm.x-K.bx, mm.z-K.bz); if(d < nd){ nd = d; n = mm; } });
+    l.forEach(mm => {
+      let tx = mm.hx + K.bx*.45, tz = mm.hz*.8 + K.bz*.3;
+      if(mm.i===0){ tx = mm.hx; tz = klem(K.bz*.6, -1.6, 1.6); if(K.skuddZ != null && K.skuddSide !== s) tz = klem(K.skuddZ, -1.8, 1.8); }
+      else if(mm === n){ tx = K.bx - (s ? -.6 : .6); tz = K.bz; }
+      if(K.dod && mm === n && s === 0){ tx = K.dod.x - .9; tz = K.dod.z; }
+      const v = (mm === n ? 5 : 3)*dt, dx = tx-mm.x, dz = tz-mm.z, d = Math.hypot(dx,dz);
+      if(d > .05){ const k = Math.min(1, v/d); mm.x += dx*k; mm.z += dz*k; }
+      mm.p.position.set(mm.x, jubler && s===K.jubelLag && !rolig ? Math.abs(Math.sin(t/140 + mm.i))*.6 : 0, mm.z);
+      mm.p.rotation.y = Math.atan2(K.bx-mm.x, K.bz-mm.z);
+    });
+  });
+}
+const klem = (x, a, b) => Math.max(a, Math.min(b, x));
+
+
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 let ned = null;
 canvas.addEventListener('pointerdown', ev => { ned = { x:ev.clientX, y:ev.clientY }; });
@@ -1142,7 +1326,7 @@ const rolig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let forrige = 0;
 function bilde(t){
   requestAnimationFrame(bilde);
-  const k = 1 - Math.exp(-Math.min(.1,(t-forrige)/1000)*5); forrige = t;   // lik fart uansett hvor rask enheten er
+  const dt = Math.min(.1,(t-forrige)/1000), k = 1 - Math.exp(-dt*5); forrige = t;   // lik fart uansett hvor rask enheten er
   if(flytter){
     const fx = (maal3.x-controls.target.x)*k, fz = (maal3.z-controls.target.z)*k;   // flytt kamera og siktepunkt like mye
     controls.target.x += fx; controls.target.z += fz; camera.position.x += fx; camera.position.z += fz;
@@ -1152,6 +1336,7 @@ function bilde(t){
   for(const id in sprett){ const d = (t-sprett[id])/450; if(d >= 1){ G[id].scale.setScalar(1); delete sprett[id]; } else G[id].scale.setScalar(1 + Math.sin(d*PI)*.1); }
   if(!rolig) flaggene.forEach((f,i) => { f.rotation.y = Math.sin(t/380+i)*.25; });
   if(!rolig) KLOKKE.forEach(f => f(t));
+  kampSteg(t, dt);
   controls.update(); renderer.render(scene, camera);
   if(S) plasserTags();
 }

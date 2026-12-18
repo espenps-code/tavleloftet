@@ -237,8 +237,9 @@
 
   /* Svarfeltet: skrivefelt der eleven skriver svaret med fingeren eller penn (standard),
      eller talltastatur hvis den voksne har valgt det i innstillingene. */
-  function svarfelt(el, onSvar) {
-    if (NA.S.innst.tastatur || !window.SIFFER) tastatur(el, onSvar); else skrivefelt(el, onSvar);
+  function svarfelt(el, onSvar, S) {
+    S = S || NA.S;
+    if (S.innst.tastatur || !window.SIFFER) tastatur(el, onSvar); else skrivefelt(el, onSvar);
   }
 
   /* Skrivefelt: sifrene leses med sifferleser.js (samme nevrale nett som Oppstilling med klosser).
@@ -299,7 +300,7 @@
     };
     el.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { trykk(b.dataset.t); }; });
     var tast = function (e) {
-      if (!NA || !el.isConnected) { document.removeEventListener('keydown', tast); return; }
+      if (!el.isConnected) { document.removeEventListener('keydown', tast); return; }
       if (e.key === 'Enter') trykk('OK'); else if (e.key === 'Escape') trykk('visk');
     };
     document.addEventListener('keydown', tast);
@@ -321,7 +322,7 @@
     };
     el.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { trykk(b.dataset.t); }; });
     var tast = function (e) {
-      if (!NA || !el.isConnected) { document.removeEventListener('keydown', tast); return; }
+      if (!el.isConnected) { document.removeEventListener('keydown', tast); return; }
       if (/^[0-9]$/.test(e.key)) trykk(e.key); else if (e.key === 'Backspace') trykk('⌫'); else if (e.key === 'Enter') trykk('OK');
     };
     document.addEventListener('keydown', tast);
@@ -867,7 +868,13 @@
     else if (id === 'skudd') skuddStart();
   };
   OPPG.aktiv = function () { return !!NA; };
-  OPPG.si = si; OPPG.nokkel = nokkel;
+  OPPG.si = si; OPPG.nokkel = nokkel; OPPG.stille = stille;
+  /* Til kampen: et stykke fra gangetabellen eller hoderegningen, på nivået eleven står på */
+  OPPG.sjanse = function (S, nr) {
+    var id = nr % 2 ? 'pasning' : 'keeper', niv = Math.min(S.ferd[id].niv, NIVAA[id].length - 1);
+    return id === 'keeper' ? keeper(niv, S.ferd.keeper) : pasning(niv);
+  };
+  OPPG.svarfelt = function (el, S, onSvar) { svarfelt(el, onSvar, S); };
 
   /* For testing i node: generatorene uten skjerm */
   OPPG._test = { KJ_VAR: KJ_VAR, ORDKORT: ORDKORT, kjOrdFor: kjOrdFor, pasning: pasning, keeper: keeper, kjegler: kjegler, skuddStykke: skuddStykke, lagSetning: lagSetning, feilVersjon: feilVersjon, jsFeil: jsFeil, mente: mente, laan: laan };

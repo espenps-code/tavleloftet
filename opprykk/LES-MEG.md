@@ -34,6 +34,16 @@ fiskevann med ender, fyrtårn ytterst på et nes, havn med brygge, sjøbod og b�
 to seilbåter og måker. Det som beveger seg ligger i `KLOKKE` og står stille ved «redusert bevegelse».
 Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra før: `_backup/2026-12-17-opprykk/opprykk-index-foer-kart.html`.
 
+## Kampen spilles på stadion (17.12.2026, sen kveld)
+- «Spill kamp» spiller kampen ut på 3D-stadion: klokke 0–90, resultattavle, kommentarer lest av
+  Kristine (`KOM` i index.html, klipp `lyd/kamp-*.mp3`), og «Spol fram».
+- 2–3 sjanser per kamp (frispark, straffe, corner, alene med keeperen): eleven løser et stykke fra
+  gangetabellen (keeper) eller hoderegningen (pasning) på sitt nivå. Riktig svar gir mål i 3 av 4
+  tilfeller. To forsøk, ingen tidsfrist, feil gir bare «utenfor».
+- Grunnmålene trekkes litt lavere enn før (−0,6 i snitt) fordi sjansene legger til mål.
+- `startKamp()` lagrer kampen i `S.kamp`; lukkes siden midt i kampen, føres den ved neste åpning.
+- Kopi fra før: `_backup/.../opprykk-index-foer-kamp.html` og `oppgaver-foer-kamp.js`.
+
 ## Kjeglebanen med stemme og nye veier (17.12.2026, kveld)
 - Kjeglebanen trekker fra faste varianter: KJ_VAR = 12 per nivå og matteord (tall, navn og ting
   trekkes med et fast frø i `kjegler()`). Alle 362 er lest inn (`lyd/kj-*.mp3`). Endres tekstene
@@ -81,6 +91,7 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 - Kart, fjell og skrivefelt pushet samme kveld (commit 52dee26).
 - Opplesing med Kristine og lytteside pushet samme kveld (commit d856643).
 - Fotballdrakt på klossene (72cf276) og fem nye klipp (1416695) pushet samme kveld.
+- Stemme i Kjeglebanen og svingete veinett pushet samme kveld (f47bc31).
 - NB: I de fem felles filene (admin.html, elev/index.html, rapport.html, js/tavleloftet-elev.js,
   js/tavleloftet-apningstid.js) ble BARE Opprykk-linjene lagt inn i GitHub-versjonen. Dropbox-versjonene
   har i tillegg Galoppen og Dyrehagen, som ikke er publisert. Dropbox og GitHub er derfor ulike for disse filene.
