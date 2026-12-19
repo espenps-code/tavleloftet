@@ -964,7 +964,7 @@ for(let i=0;i<2;i++){ const p = gruppe(scene, 0, 0, 0), b = baat(p, [0xd8463b,0x
   KLOKKE.push(t => { p.rotation.y = a0 + t*v; b.position.y = -4.65 + Math.sin(t/600+i)*.15; }); }
 { const mat = M(0xffffff);
   for(let i=0;i<5;i++){ const p = gruppe(scene, 0, 0, 0), m = gruppe(p, 0, 0, 0), r = R(28,62), h = R(17,24), v = R(.00012,.0002)*(i%2?1:-1), a0 = rand()*PI*2;
-    m.position.set(r, h, 0); m.rotation.y = v>0 ? 0 : PI;
+    m.position.set(r, h, 0); m.rotation.y = PI/2;   // vingene på tvers av flyretningen (måken flyr langs sirkelen)
     const v1 = legg(m, new THREE.BoxGeometry(.18,.08,1.1), mat, 0, 0, .5), v2 = legg(m, new THREE.BoxGeometry(.18,.08,1.1), mat, 0, 0, -.5); box(m, .5, .16, .18, 0xffffff, 0, 0, 0);
     KLOKKE.push(t => { p.rotation.y = a0 + t*v; const s = Math.sin(t/160+i)*.35; v1.rotation.x = s; v2.rotation.x = -s; m.position.y = h + Math.sin(t/900+i)*.8; }); } }
 
