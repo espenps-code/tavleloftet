@@ -671,8 +671,9 @@ function visOppsum(andre){
   $('#toppHull').innerHTML=topp.map(([k,v])=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(F[k].navn)} <span style="color:var(--muted);font-size:14px">kap. ${k.replace('d','')}</span></span><b>${v}</b></div><div class="bar"><i style="width:${100*v/gyl.length}%"></i></div></div>`).join('');
 }
 function plan(e){ const n=+$('#perRunde').value; return e.hull.slice(0,n); }
-function lenkeFor(kode,niva,hull){ const base=location.href.split('#')[0]; return `${base}#e=${kode}&n=${niva}&h=${hull.join(',')}`; }
-function lenke(e){ return lenkeFor(e.kode,e.niva,plan(e)); }
+function rundeStr(){ return Math.min(99,+$('#perRunde').value||4); }
+function lenkeFor(kode,niva,hull){ const base=location.href.split('#')[0]; return `${base}#e=${kode}&n=${niva}&r=${rundeStr()}&h=${hull.join(',')}`; }
+function lenke(e){ return lenkeFor(e.kode,e.niva,e.hull); }
 function visTabell(){
   const rader=ELEVER.map((e,i)=>{
     const flagg=e.poeng===0?'<span class="flag x">ikke gjennomført?</span>':e.hale>=9?`<span class="flag u">${e.hale} feil på rad til slutt – sjekk</span>`:'';
@@ -681,7 +682,7 @@ function visTabell(){
     <td>${e.poeng===0?'<span style="color:var(--muted)">Ingen plan – ta testen på nytt</span>':`<div class="chips">${p.map(k=>`<span class="chip">${esc(F[k].navn)}</span>`).join('')}${e.hull.length>p.length?`<span class="chip" style="color:var(--muted)">+${e.hull.length-p.length} senere</span>`:''}${!e.hull.length?'<span class="chip">Ingen hull – gi utfordringer!</span>':''}</div>`}</td>
     <td style="white-space:nowrap">${e.poeng>0&&e.hull.length?`<button class="btn sek" data-i="${i}" data-a="kopi">Kopier lenke</button> <button class="btn sek" data-i="${i}" data-a="apne">Åpne</button>`:''}</td></tr>`;
   }).join('');
-  $('#tabell').innerHTML=`<tr><th>Elev</th><th>Poeng</th><th>Første runde i løypa</th><th></th></tr>${rader}`;
+  $('#tabell').innerHTML=`<tr><th>Elev</th><th>Poeng</th><th>Første runde i løypa (resten låses opp underveis)</th><th></th></tr>${rader}`;
   $('#tabell').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const e=ELEVER[+b.dataset.i]; const l=lenke(e);
     if(b.dataset.a==='apne') window.open(l,'_blank');
@@ -707,7 +708,7 @@ function skrivKort(){
   const k=$('#kort'); k.innerHTML='';
   ELEVER.filter(e=>e.poeng>0&&e.hull.length).forEach(e=>{
     const d=document.createElement('div'); d.className='ekort';
-    d.innerHTML=`<div class="qr"></div><div><b>${esc(e.navn)}</b><br><small>Tetteløypa · kode ${e.kode}</small><br><small>${plan(e).map(x=>esc(F[x].navn)).join(' · ')}</small></div>`;
+    d.innerHTML=`<div class="qr"></div><div><b>${esc(e.navn)}</b><br><small>Tetteløypa · kode ${e.kode}</small><br><small>Første runde: ${plan(e).map(x=>esc(F[x].navn)).join(' · ')}${e.hull.length>plan(e).length?` (+${e.hull.length-plan(e).length} senere)`:''}</small></div>`;
     k.appendChild(d);
     try{ new QRCode(d.querySelector('.qr'),{text:lenke(e),width:256,height:256,correctLevel:QRCode.CorrectLevel.M}); }catch(err){}
   });
@@ -715,41 +716,60 @@ function skrivKort(){
 }
 
 // ---------- ELEVDEL ----------
-let S, HULL, KODE, NIV=7;
-function startElev(kode, hull, niva){
-  KODE=kode; HULL=hull; NIV=niva||7;
+// Runde 1: R ferdigheter. Hver runde etter det: R−1 nye + 1 repetisjon av en ferdighet som allerede er tettet.
+let S, HULL, KODE, NIV=7, R=4;
+const nyStatus=()=>({fase:'sjekk',n:0,riktig:0,rekke:0});
+function startElev(kode, hull, niva, r){
+  KODE=kode; HULL=hull; NIV=niva||7; R=Math.max(1,r||hull.length);
   $('#elev').classList.remove('hidden');
   const nokkel='tetteloypa_'+kode+'_'+hull.join(',');
-  S=hent(nokkel)||{status:{},i:0};
-  S.nokkel=nokkel;
+  S=hent(nokkel)||{status:{}};
+  S.nokkel=nokkel; S.sistRep=S.sistRep||{}; S.rundeNr=S.rundeNr||1;
   if(!hull.length){ $('#oppg').innerHTML='<p>Denne lenken har ingen øvinger. Spør læreren din om en ny lenke.</p>'; return; }
-  hull.forEach(k=>{ if(!S.status[k]) S.status[k]={fase:'sjekk',n:0,riktig:0,rekke:0}; });
-  nesteFerdighet();
+  hull.forEach(k=>{ if(!S.status[k]) S.status[k]=nyStatus(); });
+  if(!S.runde) S.runde=hull.filter(k=>S.status[k].fase!=='mestret').slice(0,R).map(k=>({k}));
+  neste();
+}
+const tettet=()=>HULL.filter(k=>S.status[k].fase==='mestret');
+const stFor=it=>it.rep?it.st:S.status[it.k];
+const ferdigItem=it=>stFor(it).fase==='mestret';
+function lagRunde(){
+  const nye=HULL.filter(k=>S.status[k].fase!=='mestret'&&!S.runde.some(it=>!it.rep&&it.k===k));
+  if(!nye.length) return false;
+  const runde=nye.slice(0,R>1?R-1:1).map(k=>({k}));
+  if(R>1){ const kand=tettet(); if(kand.length){ // den som er repetert sjeldnest / lengst siden
+    const k=kand.slice().sort((a,b)=>(S.sistRep[a]||0)-(S.sistRep[b]||0)||HULL.indexOf(a)-HULL.indexOf(b))[0];
+    runde.push({k,rep:true,st:nyStatus()}); } }
+  S.runde=runde; S.rundeNr++; return true;
 }
 function tegnLoype(){
-  $('#loype').innerHTML=HULL.map((k,i)=>{const st=S.status[k]; const cls=st.fase==='mestret'?'ok':k===S.aktiv?'na':''; return `<div class="node ${cls}"><span class="dot">${st.fase==='mestret'?'✓':i+1}</span>${esc(F[k].navn)}</div>`}).join('');
+  const t=tettet().length;
+  $('#loype').innerHTML=`<div style="width:100%;color:var(--muted);font-size:15px">Runde ${S.rundeNr} · ${t} av ${HULL.length} ferdigheter tettet</div>`+
+   S.runde.map((it,i)=>{const ok=ferdigItem(it); const cls=ok?'ok':it===S.aktiv?'na':''; return `<div class="node ${cls}"><span class="dot">${ok?'✓':it.rep?'🔁':i+1}</span>${it.rep?'Repetisjon: ':''}${esc(F[it.k].navn)}</div>`}).join('');
 }
-function nesteFerdighet(){
-  S.aktiv=HULL.find(k=>S.status[k].fase!=='mestret');
+function neste(){
+  S.aktiv=S.runde.find(it=>!ferdigItem(it));
   lagre(S.nokkel,S); tegnLoype();
-  if(!S.aktiv){
-    $('#oppg').innerHTML=`<div style="text-align:center"><div class="big">🏆</div><h2>Hele løypa er fullført!</h2><p>Du har tettet alle hullene i denne runden. Si fra til læreren din.</p><button class="btn" id="repeter">Øv litt til på alt</button></div>`;
-    $('#repeter').onclick=()=>{ HULL.forEach(k=>S.status[k]={fase:'ov',n:0,riktig:0,rekke:0,repetisjon:true}); nesteFerdighet(); };
+  if(S.aktiv) return nyOppgave();
+  if(HULL.some(k=>S.status[k].fase!=='mestret')){
+    $('#oppg').innerHTML=`<div style="text-align:center"><div class="big">🎉</div><h2>Runde ${S.rundeNr} er ferdig!</h2><p>Nye ferdigheter er låst opp – og én du har tettet før, får du repetere.</p><button class="btn" id="nyRunde">Start neste runde</button></div>`;
+    $('#nyRunde').onclick=()=>{ lagRunde(); neste(); };
     return;
   }
-  nyOppgave();
+  $('#oppg').innerHTML=`<div style="text-align:center"><div class="big">🏆</div><h2>Hele løypa er fullført!</h2><p>Du har tettet alle ${HULL.length} hullene. Si fra til læreren din.</p><button class="btn" id="repeter">Øv litt til på alt</button></div>`;
+  $('#repeter').onclick=()=>{ S.runde=HULL.map(k=>({k,rep:true,st:nyStatus()})); S.rundeNr++; neste(); };
 }
 let O;
 function nyOppgave(){
-  const k=S.aktiv, st=S.status[k];
+  const it=S.aktiv, k=it.k, st=stFor(it);
   O=F[k].gen(NIV); O.k=k;
-  const fase=st.fase==='sjekk'?`Sjekk ${st.n+1} av 3 – vi ser hva du kan fra før`:`Øving – ${4-st.rekke} ${4-st.rekke===1?'riktig':'riktige'} på rad igjen`;
+  const fase=st.fase==='sjekk'?(it.rep?`Repetisjon ${st.n+1} av 3 – sitter det fortsatt?`:`Sjekk ${st.n+1} av 3 – vi ser hva du kan fra før`):`Øving – ${4-st.rekke} ${4-st.rekke===1?'riktig':'riktige'} på rad igjen`;
   let inn='';
   if(O.type==='tall') inn=`<div class="svar"><input id="inp" inputmode="decimal" autocomplete="off" aria-label="Svar"><button class="btn" id="ok">Sjekk</button></div>`;
   if(O.type==='valg') inn=`<div class="mc">${O.valg.map(v=>`<button data-v="${esc(v)}">${O.visBrok&&/^\d+\/\d+$/.test(v)?brok(...v.split('/')):esc(v)}</button>`).join('')}</div>`;
   if(O.type==='brok') inn=`<div class="svar"><div class="frac"><input id="t" class="lit" inputmode="numeric" aria-label="Teller"><hr><input id="n" class="lit" inputmode="numeric" aria-label="Nevner"></div><button class="btn" id="ok">Sjekk</button></div>`;
   if(O.type==='dele') inn=`<div class="svar"><input id="a" class="lit" inputmode="numeric" aria-label="Tallet som skal deles"><span class="big" style="font-size:30px">:</span><input id="b" class="lit" inputmode="numeric" aria-label="Tallet du deler på"><span style="font-size:26px">= ${O.svar}</span><button class="btn" id="ok">Sjekk</button></div>`;
-  $('#oppg').innerHTML=`<div class="fase">${esc(F[k].navn)} · ${fase}</div>
+  $('#oppg').innerHTML=`<div class="fase">${it.rep?'🔁 ':''}${esc(F[k].navn)} · ${fase}</div>
     ${st.fase==='ov'?`<div class="streak">${[0,1,2,3].map(i=>`<i class="${i<st.rekke?'on':''}"></i>`).join('')}</div>`:''}
     <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="tekst" style="flex:1">${O.tekst}</div>${'speechSynthesis' in window?'<button class="btn sek" id="les" title="Les opp" aria-label="Les opp oppgaven" style="margin-top:10px">🔊</button>':''}</div>${O.svg||''}${inn}<div id="tb"></div>
     ${st.fase==='ov'?`<button class="btn sek" id="hintBtn" style="margin-top:14px">💡 Hint</button><div id="hintBoks"></div>`:''}`;
@@ -775,25 +795,30 @@ function lesOpp(el){
 }
 function svar(v){
   if((O.type==='tall'&&!String(v).trim())||(Array.isArray(v)&&v.some(x=>!String(x).trim()))) return;
-  const st=S.status[O.k]; const r=sjekk(O,v);
+  const it=S.aktiv, st=stFor(it); const r=sjekk(O,v);
   $('#oppg').querySelectorAll('input,.mc button,#ok').forEach(x=>x.disabled=true);
   if(st.fase==='sjekk'){
     st.n++; if(r) st.riktig++;
-    if(st.n>=3){ if(st.riktig===3){ st.fase='mestret'; return ferdig(true,true); } st.fase='ov'; st.rekke=0; }
-  } else { st.rekke=r?st.rekke+1:0; if(st.rekke>=4){ st.fase='mestret'; return ferdig(r,false); } }
+    const krav=it.rep?2:3; // repetisjon: 2 av 3 holder
+    if(st.n>=3||st.riktig>=krav&&it.rep&&st.n>=2&&st.n-st.riktig===0){
+      if(st.riktig>=krav){ st.fase='mestret'; if(it.rep) S.sistRep[it.k]=Date.now(); return ferdig(it.rep?'rep':'sjekk'); }
+      st.fase='ov'; st.rekke=0;
+    }
+  } else { st.rekke=r?st.rekke+1:0; if(st.rekke>=4){ st.fase='mestret'; if(it.rep) S.sistRep[it.k]=Date.now(); return ferdig('ov'); } }
   lagre(S.nokkel,S);
   $('#tb').innerHTML=r?`<div class="tilbake ok">✔ Riktig!</div>`:`<div class="tilbake feil">Ikke helt. ${O.losning}</div>${st.fase==='ov'?`<div class="hint">${O.hint}</div>`:''}`;
   $('#tb').insertAdjacentHTML('beforeend',`<button class="btn" id="neste" style="margin-top:14px">Neste</button>`);
   $('#neste').onclick=nyOppgave; $('#neste').focus();
 }
-function ferdig(r,fraSjekk){
+function ferdig(hvordan){
   lagre(S.nokkel,S); $('#hintBtn')?.remove(); $('#hintBoks')?.remove();
-  $('#tb').innerHTML=`<div class="tilbake ok">${fraSjekk?'⭐ Du kunne dette allerede! Videre til neste.':'⭐ Fire riktige på rad – denne er tettet!'}</div><button class="btn" id="neste" style="margin-top:14px">Videre</button>`;
-  $('#neste').onclick=nesteFerdighet; $('#neste').focus(); tegnLoype();
+  const t={sjekk:'⭐ Du kunne dette allerede! Videre til neste.',rep:'⭐ Det sitter fortsatt! Bra jobba.',ov:'⭐ Fire riktige på rad – denne er tettet!'}[hvordan];
+  $('#tb').innerHTML=`<div class="tilbake ok">${t}</div><button class="btn" id="neste" style="margin-top:14px">Videre</button>`;
+  $('#neste').onclick=neste; $('#neste').focus(); tegnLoype();
 }
 // ---------- Ruting (til slutt, når alt er definert) ----------
 const hash=new URLSearchParams(location.hash.slice(1));
-if(hash.get('e')) startElev(hash.get('e'), (hash.get('h')||'').split(',').filter(k=>F[k]), +hash.get('n')||7);
+if(hash.get('e')) startElev(hash.get('e'), (hash.get('h')||'').split(',').filter(k=>F[k]), +hash.get('n')||7, +hash.get('r')||0);
 else $('#laerer').classList.remove('hidden');
 window.addEventListener('hashchange',()=>location.reload());
 </script>
