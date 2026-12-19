@@ -26,7 +26,8 @@
     dinodalen:  { navn: 'Dinodalen',  prefikser: ['dinodalen-'] },   // Dinoparken i ny drakt: elvedal og seks andre dinoer
     lyslaget:   { navn: 'Lyslaget',   prefikser: ['kl-', 'rv-', 'ru-', 'lysbase-'] },  // lysbase- = selve verdenen (basen.html)
     sakuradalen: { navn: 'Sakuradalen', prefikser: ['sakuradalen-'] },  // monsterverdenen: fange, trene og dyste (25.11.2026)
-    opprykk:    { navn: 'Opprykk', prefikser: ['opprykk-'] }              // skreddersydd fotballverden (17.12.2026)
+    opprykk:    { navn: 'Opprykk', prefikser: ['opprykk-'] },             // skreddersydd fotballverden (17.12.2026)
+    mattesloyfa: { navn: 'Mattesløyfa', prefikser: ['msk-'] }             // Mattesløyfa for klassen, mattesloyfa/klasse.html (19.12.2026)
   };
   var me = document.currentScript;
   var verden = me && me.getAttribute('data-verden');

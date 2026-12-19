@@ -188,7 +188,7 @@ code{background:#0f2a2b;padding:2px 6px;border-radius:6px;font-size:.92em;word-b
       <h2>Ny elev</h2>
       <form id="nyElev" class="rad">
         <div><label for="navn">Navn (bare for deg)</label><input id="navn" maxlength="40" placeholder="Fornavn eller kallenavn" required></div>
-        <div><label for="verden">Verden</label><select id="verden"><option value="dinoparken">Dinoparken</option><option value="dinoparken2">Dinoparken – lyder, venner og klosser</option><option value="dinodalen">Dinodalen</option><option value="lyslaget">Lyslaget</option><option value="sakuradalen">Sakuradalen</option><option value="opprykk">Opprykk (fotball)</option></select></div>
+        <div><label for="verden">Verden</label><select id="verden"><option value="dinoparken">Dinoparken</option><option value="dinoparken2">Dinoparken – lyder, venner og klosser</option><option value="dinodalen">Dinodalen</option><option value="lyslaget">Lyslaget</option><option value="sakuradalen">Sakuradalen</option><option value="opprykk">Opprykk (fotball)</option><option value="mattesloyfa">Mattesløyfa (klassen)</option></select></div>
         <button class="hoved" type="submit">Lag elevkode</button>
       </form>
       <p class="liten" style="margin:10px 0 0">Navnet lagres bare på din konto, og eleven ser det aldri. Bruk gjerne kallenavn eller fornavn. Framgangen lagres under koden, uten navn.</p>
@@ -287,7 +287,7 @@ code{background:#0f2a2b;padding:2px 6px;border-radius:6px;font-size:.92em;word-b
 'use strict';
 var CFG = window.TAVLELOFTET_FIREBASE;
 var FB = '10.12.2';
-var VERDENER = { dinoparken: 'Dinoparken', dinoparken2: 'Dinoparken – lyder, venner og klosser', dinodalen: 'Dinodalen', lyslaget: 'Lyslaget', sakuradalen: 'Sakuradalen', opprykk: 'Opprykk (fotball)' };
+var VERDENER = { dinoparken: 'Dinoparken', dinoparken2: 'Dinoparken – lyder, venner og klosser', dinodalen: 'Dinodalen', lyslaget: 'Lyslaget', sakuradalen: 'Sakuradalen', opprykk: 'Opprykk (fotball)', mattesloyfa: 'Mattesløyfa (klassen)' };
 /* Oppgavepakke for verdener som har det. Lagres sammen med elevens framgang rett etter at koden er laget. */
 var PAKKE = { dinoparken2: { nokkel: 'dp2-pakke', verdi: 'lyd-venner-klosser' } };
 var ALFABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -304,6 +304,9 @@ var BREV = {
   dinodalen: { rapport: true,
     intro: 'Dinodalen er en læringsverden der eleven bygger sin egen dinosaurpark i en elvedal. Parken vokser bare når eleven løser oppgaver, så øving og spill henger sammen hele veien.',
     om: '<p>I hver innhegning står fem stasjoner med oppgaver: klokka, penger, 10-er-venner, lyder i ord og å lese ord. Oppgavene leses opp.</p><p>I Utkikkstårnet skriver eleven fem setninger som begynner med «Jeg ser» til et myldrebilde. <b>Den oppgaven trenger en voksen:</b> du leser setningene sammen med eleven og holder «Godkjenn» inne. Setningene lagres bare til de er godkjent.</p><p>Riktige svar gir mynter. Myntene brukes til nye områder og egg som klekkes. Når eleven har 8 riktige av de 10 siste på et nivå, kommer en stjerne og et nytt nivå. Det er det samme som et nådd mål i rapporten.</p><p>Voksenmenyen i verdenen åpnes med voksenkoden over, og lar deg velge startnivå for hvert tema.</p>' },
+  mattesloyfa: { rapport: true,
+    intro: 'Mattesløyfa er en matteløype for 1. til 7. trinn. Den finner ut hva eleven kan, øver akkurat der det trengs, og tar det fram igjen før det glemmes.',
+    om: '<p>Første gang tar eleven en kort kartlegging på rundt ti oppgaver. Deretter jobber eleven i økter på åtte oppgaver. Hver ferdighet har en trapp fra Oppdag til Utvid, og det eleven har mestret, kommer tilbake etter 1, 3, 7 og 14 dager.</p><p>Bommer eleven, får eleven et tips og et nytt forsøk. Vanlige tankefeil blir registrert, slik at læreren ser hva som går igjen i klassen.</p>' },
   opprykk: { rapport: true,
     intro: 'Opprykk er en læringsverden der eleven er manager for sin egen fotballklubb. Klubben blir bare bedre når eleven løser oppgaver, så øving og spill henger sammen hele veien.',
     om: '<p>Før hver kamp setter treneren opp en treningsøkt på tre stasjoner: alltid én norskstasjon og to ulike mattestasjoner. Slik blir det variasjon, og eleven blir ikke sittende med én type oppgaver. Seks stasjoner: pluss og minus med 2 og 3 sifre (Oppstilling med klosser), hoderegning med tierovergang, gangetabellen én tabell om gangen, matteord som tilsammen, det dobbelte og halvparten, stor og liten bokstav, og «Jeg ser»-setninger til et bilde.</p><p>Oppgavene kan leses opp. Når eleven har 8 riktige av de 10 siste på et nivå, kommer neste nivå og et merke. Kapteinen i laget er eleven selv, og blir bedre for hvert nytt nivå.</p><p><b>«Jeg ser» trenger en voksen:</b> du leser setningene sammen med eleven og holder «Godkjenn» inne. Er ingen voksen der, kan eleven bytte stasjonen. I innstillingene (tannhjulet, hold inne) kan du velge nivå per stasjon, slå av stasjoner og la «Jeg ser» skrives for hånd på ark.</p>' },
@@ -413,6 +416,9 @@ function sammendrag(verden, data){
   var n = Object.keys(data).length;
   if (verden === 'dinoparken' || verden === 'dinoparken2' || verden === 'dinodalen') {
     try { var st = JSON.parse(data[{ dinoparken2: 'dp2-v8', dinodalen: 'dinodalen-v1' }[verden] || 'dinoparken-v8']); if (st) return '🪙 ' + (st.coins || 0) + ' · områder ' + ((st.owned || []).length) + ' av 6'; } catch (e) {}
+  }
+  if (verden === 'mattesloyfa') {
+    try { var ms = JSON.parse(data['msk-tilstand']), mb = ms && ms.barn && ms.barn[0]; if (mb) { var mf = mb.S.ferd || {}, mm = Object.keys(mf).filter(function(k){ return mf[k].mestret; }).length; return mb.S.kartlagt ? '🎀 mestret ' + mm + ' · økter ' + (mb.S.okter || 0) : '🎀 ikke kartlagt ennå'; } } catch (e) {}
   }
   if (verden === 'opprykk') {
     try { var op = JSON.parse(data['opprykk-spill']); if (op) return '🪙 ' + (op.mynter || 0) + ' · liga ' + ((op.liga || 0) + 1) + ' av 8 · oppgaver ' + (op.oppg || 0) + ' · merker ' + ((op.merker || []).length); } catch (e) {}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Klasseoversikt · Mattesløyfa</title>
+<script src="../js/tavleloftet-firebase.js"></script>
+<script src="klasse-data.js"></script>
+<!--
+  LÆRERSIDEN for Mattesløyfa i klassen (mattesloyfa/klasse.html).
+  Leser elevene med verden «mattesloyfa» fra kontoen din i admin.html (navnene ligger bare der),
+  og henter framgang og svarlogg for hver elevkode fra skyen.
+  ?demo viser oppdiktede elever, så du kan se siden uten innlogging.
+  CSV-eksporten har ingen navn og ingen koder: elevene heter E01, E02 … i rekkefølgen her.
+-->
+<style>
+@font-face{font-family:'Lexend';font-weight:400;font-display:swap;src:url(fonts/lexend-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-weight:700;font-display:swap;src:url(fonts/lexend-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format('woff2')}
+:root{--bg:#eef3f0;--card:#fff;--ink:#16302b;--quiet:#56706a;--trail:#1f6f5c;--soft:#d6e9e2;--marker:#d8452b;--sun:#f2b632;--line:#c6d4cf;--good:#1f7a4d;--warn:#b3541e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,Verdana,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1,h2{font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:600;margin:0;line-height:1.15}
+h1{font-size:30px}h2{font-size:22px}
+.sub,.quiet{color:var(--quiet);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select,a.knapp{font:inherit;color:inherit;cursor:pointer;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:8px 14px;text-decoration:none}
+button.hoved{background:var(--trail);border-color:var(--trail);color:#fff;font-weight:700}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tall{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tall div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column}
+.tall strong{font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.tall span{font-size:13px;color:var(--quiet)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--quiet);font-weight:700;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}th.n{text-align:right}
+tr:hover td{background:#f6faf8}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;border:2px solid var(--line);color:var(--quiet);white-space:nowrap}
+.chip.bra{border-color:var(--good);color:var(--good)}.chip.obs{border-color:var(--warn);color:var(--warn)}.chip.sol{border-color:var(--sun);color:var(--ink)}
+.prikk{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.bar{display:inline-block;width:90px;height:10px;border-radius:999px;background:var(--soft);overflow:hidden;vertical-align:middle;margin-right:6px}
+.bar i{display:block;height:100%;background:var(--trail)}
+.kart{border-collapse:separate;border-spacing:2px;font-size:12px}
+.kart th{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:400;color:var(--ink);padding:4px 2px;max-height:170px;white-space:nowrap;vertical-align:bottom;text-align:left}
+.kart td{width:22px;height:22px;padding:0;border:0;border-radius:4px;text-align:center;font-size:11px}
+.kart td.navn{width:auto;padding:0 8px 0 0;white-space:nowrap;font-size:13px;text-align:left}
+.k-m{background:var(--trail);color:#fff}.k-a{background:#a9cfc2}.k-n{background:var(--sun)}.k-s{background:#f3b39c}.k-r{background:#7fa7e8}.k-t{background:#eef1ef}
+.nokkel{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.nokkel span{display:inline-flex;align-items:center;gap:6px}.nokkel i{width:14px;height:14px;border-radius:4px;display:inline-block}
+details{border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:700}
+.eks{font-size:13px;color:var(--quiet);margin:4px 0 0;padding-left:18px}
+.melding{padding:10px 14px;border-radius:10px;background:#FFF3C4;border:1px solid #e8d48a}
+.melding.feil{background:#fde4dc;border-color:#f0a98f}
+[hidden]{display:none!important}
+@media print{button,select,.ikkeprint{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Klasseoversikt · Mattesløyfa</h1><p class="sub" id="status">Laster …</p></div>
+    <div class="row ikkeprint">
+      <label class="quiet">Periode <select id="periode"><option value="7">Siste 7 dager</option><option value="30" selected>Siste 30 dager</option><option value="0">Alt</option></select></label>
+      <button type="button" id="oppdater">Oppdater</button>
+      <button type="button" class="hoved" id="csv">Last ned svar (CSV)</button>
+    </div>
+  </header>
+  <div id="mld"></div>
+  <section class="card" id="innlogging" hidden>
+    <h2>Logg inn</h2>
+    <p>Lærersiden bruker samme innlogging som <a href="../admin.html">adminsiden</a>. Logg inn der, eller med Google her, og trykk Oppdater.</p>
+    <div><button type="button" class="hoved" id="google">Logg inn med Google</button></div>
+    <p class="quiet">Vil du bare se hvordan siden ser ut? <a href="?demo">Åpne med oppdiktede elever</a>.</p>
+  </section>
+  <div id="innhold"></div>
+</div>
+<script>
+(function(){
+'use strict';
+var CFG = window.TAVLELOFTET_FIREBASE, D = window.MSK_DATA, FB = '10.12.2';
+var DEMO = /[?&]demo\b/.test(location.search);
+var $ = function(id){ return document.getElementById(id); };
+var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var FERD = D.ferd, F = {}; FERD.forEach(function(f, ix){ f.ix = ix; F[f.id] = f; });
+var KOL = ['tid','ferdighet','niva','modus','forsok','riktig','tankefeil','sekunder','video','ordbank','oppgave','svar'];
+var MODUS = { k: 'kartlegging', n: 'ny', r: 'repetisjon', e: 'ekstra' };
+var elever = [];      // { navn, kode, voksenkode, S, svar: [...], sist }
+var auth = null, db = null;
+
+function melding(t, feil){ $('mld').innerHTML = t ? '<div class="melding' + (feil ? ' feil' : '') + '" role="status">' + t + '</div>' : ''; }
+function last(src){ return new Promise(function(ok, nei){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = nei; document.head.appendChild(s); }); }
+function lesJSON(t){ try { return JSON.parse(t); } catch (e) { return null; } }
+function pst(a, b){ return b ? Math.round(a / b * 100) : null; }
+function dato(sek){ var d = new Date(sek * 1000); return d.toLocaleDateString('nb-NO', { day: 'numeric', month: 'short' }); }
+function median(a){ if (!a.length) return null; a = a.slice().sort(function(x, y){ return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2); }
+
+/* ---------- henting ---------- */
+function fraSky(kode, info, sky){
+  var data = (sky && sky.data) || {}, t = lesJSON(data['msk-tilstand']), l = lesJSON(data['msk-svar']);
+  var b = t && t.barn && t.barn[0];
+  return { navn: info.navn || '?', kode: kode, voksenkode: info.voksenkode, S: b ? b.S : null, svar: l && Array.isArray(l.r) ? l.r : [], sist: sky && sky.oppdatert ? Math.round(sky.oppdatert / 1000) : null };
+}
+function hentAlt(){
+  if (DEMO) { elever = demoElever(); tegn(); return; }
+  if (!db || !auth.currentUser) return;
+  $('status').textContent = 'Henter elever …';
+  db.ref('voksne/' + auth.currentUser.uid + '/elever').get().then(function(s){
+    var alle = s.val() || {}, koder = Object.keys(alle).filter(function(k){ return alle[k].verden === 'mattesloyfa'; });
+    return Promise.all(koder.map(function(k){
+      return db.ref('elever/' + k).get().then(function(x){ return fraSky(k, alle[k], x.val()); }, function(){ return fraSky(k, alle[k], null); });
+    }));
+  }).then(function(liste){
+    elever = liste.sort(function(a, b){ return a.navn.localeCompare(b.navn, 'nb'); });
+    melding(elever.length ? '' : 'Ingen elever i Mattesløyfa ennå. Lag elevkoder på <a href="../admin.html">adminsiden</a> og velg verdenen «Mattesløyfa (klassen)».');
+    tegn();
+  }).catch(function(){ melding('Fikk ikke hentet elevene. Er du logget inn med riktig konto?', true); $('status').textContent = ''; });
+}
+function start(){
+  if (DEMO) { melding('Dette er <strong>oppdiktede elever</strong>, laget for å vise hvordan siden ser ut. <a href="oversikt.html">Til den ekte oversikten</a>.'); hentAlt(); return; }
+  if (!CFG || !CFG.databaseURL) { melding('Firebase er ikke satt opp i js/tavleloftet-firebase.js.', true); return; }
+  last('https://www.gstatic.com/firebasejs/' + FB + '/firebase-app-compat.js')
+    .then(function(){ return Promise.all([last('https://www.gstatic.com/firebasejs/' + FB + '/firebase-auth-compat.js'), last('https://www.gstatic.com/firebasejs/' + FB + '/firebase-database-compat.js')]); })
+    .then(function(){
+      firebase.initializeApp(CFG); auth = firebase.auth(); db = firebase.database();
+      auth.onAuthStateChanged(function(u){
+        $('innlogging').hidden = !!u;
+        if (!u) { $('status').textContent = 'Ikke logget inn'; $('innhold').innerHTML = ''; return; }
+        hentAlt();
+      });
+    })
+    .catch(function(){ melding('Klarte ikke å laste Firebase. Sjekk nettet.', true); });
+}
+$('google').onclick = function(){ auth && auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(){ melding('Google-innloggingen ble avbrutt.', true); }); };
+$('oppdater').onclick = hentAlt;
+$('periode').onchange = tegn;
+
+/* ---------- beregning ---------- */
+function fra(){ var d = +$('periode').value; return d ? Date.now() / 1000 - d * 86400 : 0; }
+function rader(e){ var f = fra(); return e.svar.filter(function(r){ return r[0] >= f; }); }
+function naa(S){ if (!S || !S.kartlagt) return null; for (var i = 0; i < FERD.length; i++) { var s = S.ferd[FERD[i].id]; if (s && !s.mestret && !s.antatt) return FERD[i]; } return null; }
+function status(S, id){
+  var s = S && S.ferd[id]; if (!S || !S.kartlagt || !s) return 't';
+  if (s.mestret) return 'm'; if (s.svak) return 's'; if (naa(S) && naa(S).id === id) return 'n'; if (s.antatt) return 'a';
+  return (s.i > 0 || s.forsok > 0) ? 'r' : 't';
+}
+var STATUSTEKST = { m: 'Mestret', a: 'Antatt (kartlegging)', n: 'Jobber her nå', s: 'Mulig hull', r: 'Påbegynt', t: 'Ikke startet' };
+
+/* ---------- visning ---------- */
+function tegn(){
+  var f = fra(), alle = [], aktive = 0;
+  elever.forEach(function(e, ix){ e.alias = 'E' + String(ix + 1).padStart(2, '0'); var r = rader(e); if (r.length) aktive++; r.forEach(function(x){ alle.push({ e: e, r: x }); }); });
+  var forste = alle.filter(function(x){ return x.r[4] === 1 && x.r[3] !== 'k'; }), rett = forste.filter(function(x){ return x.r[5]; }).length;
+  var kartlagt = elever.filter(function(e){ return e.S && e.S.kartlagt; }).length;
+  $('status').textContent = elever.length + ' elever · oppdatert ' + new Date().toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' }) + ' · oppgavedata fra ' + D.laget;
+  var h = '<section class="tall">' +
+    '<div><strong>' + aktive + ' av ' + elever.length + '</strong><span>elever aktive i perioden</span></div>' +
+    '<div><strong>' + kartlagt + '</strong><span>har tatt kartleggingen</span></div>' +
+    '<div><strong>' + forste.length + '</strong><span>oppgaver løst (uten kartlegging)</span></div>' +
+    '<div><strong>' + (forste.length ? pst(rett, forste.length) + ' %' : '–') + '</strong><span>riktig på første forsøk</span></div></section>';
+  h += elevTabell() + tankefeil(alle) + klassekart() + kvalitet(alle) + utenTag(alle);
+  h += '<p class="quiet">Mestring betyr at eleven har klart alle nivåene i trappa for ferdigheten (3 riktige av de 4 siste på hvert nivå). «Antatt» betyr at kartleggingen tyder på at ferdigheten sitter, men eleven har ikke vist det i løypa ennå. Tall for riktig på første forsøk teller ikke med kartleggingen.</p>';
+  $('innhold').innerHTML = h;
+}
+
+function elevTabell(){
+  var h = '<section class="card"><h2>Elevene</h2><div class="tablewrap"><table><thead><tr><th>Elev</th><th>Jobber med nå</th><th class="n">Mestret</th><th class="n">Mulige hull</th><th class="n">Oppgaver</th><th class="n">Riktig 1. forsøk</th><th>Vanligste tankefeil</th><th>Sist aktiv</th><th class="ikkeprint"></th></tr></thead><tbody>';
+  elever.forEach(function(e){
+    var S = e.S, r = rader(e).filter(function(x){ return x[3] !== 'k'; }), f1 = r.filter(function(x){ return x[4] === 1; }), ok = f1.filter(function(x){ return x[5]; }).length;
+    var n = naa(S), m = S ? FERD.filter(function(x){ return S.ferd[x.id] && S.ferd[x.id].mestret; }).length : 0;
+    var hull = S ? FERD.filter(function(x){ return S.ferd[x.id] && S.ferd[x.id].svak; }) : [];
+    var tags = {}; rader(e).forEach(function(x){ if (x[6]) tags[x[6]] = (tags[x[6]] || 0) + 1; });
+    var topp = Object.keys(tags).sort(function(a, b){ return tags[b] - tags[a]; })[0];
+    var p = pst(ok, f1.length);
+    h += '<tr><td><strong>' + esc(e.navn) + '</strong><br><span class="quiet">' + e.alias + '</span></td>' +
+      '<td>' + (!S ? '<span class="chip">Ikke startet</span>' : !S.kartlagt ? '<span class="chip sol">Kartlegging ikke ferdig</span>' : n ? '<span class="prikk" style="background:' + n.farge + '"></span>' + esc(n.navn) + ' <span class="quiet">' + n.trinn + '. trinn</span>' : '<span class="chip bra">Hele løypa mestret</span>') + '</td>' +
+      '<td class="n">' + m + '</td>' +
+      '<td class="n" title="' + esc(hull.map(function(x){ return x.navn; }).join(', ')) + '">' + (hull.length ? '<span class="chip obs">' + hull.length + '</span>' : '0') + '</td>' +
+      '<td class="n">' + f1.length + '</td>' +
+      '<td class="n">' + (p == null ? '–' : '<span class="bar"><i style="width:' + p + '%"></i></span>' + p + ' %') + '</td>' +
+      '<td>' + (topp ? esc(feilNavn(topp)) + ' <span class="quiet">(' + tags[topp] + ')</span>' : '<span class="quiet">–</span>') + '</td>' +
+      '<td class="quiet">' + (e.sist ? dato(e.sist) : 'aldri') + '</td>' +
+      '<td class="ikkeprint">' + (e.voksenkode && !DEMO ? '<a href="../rapport.html?v=' + encodeURIComponent(e.voksenkode) + '">Rapport</a>' : '') + '</td></tr>';
+  });
+  return h + '</tbody></table></div></section>';
+}
+function feilNavn(tag){ return D.feil[tag] ? D.feil[tag][0] : tag; }
+
+function tankefeil(alle){
+  var t = {};
+  alle.forEach(function(x){ var g = x.r[6]; if (!g) return; var o = t[g] = t[g] || { n: 0, elever: {}, ferd: {} }; o.n++; o.elever[x.e.kode] = 1; o.ferd[x.r[1]] = (o.ferd[x.r[1]] || 0) + 1; });
+  var liste = Object.keys(t).sort(function(a, b){ return Object.keys(t[b].elever).length - Object.keys(t[a].elever).length || t[b].n - t[a].n; }).slice(0, 15);
+  var h = '<section class="card"><h2>Tankefeil som går igjen</h2><p class="quiet">Sortert etter hvor mange elever som har vist tankefeilen i perioden. Forslaget er hentet fra Mattesløyfas egne tips til hjemmet, og kan brukes som en felles samtale eller en stasjon i klasserommet.</p>';
+  if (!liste.length) return h + '<p class="quiet">Ingen registrerte tankefeil i perioden.</p></section>';
+  h += '<div class="tablewrap"><table><thead><tr><th class="n">Elever</th><th class="n">Ganger</th><th>Tankefeil</th><th>I ferdighetene</th><th>Forslag</th></tr></thead><tbody>';
+  liste.forEach(function(g){
+    var o = t[g], fs = Object.keys(o.ferd).sort(function(a, b){ return o.ferd[b] - o.ferd[a]; }).slice(0, 3);
+    h += '<tr><td class="n"><strong>' + Object.keys(o.elever).length + '</strong></td><td class="n">' + o.n + '</td><td>' + esc(feilNavn(g)) + '<br><span class="quiet">' + esc(g) + '</span></td><td>' + fs.map(function(id){ return esc(F[id] ? F[id].navn : id); }).join('<br>') + '</td><td class="quiet">' + esc(D.feil[g] ? D.feil[g][1] : '') + '</td></tr>';
+  });
+  return h + '</tbody></table></div></section>';
+}
+
+function klassekart(){
+  // Viser ferdighetene fra 5. trinn og oppover, pluss alle eldre der minst én elev har et hull eller jobber nå.
+  var vis = FERD.filter(function(f){
+    if (f.trinn >= 5) return true;
+    return elever.some(function(e){ var s = status(e.S, f.id); return s === 's' || s === 'n'; });
+  });
+  if (!elever.length) return '';
+  var h = '<section class="card"><h2>Klassekart</h2><p class="quiet">Én rad per elev, én kolonne per ferdighet. Ferdigheter fra 1.–4. trinn vises bare når en elev har et mulig hull eller jobber der.</p>' +
+    '<div class="nokkel">' + ['m','a','n','r','s','t'].map(function(k){ return '<span><i class="k-' + k + '"></i>' + STATUSTEKST[k] + '</span>'; }).join('') + '</div>' +
+    '<div class="tablewrap"><table class="kart"><thead><tr><td class="navn"></td>' + vis.map(function(f){ return '<th title="' + esc(f.navn + ' · ' + f.trinn + '. trinn · ' + f.omr) + '">' + esc(f.trinn + '. ' + f.navn) + '</th>'; }).join('') + '</tr></thead><tbody>';
+  elever.forEach(function(e){
+    h += '<tr><td class="navn">' + esc(e.navn) + '</td>' + vis.map(function(f){ var s = status(e.S, f.id); return '<td class="k-' + s + '" title="' + esc(e.navn + ': ' + f.navn + ' – ' + STATUSTEKST[s]) + '"></td>'; }).join('') + '</tr>';
+  });
+  h += '<tr><td class="navn quiet">Mestret</td>' + vis.map(function(f){ var n = elever.filter(function(e){ return status(e.S, f.id) === 'm'; }).length; return '<td class="quiet">' + (n || '') + '</td>'; }).join('') + '</tr>';
+  return h + '</tbody></table></div></section>';
+}
+
+/* Oppgaver som virker for lette eller for vanskelige: ferdighet + nivå med nok svar på første forsøk */
+function kvalitet(alle){
+  var g = {};
+  alle.forEach(function(x){ var r = x.r; if (r[4] !== 1 || r[3] === 'k') return; var k = r[1] + '|' + r[2]; var o = g[k] = g[k] || { id: r[1], niv: r[2], n: 0, ok: 0, sek: [], elever: {}, galt: {} };
+    o.n++; if (r[5]) o.ok++; if (r[7] != null) o.sek.push(r[7]); o.elever[x.e.kode] = 1; });
+  // feilsvar på andre forsøk og tankefeil teller ikke her, bare første forsøk
+  var liste = Object.keys(g).map(function(k){ return g[k]; }).filter(function(o){ return o.n >= 8; });
+  var lett = liste.filter(function(o){ return o.ok / o.n >= 0.95; }), vansk = liste.filter(function(o){ return o.ok / o.n <= 0.4; });
+  var rad = function(o){ return '<tr><td>' + esc(F[o.id] ? F[o.id].navn : o.id) + ' <span class="quiet">' + (F[o.id] ? F[o.id].trinn + '. trinn' : '') + '</span></td><td>' + esc(D.niv[o.niv] || o.niv) + '</td><td class="n">' + o.n + '</td><td class="n">' + Object.keys(o.elever).length + '</td><td class="n">' + pst(o.ok, o.n) + ' %</td><td class="n">' + (median(o.sek) == null ? '–' : median(o.sek) + ' s') + '</td></tr>'; };
+  var tab = function(l){ return '<div class="tablewrap"><table><thead><tr><th>Ferdighet</th><th>Nivå</th><th class="n">Svar</th><th class="n">Elever</th><th class="n">Riktig 1. forsøk</th><th class="n">Median tid</th></tr></thead><tbody>' + l.map(rad).join('') + '</tbody></table></div>'; };
+  var h = '<section class="card"><h2>Til forbedring av Mattesløyfa</h2><p class="quiet">Nivåer med minst 8 svar på første forsøk i perioden. Et nivå der nesten alle får det til, kan være for lett eller ha et svar som er lett å gjette. Et nivå der få får det til, kan ha et for stort hopp fra nivået før, eller en uklar tekst.</p>';
+  h += '<h3>Kanskje for vanskelig (40 % riktig eller mindre)</h3>' + (vansk.length ? tab(vansk.sort(function(a, b){ return a.ok / a.n - b.ok / b.n; })) : '<p class="quiet">Ingen ennå.</p>');
+  h += '<h3>Kanskje for lett (95 % riktig eller mer)</h3>' + (lett.length ? tab(lett.sort(function(a, b){ return b.n - a.n; })) : '<p class="quiet">Ingen ennå.</p>');
+  return h + '</section>';
+}
+
+/* Feilsvar uten kjent tankefeil: kandidater til nye tankefeil i oppgavene */
+function utenTag(alle){
+  var g = {};
+  alle.forEach(function(x){ var r = x.r; if (r[5] || r[6]) return; var o = g[r[1]] = g[r[1]] || { n: 0, eks: [] }; o.n++; if (o.eks.length < 6 && r[10]) o.eks.push(r); });
+  var ids = Object.keys(g).sort(function(a, b){ return g[b].n - g[a].n; }).slice(0, 12);
+  var h = '<section class="card"><h2>Feilsvar uten kjent tankefeil</h2><p class="quiet">Svar som var feil, men som ikke passet med noen av tankefeilene oppgaven kjenner. Går det samme feilsvaret igjen, er det en kandidat til en ny tankefeil med eget tips.</p>';
+  if (!ids.length) return h + '<p class="quiet">Ingen i perioden.</p></section>';
+  ids.forEach(function(id){
+    h += '<details><summary>' + esc(F[id] ? F[id].navn : id) + ' <span class="quiet">· ' + g[id].n + ' feilsvar</span></summary><ul class="eks">' +
+      g[id].eks.map(function(r){ return '<li>' + esc(r[10]) + ' <strong>Svar: ' + esc(r[11] || '–') + '</strong> (' + esc(D.niv[r[2]] || r[2]) + ', forsøk ' + r[4] + ')</li>'; }).join('') + '</ul></details>';
+  });
+  return h + '</section>';
+}
+
+/* ---------- CSV uten navn og koder ---------- */
+$('csv').onclick = function(){
+  if (!elever.length) { melding('Ingen data å laste ned ennå.'); return; }
+  var f = fra(), q = function(v){ v = v == null ? '' : String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  var linjer = [['elev', 'dato', 'klokke', 'ferdighet_id', 'ferdighet', 'trinn', 'niva', 'nivanavn', 'modus', 'forsok', 'riktig', 'tankefeil', 'sekunder', 'video', 'ordbank', 'oppgave', 'svar'].join(';')];
+  elever.forEach(function(e, ix){
+    var alias = 'E' + String(ix + 1).padStart(2, '0');
+    e.svar.filter(function(r){ return r[0] >= f; }).forEach(function(r){
+      var d = new Date(r[0] * 1000), fe = F[r[1]] || {};
+      linjer.push([alias, d.toISOString().slice(0, 10), d.toTimeString().slice(0, 5), r[1], fe.navn, fe.trinn, r[2], D.niv[r[2]], MODUS[r[3]] || r[3], r[4], r[5], r[6], r[7], r[8], r[9], r[10], r[11]].map(q).join(';'));
+    });
+  });
+  var blob = new Blob(['\ufeff' + linjer.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mattesloyfa-svar-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+
+/* ---------- demo: oppdiktede elever ---------- */
+function demoElever(){
+  var seed = 7; function rnd(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  var navn = ['Ada','Bilal','Cora','Dag','Ebba','Filip','Hedda','Iver','Jenny','Kasper','Lea','Magnus','Nora','Oliver','Pia','Sander','Tiril','Vetle','Yasmin','Åsmund'];
+  var tagger = Object.keys(D.feil), nå = Date.now() / 1000;
+  return navn.map(function(n, ix){
+    var front = Math.max(20, Math.min(FERD.length - 2, Math.round(95 + (rnd() - 0.5) * 50))), S = { kartlagt: ix !== 19, okter: 0, ferd: {} };
+    FERD.forEach(function(f, i){ S.ferd[f.id] = { mestret: i < front - 6 ? rnd() < 0.35 : i < front ? rnd() < 0.6 : false, antatt: i < front - 6, svak: i < front && i >= front - 6 && rnd() < 0.15, i: 0, forsok: 0 }; if (S.ferd[f.id].mestret) S.ferd[f.id].antatt = false; });
+    var svar = [];
+    if (S.kartlagt) for (var k = 0; k < 40 + rnd() * 160; k++) {
+      var f = FERD[Math.min(FERD.length - 1, front + Math.floor(rnd() * 6) - 2)], ok = rnd() < (f.krevende ? 0.55 : 0.75), tag = !ok && rnd() < 0.6 ? tagger[Math.floor(rnd() * 25)] : '';
+      svar.push([Math.round(nå - rnd() * 25 * 86400), f.id, f.niv[Math.floor(rnd() * f.niv.length)], k < 10 ? 'k' : rnd() < 0.2 ? 'r' : 'n', rnd() < 0.8 ? 1 : 2, ok ? 1 : 0, tag, Math.round(8 + rnd() * 70), 0, 0, ok ? '' : 'Eksempeloppgave i ' + f.navn.toLowerCase(), ok ? '' : String(Math.round(rnd() * 40))]);
+      if (ok) S.ferd[f.id].forsok++;
+    }
+    svar.sort(function(a, b){ return a[0] - b[0]; });
+    return { navn: n, kode: 'DEMO' + ix, voksenkode: '', S: S, svar: svar, sist: svar.length ? svar[svar.length - 1][0] : null };
+  });
+}
+
+start();
+})();
+</script>
+</body>
+</html>
