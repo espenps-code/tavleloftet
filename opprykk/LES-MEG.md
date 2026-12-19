@@ -34,6 +34,13 @@ fiskevann med ender, fyrtårn ytterst på et nes, havn med brygge, sjøbod og b�
 to seilbåter og måker. Det som beveger seg ligger i `KLOKKE` og står stille ved «redusert bevegelse».
 Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra før: `_backup/2026-12-17-opprykk/opprykk-index-foer-kart.html`.
 
+## Tekstur og båter (19.12.2026)
+- Gresset og veiene har tekstur: `tekstur('gress'|'grus')` tegner et lyst mønster på et lerret som
+  materialfargen farger. Bruker Math.random, så det faste frøet for kartet (trær osv.) ikke flytter seg.
+  Veibåndene har uv langs veien, så grusen følger svingene.
+- Brygga er 19 lang, og båtene ligger ved 12,5 og 16,5, utenfor sandgrunnen (som går 7,5 ut fra kysten).
+- Seilbåtene ute på havet peker baugen dit de seiler.
+
 ## Stemmen i kampen (19.12.2026)
 - Når et klipp blir avbrutt av et nytt, leser ikke PC-stemmen det avbrutte lenger (`siNr` i `si()`).
   Før skjedde det ved «Spol fram», og da kom «Riktig! Et kjempeskudd, men keeperen reddet.» med PC-stemme.
