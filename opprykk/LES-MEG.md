@@ -40,18 +40,24 @@ Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra f�
   Veibåndene har uv langs veien, så grusen følger svingene.
 - Brygga er 19 lang, og båtene ligger ved 12,5 og 16,5, utenfor sandgrunnen (som går 7,5 ut fra kysten).
 - Seilbåtene ute på havet peker baugen dit de seiler.
+- Kampen: lagene bytter side i pausen (`K.vend`, `retning(s)`). Spillerne jogger over til den nye
+  banehalvdelen, og angrep, skudd og dødballer går mot det andre målet i andre omgang.
 
 ## Stemmen i kampen (19.12.2026)
 - Når et klipp blir avbrutt av et nytt, leser ikke PC-stemmen det avbrutte lenger (`siNr` i `si()`).
   Før skjedde det ved «Spol fram», og da kom «Riktig! Et kjempeskudd, men keeperen reddet.» med PC-stemme.
 - Kampklokka venter til kommentatoren har snakket ferdig (`OPPG.snakker()`).
-- «keeper» skrives «kiper» i manuset (lydliste.js gjør det for alle klipp), ellers uttales det feil.
+- «keeper» ble feil også som «kiper». Kommentarene sier nå «målvakten» (KOM i index.html).
+- Stum t: «svaret» og «skuddet» skrives «svare» og «skudde» i manuset (lydliste.js). 237 klipp lest inn på nytt.
+- «Kampen er slutt» og «Pause!» leses ferdig før neste kommentar (`etterTale` i visKamp).
 
 ## Egne ikoner (19.12.2026)
 - `ikoner/*.webp` (128 px, gjennomsiktig): 22 ikoner laget i Higgsfield (nano_banana_2, ca. 35 kreditter),
   i samme low-poly-stil som kartet. `IK('navn')` (øverst i oppgaver.js) gir en `<img class="ikon">`.
 - Brukes for områdene, stasjonene, mynter, treningspoeng, kampklar, lås, pokal, merker m.m.
   Tellebilder i oppgavene (⚽, 👕) er fortsatt emoji med vilje. ⚙️, 🔊, ⏩ og ✕ er også emoji.
+- Fotballene på klossene i Skuddbanen er `ikoner/fotball.webp` (Higgsfield, sett rett forfra så den er
+  tydelig også veldig liten). klosser-fotball.css peker på den med full sti: `/opprykk/ikoner/fotball.webp`.
 - Råbilder, prompter (`liste.json`) og `frilegg.py` (fjerner hvit bakgrunn) ligger i
   `_backup/2026-12-17-opprykk/ikoner-raa/`. Nye ikoner: bruk ball.png og stadion.png som stilreferanse.
 
