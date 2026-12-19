@@ -106,6 +106,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-
     <p class="quiet">Skriv ett navn per linje, eller lim inn en liste. Hver elev får sin egen kode. Navnene lagres bare på kontoen din og vises bare her. Elevene, svarloggen og CSV-fila har ingen navn.</p>
     <form id="nyForm" class="card" style="border:0;padding:0">
       <label class="felt" id="klNavnFelt">Navn på klassen <input type="text" id="klNavn" maxlength="40" placeholder="F.eks. 6B" autocomplete="off"></label>
+      <label class="felt" id="klTrinnFelt">Trinn <select id="klTrinn"><option value="1">1. trinn</option><option value="2">2. trinn</option><option value="3">3. trinn</option><option value="4">4. trinn</option><option value="5">5. trinn</option><option value="6" selected>6. trinn</option><option value="7">7. trinn</option></select><span class="quiet" style="font-weight:400">Kartleggingen begynner å lete her. Du kan endre trinn for enkeltelever etterpå. Eleven ser aldri trinnet.</span></label>
       <label class="felt">Elevene <textarea id="klElever" placeholder="Ada&#10;Bilal&#10;Cora"></textarea></label>
       <p class="quiet" id="klTeller">0 elever</p>
       <div class="row"><button type="submit" class="hoved" id="klLag">Lag koder</button><button type="button" id="klAvbryt">Avbryt</button></div>
@@ -138,13 +139,14 @@ function median(a){ if (!a.length) return null; a = a.slice().sort(function(x, y
 function fraSky(kode, info, sky){
   var data = (sky && sky.data) || {}, t = lesJSON(data['msk-tilstand']), l = lesJSON(data['msk-svar']);
   var b = t && t.barn && t.barn[0];
-  return { navn: info.navn || '?', kode: kode, voksenkode: info.voksenkode, S: b ? b.S : null, svar: l && Array.isArray(l.r) ? l.r : [], sist: sky && sky.oppdatert ? Math.round(sky.oppdatert / 1000) : null };
+  var innst = (sky && sky.innst) || {};
+  return { trinn: +innst.trinn || 0, nyKart: +innst.nyKart || 0, navn: info.navn || '?', kode: kode, voksenkode: info.voksenkode, S: b ? b.S : null, svar: l && Array.isArray(l.r) ? l.r : [], sist: sky && sky.oppdatert ? Math.round(sky.oppdatert / 1000) : null };
 }
 /* Klassene ligger under voksne/<uid>/klasser/<id> = { navn, opprettet, elever: { <kode>: { navn, opprettet, voksenkode } } },
    helt adskilt fra voksne/<uid>/elever, som er adminsidens liste over skreddersydde verdener.
    Elever med verdenen «mattesloyfa» som er laget på adminsiden, vises som «Enkeltelever». */
 var klasser = {}, alleElever = [], ENKELT = '_enkelt';
-var valgt = localStorage.getItem('msk-oversikt-klasse') || '';
+var valgt = localStorage.getItem('tl-msk-oversikt-klasse') || '';
 function hentAlt(){
   if (DEMO) { if (!alleElever.length) { alleElever = demoElever(); klasser = { demo: { navn: '6B (oppdiktet)', elever: {} } }; alleElever.forEach(function(e){ e.klasse = 'demo'; klasser.demo.elever[e.kode] = { navn: e.navn }; }); } velgKlasse(valgt); return; }
   if (!db || !auth.currentUser) return;
@@ -169,7 +171,7 @@ function klasseNavn(kid){ return kid === ENKELT ? 'Enkeltelever' : klasser[kid] 
 function velgKlasse(kid){
   var finnes = kid === ENKELT ? alleElever.some(function(e){ return e.klasse === ENKELT; }) : !!klasser[kid];
   valgt = finnes ? kid : (Object.keys(klasser)[0] || (alleElever.length ? ENKELT : ''));
-  try { localStorage.setItem('msk-oversikt-klasse', valgt); } catch (e) {}
+  try { localStorage.setItem('tl-msk-oversikt-klasse', valgt); } catch (e) {}
   elever = alleElever.filter(function(e){ return e.klasse === valgt; });
   tegnKlassevalg(); $('kodeark').hidden = true; tegn();
 }
@@ -180,6 +182,7 @@ function tegnKlassevalg(){
     (valgt ? '<button type="button" id="visKoder">Kodeark</button>' : '') +
     (valgt && valgt !== ENKELT ? '<button type="button" id="leggTil">Legg til elever</button>' : '') +
     '<button type="button" class="hoved" id="nyKlasse">Ny klasse</button></div></div>';
+  if (valgt && valgt !== ENKELT && elever.length) h += '<div class="row"><label class="quiet">Trinn for hele klassen <select id="klasseTrinn"><option value="">Velg …</option>' + [1,2,3,4,5,6,7].map(function(x){ return '<option value="' + x + '">' + x + '. trinn</option>'; }).join('') + '</select></label><span class="quiet">Kartleggingen begynner å lete på dette trinnet. Eleven ser aldri trinnet.</span></div>';
   if (ids.length) h += '<div class="klasser" role="group" aria-label="Velg klasse">' + ids.map(function(id){
     var n = alleElever.filter(function(e){ return e.klasse === id; }).length;
     return '<button type="button" data-kl="' + esc(id) + '" aria-pressed="' + (id === valgt) + '">' + esc(klasseNavn(id)) + ' <span class="quiet">' + n + '</span></button>'; }).join('') + '</div>';
@@ -188,6 +191,7 @@ function tegnKlassevalg(){
   $('klassevalg').innerHTML = h; $('klassevalg').hidden = false;
   $('klassevalg').querySelectorAll('[data-kl]').forEach(function(b){ b.onclick = function(){ velgKlasse(b.dataset.kl); }; });
   $('nyKlasse').onclick = function(){ visSkjema(null); };
+  if ($('klasseTrinn')) $('klasseTrinn').onchange = function(){ var v = +this.value; if (!v) return; if (!confirm('Sette ' + v + '. trinn for alle ' + elever.length + ' elever i ' + klasseNavn(valgt) + '?')) { this.value = ''; return; } settTrinn(elever.map(function(e){ return e.kode; }), v, valgt); };
   if ($('leggTil')) $('leggTil').onclick = function(){ visSkjema(valgt); };
   if ($('visKoder')) $('visKoder').onclick = function(){ visKodeark(elever); };
 }
@@ -200,7 +204,7 @@ function navnFraTekst(){ var sett = {}; return $('klElever').value.split(/\r?\n/
 function visSkjema(kid){
   leggTilI = kid;
   $('nyTittel').textContent = kid ? 'Legg til elever i ' + klasseNavn(kid) : 'Legg inn en klasse';
-  $('klNavnFelt').hidden = !!kid; $('klNavn').value = ''; $('klElever').value = ''; $('klTeller').textContent = '0 elever';
+  $('klNavnFelt').hidden = !!kid; $('klTrinnFelt').hidden = !!kid; $('klTrinn').value = '6'; $('klNavn').value = ''; $('klElever').value = ''; $('klTeller').textContent = '0 elever';
   $('nyklasse').hidden = false; $('kodeark').hidden = true; (kid ? $('klElever') : $('klNavn')).focus();
 }
 $('klElever').oninput = function(){ var n = navnFraTekst().length; $('klTeller').textContent = n + (n === 1 ? ' elev' : ' elever') + (n > MAKS ? ' – maks ' + MAKS + ' om gangen' : ''); };
@@ -218,6 +222,7 @@ function ledigKode(brukt, forsok){
 $('nyForm').onsubmit = function(ev){
   ev.preventDefault();
   var navn = navnFraTekst(), klnavn = $('klNavn').value.trim(), kid = leggTilI || ('k' + Date.now().toString(36));
+  var trinnNy = leggTilI ? (+(klasser[leggTilI] || {}).trinn || 6) : +$('klTrinn').value;
   if (!leggTilI && !klnavn) { melding('Skriv navnet på klassen.', true); $('klNavn').focus(); return; }
   if (!navn.length) { melding('Skriv inn minst ett navn.', true); $('klElever').focus(); return; }
   if (navn.length > MAKS) { melding('Legg inn høyst ' + MAKS + ' elever om gangen.', true); return; }
@@ -227,19 +232,23 @@ $('nyForm').onsubmit = function(ev){
   navn.reduce(function(p){ return p.then(function(){ return ledigKode(brukt, 0).then(function(k){ brukt[k] = 1; koder.push(k); }); }); }, Promise.resolve())
   .then(function(){
     if (DEMO) {
-      if (!klasser[kid]) klasser[kid] = { navn: klnavn, elever: {} };
-      navn.forEach(function(n, i){ klasser[kid].elever[koder[i]] = { navn: n }; alleElever.push({ navn: n, kode: koder[i], klasse: kid, S: null, svar: [], sist: null }); });
+      if (!klasser[kid]) klasser[kid] = { navn: klnavn, trinn: trinnNy, elever: {} };
+      navn.forEach(function(n, i){ klasser[kid].elever[koder[i]] = { navn: n }; alleElever.push({ navn: n, kode: koder[i], klasse: kid, trinn: trinnNy, nyKart: 0, S: null, svar: [], sist: null }); });
       return;
     }
     var uid = auth.currentUser.uid, nå = firebase.database.ServerValue.TIMESTAMP, opp = {}, rot = 'voksne/' + uid + '/klasser/' + kid;
-    if (!leggTilI) { opp[rot + '/navn'] = klnavn; opp[rot + '/opprettet'] = nå; }
+    if (!leggTilI) { opp[rot + '/navn'] = klnavn; opp[rot + '/opprettet'] = nå; opp[rot + '/trinn'] = trinnNy; }
     navn.forEach(function(n, i){
       var k = koder[i], vk = nyKode(10);
       opp['elever/' + k + '/info'] = { eier: uid, verden: 'mattesloyfa', opprettet: nå };
       opp['voksenkoder/' + vk + '/info'] = { elev: k, eier: uid, opprettet: nå };
       opp[rot + '/elever/' + k] = { navn: n, opprettet: nå, voksenkode: vk };
     });
-    return db.ref().update(opp).then(function(){ return hentAlt(); });
+    return db.ref().update(opp).then(function(){
+      var opp2 = {};   // innst kan først skrives når koden finnes (regelen krever info)
+      koder.forEach(function(k){ opp2['elever/' + k + '/innst/trinn'] = trinnNy; });
+      return db.ref().update(opp2).catch(function(){});
+    }).then(function(){ return hentAlt(); });
   }).then(function(){
     $('nyklasse').hidden = true;
     valgt = kid; velgKlasse(kid);
@@ -249,6 +258,29 @@ $('nyForm').onsubmit = function(ev){
   }).catch(function(){ melding('Fikk ikke laget kodene. Er du logget inn med kontoen som har tilgang til adminsiden?', true); })
   .then(function(){ $('klLag').disabled = false; });
 };
+
+/* ---------- trinn og ny kartlegging: elever/<kode>/innst ----------
+   trinn: hvor kartleggingen begynner å lete (brukes bare før eleven er kartlagt).
+   nyKart: tidspunkt. Neste gang eleven åpner løypa, starter den på nytt med ny kartlegging. */
+function koblTrinn(){
+  document.querySelectorAll('[data-trinn]').forEach(function(s){ s.onchange = function(){ settTrinn([s.dataset.trinn], +s.value); }; });
+  document.querySelectorAll('[data-nykart]').forEach(function(k){ k.onclick = function(){
+    var e = alleElever.filter(function(x){ return x.kode === k.dataset.nykart; })[0]; if (!e) return;
+    if (!confirm('Starte løypa på nytt for ' + e.navn + ' med en ny kartlegging på ' + (e.trinn || 6) + '. trinn?\n\nDet skjer neste gang eleven åpner Mattesløyfa. Svarloggen beholdes, men det eleven har mestret, må vises på nytt.')) return;
+    var v = Date.now();
+    var ferdig = function(){ e.nyKart = v; k.disabled = true; k.textContent = 'Bestilt'; melding('Ny kartlegging er bestilt for ' + esc(e.navn) + '.'); };
+    if (DEMO) { ferdig(); return; }
+    db.ref('elever/' + e.kode + '/innst/nyKart').set(v).then(ferdig).catch(function(){ melding('Fikk ikke bestilt ny kartlegging. Er databasereglene oppdatert?', true); });
+  }; });
+}
+function settTrinn(koder, v, kid){
+  var opp = {};
+  koder.forEach(function(k){ opp['elever/' + k + '/innst/trinn'] = v; });
+  if (kid && kid !== ENKELT && !DEMO) opp['voksne/' + auth.currentUser.uid + '/klasser/' + kid + '/trinn'] = v;
+  var ferdig = function(){ alleElever.forEach(function(e){ if (koder.indexOf(e.kode) >= 0) e.trinn = v; }); if (kid && klasser[kid]) klasser[kid].trinn = v; tegnKlassevalg(); tegn(); melding(koder.length === 1 ? 'Trinnet er endret.' : 'Trinnet er endret for ' + koder.length + ' elever.'); };
+  if (DEMO) { ferdig(); return; }
+  db.ref().update(opp).then(ferdig).catch(function(){ melding('Fikk ikke lagret trinnet. Er databasereglene oppdatert?', true); });
+}
 
 /* ---------- kodeark ---------- */
 function visKodeark(liste){
@@ -327,10 +359,11 @@ function tegn(){
   h += elevTabell() + tankefeil(alle) + klassekart() + kvalitet(alle) + utenTag(alle);
   h += '<p class="quiet">Mestring betyr at eleven har klart alle nivåene i trappa for ferdigheten (3 riktige av de 4 siste på hvert nivå). «Antatt» betyr at kartleggingen tyder på at ferdigheten sitter, men eleven har ikke vist det i løypa ennå. Tall for riktig på første forsøk teller ikke med kartleggingen.</p>';
   $('innhold').innerHTML = h;
+  koblTrinn();
 }
 
 function elevTabell(){
-  var h = '<section class="card"><h2>Elevene</h2><div class="tablewrap"><table><thead><tr><th>Elev</th><th>Jobber med nå</th><th class="n">Mestret</th><th class="n">Mulige hull</th><th class="n">Oppgaver</th><th class="n">Riktig 1. forsøk</th><th>Vanligste tankefeil</th><th>Sist aktiv</th><th class="ikkeprint"></th></tr></thead><tbody>';
+  var h = '<section class="card"><h2>Elevene</h2><div class="tablewrap"><table><thead><tr><th>Elev</th><th>Jobber med nå</th><th class="n">Mestret</th><th class="n">Mulige hull</th><th class="n">Oppgaver</th><th class="n">Riktig 1. forsøk</th><th>Vanligste tankefeil</th><th>Sist aktiv</th><th class="ikkeprint">Trinn</th><th class="ikkeprint"></th></tr></thead><tbody>';
   elever.forEach(function(e){
     var S = e.S, r = rader(e).filter(function(x){ return x[3] !== 'k'; }), f1 = r.filter(function(x){ return x[4] === 1; }), ok = f1.filter(function(x){ return x[5]; }).length;
     var n = naa(S), m = S ? FERD.filter(function(x){ return S.ferd[x.id] && S.ferd[x.id].mestret; }).length : 0;
@@ -346,9 +379,10 @@ function elevTabell(){
       '<td class="n">' + (p == null ? '–' : '<span class="bar"><i style="width:' + p + '%"></i></span>' + p + ' %') + '</td>' +
       '<td>' + (topp ? esc(feilNavn(topp)) + ' <span class="quiet">(' + tags[topp] + ')</span>' : '<span class="quiet">–</span>') + '</td>' +
       '<td class="quiet">' + (e.sist ? dato(e.sist) : 'aldri') + '</td>' +
-      '<td class="ikkeprint">' + (e.voksenkode && !DEMO ? '<a href="../rapport.html?v=' + encodeURIComponent(e.voksenkode) + '">Rapport</a>' : '') + '</td></tr>';
+      '<td class="ikkeprint">' + (e.klasse === ENKELT ? '<span class="quiet">–</span>' : '<select data-trinn="' + esc(e.kode) + '" aria-label="Trinn for ' + esc(e.navn) + '">' + [1,2,3,4,5,6,7].map(function(x){ return '<option value="' + x + '"' + (x === (e.trinn || 6) ? ' selected' : '') + '>' + x + '.</option>'; }).join('') + '</select>') + '</td>' +
+      '<td class="ikkeprint" style="white-space:nowrap">' + (e.voksenkode && !DEMO ? '<a href="../rapport.html?v=' + encodeURIComponent(e.voksenkode) + '">Rapport</a> ' : '') + (e.klasse !== ENKELT && e.S && e.S.kartlagt ? '<button type="button" data-nykart="' + esc(e.kode) + '">Ny kartlegging</button>' : '') + '</td></tr>';
   });
-  return h + '</tbody></table></div></section>';
+  return h + '</tbody></table></div><p class=\"quiet ikkeprint\">Trinnet bestemmer hvor kartleggingen begynner å lete. Har eleven alt tatt kartleggingen, virker et nytt trinn først etter <strong>Ny kartlegging</strong>. Eleven ser aldri trinnet.</p></section>';
 }
 function feilNavn(tag){ return D.feil[tag] ? D.feil[tag][0] : tag; }
 

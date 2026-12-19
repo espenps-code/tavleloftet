@@ -61,10 +61,36 @@ var MSK = (function () {
     $('k-start').onclick = function () {
       var gv = document.querySelector('[data-gv][aria-pressed="true"]');
       if (!gv) { feil('Velg om Mia eller Leo skal være med på tur.'); return; }
-      FAM.barn = [{ id: 'elev', navn: 'du', trinn: 6, farge: 0, guide: gv.dataset.gv, S: tom() }];
+      FAM.barn = [{ id: 'elev', navn: 'du', trinn: innstTrinn() || 6, farge: 0, guide: gv.dataset.gv, S: tom(), nyKart: +(INNST.nyKart || 0) }];
       velgBarn('elev'); gaaTil('barn');
     };
   };
+
+  /* ---------- lærerens innstillinger: elever/<kode>/innst ----------
+     trinn:  hvor kartleggingen skal begynne å lete (1–7). Brukes bare før eleven er kartlagt.
+     nyKart: tidspunkt læreren ba om ny kartlegging. Er det nyere enn det eleven har brukt,
+             starter løypa på nytt neste gang eleven er utenfor en økt. Svarloggen beholdes.
+     Trinnet vises aldri for eleven. */
+  var INNST = {};
+  function innstTrinn() { var t = +INNST.trinn; return t >= 1 && t <= 7 ? t : 0; }
+  function midtIOkt() { return okt && okt.o && !okt.slutt && !okt.kartFerdig; }
+  function brukInnst() {
+    var b = aktivtBarn(); if (!b) return;
+    var endret = false, t = innstTrinn(), nk = +(INNST.nyKart || 0);
+    if (nk > (b.nyKart || 0) && !midtIOkt()) {
+      b.S = tom(); S = b.S; b.nyKart = nk; okt = null; visning = 'barn'; endret = true;
+    }
+    if (t && !b.S.kartlagt && b.trinn !== t) { b.trinn = t; endret = true; }
+    if (endret) { lagre(); tegn(); }
+  }
+  function hentInnst() {
+    var q = /[?&]testinnst=([^&]*)/.exec(location.search);   // bare for testing uten sky: ?testinnst=trinn:4,nyKart:123
+    if (q && window.TL && TL.testmodus) { decodeURIComponent(q[1]).split(',').forEach(function (p) { var kv = p.split(':'); INNST[kv[0]] = +kv[1]; }); brukInnst(); return; }
+    if (!window.TL || !TL.hentElev || !TL.kode) return;
+    TL.hentElev(TL.kode).then(function (e) { INNST = (e && e.innst) || {}; brukInnst(); }).catch(function () {});
+  }
+  var tidligereGaaTil = gaaTil;
+  gaaTil = function (v) { var r = tidligereGaaTil.apply(this, arguments); if (v === 'barn' && +(INNST.nyKart || 0) > ((aktivtBarn() || {}).nyKart || 0)) brukInnst(); return r; };
 
   /* ---------- topp og bunn ---------- */
   visTopp = function () {
@@ -127,12 +153,38 @@ var MSK = (function () {
     return r;
   };
 
-  /* Ordbanken: merk at eleven slo opp et fagord i denne oppgaven */
+  /* Ordbanken: merk at eleven slo opp et fagord i denne oppgaven.
+     Eleven har bare to sider: velg guide (nyttbarn) og løypa (barn). Familiesidene (forside, voksen, pin …) er stengt. */
   var tidligereTegn = tegn;
-  tegn = function () { if (okt && okt.o && okt.o.ord) okt.o.ordBrukt = 1; return tidligereTegn.apply(this, arguments); };
+  tegn = function () {
+    if (visning !== 'barn' && visning !== 'nyttbarn') visning = startVisning();
+    if (okt && okt.o && okt.o.ord) okt.o.ordBrukt = 1;
+    return tidligereTegn.apply(this, arguments);
+  };
+
+  /* Trinnøytral hjemside: familieversjonen viser løypa delt inn i «1. trinn», «2. trinn» … .
+     Her vises bare delen eleven jobber i nå, under overskriften «Her er du nå», uten trinn. */
+  var tidligereHjem = visHjem;
+  visHjem = function () {
+    var r = tidligereHjem.apply(this, arguments);
+    try {
+      var deler = document.querySelectorAll('#app details.trinn');
+      if (deler.length) {
+        var naa = document.querySelector('#app details.trinn[open]');
+        deler.forEach(function (d) { if (d !== naa) d.remove(); });
+        if (naa) { var del = naa.querySelector('summary .del'); if (del) del.textContent = 'Her er du nå'; }
+        else { var sek = deler[0].parentNode; if (sek && sek.parentNode) sek.parentNode.removeChild(sek); }
+      }
+      // sikkerhetsnett: ingen synlig tekst med «N. trinn» på elevens sider
+      var w = document.createTreeWalker($('app'), NodeFilter.SHOW_TEXT), n, ut = [];
+      while ((n = w.nextNode())) if (/\b[1-7]\. trinn\b/.test(n.nodeValue)) ut.push(n);
+      ut.forEach(function (x) { x.nodeValue = x.nodeValue.replace(/,?\s*\b[1-7]\. trinn\b/g, ''); });
+    } catch (e) {}
+    return r;
+  };
 
   /* ---------- start ---------- */
-  hent(); visning = startVisning(); tegn();
+  hent(); visning = startVisning(); tegn(); hentInnst();
 
   return { KOLONNER: KOLONNER, MODUS: MODUS, svarlogg: svarlogg };
 })();
