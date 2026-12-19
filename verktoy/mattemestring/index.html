@@ -14,9 +14,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="ikon-32.png">
 <link rel="apple-touch-icon" href="ikon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Skriftene ligger på tavleloftet.no – ingen kontakt med Google Fonts (SIL Open Font License) */
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonter/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonter/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonter/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonter/fredoka-latin-700-normal.woff2) format("woff2")}
 :root{
   --bg:#fffaf1; --panel:#ffffff; --panel2:#fffaf1; --ink:#1f2a44; --muted:#5b6478;
   --gul:#ffc23d; --gulmork:#d99a00; --gronn:#1d6b3a; --gronnbg:#e7f6ec; --rod:#8a3d0b; --rodbg:#fff1e6;
@@ -112,7 +115,15 @@ select{font:inherit;padding:8px;border-radius:10px;background:#fff;color:var(--i
 <main id="laerer" class="hidden">
   <h1>Fra kartlegging til øvingsløype</h1>
   <p class="lead">Last inn Excel-eksporten fra kartleggingen. Mattemestring finner hvilke ferdigheter hver elev bommet på, ordner dem etter progresjon og lager en lenke og et QR-kort til hver elev.</p>
-  <div class="privat">🔒 <div><b>Elevdataene forlater ikke denne maskinen.</b> Fila leses bare i nettleseren din. Elevlenkene inneholder ingen navn – bare en tilfeldig kode og hvilke ferdigheter eleven skal øve på.</div></div>
+  <div class="privat">🔒 <div><b>Elevdataene forlater ikke denne maskinen.</b> Fila leses bare i nettleseren din. Elevlenkene inneholder ingen navn – bare en tilfeldig kode og hvilke ferdigheter eleven skal øve på.
+    <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Mer om personvern</summary>
+    <ul style="margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+      <li>Excel-fila leses i nettleseren din og sendes ikke noe sted. Tavleloftet mottar ingen navn eller resultater.</li>
+      <li>Elevens fremgang lagres bare på enheten eleven bruker. Den delen av lenken som beskriver løypa, sendes ikke til serveren.</li>
+      <li>Skrifter og kodebiblioteker ligger på tavleloftet.no, så siden kontakter ikke Google eller andre tredjeparter.</li>
+      <li>Navn finnes bare på de utskrevne elevkortene og i fila du laster inn. Oppbevar eksporten der skolen din har godkjent at elevopplysninger kan ligge.</li>
+      <li>Opplesingen bruker stemmen som er innebygd i elevens enhet.</li>
+    </ul></details></div></div>
 
   <div id="drop" class="drop">
     <p style="margin:0 0 12px"><b>Slipp Excel-fila her</b> eller</p>
@@ -157,8 +168,8 @@ select{font:inherit;padding:8px;border-radius:10px;background:#fff;color:var(--i
 
 <div id="kort"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/qrcode.min.js"></script>
 <script>
 // GEN-START
 // ---------- Hjelpere ----------
