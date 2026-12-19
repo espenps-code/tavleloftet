@@ -516,8 +516,8 @@ function oppsettDialog(forste){
 var KOM = {
   start:'Dommeren blåser. Kampen er i gang!', pause:'Pause! Lagene går i garderoben.', andre:'Andre omgang er i gang!',
   slutt:'Dommeren blåser av. Kampen er slutt!', vimaal:'Mål! For et skudd!', demmaal:'Mål for motstanderne. Opp igjen!',
-  redning:'Redning! Keeperen tok ballen.', stolpe:'I stolpen! Det var nære!', utenfor:'Skuddet gikk like utenfor.',
-  frispark:'Frispark til oss! Løs stykket, så skyter vi.', straffe:'Straffe til oss! Løs stykket, så skyter vi.',
+  redning:'Keeperen fanget ballen!', stolpe:'I stolpen! Det var nære!', utenfor:'Skuddet gikk like utenfor.',
+  frispark:'Nå får vi frispark! Løs stykket, så skyter vi.', straffe:'Straffe til oss! Løs stykket, så skyter vi.',
   corner:'Corner til oss! Løs stykket, så skyter vi.', alene:'Alene med keeperen! Løs stykket, så skyter vi.',
   rettMaal:'Riktig! Og ballen går i mål!', rettRedning:'Riktig! Et kjempeskudd, men keeperen reddet.',
   feil1:'Ikke helt. Prøv igjen!', feil2:'Skuddet gikk utenfor. Vi får nye sjanser.',
@@ -1249,31 +1249,33 @@ window.kamp3D = {
   avspark(){ if(!K) return; K.vei = []; K.bx = 0; K.bz = 0; K.lag.forEach(l => l.forEach(m => { m.x = m.hx; m.z = m.hz; })); },
   // side 0 = oss (mot +x), 1 = dem (mot -x). utfall: maal | redning | stolpe | utenfor
   angrep(side, utfall, cb){ if(!K) return cb && cb();
-    const r = side ? -1 : 1; K.fri = false; K.vei = [];
-    kampMal(r*3, R(-5,5), 10); kampMal(r*7, R(-4,4), 10);
+    const r = side ? -1 : 1; K.fri = false; K.vei = []; K.angriper = side||0;
+    kampMal(r*3, R(-5,5), 6); kampMal(r*7, R(-4,4), 6);   // ført ballen fram i løpetempo
     this.skudd(utfall, cb, side);
   },
   dodball(type){ if(!K) return; const x = type==='straffe' ? 8.6 : type==='corner' ? 11.6 : type==='alene' ? 7 : 6.2, z = type==='corner' ? -7.6 : type==='frispark' ? R(-3,3) : 0;
-    K.fri = false; K.vei = []; K.bx = x; K.bz = z; K.by = .4; K.dod = { x, z }; },
+    K.fri = false; K.vei = []; K.bx = x; K.bz = z; K.by = .4; K.dod = { x, z }; K.angriper = 0; },
   skudd(utfall, cb, side){ if(!K) return cb && cb();
     const r = side ? -1 : 1, z = utfall==='maal' ? R(-1.3,1.3) : utfall==='redning' ? R(-1,1) : utfall==='stolpe' ? (Math.random()<.5?-2:2) : (Math.random()<.5?-3.4:3.4);
-    K.skuddZ = z; K.skuddSide = side||0;
+    K.skuddZ = z; K.skuddSide = side||0; K.angriper = side||0;
     if(utfall==='maal') kampMal(r*12.9, z, 22, null, 1.1);
     else if(utfall==='redning') kampMal(r*11.2, z, 22, null, .9);
     else if(utfall==='stolpe'){ kampMal(r*12.1, z, 22, null, 1.4); kampMal(r*9, z*2, 12); }
     else kampMal(r*13.4, z, 22, null, 1.6);
     kampMal(K.vei[K.vei.length-1].x, K.vei[K.vei.length-1].z, 1, () => {
       if(utfall==='maal'){ K.jubel = performance.now(); K.jubelLag = side||0; }
-      setTimeout(() => { if(!K) return; K.dod = null; K.skuddZ = null; K.bx = 0; K.bz = 0; K.by = .4; K.fri = true; cb && cb(); }, 1400);
+      setTimeout(() => { if(!K) return; K.dod = null; K.skuddZ = null; K.angriper = null; K.bx = 0; K.bz = 0; K.by = .4; K.fri = true; cb && cb(); }, 1400);
     });
   },
+  _tilstand(){ return K; },   // til testing
   slutt(){ if(!K) return; G.stadion.remove(K.kg); tom(K.kg); (G.stadion.userData.statiske||[]).forEach(o => o.visible = true); K = null; window.fokus3D(null); }
 };
 function kampSteg(t, dt){
   if(!K) return;
   if(K.fri && t > K.nesteFri){ K.nesteFri = t + R(700, 1300); K.vei = []; kampMal(R(-8,8), R(-6,6), 7); }
-  const m = K.vei[0];
-  if(m){ const dx = m.x-K.bx, dz = m.z-K.bz, d = Math.hypot(dx,dz), st = rolig ? d : m.v*dt;
+  const m = K.vei[0]; K.flyr = !!(m && m.hoy);   // skuddet er i lufta
+  if(m && m.hoy && K.angriper != null && (K.forerAvst||0) > 1.3 && (m.vent = (m.vent||0) + dt) < 1.5){}   // skytteren skal ha ballen før skuddet
+  else if(m){ const dx = m.x-K.bx, dz = m.z-K.bz, d = Math.hypot(dx,dz), st = rolig ? d : m.v*dt;
     if(m.d0 === undefined) m.d0 = d || 1;
     if(d <= st){ K.bx = m.x; K.bz = m.z; K.by = .4; K.vei.shift(); if(m.cb) m.cb(); }
     else { K.bx += dx/d*st; K.bz += dz/d*st; K.by = .4 + Math.sin((1-d/m.d0)*PI)*m.hoy*1.6; }
@@ -1287,8 +1289,20 @@ function kampSteg(t, dt){
       let tx = mm.hx + K.bx*.45, tz = mm.hz*.8 + K.bz*.3;
       if(mm.i===0){ tx = mm.hx; tz = klem(K.bz*.6, -1.6, 1.6); if(K.skuddZ != null && K.skuddSide !== s) tz = klem(K.skuddZ, -1.8, 1.8); }
       else if(mm === n){ tx = K.bx - (s ? -.6 : .6); tz = K.bz; }
+      let fart = mm === n ? 5 : 3;
+      if(K.angriper != null && mm.i !== 0){
+        // i angrep fører en av våre ballen fram, og forsvarerne holder avstand (ingen selvmål)
+        const r = K.angriper ? -1 : 1, iLufta = K.flyr;
+        if(s === K.angriper && mm === n){ K.forerAvst = nd; if(!iLufta){ tx = K.bx - r*.7; tz = K.bz; fart = 14; } else { tx = mm.x; tz = mm.z; } }
+        else if(s !== K.angriper){
+          if(mm === n){ tx = K.bx + r*2.4; tz = K.bz + (mm.hz < 0 ? -1.2 : 1.2); }
+          const db = Math.hypot(tx-K.bx, tz-K.bz); if(db < 1.8){ tx = K.bx + (tx-K.bx)/(db||1)*1.8; tz = K.bz + (tz-K.bz)/(db||1)*1.8; }
+          if(Math.hypot(mm.x-K.bx, mm.z-K.bz) < 2.2) fart = 7;   // vik unna ballføreren
+          if(iLufta){ tx = mm.x; tz = mm.z; }
+        }
+      }
       if(K.dod && mm === n && s === 0){ tx = K.dod.x - .9; tz = K.dod.z; }
-      const v = (mm === n ? 5 : 3)*dt, dx = tx-mm.x, dz = tz-mm.z, d = Math.hypot(dx,dz);
+      const v = fart*dt, dx = tx-mm.x, dz = tz-mm.z, d = Math.hypot(dx,dz);
       if(d > .05){ const k = Math.min(1, v/d); mm.x += dx*k; mm.z += dz*k; }
       mm.p.position.set(mm.x, jubler && s===K.jubelLag && !rolig ? Math.abs(Math.sin(t/140 + mm.i))*.6 : 0, mm.z);
       mm.p.rotation.y = Math.atan2(K.bx-mm.x, K.bz-mm.z);

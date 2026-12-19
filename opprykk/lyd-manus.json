@@ -177,9 +177,9 @@
  {
   "gruppe": "Kampen",
   "fil": "kamp-redning.mp3",
-  "nokkel": "redning keeperen tok ballen",
-  "vis": "Redning! Keeperen tok ballen.",
-  "manus": "Redning! Keeperen tok ballen."
+  "nokkel": "keeperen fanget ballen",
+  "vis": "Keeperen fanget ballen!",
+  "manus": "Keeperen fanget ballen!"
  },
  {
   "gruppe": "Kampen",
@@ -198,9 +198,9 @@
  {
   "gruppe": "Kampen",
   "fil": "kamp-frispark.mp3",
-  "nokkel": "frispark til oss løs stykket så skyter vi",
-  "vis": "Frispark til oss! Løs stykket, så skyter vi.",
-  "manus": "Frispark til oss! Løs stykket, så skyter vi."
+  "nokkel": "nå får vi frispark løs stykket så skyter vi",
+  "vis": "Nå får vi frispark! Løs stykket, så skyter vi.",
+  "manus": "Nå får vi frispark! Løs stykket, så skyter vi."
  },
  {
   "gruppe": "Kampen",

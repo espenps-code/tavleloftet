@@ -43,6 +43,9 @@ Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra f�
 - Grunnmålene trekkes litt lavere enn før (−0,6 i snitt) fordi sjansene legger til mål.
 - `startKamp()` lagrer kampen i `S.kamp`; lukkes siden midt i kampen, føres den ved neste åpning.
 - Kopi fra før: `_backup/.../opprykk-index-foer-kamp.html` og `oppgaver-foer-kamp.js`.
+- 19.12: Ingen selvmål lenger. I angrep fører en spiller fra laget som angriper ballen fram og skyter;
+  forsvarerne holder minst 1,8 unna (`K.angriper`, `K.flyr` i `kampSteg`). «Redning» og «frispark»
+  ble lest svorsk og er skrevet om: «Keeperen fanget ballen!» og «Nå får vi frispark! …».
 
 ## Kjeglebanen med stemme og nye veier (17.12.2026, kveld)
 - Kjeglebanen trekker fra faste varianter: KJ_VAR = 12 per nivå og matteord (tall, navn og ting
