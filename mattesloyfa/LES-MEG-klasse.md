@@ -54,3 +54,6 @@ Sikkerhetskopi av de delte filene før endringen: `_backups/foer-mattesloyfa-kla
 
 ## Ny ferdighet 19.12.2026: G13 Symmetri i mønstre
 6. trinn, bygger på G6 Speiling og G4 Voksende mønster, ligger etter G11 i løypa. Dekker LK20 MAT01-06 6. trinn «utforske og beskrive symmetri i mønstre». Ny oppgavetype `symfyll` (trykk på ruter i rutenett) og fire nye tankefeil (symmetri-forskyver, -nesten, -uferdig, -diagonal). Lagt inn med scriptet symmetri-g13.js (kjør `node symmetri-g13.js index.html`, også på GitHub-versjonen); endrer index.html, så klasse.html er bygget på nytt med `node bygg-klasse.js`. Mangler forklaringsvideo og lydklipp til de nye tankefeilene.
+
+## Klasser og kodeark (19.12.2026)
+På oversikt.html: «Ny klasse» tar en navneliste (ett navn per linje, maks 40 om gangen, duplikater fjernes) og lager én elevkode per elev, pluss voksenkode for rapporten. Lagres under `voksne/<uid>/klasser/<id>` = {navn, opprettet, elever:{<kode>:{navn, opprettet, voksenkode}}}, adskilt fra adminsidens `voksne/<uid>/elever`, så klassene ikke blandes med de skreddersydde verdenene. Kodeark med lapper (3 per rad) skrives ut. «Fjern» og «Slett hele klassen» sletter koden og all data. Elever laget på adminsiden med verden mattesloyfa vises som «Enkeltelever». Ingen endring i databasereglene.

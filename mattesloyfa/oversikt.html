@@ -9,7 +9,8 @@
 <script src="klasse-data.js"></script>
 <!--
   LÆRERSIDEN for Mattesløyfa i klassen (mattesloyfa/klasse.html).
-  Leser elevene med verden «mattesloyfa» fra kontoen din i admin.html (navnene ligger bare der),
+  Klassene legges inn her (voksne/<uid>/klasser, adskilt fra adminsidens elevliste), med kodeark til utskrift.
+  Elever med verden «mattesloyfa» fra admin.html vises som «Enkeltelever». Navnene ligger bare på lærerkontoen,
   og henter framgang og svarlogg for hver elevkode fra skyen.
   ?demo viser oppdiktede elever, så du kan se siden uten innlogging.
   CSV-eksporten har ingen navn og ingen koder: elevene heter E01, E02 … i rekkefølgen her.
@@ -58,7 +59,24 @@ summary{cursor:pointer;font-weight:700}
 .melding{padding:10px 14px;border-radius:10px;background:#FFF3C4;border:1px solid #e8d48a}
 .melding.feil{background:#fde4dc;border-color:#f0a98f}
 [hidden]{display:none!important}
-@media print{button,select,.ikkeprint{display:none!important}body{background:#fff}.card{break-inside:avoid}}
+label.felt{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
+input[type=text],textarea{font:inherit;color:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+textarea{min-height:220px;resize:vertical;font-weight:400}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.klasser{display:flex;flex-wrap:wrap;gap:8px}
+.klasser button[aria-pressed=true]{background:var(--trail);border-color:var(--trail);color:#fff;font-weight:700}
+.kort{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.kode{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;break-inside:avoid;position:relative}
+.kode .tit{font-size:12px;color:var(--quiet)}
+.kode .nv{font-size:17px;font-weight:700}
+.kode .k{font-family:Fredoka,"Trebuchet MS",sans-serif;font-size:30px;letter-spacing:2px;line-height:1.2}
+.kode .url{font-size:12px;color:var(--quiet)}
+.kode .fjern{position:absolute;top:8px;right:8px;padding:2px 8px;font-size:12px}
+@media print{button,select,.ikkeprint{display:none!important}body{background:#fff}.card{break-inside:avoid}
+ body.p-koder .wrap>*:not(#kodeark){display:none!important}
+ body.p-koder #kodeark{border:0;padding:0}
+ body.p-koder .kort{grid-template-columns:repeat(3,1fr);gap:8px}
+ body.p-koder .kode{border-color:#999}}
 </style>
 </head>
 <body>
@@ -78,6 +96,18 @@ summary{cursor:pointer;font-weight:700}
     <div><button type="button" class="hoved" id="google">Logg inn med Google</button></div>
     <p class="quiet">Vil du bare se hvordan siden ser ut? <a href="?demo">Åpne med oppdiktede elever</a>.</p>
   </section>
+  <section class="card ikkeprint" id="klassevalg" hidden></section>
+  <section class="card ikkeprint" id="nyklasse" hidden>
+    <h2 id="nyTittel">Legg inn en klasse</h2>
+    <p class="quiet">Skriv ett navn per linje, eller lim inn en liste. Hver elev får sin egen kode. Navnene lagres bare på kontoen din og vises bare her. Elevene, svarloggen og CSV-fila har ingen navn.</p>
+    <form id="nyForm" class="card" style="border:0;padding:0">
+      <label class="felt" id="klNavnFelt">Navn på klassen <input type="text" id="klNavn" maxlength="40" placeholder="F.eks. 6B" autocomplete="off"></label>
+      <label class="felt">Elevene <textarea id="klElever" placeholder="Ada&#10;Bilal&#10;Cora"></textarea></label>
+      <p class="quiet" id="klTeller">0 elever</p>
+      <div class="row"><button type="submit" class="hoved" id="klLag">Lag koder</button><button type="button" id="klAvbryt">Avbryt</button></div>
+    </form>
+  </section>
+  <section class="card" id="kodeark" hidden></section>
   <div id="innhold"></div>
 </div>
 <script>
@@ -106,20 +136,147 @@ function fraSky(kode, info, sky){
   var b = t && t.barn && t.barn[0];
   return { navn: info.navn || '?', kode: kode, voksenkode: info.voksenkode, S: b ? b.S : null, svar: l && Array.isArray(l.r) ? l.r : [], sist: sky && sky.oppdatert ? Math.round(sky.oppdatert / 1000) : null };
 }
+/* Klassene ligger under voksne/<uid>/klasser/<id> = { navn, opprettet, elever: { <kode>: { navn, opprettet, voksenkode } } },
+   helt adskilt fra voksne/<uid>/elever, som er adminsidens liste over skreddersydde verdener.
+   Elever med verdenen «mattesloyfa» som er laget på adminsiden, vises som «Enkeltelever». */
+var klasser = {}, alleElever = [], ENKELT = '_enkelt';
+var valgt = localStorage.getItem('msk-oversikt-klasse') || '';
 function hentAlt(){
-  if (DEMO) { elever = demoElever(); tegn(); return; }
+  if (DEMO) { if (!alleElever.length) { alleElever = demoElever(); klasser = { demo: { navn: '6B (oppdiktet)', elever: {} } }; alleElever.forEach(function(e){ e.klasse = 'demo'; klasser.demo.elever[e.kode] = { navn: e.navn }; }); } velgKlasse(valgt); return; }
   if (!db || !auth.currentUser) return;
+  var uid = auth.currentUser.uid;
   $('status').textContent = 'Henter elever …';
-  db.ref('voksne/' + auth.currentUser.uid + '/elever').get().then(function(s){
-    var alle = s.val() || {}, koder = Object.keys(alle).filter(function(k){ return alle[k].verden === 'mattesloyfa'; });
-    return Promise.all(koder.map(function(k){
-      return db.ref('elever/' + k).get().then(function(x){ return fraSky(k, alle[k], x.val()); }, function(){ return fraSky(k, alle[k], null); });
+  return Promise.all([db.ref('voksne/' + uid + '/klasser').get(), db.ref('voksne/' + uid + '/elever').get()]).then(function(s){
+    klasser = s[0].val() || {};
+    var adm = s[1].val() || {}, kilder = [];
+    Object.keys(klasser).forEach(function(kid){ var el = klasser[kid].elever || {}; Object.keys(el).forEach(function(k){ kilder.push({ kode: k, info: el[k], klasse: kid }); }); });
+    Object.keys(adm).forEach(function(k){ if (adm[k].verden === 'mattesloyfa') kilder.push({ kode: k, info: adm[k], klasse: ENKELT }); });
+    return Promise.all(kilder.map(function(x){
+      var lag = function(sky){ var e = fraSky(x.kode, x.info, sky); e.klasse = x.klasse; return e; };
+      return db.ref('elever/' + x.kode).get().then(function(v){ return lag(v.val()); }, function(){ return lag(null); });
     }));
   }).then(function(liste){
-    elever = liste.sort(function(a, b){ return a.navn.localeCompare(b.navn, 'nb'); });
-    melding(elever.length ? '' : 'Ingen elever i Mattesløyfa ennå. Lag elevkoder på <a href="../admin.html">adminsiden</a> og velg verdenen «Mattesløyfa (klassen)».');
-    tegn();
+    alleElever = liste.sort(function(a, b){ return a.navn.localeCompare(b.navn, 'nb'); });
+    melding(alleElever.length ? '' : 'Ingen elever ennå. Trykk <strong>Ny klasse</strong> for å legge inn klassen og få koder.');
+    velgKlasse(valgt);
   }).catch(function(){ melding('Fikk ikke hentet elevene. Er du logget inn med riktig konto?', true); $('status').textContent = ''; });
+}
+function klasseNavn(kid){ return kid === ENKELT ? 'Enkeltelever' : klasser[kid] ? klasser[kid].navn : ''; }
+function velgKlasse(kid){
+  var finnes = kid === ENKELT ? alleElever.some(function(e){ return e.klasse === ENKELT; }) : !!klasser[kid];
+  valgt = finnes ? kid : (Object.keys(klasser)[0] || (alleElever.length ? ENKELT : ''));
+  try { localStorage.setItem('msk-oversikt-klasse', valgt); } catch (e) {}
+  elever = alleElever.filter(function(e){ return e.klasse === valgt; });
+  tegnKlassevalg(); $('kodeark').hidden = true; tegn();
+}
+function tegnKlassevalg(){
+  var ids = Object.keys(klasser).sort(function(a, b){ return klasseNavn(a).localeCompare(klasseNavn(b), 'nb'); });
+  if (alleElever.some(function(e){ return e.klasse === ENKELT; })) ids.push(ENKELT);
+  var h = '<div class="row" style="justify-content:space-between"><h2>Klassen</h2><div class="row">' +
+    (valgt ? '<button type="button" id="visKoder">Kodeark</button>' : '') +
+    (valgt && valgt !== ENKELT ? '<button type="button" id="leggTil">Legg til elever</button>' : '') +
+    '<button type="button" class="hoved" id="nyKlasse">Ny klasse</button></div></div>';
+  if (ids.length) h += '<div class="klasser" role="group" aria-label="Velg klasse">' + ids.map(function(id){
+    var n = alleElever.filter(function(e){ return e.klasse === id; }).length;
+    return '<button type="button" data-kl="' + esc(id) + '" aria-pressed="' + (id === valgt) + '">' + esc(klasseNavn(id)) + ' <span class="quiet">' + n + '</span></button>'; }).join('') + '</div>';
+  else h += '<p class="quiet">Du har ingen klasser ennå.</p>';
+  if (valgt === ENKELT) h += '<p class="quiet">Enkeltelever er laget på adminsiden. Der kan du også slette dem.</p>';
+  $('klassevalg').innerHTML = h; $('klassevalg').hidden = false;
+  $('klassevalg').querySelectorAll('[data-kl]').forEach(function(b){ b.onclick = function(){ velgKlasse(b.dataset.kl); }; });
+  $('nyKlasse').onclick = function(){ visSkjema(null); };
+  if ($('leggTil')) $('leggTil').onclick = function(){ visSkjema(valgt); };
+  if ($('visKoder')) $('visKoder').onclick = function(){ visKodeark(elever); };
+}
+
+/* ---------- legge inn en klasse ---------- */
+var ALFABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', MAKS = 40, leggTilI = null;
+function nyKode(n){ var a = new Uint32Array(n || 6); crypto.getRandomValues(a); var k = ''; for (var i = 0; i < a.length; i++) k += ALFABET[a[i] % ALFABET.length]; return k; }
+function fmtKode(k){ return k.length === 6 ? k.slice(0, 3) + '-' + k.slice(3) : k; }
+function navnFraTekst(){ var sett = {}; return $('klElever').value.split(/\r?\n/).map(function(s){ return s.replace(/\s+/g, ' ').trim().slice(0, 60); }).filter(function(s){ if (!s || sett[s.toLowerCase()]) return false; sett[s.toLowerCase()] = 1; return true; }); }
+function visSkjema(kid){
+  leggTilI = kid;
+  $('nyTittel').textContent = kid ? 'Legg til elever i ' + klasseNavn(kid) : 'Legg inn en klasse';
+  $('klNavnFelt').hidden = !!kid; $('klNavn').value = ''; $('klElever').value = ''; $('klTeller').textContent = '0 elever';
+  $('nyklasse').hidden = false; $('kodeark').hidden = true; (kid ? $('klElever') : $('klNavn')).focus();
+}
+$('klElever').oninput = function(){ var n = navnFraTekst().length; $('klTeller').textContent = n + (n === 1 ? ' elev' : ' elever') + (n > MAKS ? ' – maks ' + MAKS + ' om gangen' : ''); };
+$('klAvbryt').onclick = function(){ $('nyklasse').hidden = true; };
+function ledigKode(brukt, forsok){
+  var k = nyKode();
+  if (brukt[k]) return ledigKode(brukt, forsok);
+  if (DEMO) return Promise.resolve(k);
+  return db.ref('elever/' + k + '/info').get().then(function(s){
+    if (!s.exists()) return k;
+    if (forsok > 8) throw new Error('fant ingen ledig kode');
+    return ledigKode(brukt, forsok + 1);
+  });
+}
+$('nyForm').onsubmit = function(ev){
+  ev.preventDefault();
+  var navn = navnFraTekst(), klnavn = $('klNavn').value.trim(), kid = leggTilI || ('k' + Date.now().toString(36));
+  if (!leggTilI && !klnavn) { melding('Skriv navnet på klassen.', true); $('klNavn').focus(); return; }
+  if (!navn.length) { melding('Skriv inn minst ett navn.', true); $('klElever').focus(); return; }
+  if (navn.length > MAKS) { melding('Legg inn høyst ' + MAKS + ' elever om gangen.', true); return; }
+  if (!DEMO && (!db || !auth.currentUser)) { melding('Du må være logget inn.', true); return; }
+  $('klLag').disabled = true; melding('Lager ' + navn.length + ' koder …');
+  var brukt = {}, koder = [];
+  navn.reduce(function(p){ return p.then(function(){ return ledigKode(brukt, 0).then(function(k){ brukt[k] = 1; koder.push(k); }); }); }, Promise.resolve())
+  .then(function(){
+    if (DEMO) {
+      if (!klasser[kid]) klasser[kid] = { navn: klnavn, elever: {} };
+      navn.forEach(function(n, i){ klasser[kid].elever[koder[i]] = { navn: n }; alleElever.push({ navn: n, kode: koder[i], klasse: kid, S: null, svar: [], sist: null }); });
+      return;
+    }
+    var uid = auth.currentUser.uid, nå = firebase.database.ServerValue.TIMESTAMP, opp = {}, rot = 'voksne/' + uid + '/klasser/' + kid;
+    if (!leggTilI) { opp[rot + '/navn'] = klnavn; opp[rot + '/opprettet'] = nå; }
+    navn.forEach(function(n, i){
+      var k = koder[i], vk = nyKode(10);
+      opp['elever/' + k + '/info'] = { eier: uid, verden: 'mattesloyfa', opprettet: nå };
+      opp['voksenkoder/' + vk + '/info'] = { elev: k, eier: uid, opprettet: nå };
+      opp[rot + '/elever/' + k] = { navn: n, opprettet: nå, voksenkode: vk };
+    });
+    return db.ref().update(opp).then(function(){ return hentAlt(); });
+  }).then(function(){
+    $('nyklasse').hidden = true;
+    valgt = kid; velgKlasse(kid);
+    var nye = alleElever.filter(function(e){ return koder.indexOf(e.kode) >= 0; });
+    melding((navn.length === 1 ? 'Den nye koden er klar.' : navn.length + ' nye koder er klare.') + ' Skriv ut kodearket og del ut lappene.');
+    visKodeark(nye.length ? nye : elever);
+  }).catch(function(){ melding('Fikk ikke laget kodene. Er du logget inn med kontoen som har tilgang til adminsiden?', true); })
+  .then(function(){ $('klLag').disabled = false; });
+};
+
+/* ---------- kodeark ---------- */
+function visKodeark(liste){
+  var kid = valgt, h = '<div class="row ikkeprint" style="justify-content:space-between"><h2>Kodeark · ' + esc(klasseNavn(kid)) + '</h2><div class="row">' +
+    '<button type="button" class="hoved" id="skrivUt">Skriv ut</button><button type="button" id="lukkKoder">Lukk</button></div></div>' +
+    '<p class="quiet ikkeprint">Klipp ut lappene og del dem ut. Elevene går til adressen og skriver inn koden. Tapt lapp? Koden står her hele tiden.</p><div class="kort">';
+  liste.slice().sort(function(a, b){ return a.navn.localeCompare(b.navn, 'nb'); }).forEach(function(e){
+    h += '<div class="kode"><span class="tit">Mattesløyfa · ' + esc(klasseNavn(e.klasse)) + '</span><span class="nv">' + esc(e.navn) + '</span><span class="k">' + esc(fmtKode(e.kode)) + '</span><span class="url">tavleloftet.no/mattesloyfa/klasse.html</span>' +
+      (e.klasse !== ENKELT ? '<button type="button" class="fjern ikkeprint" data-fjern="' + esc(e.kode) + '" aria-label="Fjern ' + esc(e.navn) + '">Fjern</button>' : '') + '</div>';
+  });
+  h += '</div>';
+  if (kid !== ENKELT && liste.length === elever.length) h += '<p class="ikkeprint"><button type="button" id="slettKlasse">Slett hele klassen</button></p>';
+  $('kodeark').innerHTML = h; $('kodeark').hidden = false; $('kodeark').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('skrivUt').onclick = function(){ document.body.classList.add('p-koder'); window.print(); };
+  $('lukkKoder').onclick = function(){ $('kodeark').hidden = true; };
+  $('kodeark').querySelectorAll('[data-fjern]').forEach(function(b){ b.onclick = function(){ fjern([b.dataset.fjern]); }; });
+  if ($('slettKlasse')) $('slettKlasse').onclick = function(){ fjern(elever.map(function(e){ return e.kode; }), true); };
+}
+window.addEventListener('afterprint', function(){ document.body.classList.remove('p-koder'); });
+function fjern(koder, helKlasse){
+  var kid = valgt, kl = klasser[kid]; if (!kl) return;
+  var tekst = helKlasse ? 'Slette klassen ' + kl.navn + ' med ' + koder.length + ' elever?' : 'Fjerne ' + ((kl.elever || {})[koder[0]] || {}).navn + ' fra ' + kl.navn + '?';
+  if (!confirm(tekst + '\n\nKodene slutter å virke, og all framgang og svarlogg for ' + (koder.length === 1 ? 'eleven' : 'elevene') + ' blir slettet. Det kan ikke angres.')) return;
+  if (DEMO) {
+    koder.forEach(function(k){ delete kl.elever[k]; }); alleElever = alleElever.filter(function(e){ return koder.indexOf(e.kode) < 0; });
+    if (helKlasse) delete klasser[kid]; velgKlasse(kid); if (!helKlasse) visKodeark(elever); return;
+  }
+  var uid = auth.currentUser.uid, opp = {}, rot = 'voksne/' + uid + '/klasser/' + kid;
+  koder.forEach(function(k){ var vk = (kl.elever[k] || {}).voksenkode; opp['elever/' + k] = null; if (vk) opp['voksenkoder/' + vk] = null; if (!helKlasse) opp[rot + '/elever/' + k] = null; });   // Firebase godtar ikke både en sti og en understi i samme oppdatering
+  if (helKlasse) opp[rot] = null;
+  db.ref().update(opp).then(hentAlt).then(function(){ if (!helKlasse) visKodeark(elever); melding(helKlasse ? 'Klassen er slettet.' : 'Eleven er fjernet.'); })
+    .catch(function(){ melding('Fikk ikke slettet. Prøv igjen.', true); });
 }
 function start(){
   if (DEMO) { melding('Dette er <strong>oppdiktede elever</strong>, laget for å vise hvordan siden ser ut. <a href="oversikt.html">Til den ekte oversikten</a>.'); hentAlt(); return; }
@@ -130,7 +287,7 @@ function start(){
       firebase.initializeApp(CFG); auth = firebase.auth(); db = firebase.database();
       auth.onAuthStateChanged(function(u){
         $('innlogging').hidden = !!u;
-        if (!u) { $('status').textContent = 'Ikke logget inn'; $('innhold').innerHTML = ''; return; }
+        if (!u) { $('status').textContent = 'Ikke logget inn'; $('innhold').innerHTML = ''; $('klassevalg').hidden = true; $('kodeark').hidden = true; return; }
         hentAlt();
       });
     })
