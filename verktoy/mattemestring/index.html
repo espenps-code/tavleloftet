@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mattemestring – øv på hullene fra kartleggingen | Tavleloftet</title>
+<meta name="description" content="Mattemestring lager en egen øvingsløype for hver elev ut fra resultatene på en tallforståelseskartlegging. Elevdataene blir i nettleseren til læreren.">
+<meta property="og:title" content="Mattemestring – en egen øvingsløype for hver elev">
+<meta property="og:description" content="Last inn kartleggingsresultatene og få en øvingsløype per elev som tetter hullene – med stjerner, hint og utfordringer for de sterkeste.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tavleloftet.no/verktoy/mattemestring/delebilde.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="ikon-32.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffaf1; --panel:#ffffff; --panel2:#fffaf1; --ink:#1f2a44; --muted:#5b6478;
+  --gul:#ffc23d; --gulmork:#d99a00; --gronn:#1d6b3a; --gronnbg:#e7f6ec; --rod:#8a3d0b; --rodbg:#fff1e6;
+  --bla:#3b7bea; --blamork:#2457c5; --blabg:#eaf1fd; --line:#eadfc8; --lilla:#6d3fc0; --lillabg:#f2ecfd;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.45}
+h1,h2,.logo{font-family:Fredoka,"Atkinson Hyperlegible",sans-serif;font-weight:600}
+a{color:var(--blamork)}
+header{display:flex;align-items:center;gap:14px;padding:14px 28px;border-bottom:1px solid #f0e6d2;background:#fff}
+header .merke{width:40px;height:40px;border-radius:12px;background:var(--gul);display:grid;place-items:center;flex:none}
+header .logo{font-weight:700;font-size:27px}
+header .sub{color:var(--muted);font-size:15px}
+main{max-width:1100px;margin:0 auto;padding:26px 18px 60px}
+h1{font-size:34px;margin:6px 0 10px}
+h2{font-size:24px;margin:28px 0 10px}
+p.lead{color:var(--muted);max-width:760px}
+.card{background:var(--panel);border:1px solid #f0e6d2;border-radius:22px;padding:22px;box-shadow:0 6px 20px rgba(120,90,30,.06)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;background:var(--bla);color:#fff;min-height:46px}
+.btn.sek{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #d9cdb3;border-radius:22px;padding:34px;text-align:center;background:#fff}
+.drop.over{border-color:var(--bla)}
+.privat{display:flex;gap:10px;align-items:flex-start;background:var(--gronnbg);color:#174d2c;border-radius:16px;padding:12px 16px;margin:16px 0;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px;white-space:nowrap}
+.chip.utf{background:var(--lillabg);border-color:#d6c6f5;color:var(--lilla)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #f0e6d2;vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.flag{font-size:13px;border-radius:6px;padding:2px 7px;margin-left:6px}
+.flag.u{background:#fff4d6;color:#6b4e00}
+.flag.x{background:var(--rodbg);color:var(--rod)}
+.flag.s{background:var(--lillabg);color:var(--lilla)}
+.bar{height:10px;background:#efe6d4;border-radius:6px;overflow:hidden}
+.bar>i{display:block;height:100%;background:#e8833a}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select{font:inherit;padding:8px;border-radius:10px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hidden{display:none!important}
+/* Elev */
+.loype{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 22px}
+.node{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px 7px 8px;font-size:16px;color:var(--muted)}
+.node .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#efe6d4;font-size:13px;color:var(--ink)}
+.node.na{border:2px solid var(--bla);color:var(--ink);font-weight:700}
+.node.na .dot{background:var(--bla);color:#fff}
+.node.ok{background:var(--gronnbg);border-color:transparent;color:var(--gronn);font-weight:700}
+.node.ok .dot{background:transparent;color:var(--gronn)}
+.node.rep{background:#fff4d6;border-color:#f3d98a;color:#6b4e00}
+.node.utf{background:var(--lillabg);border-color:#d6c6f5;color:var(--lilla)}
+.node.park{background:#f4f1ea;color:var(--muted);border-style:dashed}
+.oppg{max-width:760px;margin:0 auto;border-radius:28px;padding:30px 36px}
+.oppg .fase{color:var(--muted);font-size:15px}
+.oppg .tekst{font-family:Fredoka,"Atkinson Hyperlegible",sans-serif;font-weight:600;font-size:32px;line-height:1.25;margin:12px 0 20px}
+.oppg svg{max-width:100%;height:auto;display:block;margin:6px auto 16px}
+.svar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.svar input{font:inherit;font-size:28px;width:210px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:#fffaf1;color:var(--ink)}
+.svar input:focus{outline:3px solid #bcd3fb;border-color:var(--bla)}
+.svar input.lit{width:110px;text-align:center}
+.mc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.mc button{font:inherit;font-size:24px;font-weight:700;min-height:76px;padding:14px;border-radius:20px;border:2px solid var(--line);background:#fffaf1;color:var(--ink);cursor:pointer}
+.mc button:hover{border-color:var(--bla)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.frac hr{width:110px;border:0;border-top:3px solid var(--ink);margin:0}
+.tilbake{margin-top:18px;padding:14px 18px;border-radius:18px;font-size:19px}
+.tilbake.ok{background:var(--gronnbg);color:var(--gronn)}
+.tilbake.feil{background:var(--rodbg);color:var(--rod)}
+.hint{margin-top:10px;background:var(--blabg);color:#1d3f7a;border-radius:16px;padding:12px 16px;font-size:17px}
+.stjerner{display:flex;align-items:center;gap:6px}
+.fasetopp{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.big{font-size:44px}
+/* Utskrift */
+#kort{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  header,main{display:none!important}
+  #kort{display:grid!important;grid-template-columns:1fr 1fr;gap:8mm;padding:6mm}
+  .ekort{border:1.5px solid #000;border-radius:4mm;padding:5mm;display:flex;gap:5mm;align-items:center;break-inside:avoid;font-family:"Atkinson Hyperlegible",sans-serif}
+  .ekort .qr{width:32mm;height:32mm}
+  .ekort .qr img,.ekort .qr canvas{width:32mm!important;height:32mm!important}
+  .ekort b{font-size:14pt}
+  .ekort small{font-size:9pt;color:#333}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="merke" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="#1f2a44"/></svg></div>
+  <div class="logo">Mattemestring</div>
+  <div class="sub">en egen øvingsløype for hver elev · Tavleloftet</div>
+</header>
+
+<main id="laerer" class="hidden">
+  <h1>Fra kartlegging til øvingsløype</h1>
+  <p class="lead">Last inn Excel-eksporten fra kartleggingen. Mattemestring finner hvilke ferdigheter hver elev bommet på, ordner dem etter progresjon og lager en lenke og et QR-kort til hver elev.</p>
+  <div class="privat">🔒 <div><b>Elevdataene forlater ikke denne maskinen.</b> Fila leses bare i nettleseren din. Elevlenkene inneholder ingen navn – bare en tilfeldig kode og hvilke ferdigheter eleven skal øve på.</div></div>
+
+  <div id="drop" class="drop">
+    <p style="margin:0 0 12px"><b>Slipp Excel-fila her</b> eller</p>
+    <label class="btn">Velg fil<input id="fil" type="file" accept=".xlsx,.xls" hidden></label>
+    <p style="color:var(--muted);font-size:15px;margin:14px 0 0">Støtter nivå 2–7. Nivå 1 er ikke med i eksporten – bruk «Lag en løype selv» lenger ned.</p>
+  </div>
+  <p id="feil" class="hidden" style="color:var(--rod)"></p>
+
+  <section id="resultat" class="hidden">
+    <h2>Klassen</h2>
+    <div class="grid2">
+      <div class="card" id="oppsum"></div>
+      <div class="card"><b>Ferdighetene flest elever mangler</b><div id="toppHull" style="margin-top:10px"></div></div>
+    </div>
+
+    <h2>Elevene</h2>
+    <div class="row" style="margin-bottom:12px">
+      <label>Ferdigheter per runde:
+        <select id="perRunde"><option>3</option><option selected>4</option><option>5</option><option>6</option><option value="99">Alle</option></select>
+      </label>
+      <button class="btn" id="skrivUt">Skriv ut elevkort</button>
+      <span style="color:var(--muted);font-size:15px">Navnet står bare på det utskrevne kortet, ikke i lenken.</span>
+    </div>
+    <div class="card" style="padding:6px 10px;overflow-x:auto"><table id="tabell"></table></div>
+  </section>
+
+  <h2>Lag en løype selv</h2>
+  <p class="lead" style="margin-top:0">For nivå 1, for elever som ikke har tatt testen, eller når du vil velge selv. Kryss av ferdighetene i den rekkefølgen eleven skal øve.</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:12px"><label>Vanskegrad som nivå: <select id="mNiva"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+      <button class="btn" id="mLag">Lag lenke og QR</button></div>
+    <div id="mValg" class="grid2"></div>
+    <div id="mUt" style="margin-top:14px"></div>
+  </div>
+</main>
+
+<main id="elev" class="hidden">
+  <h1 id="eTittel">Din øvingsløype</h1>
+  <div class="loype" id="loype"></div>
+  <div class="card oppg" id="oppg"></div>
+</main>
+
+<div id="kort"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// GEN-START
+// ---------- Hjelpere ----------
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const round=(x,d=6)=>Math.round(x*10**d)/10**d;
+function fmt(x){ // norsk tallformat
+  x=round(x);
+  const neg=x<0; x=Math.abs(x);
+  let [h,d]=String(x).split('.');
+  if(h.length>4) h=h.replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009');
+  return (neg?'−':'')+h+(d?','+d:'');
+}
+function fixed(x,dec){ // vis med fast antall desimaler, norsk komma
+  return x.toFixed(dec).replace('.',',');
+}
+const NEVNER={2:['halv','halve'],3:['tredel','tredeler'],4:['firedel','firedeler'],5:['femdel','femdeler'],6:['seksdel','seksdeler'],7:['sjudel','sjudeler'],8:['åttedel','åttedeler'],9:['nidel','nideler'],10:['tidel','tideler'],11:['ellevedel','ellevedeler'],12:['tolvdel','tolvdeler'],15:['femtendel','femtendeler'],16:['sekstendel','sekstendeler']};
+function brokSi(t,n){ const w=NEVNER[n]; return w?`${t==1?(n==2?'en':'en'):t} ${t==1?w[0]:w[1]}`:`${t} delt på ${n}`; }
+function brok(t,n){return `<span data-say="${brokSi(t,n)}" style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 3px;font-size:.9em"><span>${t}</span><span style="border-top:2px solid currentColor;padding-top:2px">${n}</span></span>`}
+function mc(korrekt, andre){ // lager flervalg uten duplikater
+  const v=[korrekt]; for(const a of andre){ if(!v.includes(a)) v.push(a); }
+  return {valg:shuffle(v), svar:korrekt};
+}
+function tallinjeSVG(maks, verdi, merker){
+  const W=640,x0=30,x1=610,y=50,px=v=>x0+(x1-x0)*v/maks;
+  let s=`<svg viewBox="0 0 ${W} 90" width="${W}"><line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#1f2a44" stroke-width="3"/>`;
+  for(const m of merker){ s+=`<line x1="${px(m.v)}" y1="${y-10}" x2="${px(m.v)}" y2="${y+10}" stroke="#1f2a44" stroke-width="2"/><text x="${px(m.v)}" y="${y+34}" fill="#1f2a44" font-size="18" text-anchor="middle">${m.t}</text>`; }
+  s+=`<path d="M ${px(verdi)} ${y-6} l -9 -18 h 18 z" fill="#ffc23d"/><circle cx="${px(verdi)}" cy="${y}" r="6" fill="#ffc23d"/></svg>`;
+  return s;
+}
+function rektangelSVG(n, farget, rader=1){
+  const W=480,H=rader===1?110:200, kol=n/rader, w=W/kol, h=H/rader;
+  let s=`<svg viewBox="-2 -2 ${W+4} ${H+4}" width="${W}">`; let k=0;
+  const farg=new Set(shuffle([...Array(n).keys()]).slice(0,farget));
+  for(let r=0;r<rader;r++)for(let c=0;c<kol;c++){ s+=`<rect x="${c*w}" y="${r*h}" width="${w}" height="${h}" fill="${farg.has(k)?'#ffc23d':'#ffffff'}" stroke="#1f2a44" stroke-width="2"/>`; k++; }
+  return s+'</svg>';
+}
+
+// ---------- Ferdighetene ----------
+// Hver generator returnerer {tekst, svg?, type:'tall'|'valg'|'brok'|'dele', svar, valg?, hint, losning}
+const F={};
+F['2.6']={navn:'Telle videre over hundre- og tusenoverganger',gen(){
+  const base=pick([rnd(10,98)*1000+999,rnd(100,998)*100+99,rnd(1,9)*10000+9999]);
+  const steg=pick([1,1,2]);
+  return {tekst:pick([`Hva er ${steg===1?'tallet som kommer etter':'2 mer enn'} ${fmt(base)}?`,`Telleren på stadion viser ${fmt(base)} tilskuere. ${steg===1?'Én':'To'} til kommer inn. Hva viser telleren nå?`]),type:'tall',svar:base+steg,
+    hint:`Tenk på hvilken plass som «går rundt». Når enerne går forbi 9, blir det en ny tier – og kanskje en ny hundrer og tusener også.`,losning:`${fmt(base)} + ${steg} = ${fmt(base+steg)}`};
+}};
+F['2.9']={navn:'Telle i hopp – med tiere og desimaltall',gen(){
+  if(Math.random()<.5){
+    const slutt=rnd(2,9)*1000+pick([0,10,20]); const s=[slutt+30,slutt+20,slutt+10,slutt];
+    const neste=slutt-10;
+    return {tekst:`Tell nedover med 10:<br>${s.map(fmt).join(' – ')} – ?`,type:'tall',svar:neste,hint:`Når du teller ned med 10 forbi et helt tusen, må du låne fra tusenplassen: 4000 − 10 = 3990.`,losning:`${fmt(slutt)} − 10 = ${fmt(neste)}`};
+  }
+  const hopp=pick([0.3,0.4,0.6,0.25]); const d=hopp===0.25?2:1;
+  let start=round(rnd(1,4)+ (d===1?rnd(0,9)/10:pick([0,0.25,0.5]))); const s=[0,1,2,3].map(i=>round(start+i*hopp));
+  const neste=round(start+4*hopp);
+  return {tekst:`Tell videre med ${fixed(hopp,d)} om gangen:<br>${s.map(x=>fixed(x,d)).join(' – ')} – ?`,type:'tall',svar:neste,
+    hint:`Tell tidelene: ${fixed(hopp,d)} er ${Math.round(hopp*10*(d===2?10:1))} ${d===2?'hundredeler':'tideler'}. Ti tideler blir én hel.`,losning:`${fixed(s[3],d)} + ${fixed(hopp,d)} = ${fixed(neste,d)}`};
+}};
+F['3.4']={navn:'Plassere store tall på tallinja',gen(){
+  const v=rnd(5,95)*100; const korr=v;
+  const feil=shuffle([2500,-2500,3500,-3500,5000,-5000,6000,-6000].map(d=>v+d).filter(x=>x>0&&x<10000)).slice(0,3);
+  const m=mc(korr,feil);
+  return {tekst:`Hvilket tall viser pilen omtrent?`,svg:tallinjeSVG(10000,v,[{v:0,t:'0'},{v:5000,t:'5000'},{v:10000,t:'10 000'}]),type:'valg',valg:m.valg.map(fmt),svar:fmt(korr),
+    hint:`Midt på linja er 5000. Er pilen før eller etter midten? Hvor langt?`,losning:`Pilen står ved omtrent ${fmt(v)}.`};
+}};
+F['3.6']={navn:'Legge til og trekke fra 10, 100, 1000 over overganger',gen(){
+  const t=pick([100,100,10,1000]); const ned=Math.random()<.7;
+  const hel=t===1000?rnd(2,9)*10000:rnd(2,9)*1000;
+  const n=ned?hel+rnd(0,9)*(t===1000?10:1):hel-rnd(1,9)*(t/10);
+  const svar=ned?n-t:n+t;
+  return {tekst:`Hva er ${fmt(t)} ${ned?'mindre':'mer'} enn ${fmt(n)}?`,type:'tall',svar,
+    hint:`Se på plassene: tusenere, hundrere, tiere, enere. Når du tar bort ${fmt(t)} og plassen står på 0, må du veksle én fra plassen til venstre.`,losning:`${fmt(n)} ${ned?'−':'+'} ${fmt(t)} = ${fmt(svar)}`};
+}};
+F['4.1']={navn:'Desimaltall i meter og kroner',gen(){
+  if(Math.random()<.6){
+    const m=rnd(1,9), cm=pick([rnd(1,9),rnd(1,9),rnd(11,95)]);
+    return {tekst:`Skriv ${m} meter og ${cm} centimeter som desimaltall i meter.`,type:'tall',svar:round(m+cm/100),
+      hint:`1 cm er en hundredel meter. Da må ${cm} cm stå på ${cm<10?'hundredelsplassen – med 0 på tidelsplassen':'tidels- og hundredelsplassen'}.`,losning:`${m} m ${cm} cm = ${fixed(m+cm/100,2)} m`};
+  }
+  const kr=rnd(2,40), ore=pick([50,5,10,90]);
+  return {tekst:`En vare koster ${kr} kroner og ${ore} øre. Skriv prisen i kroner med komma.`,type:'tall',svar:round(kr+ore/100),
+    hint:`100 øre er 1 krone, så 1 øre er en hundredel krone. ${ore} øre = ${fixed(ore/100,2)} kr.`,losning:`${kr} kr ${ore} øre = ${fixed(kr+ore/100,2)} kr`};
+}};
+F['4.2']={navn:'Hvor stort er et desimaltall – nær 0, ½ eller 1?',gen(){
+  const mal=pick([0,0.5,1]); let x;
+  do{ const d=pick([1,2,3]); x=round(mal+(Math.random()-.5)*0.36,d); }while(x<=0||x>=1.2||Math.abs(x-0.25)<0.03||Math.abs(x-0.75)<0.03||x===0||x===0.5||x===1);
+  const nr=[0,0.5,1].reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);
+  const navn={0:'0',0.5:'½',1:'1'};
+  return {tekst:`Er ${fmt(x)} nærmest 0, ½ eller 1?`,type:'valg',valg:['0','½','1'],svar:navn[nr],
+    hint:`Se bare på tidelssifferet først. ½ er det samme som 0,5. Et tall som begynner med 0,0… er svært lite.`,losning:`${fmt(x)} er nærmest ${navn[nr]}.`};
+}};
+F['4.3']={navn:'Ordne desimaltall etter størrelse',gen(){
+  const sett=pick([[0.7,0.65,0.125,0.09],[0.4,0.35,0.405,0.0999],[1.2,1.15,1.09,1.199],[0.6,0.55,0.555,0.06],[2.3,2.25,2.03,2.299]]);
+  const vis=shuffle(sett); const stor=Math.max(...sett), liten=Math.min(...sett); const spor=Math.random()<.6;
+  const s=spor?stor:liten;
+  return {tekst:`Hvilket tall er ${spor?'størst':'minst'}?`,type:'valg',valg:vis.map(fmt),svar:fmt(s),
+    hint:`Et tall er ikke større fordi det har flere sifre. Sammenlign plass for plass: først de hele, så tidelene, så hundredelene. Du kan skrive nuller bak så alle har like mange desimaler.`,losning:`${fmt(s)} er ${spor?'størst':'minst'}.`};
+}};
+F['5.2']={navn:'Brøk av en mengde',gen(){
+  const n=pick([2,3,4,5,6,8,10]), t=rnd(1,n-1), k=rnd(2,6), hel=n*k;
+  return {tekst:`Hva er ${brok(t,n)} av ${hel}?`,type:'tall',svar:t*k,
+    hint:`Del først ${hel} i ${n} like store deler. Hver del er ${hel} : ${n}. Ta så ${t} slike deler.`,losning:`${hel} : ${n} = ${k}, og ${t} · ${k} = ${t*k}`};
+}};
+F['5.3']={navn:'Brøk og farget område',gen(){
+  const [n,r]=pick([[4,1],[5,1],[6,2],[8,2],[10,2],[3,1],[12,3]]); const t=rnd(1,n-1);
+  const andre=[`${n-t}/${n}`,`${t}/${n-t}`,`${t}/${n+1}`,`${t+1}/${n}`,`${t}/${n+2}`].filter(x=>{const [p,q]=x.split('/').map(Number);return q>0&&p<q&&p*n!==q*t;});
+  const m=mc(`${t}/${n}`,shuffle(andre).slice(0,3));
+  return {tekst:`Hvor stor del av figuren er gul?`,svg:rektangelSVG(n,t,r),type:'valg',valg:m.valg,svar:m.svar,visBrok:true,
+    hint:`Nevneren forteller hvor mange like store deler det er i alt. Telleren forteller hvor mange av dem som er gule.`,losning:`${t} av ${n} deler er gule: ${t}/${n}.`};
+}};
+F['5.5']={navn:'Hvor stor er en brøk – nær 0, ½ eller 1?',gen(){
+  const kand=[[1,10,'0'],[1,8,'0'],[1,12,'0'],[4,5,'1'],[7,8,'1'],[9,10,'1'],[5,6,'1'],[4,9,'½'],[5,11,'½'],[6,10,'½'],[3,7,'½'],[2,15,'0']];
+  const [t,n,s]=pick(kand);
+  return {tekst:`Er ${brok(t,n)} nærmest 0, ½ eller 1?`,type:'valg',valg:['0','½','1'],svar:s,
+    hint:`Sammenlign telleren med nevneren. Er telleren nesten like stor som nevneren? Omtrent halvparten? Mye mindre?`,losning:`${t}/${n} er nærmest ${s}.`};
+}};
+F['5.7']={navn:'Sammenligne brøker – større nevner, mindre deler',gen(){
+  const t=pick([1,1,2,3]); let a=rnd(t+1,9), b; do{b=rnd(t+1,12)}while(b===a);
+  const stor=a<b?a:b;
+  const m=mc(`${t}/${stor}`,[`${t}/${a===stor?b:a}`,'De er like store']);
+  return {tekst:`Hvilken brøk er størst: ${brok(t,a)} eller ${brok(t,b)}?`,type:'valg',valg:m.valg,svar:m.svar,visBrok:true,
+    hint:`Tenk på en pizza. Deler du den i flere biter, blir hver bit mindre. Med lik teller er brøken med minst nevner størst.`,losning:`${t}/${stor} er størst fordi delene er større.`};
+}};
+F['5.8']={navn:'Brøk på tallinja',gen(){
+  const n=pick([2,3,4,5,8,10]), t=rnd(1,n-1);
+  const andre=shuffle([`${t}/${n+2}`,`${n-t}/${n}`,`${t+1}/${n}`,`1/${t+1}`,`${t}/${n*2}`]).filter(x=>{const [a,b]=x.split('/').map(Number);return a<b&&a*n!==b*t;}).slice(0,3);
+  const m=mc(`${t}/${n}`,andre);
+  return {tekst:`Linja går fra 0 til 1. Hvilken brøk viser pilen?`,svg:tallinjeSVG(n,t,[...Array(n+1).keys()].map(i=>({v:i,t:i===0?'0':i===n?'1':''}))),type:'valg',valg:m.valg,svar:m.svar,visBrok:true,
+    hint:`Tell hvor mange like store deler linja er delt i fra 0 til 1. Det er nevneren. Tell så hvor mange deler pilen har gått.`,losning:`Linja er delt i ${n} deler, og pilen står på del ${t}: ${t}/${n}.`};
+}};
+F['6.1']={navn:'Prosent i hverdagen',gen(){
+  const p=pick([100,50,25,10,75,50,10]); const b=pick([80,120,200,240,360,400,600,800,1000]);
+  const v=Math.random()<.35&&p<100;
+  if(v){ return {tekst:`En jakke koster ${b} kr. Den blir satt ned med ${p} %. Hva koster den nå?`,type:'tall',svar:b-b*p/100,
+    hint:`Finn først hva ${p} % av ${b} kr er. Trekk det fra prisen. ${p===50?'50 % er halvparten.':p===25?'25 % er en firedel.':'10 % er en tidel.'}`,losning:`${p} % av ${b} = ${fmt(b*p/100)}. ${b} − ${fmt(b*p/100)} = ${fmt(b-b*p/100)} kr`}; }
+  return {tekst:`Hva er ${p} % av ${b} kr?`,type:'tall',svar:b*p/100,
+    hint:`100 % er hele beløpet. 50 % er halvparten, 25 % er en firedel, 10 % er en tidel, 75 % er tre firedeler.`,losning:`${p} % av ${b} = ${fmt(b*p/100)} kr`};
+}};
+F['10.4']={navn:'Hva betyr divisjon? Lage og tolke delestykker',gen(){
+  const r=Math.random();
+  if(r<.4){ const svar=rnd(3,12); return {tekst:`Lag et delestykke der svaret blir ${svar}.`,type:'dele',svar,
+    hint:`Tenk baklengs: Hvis ${svar} grupper med 4 i hver, hvor mange er det til sammen? ${svar} · 4 = ${svar*4}. Da er ${svar*4} : 4 = ${svar}.`,losning:`For eksempel ${svar*4} : 4 = ${svar} eller ${svar*5} : 5 = ${svar}.`}; }
+  if(r<.7){ const lag=pick([5,6,7,8]), k=rnd(3,6); return {tekst:`Det er ${lag*k} elever på trinnet. Hvor mange lag med ${lag} spillere kan de lage?`,type:'tall',svar:k,
+    hint:`Her vet du hvor mange som skal være i hvert lag. Spørsmålet er hvor mange ganger ${lag} går i ${lag*k}.`,losning:`${lag*k} : ${lag} = ${k} lag`}; }
+  const p=pick([3,4,5,6]), k=rnd(4,9); return {tekst:`${p} venner deler ${p*k} klinkekuler likt. Hvor mange får hver?`,type:'tall',svar:k,
+    hint:`Del ut én og én til hver venn til alle er delt ut. Eller: Hvilket tall ganger ${p} blir ${p*k}?`,losning:`${p*k} : ${p} = ${k}`};
+}};
+F['10.8']={navn:'Regne lurt med den distributive loven',gen(){
+  const a=rnd(3,9), t=pick([99,98,49,19,101,51]); const nar=t%10===9||t%10===8?Math.ceil(t/10)*10:Math.floor(t/10)*10; const diff=t-nar;
+  return {tekst:`Regn ut ${a} · ${t} i hodet. Tips: ${t} er nær ${nar}.`,type:'tall',svar:a*t,
+    hint:`${a} · ${t} = ${a} · ${nar} ${diff<0?'−':'+'} ${a} · ${Math.abs(diff)}. Regn ut ${a} · ${nar} først.`,losning:`${a} · ${nar} = ${a*nar}, ${diff<0?'minus':'pluss'} ${a} · ${Math.abs(diff)} = ${a*Math.abs(diff)}. Svar: ${a*t}`};
+}};
+F['10.9']={navn:'Forholdstall i praksis',gen(){
+  const n1=pick([2,3,4,5]), pris=rnd(3,12), n2=pick([6,7,8,9,10,12].filter(x=>x!==n1));
+  const ting=pick(['boller','epler','blyanter','billetter']);
+  return {tekst:`${n1} ${ting} koster ${n1*pris} kr. Hva koster ${n2} ${ting}?`,type:'tall',svar:n2*pris,
+    hint:`Finn først hva én koster: ${n1*pris} : ${n1}. Gang så med ${n2}.`,losning:`Én koster ${pris} kr. ${n2} · ${pris} = ${n2*pris} kr`};
+}};
+F['15.3']={navn:'Gangetabellen',gen(){
+  const a=rnd(3,9), b=rnd(6,9);
+  return {tekst:`${a} · ${b} = ?`,type:'tall',svar:a*b,hint:`Bruk et tall du kan: ${a} · ${b-1} = ${a*(b-1)}. Legg til én ${a} til.`,losning:`${a} · ${b} = ${a*b}`};
+}};
+F['16.2']={navn:'Minus med tiertall over hundreovergang',gen(){
+  const b=rnd(3,9)*10; const x=rnd(2,9)*100+rnd(0,b/10-1)*10;
+  return {tekst:`${x} − ${b} = ?`,type:'tall',svar:x-b,hint:`Tenk i tiere: ${x} er ${x/10} tiere, ${b} er ${b/10} tiere. ${x/10} − ${b/10} = ${(x-b)/10} tiere.`,losning:`${x} − ${b} = ${x-b}`};
+}};
+F['16.3']={navn:'Legge sammen desimaltall i hodet',gen(){
+  const a=round(rnd(0,6)+rnd(4,9)/10), b=round(rnd(0,2)+rnd(3,9)/10);
+  return {tekst:`${fixed(a,1)} + ${fixed(b,1)} = ?`,type:'tall',svar:round(a+b),hint:`Legg sammen tidelene for seg: ${Math.round((a%1)*10)} + ${Math.round((b%1)*10)} tideler. Ti tideler er én hel.`,losning:`${fixed(a,1)} + ${fixed(b,1)} = ${fixed(a+b,1)}`};
+}};
+F['17.1']={navn:'Gange med tiertall i hodet',gen(){
+  const v=Math.random();
+  if(v<.2){ const n=rnd(12,99); return {tekst:`${n} · 10 = ?`,type:'tall',svar:n*10,hint:`Ganger du med 10, blir enerne til tiere og tierne til hundrere. Sifrene flytter én plass til venstre.`,losning:`${n} · 10 = ${n*10}`}; }
+  if(v<.4){ const a=rnd(2,9), b=rnd(3,9); return {tekst:`${a*10} · ${b} = ?`,type:'tall',svar:a*10*b,hint:`${a*10} er ${a} tiere. ${a} tiere · ${b} = ${a*b} tiere.`,losning:`${a} · ${b} = ${a*b}, så ${a*10} · ${b} = ${a*b*10}`}; }
+  const a=rnd(2,9), b=rnd(2,9); const sto=Math.random()<.25;
+  const A=a*10, B=sto?b*100:b*10;
+  return {tekst:`${fmt(A)} · ${fmt(B)} = ?`,type:'tall',svar:A*B,
+    hint:`${fmt(A)} er ${a} tiere. ${fmt(B)} er ${b} ${sto?'hundrere':'tiere'}. ${a} · ${b} = ${a*b}. Tiere ganger ${sto?'hundrere blir tusener':'tiere blir hundrere'}.`,losning:`${a} · ${b} = ${a*b}, så ${fmt(A)} · ${fmt(B)} = ${fmt(A*B)}`};
+}};
+F['17.2']={navn:'Dele med tiertall i hodet',gen(){
+  const b=rnd(2,9), k=rnd(2,9); const stor=Math.random()<.4;
+  const B=b*10, A=stor?b*k*100:b*k*10, svar=A/B;
+  return {tekst:`${fmt(A)} : ${fmt(B)} = ?`,type:'tall',svar,
+    hint:`Tenk: Hvor mange grupper med ${b} tiere kan du lage av ${fmt(A/10)} tiere?`,losning:`${fmt(A/10)} tiere : ${b} tiere = ${svar}`};
+}};
+F['18.1']={navn:'Pluss og minus med tosifrede tall i hodet',gen(niva=7){
+  if(niva<=3){ if(Math.random()<.5){ const a=rnd(2,9)*10+rnd(1,9), b=rnd(1,a%10); return {tekst:`${a} − ${b} = ?`,type:'tall',svar:a-b,hint:`Se på enerne: ${a%10} − ${b}. Tierne er de samme.`,losning:`${a} − ${b} = ${a-b}`}; }
+    const a=rnd(11,59), b=rnd(11,39); if((a%10)+(b%10)>=10) return F['18.1'].gen(niva); return {tekst:`${a} + ${b} = ?`,type:'tall',svar:a+b,hint:`Legg sammen tierne og enerne hver for seg.`,losning:`${a} + ${b} = ${a+b}`}; }
+  if(niva<=4&&Math.random()<.5){ const a=rnd(11,19), b=rnd(11,19); if((a%10)+(b%10)<10) return F['18.1'].gen(niva); return {tekst:`${a} + ${b} = ?`,type:'tall',svar:a+b,hint:`10 + 10 = 20. Legg så sammen enerne: ${a%10} + ${b%10}.`,losning:`${a} + ${b} = ${a+b}`}; }
+  if(Math.random()<.5){ const a=rnd(51,92), b=rnd(14,a-12); if((a%10)>=(b%10)) return F['18.1'].gen(niva);
+    return {tekst:`${a} − ${b} = ?`,type:'tall',svar:a-b,hint:`Gå i trinn: ${a} − ${Math.floor(b/10)*10} = ${a-Math.floor(b/10)*10}. Trekk så fra ${b%10}.`,losning:`${a} − ${b} = ${a-b}`}; }
+  let a=rnd(25,79), b=rnd(15,59); if((a%10)+(b%10)<10) return F['18.1'].gen(niva);
+  return {tekst:`${a} + ${b} = ?`,type:'tall',svar:a+b,hint:`Legg til tierne først: ${a} + ${Math.floor(b/10)*10} = ${a+Math.floor(b/10)*10}. Legg så til ${b%10}.`,losning:`${a} + ${b} = ${a+b}`};
+}};
+F['19.1']={navn:'Tosifret ganger ensifret i hodet',gen(){
+  const a=rnd(13,49), b=rnd(3,8);
+  return {tekst:`${a} · ${b} = ?`,type:'tall',svar:a*b,hint:`Del opp: ${Math.floor(a/10)*10} · ${b} = ${Math.floor(a/10)*10*b} og ${a%10} · ${b} = ${(a%10)*b}. Legg sammen.`,losning:`${Math.floor(a/10)*10*b} + ${(a%10)*b} = ${a*b}`};
+}};
+F['19.2']={navn:'Halvere og dele i hodet',gen(){
+  if(Math.random()<.4){ const a=rnd(16,49)*2+ (Math.random()<.5?0:0); return {tekst:`Hva er halvparten av ${a}?`,type:'tall',svar:a/2,hint:`Del opp: halvparten av ${Math.floor(a/10)*10} er ${Math.floor(a/10)*5}. Halvparten av ${a%10} er ${(a%10)/2}.`,losning:`${a} : 2 = ${a/2}`}; }
+  const b=rnd(3,6), k=rnd(11,24); 
+  return {tekst:`${b*k} : ${b} = ?`,type:'tall',svar:k,hint:`Del opp ${b*k} i et tall som er lett å dele på ${b}, pluss resten. For eksempel ${b*10} + ${b*k-b*10}.`,losning:`${b*10} : ${b} = 10, ${b*k-b*10} : ${b} = ${k-10}. Svar: ${k}`};
+}};
+F['20.1']={navn:'Skriftlig pluss med tieroverganger',gen(niva=7){
+  if(niva<=4){ const a=rnd(23,78), b=rnd(14,69); return {tekst:`${a} + ${b} = ?`,type:'tall',svar:a+b,hint:`Still opp enere under enere og tiere under tiere. Blir det 10 eller mer enere, veksler du til en tier.`,losning:`${a} + ${b} = ${a+b}`}; }
+  if(niva===5){ const a=rnd(123,589), b=rnd(118,399); return {tekst:`${a} + ${b} = ?`,type:'tall',svar:a+b,hint:`Still opp plass under plass. Begynn med enerne, og husk å veksle når det blir 10 eller mer.`,losning:`${a} + ${b} = ${a+b}`}; }
+  const a=rnd(258,689), b=rnd(46,98);
+  return {tekst:`${a} + ${b} = ?`,type:'tall',svar:a+b,hint:`Still opp enere under enere og tiere under tiere. Blir det 10 eller mer på en plass, veksler du til plassen til venstre.`,losning:`${a} + ${b} = ${a+b}`};
+}};
+F['20.1d']={navn:'Pluss med desimaltall – ulikt antall desimaler',gen(){
+  const a=round(rnd(2,15)+rnd(1,9)/10), b=round(rnd(1,9)+rnd(11,99)/100);
+  return {tekst:`${fixed(a,1)} + ${fixed(b,2)} = ?`,type:'tall',svar:round(a+b),
+    hint:`Komma under komma! Skriv ${fixed(a,1)} som ${fixed(a,2)}, så har begge tallene like mange desimaler.`,losning:`${fixed(a,2)} + ${fixed(b,2)} = ${fixed(a+b,2)}`};
+}};
+F['20.2']={navn:'Skriftlig minus med veksling',gen(niva=7){
+  if(niva<=4){ const a=rnd(31,98), b=rnd(12,a-10); if(a%10>=b%10) return F['20.2'].gen(niva); return {tekst:`${a} − ${b} = ?`,type:'tall',svar:a-b,hint:`Kan du ikke ta ${b%10} fra ${a%10}, veksler du én tier til ti enere.`,losning:`${a} − ${b} = ${a-b}`}; }
+  const a=pick([rnd(4,9)*100+rnd(0,9),rnd(312,945)]), b=rnd(118,a-60);
+  if(a%10>=b%10 && Math.random()<.8) return F['20.2'].gen(niva);
+  return {tekst:`${a} − ${b} = ?`,type:'tall',svar:a-b,hint:`Still opp. Kan du ikke ta ${b%10} fra ${a%10}, veksler du én tier til ti enere. Er det 0 tiere, må du veksle fra hundrerne først.`,losning:`${a} − ${b} = ${a-b}`};
+}};
+F['20.3']={navn:'Minus med brøk',gen(){
+  const r=Math.random();
+  if(r<.45){ const n=pick([4,5,6,8,10]), a=rnd(2,n-1), b=rnd(1,a-1); return {tekst:`${brok(a,n)} − ${brok(b,n)} = ?`,type:'brok',svar:[a-b,n],hint:`Når nevnerne er like, trekker du bare fra tellerne. Nevneren forteller hvilke deler det er – den endres ikke.`,losning:`${a}/${n} − ${b}/${n} = ${a-b}/${n}`}; }
+  if(r<.75){ const n=pick([3,4,5,8]), b=rnd(1,n-1); return {tekst:`1 − ${brok(b,n)} = ?`,type:'brok',svar:[n-b,n],hint:`1 hel er det samme som ${n}/${n}.`,losning:`${n}/${n} − ${b}/${n} = ${n-b}/${n}`}; }
+  const [a,an,b,bn,s]=pick([[1,2,1,4,[1,4]],[3,4,1,2,[1,4]],[1,2,1,8,[3,8]],[3,4,1,8,[5,8]]]);
+  return {tekst:`${brok(a,an)} − ${brok(b,bn)} = ?`,type:'brok',svar:s,hint:`Skriv om så brøkene får lik nevner. For eksempel er 1/2 det samme som 2/4 og 4/8.`,losning:`Svar: ${s[0]}/${s[1]}`};
+}};
+F['21.1']={navn:'Skriftlig tosifret ganger ensifret',gen(){
+  const a=rnd(23,89), b=rnd(4,9);
+  return {tekst:`${a} · ${b} = ?`,type:'tall',svar:a*b,hint:`Gang enerne først: ${a%10} · ${b} = ${(a%10)*b}. Gang så tierne: ${Math.floor(a/10)} tiere · ${b}. Husk mentetallet.`,losning:`${a} · ${b} = ${a*b}`};
+}};
+F['21.2']={navn:'Skriftlig deling med ensifret divisor',gen(){
+  const b=rnd(3,8), k=rnd(Math.ceil(120/b),Math.floor(999/b)), a=b*k;
+  return {tekst:`${a} : ${b} = ?`,type:'tall',svar:k,
+    hint:`Del ut plass for plass. Har vi mange nok hundrere til alle ${b} gruppene? Hvis ikke, veksler vi til tiere. Det som blir til overs, veksler vi videre.`,losning:`${a} : ${b} = ${k}  (sjekk: ${k} · ${b} = ${a})`};
+}};
+F['21.3']={navn:'Desimaltall ganger helt tall',gen(){
+  const a=round(rnd(1,9)/10+ (Math.random()<.5?0:rnd(1,4))), b=rnd(2,9);
+  return {tekst:`${fixed(a,1)} · ${b} = ?`,type:'tall',svar:round(a*b),hint:`Tenk i tideler: ${fixed(a,1)} er ${Math.round(a*10)} tideler. ${Math.round(a*10)} · ${b} = ${Math.round(a*10)*b} tideler. Gjør overslag: svaret må være nær ${Math.round(a)} · ${b}.`,losning:`${fixed(a,1)} · ${b} = ${fixed(a*b,1)}`};
+}};
+F['21.4']={navn:'Dele et helt tall på en brøk',gen(){
+  const n=pick([2,2,3,4,5]), h=rnd(2,6); const navn={2:'halve',3:'tredeler',4:'firedeler',5:'femdeler'}[n];
+  return {tekst:`${h} : ${brok(1,n)} = ?`,type:'tall',svar:h*n,
+    hint:`Les det som: «Hvor mange ${navn} går det i ${h}?» I én hel er det ${n} ${navn}.`,losning:`Det går ${n} ${navn} i hver hel, og ${h} · ${n} = ${h*n}`};
+}};
+F['22.4']={navn:'Bruke kalkulatoren riktig',gen(){
+  if(Math.random()<.5){ const t=pick([1,3,5,7]), n=pick([8,6,4,5].filter(x=>x>t)); 
+    const m=mc(`${t} ÷ ${n}`,[`${n} ÷ ${t}`,`${t},${n}`,`${t} − ${n}`]);
+    return {tekst:`Du vil se ${brok(t,n)} som desimaltall på kalkulatoren. Hva taster du?`,type:'valg',valg:m.valg,svar:m.svar,
+      hint:`En brøk er et delestykke: telleren delt på nevneren.`,losning:`${t}/${n} = ${t} ÷ ${n} = ${fmt(round(t/n,4))}`}; }
+  const m=rnd(2,6), cm=rnd(15,85);
+  const k=mc(`${m} − ${fixed(cm/100,2)}`,[`${m} − ${cm}`,`${m},${cm} − ${cm}`,`${m*10} − ${cm}`]);
+  return {tekst:`Du skal regne ut ${m} m − ${cm} cm på kalkulatoren og få svaret i meter. Hva taster du?`,type:'valg',valg:k.valg,svar:k.svar,
+    hint:`Kalkulatoren vet ikke hva meter og centimeter er. Gjør om så begge målene har samme enhet først. ${cm} cm = ${fixed(cm/100,2)} m.`,losning:`${m} − ${fixed(cm/100,2)} = ${fixed(m-cm/100,2)} m`};
+}};
+
+// ---------- Ferdigheter for de laveste nivåene (2–6) ----------
+const TALLORD=['null','én','to','tre','fire','fem','seks','sju','åtte','ni','ti','elleve','tolv','tretten','fjorten','femten','seksten','sytten','atten','nitten','tjue'];
+function prikkerSVG(n,{farge='#ffc23d',per=5,r=13,gap=36,start=0,ekstra=0,farge2='#3b7bea'}={}){
+  const tot=n+ekstra, rader=Math.ceil(tot/per), W=per*gap+20, H=rader*gap+20;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${Math.min(W*1.4,520)}">`;
+  for(let i=0;i<tot;i++){ const x=20+(i%per)*gap, y=20+Math.floor(i/per)*gap; s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${i<n?farge:farge2}"/>`; }
+  return s+'</svg>';
+}
+function rekkerSVG(a,b,spredtOverst){
+  const W=620; let s=`<svg viewBox="0 0 ${W} 150" width="${W}">`;
+  const rad=(n,y,gap)=>{ const tot=(n-1)*gap, x0=(W-tot)/2; for(let i=0;i<n;i++) s+=`<circle cx="${x0+i*gap}" cy="${y}" r="14" fill="#ffc23d"/>`; };
+  rad(a,40,spredtOverst?Math.min(66,560/(a-1)):34); rad(b,110,spredtOverst?34:Math.min(66,560/(b-1)));
+  return s+'</svg>';
+}
+function spredteSVG(n){
+  const W=520,H=300,pts=[]; let tries=0;
+  while(pts.length<n&&tries<5000){ tries++; const p=[rnd(20,W-20),rnd(20,H-20)]; if(pts.every(q=>(q[0]-p[0])**2+(q[1]-p[1])**2>26*26)) pts.push(p); }
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}"><rect width="${W}" height="${H}" rx="14" fill="#fff4dc"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#ffc23d"/>`).join('')}</svg>`;
+}
+function grupperSVG(g,k){
+  const cw=Math.min(150,600/g), W=g*cw, per=Math.min(k,3), rader=Math.ceil(k/per), H=Math.max(120,rader*30+40);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}">`;
+  for(let j=0;j<g;j++){ const cx=j*cw+cw/2; s+=`<rect x="${j*cw+6}" y="6" width="${cw-12}" height="${H-12}" rx="18" fill="none" stroke="#3b7bea" stroke-width="3"/>`;
+    for(let i=0;i<k;i++){ const x=cx+((i%per)-(per-1)/2)*28, y=34+Math.floor(i/per)*30; s+=`<circle cx="${x}" cy="${y}" r="10" fill="#ffc23d"/>`; } }
+  return s+'</svg>';
+}
+function rutenettSVG(k){
+  const c=30; let s=`<svg viewBox="-2 -2 ${10*c+4} ${10*c+4}" width="300">`; let i=0;
+  for(let r=0;r<10;r++)for(let q=0;q<10;q++){ const on=q*10+r<k; s+=`<rect x="${q*c}" y="${r*c}" width="${c}" height="${c}" fill="${on?'#ffc23d':'#ffffff'}" stroke="#d9cdb3" stroke-width="1.5"/>`; }
+  return s+`<rect x="0" y="0" width="${10*c}" height="${10*c}" fill="none" stroke="#1f2a44" stroke-width="2"/></svg>`;
+}
+
+F['1.2']={navn:'Like mange? Se forbi hvor spredt det er',gen(){
+  const a=rnd(5,9); const b=Math.random()<.6?a:a+pick([-1,1]); const spredt=Math.random()<.5;
+  const svar=a===b?'Like mange':a>b?'Øverste rad':'Nederste rad';
+  return {tekst:`Hvilken rad har flest prikker?`,svg:rekkerSVG(a,b,spredt),type:'valg',valg:['Øverste rad','Nederste rad','Like mange'],svar,
+    hint:`En rad som er lang, har ikke nødvendigvis flere. Tell prikkene i hver rad, eller trekk en strek fra hver prikk oppe til en prikk nede.`,losning:`Øverst er det ${a}, nederst ${b}. ${svar}.`};
+}};
+F['2.1']={navn:'Hvor mange? Tall og mengde',gen(){
+  const n=rnd(3,15);
+  return {tekst:`Hvor mange prikker er det?`,svg:prikkerSVG(n),type:'tall',svar:n,
+    hint:`Prikkene står i rader på fem. Tell fem og fem, og så resten.`,losning:`Det er ${n} prikker.`};
+}};
+F['2.2']={navn:'Tallord, tallsymboler og rekkefølge',gen(){
+  const r=Math.random();
+  if(r<.4){ const n=rnd(11,20); const rev=Number(String(n).split('').reverse().join(''));
+    const m=mc(String(n),[String(rev),String(n-10),String(n+10>20?n-1:n+10)].filter(x=>x!=='0'));
+    return {tekst:`Hvilket tall er «${TALLORD[n]}»?`,type:'valg',valg:m.valg,svar:m.svar,hint:`Tallord på -ten (tretten, fjorten …) er ti og litt til. ${TALLORD[n]} er 10 og ${n-10}.`,losning:`«${TALLORD[n]}» skrives ${n}.`}; }
+  if(r<.7){ const n=rnd(4,19); const etter=Math.random()<.6; return {tekst:`Hvilket tall kommer rett ${etter?'etter':'før'} ${n}?`,type:'tall',svar:etter?n+1:n-1,hint:`Tell høyt fra et tall du kjenner, for eksempel ${Math.max(1,n-3)}.`,losning:`Rett ${etter?'etter':'før'} ${n} kommer ${etter?n+1:n-1}.`}; }
+  const t=shuffle([...Array(20).keys()].map(i=>i+1)).slice(0,4); const stor=Math.random()<.5; const s=stor?Math.max(...t):Math.min(...t);
+  return {tekst:`Hvilket tall er ${stor?'størst':'minst'}?`,type:'valg',valg:t.map(String),svar:String(s),hint:`Tenk på hvor tallene står når du teller. Det som kommer ${stor?'sist':'først'}, er ${stor?'størst':'minst'}.`,losning:`${s} er ${stor?'størst':'minst'}.`};
+}};
+F['2.4']={navn:'Telle over tieroverganger',gen(){
+  const t=rnd(2,9)*10; const r=Math.random();
+  if(r<.4) return {tekst:`Hvilket tall kommer rett etter ${t-1}?`,type:'tall',svar:t,hint:`Når enerne går forbi 9, blir det en ny tier.`,losning:`${t-1} + 1 = ${t}`};
+  if(r<.75) return {tekst:`Hvilket tall kommer rett før ${t}?`,type:'tall',svar:t-1,hint:`Tell baklengs fra ${t+2}: ${t+2}, ${t+1}, ${t} …`,losning:`Rett før ${t} kommer ${t-1}.`};
+  const s=t-rnd(2,3); const rek=[s,s+1,s+2,s+3,s+4]; const hull=rnd(1,3);
+  return {tekst:`Hvilket tall mangler?<br>${rek.map((x,i)=>i===hull?'__':x).join(', ')}`,type:'tall',svar:rek[hull],hint:`Tellingen går én og én oppover.`,losning:`Tallet som mangler er ${rek[hull]}.`};
+}};
+F['2.5']={navn:'Telle over hundreoverganger',gen(){
+  const h=rnd(1,9)*100+(Math.random()<.15?900:0); const etter=Math.random()<.5;
+  return etter?{tekst:`Hvilket tall kommer rett etter ${fmt(h-1)}?`,type:'tall',svar:h,hint:`Både enerne og tierne står på 9. Når du teller én til, går begge rundt, og det blir en ny hundrer.`,losning:`${fmt(h-1)} + 1 = ${fmt(h)}`}
+    :{tekst:`Hvilket tall kommer rett før ${fmt(h)}?`,type:'tall',svar:h-1,hint:`Ett mindre enn et helt hundre slutter alltid på 99.`,losning:`Rett før ${fmt(h)} kommer ${fmt(h-1)}.`};
+}};
+F['2.8']={navn:'Telle i hopp: oddetall, partall, femmere og tiere',gen(){
+  const typ=pick(['odde','par','fem','ti']); let s,d;
+  if(typ==='odde'){ s=rnd(5,40)*2+1; d=2; } else if(typ==='par'){ s=rnd(5,40)*2; d=2; } else if(typ==='fem'){ s=rnd(2,18)*5; d=5; } else { s=rnd(1,9)+rnd(0,5)*10; d=10; }
+  const rek=[0,1,2,3].map(i=>s+i*d);
+  return {tekst:`Tell videre:<br>${rek.join(', ')}, ?`,type:'tall',svar:s+4*d,hint:`Hvor mye øker tallene for hvert steg? Her er hoppet ${d}.`,losning:`${rek[3]} + ${d} = ${s+4*d}`};
+}};
+F['3.2']={navn:'Tiere og enere – hva sifrene betyr',gen(){
+  const r=Math.random(); const n=rnd(12,98); const ti=Math.floor(n/10), en=n%10;
+  if(r<.4) return {tekst:`Hva er verdien av sifferet ${ti} i ${n}?`,type:'tall',svar:ti*10,hint:`Det første sifferet i et tosifret tall forteller hvor mange tiere det er.`,losning:`${ti} står på tierplassen, så det betyr ${ti*10}.`};
+  if(r<.7) return {tekst:`Hvor mange tiere er det i ${n}?`,type:'tall',svar:ti,hint:`${n} = ${ti*10} + ${en}.`,losning:`${n} har ${ti} tiere og ${en} enere.`};
+  let a=rnd(1,8), b=rnd(a+1,9); const tall=[a*10+b,b*10+a,a*10+a,b*10+b].filter((x,i,arr)=>arr.indexOf(x)===i); const stor=Math.max(...tall);
+  return {tekst:`Hvilket tall er størst?`,type:'valg',valg:shuffle(tall.map(String)),svar:String(stor),hint:`Se på tierne først. Tallet med flest tiere er størst.`,losning:`${stor} har flest tiere.`};
+}};
+F['3.3']={navn:'Telle og legge til over hundre',gen(){
+  const h=rnd(2,9)*100;
+  if(Math.random()<.5){ const rek=[h+2,h+1,h]; return {tekst:`Tell nedover:<br>${rek.join(', ')}, ?`,type:'tall',svar:h-1,hint:`Når du teller ned forbi et helt hundre, blir det 99 på slutten.`,losning:`Etter ${h} kommer ${h-1}.`}; }
+  const n=h-rnd(1,9); const t=pick([10,10,100]);
+  return {tekst:`Hva er ${t} mer enn ${n}?`,type:'tall',svar:n+t,hint:`Hvilken plass endres når du legger til ${t}? Blir det for mange, veksler du til plassen til venstre.`,losning:`${n} + ${t} = ${n+t}`};
+}};
+F['4.4']={navn:'Desimaltall i et rutenett',gen(){
+  const k=pick([rnd(1,9)*10,rnd(1,99),rnd(1,99)]);
+  return {tekst:`Hele ruta er 1. Hvor stor del er gul? Skriv som desimaltall.`,svg:rutenettSVG(k),type:'tall',svar:k/100,
+    hint:`Det er 100 små ruter. Én liten rute er 0,01. En hel kolonne er 10 ruter, altså 0,1.`,losning:`${k} av 100 ruter = ${fixed(k/100,2)}`};
+}};
+F['5.1']={navn:'Halv og kvart',gen(){
+  if(Math.random()<.5){ const [n,t,svar]=pick([[2,1,'en halv'],[4,1,'en kvart'],[4,3,'tre kvart'],[4,2,'en halv']]);
+    return {tekst:`Hvor stor del av figuren er gul?`,svg:rektangelSVG(n,t),type:'valg',valg:['en halv','en kvart','tre kvart'],svar,hint:`Hvor mange like store deler er figuren delt i? Hvor mange av dem er gule? To like deler er halve, fire like deler er kvarte.`,losning:`${t} av ${n} like deler er ${svar}.`}; }
+  const kvart=Math.random()<.5; const n=kvart?rnd(2,10)*4:rnd(3,15)*2;
+  return {tekst:`Hva er ${kvart?'en kvart':'halvparten'} av ${n}?`,type:'tall',svar:kvart?n/4:n/2,hint:kvart?`En kvart er halvparten av halvparten.`:`Del i to like store deler.`,losning:`${kvart?'En kvart':'Halvparten'} av ${n} er ${kvart?n/4:n/2}.`};
+}};
+F['8.1']={navn:'Anslå hvor mange',gen(){
+  const n=rnd(8,40); const naer=Math.max(5,Math.round(n/5)*5);
+  const valg=[naer,Math.max(1,Math.round(n/4)),Math.round(n*3/10)*10].filter((x,i,a)=>a.indexOf(x)===i&&(i===0||Math.abs(x-n)>n*0.5));
+  const m=mc('ca. '+naer,valg.slice(1).map(x=>'ca. '+x));
+  return {tekst:`Ikke tell alle! Omtrent hvor mange prikker er det?`,svg:spredteSVG(n),type:'valg',valg:m.valg,svar:m.svar,hint:`Tell en liten del, for eksempel et hjørne, og tenk hvor mange slike deler det er.`,losning:`Det er ${n} prikker – omtrent ${naer}.`};
+}};
+F['8.2']={navn:'Plassere tall på tallinja 0–100',gen(){
+  const v=rnd(6,94); const feil=shuffle([25,-25,35,-35,45,-45].map(d=>v+d).filter(x=>x>0&&x<100)).slice(0,3);
+  const m=mc(String(v),feil.map(String));
+  return {tekst:`Hvilket tall viser pilen omtrent?`,svg:tallinjeSVG(100,v,[{v:0,t:'0'},{v:50,t:'50'},{v:100,t:'100'}]),type:'valg',valg:m.valg,svar:m.svar,hint:`Midt på linja er 50. Er pilen før eller etter midten?`,losning:`Pilen står ved omtrent ${v}.`};
+}};
+F['9.5']={navn:'Legge til og ta bort – regnefortellinger',gen(){
+  if(Math.random()<.5){ const a=rnd(2,9), b=rnd(1,8); return {tekst:`Du har ${a} kuler. Du får ${b} til. Hvor mange har du nå?`,svg:prikkerSVG(a,{ekstra:b}),type:'tall',svar:a+b,hint:`Begynn på ${a} og tell ${b} til.`,losning:`${a} + ${b} = ${a+b}`}; }
+  const a=rnd(5,15), b=rnd(1,a-1);
+  return {tekst:`Det sitter ${a} fugler på et tak. ${b} flyr bort. Hvor mange er igjen?`,svg:prikkerSVG(a-b,{ekstra:b,farge2:'#e3d8c2'}),type:'tall',svar:a-b,hint:`Ta bort ${b} fra ${a}. De mørke prikkene har flydd.`,losning:`${a} − ${b} = ${a-b}`};
+}};
+F['9.6']={navn:'Hvilket regnestykke passer til fortellingen?',gen(){
+  const a=rnd(9,20), b=rnd(2,a-3); const r=Math.random();
+  if(r<.4){ const m=mc(`${a} − ${b}`,[`${a} + ${b}`,`${b} − ${a}`,`${a} − ${a-b}`]);
+    return {tekst:`Mia hadde ${a} klistremerker. Hun ga bort ${b}. Hvilket regnestykke viser hvor mange hun har igjen?`,type:'valg',valg:m.valg,svar:m.svar,hint:`Hun hadde ${a}, og noen forsvant. Da er det minus. Det største tallet står først.`,losning:`${a} − ${b} = ${a-b}`}; }
+  if(r<.7){ const m=mc(`${a} − ${b}`,[`${a} + ${b}`,`${b} − ${a}`,`${a+b} − ${b}`]);
+    return {tekst:`Jonas har ${a} kort. Ella har ${b} kort. Hvilket regnestykke viser hvor mange flere Jonas har?`,type:'valg',valg:m.valg,svar:m.svar,hint:`«Hvor mange flere» er forskjellen mellom tallene. Forskjellen finner du med minus.`,losning:`${a} − ${b} = ${a-b}, så Jonas har ${a-b} flere.`}; }
+  const hist=[`Det er ${a} epler i en kurv. ${b} blir spist.`,`Det er ${a} epler i en kurv. ${b} til blir lagt oppi.`,`Det er ${b} epler i en kurv. ${a} blir spist.`,`Det er ${a} kurver med ${b} epler i hver.`];
+  const m=mc(hist[0],hist.slice(1));
+  return {tekst:`Hvilken fortelling passer til ${a} − ${b}?`,type:'valg',valg:m.valg,svar:m.svar,hint:`${a} − ${b}: Vi starter med ${a}, og ${b} blir borte.`,losning:`«${hist[0]}» passer til ${a} − ${b}.`};
+}};
+F['9.7']={navn:'Regne lurt – det som legges til og tas bort',gen(){
+  const a=rnd(12,48), b=rnd(11,39); const t=pick([0,1]);
+  const [txt,svar]=t?[`${a} − ${b} + ${b}`,a]:[`${a} + ${b} − ${b}`,a];
+  return {tekst:`Regn lurt: ${txt} = ?`,type:'tall',svar,hint:`Legger du til ${b} og tar bort ${b} igjen, har du det samme som du startet med.`,losning:`${txt} = ${svar}`};
+}};
+F['10.2']={navn:'Gangestykker og bilder av grupper',gen(){
+  const g=rnd(2,5), k=rnd(2,6);
+  if(Math.random()<.5) return {tekst:`Hvor mange prikker er det til sammen?`,svg:grupperSVG(g,k),type:'tall',svar:g*k,hint:`Det er ${g} grupper med ${k} i hver. Tell ${k} og ${k} og ${k} …`,losning:`${g} · ${k} = ${g*k}`};
+  const m=mc(`${g} · ${k}`,[`${g} + ${k}`,`${g} · ${k+1}`,`${g*k} · ${g}`]);
+  return {tekst:`Hvilket gangestykke passer til bildet?`,svg:grupperSVG(g,k),type:'valg',valg:m.valg,svar:m.svar,hint:`Hvor mange grupper er det? Hvor mange er det i hver gruppe? Antall grupper · antall i hver.`,losning:`${g} grupper med ${k} i hver: ${g} · ${k} = ${g*k}`};
+}};
+F['10.3']={navn:'Gangestykker og regnefortellinger',gen(){
+  const g=rnd(3,8), k=rnd(2,9); const ting=pick([['poser','epler'],['esker','blyanter'],['lag','spillere'],['rader','stoler']]);
+  if(Math.random()<.5){ const m=mc(`${g} · ${k}`,[`${g} + ${k}`,`${g*k} : ${g}`,`${k} + ${k}`]);
+    return {tekst:`Det er ${g} ${ting[0]} med ${k} ${ting[1]} i hver. Hvilket regnestykke viser hvor mange ${ting[1]} det er i alt?`,type:'valg',valg:m.valg,svar:m.svar,hint:`Like mange i hver gruppe – da kan du gange: antall grupper · antall i hver.`,losning:`${g} · ${k} = ${g*k}`}; }
+  return {tekst:`Det er ${g} ${ting[0]} med ${k} ${ting[1]} i hver. Hvor mange ${ting[1]} er det i alt?`,type:'tall',svar:g*k,hint:`Regn ${g} · ${k}. Bruk et gangestykke du kan, og legg til eller trekk fra.`,losning:`${g} · ${k} = ${g*k}`};
+}};
+F['14.1']={navn:'Pluss og minus innenfor 20',gen(){
+  const r=Math.random();
+  if(r<.45){ const a=rnd(4,9), b=rnd(10-a,9); return {tekst:`${a} + ${b} = ?`,type:'tall',svar:a+b,hint:`Fyll opp til 10 først: ${a} + ${10-a} = 10. Så legger du til resten: ${b-(10-a)}.`,losning:`${a} + ${b} = ${a+b}`}; }
+  if(r<.85){ const a=rnd(11,18), b=rnd(a-9,9); return {tekst:`${a} − ${b} = ?`,type:'tall',svar:a-b,hint:`Gå ned til 10 først: ${a} − ${a-10} = 10. Så tar du bort resten: ${b-(a-10)}.`,losning:`${a} − ${b} = ${a-b}`}; }
+  const a=rnd(13,19), b=rnd(1,a-10); return {tekst:`${a} − ${b} = ?`,type:'tall',svar:a-b,hint:`Se bare på enerne: ${a-10} − ${b}.`,losning:`${a} − ${b} = ${a-b}`};
+}};
+F['15.1']={navn:'Gangetabellen: 2, 3, 4, 5 og 10',gen(){
+  const a=pick([2,3,4,5,10]), b=rnd(2,10); const [x,y]=Math.random()<.5?[a,b]:[b,a];
+  return {tekst:`${x} · ${y} = ?`,type:'tall',svar:a*b,hint:a===2?`2-gangen er det dobbelte.`:a===10?`Ganger du med 10, flytter sifrene én plass til venstre.`:a===5?`5-gangen er halvparten av 10-gangen.`:a===4?`4-gangen er det dobbelte av 2-gangen.`:`Tell i hopp på ${a}.`,losning:`${x} · ${y} = ${a*b}`};
+}};
+F['16.1']={navn:'Legge sammen tiertall i hodet',gen(){
+  const a=rnd(2,9), b=rnd(2,9);
+  return {tekst:`${a*10} + ${b*10} = ?`,type:'tall',svar:(a+b)*10,hint:`Tenk i tiere: ${a} tiere + ${b} tiere = ${a+b} tiere.`,losning:`${a*10} + ${b*10} = ${(a+b)*10}`};
+}};
+F['18.2']={navn:'Legge sammen tre tall',gen(){
+  const a=rnd(2,9), b=rnd(2,9), c=rnd(2,9);
+  return {tekst:`${a} + ${b} + ${c} = ?`,type:'tall',svar:a+b+c,hint:`Se etter to tall som blir 10 sammen, eller legg sammen de to første og så det siste.`,losning:`${a} + ${b} + ${c} = ${a+b+c}`};
+}};
+F['19.1d']={navn:'Doble tall i hodet',gen(niva=7){
+  const n=niva<=5?rnd(11,29):rnd(16,49);
+  return {tekst:`Hva er det dobbelte av ${n}?`,type:'tall',svar:2*n,hint:`Doble tierne og enerne hver for seg: ${Math.floor(n/10)*10} + ${Math.floor(n/10)*10} og ${n%10} + ${n%10}.`,losning:`${Math.floor(n/10)*20} + ${(n%10)*2} = ${2*n}`};
+}};
+F['22.2']={navn:'Taste riktig på kalkulatoren',gen(){
+  const a=rnd(41,98), b=rnd(12,a-10);
+  const m=mc(`${a} − ${b}`,[`${b} − ${a}`,`${String(a).split('').reverse().join('')} − ${b}`,`${a} + ${b}`]);
+  return {tekst:`Lise har ${a} kroner og kjøper noe til ${b} kroner. Hva taster hun på kalkulatoren for å se hvor mye hun har igjen?`,type:'valg',valg:m.valg,svar:m.svar,hint:`Skriv tallene i den rekkefølgen du leser dem fra venstre. Det hun har, kommer først.`,losning:`${a} − ${b} = ${a-b}`};
+}};
+
+// ---------- Utfordringer – én per emne, vanskegrad etter nivå ----------
+F['U.pos']={navn:'Utfordring: Veksle mellom plassene',utf:true,gen(niva=7){
+  if(niva<=4){ const t=rnd(2,6), e=rnd(11,19); return {tekst:`Hvilket tall er ${t} tiere og ${e} enere?`,type:'tall',svar:t*10+e,hint:`${e} enere er 1 tier og ${e-10} enere. Da har du ${t+1} tiere til sammen.`,losning:`${t*10} + ${e} = ${t*10+e}`}; }
+  const th=rnd(2,8), h=rnd(11,19), e=rnd(1,9);
+  return {tekst:`Hvilket tall er ${th} tusener, ${h} hundrere og ${e} enere?`,type:'tall',svar:th*1000+h*100+e,hint:`${h} hundrere er 1 tusen og ${h-10} hundrere. Husk at det er 0 tiere.`,losning:`${fmt(th*1000)} + ${fmt(h*100)} + ${e} = ${fmt(th*1000+h*100+e)}`};
+}};
+F['U.des']={navn:'Utfordring: Tall som ligger midt mellom',utf:true,gen(niva=7){
+  if(niva<=4){ const a=rnd(2,8)*10; const d=pick([10,4,6]); const b=a+d; return {tekst:`Hvilket tall ligger midt mellom ${a} og ${b}?`,type:'tall',svar:a+d/2,hint:`Avstanden fra ${a} til ${b} er ${d}. Gå halvparten av den fra ${a}.`,losning:`${a} + ${d/2} = ${a+d/2}`}; }
+  const hel=niva>=6?rnd(0,4):0, t=rnd(1,8); const a=round(hel+t/10), b=round(a+0.1);
+  return {tekst:`Hvilket tall ligger midt mellom ${fixed(a,1)} og ${fixed(b,1)}?`,type:'tall',svar:round(a+0.05),hint:`Skriv tallene med hundredeler: ${fixed(a,2)} og ${fixed(b,2)}. Hva ligger midt mellom?`,losning:`Midt mellom ${fixed(a,2)} og ${fixed(b,2)} er ${fixed(a+0.05,2)}.`};
+}};
+F['U.brok']={navn:'Utfordring: Brøk med ulike deler',utf:true,gen(niva=7){
+  if(niva<=4){ if(Math.random()<.5) return {tekst:`Hva er halvparten av en halv? Skriv som brøk.`,type:'brok',svar:[1,4],hint:`Tegn en pizza. Del den i to, og del så den ene halvdelen i to igjen.`,losning:`Halvparten av en halv er en kvart: 1/4.`};
+    const h=rnd(2,4); return {tekst:`Hvor mange firedeler er det i ${h} hele?`,type:'tall',svar:4*h,hint:`I én hel er det fire firedeler.`,losning:`${h} · 4 = ${4*h} firedeler`}; }
+  const [t,s,svar,hint]=pick([
+    [`${brok(1,2)} + ${brok(1,4)} = ?`,null,[3,4],`1/2 er det samme som 2/4.`],
+    [`${brok(1,3)} + ${brok(1,6)} = ?`,null,[1,2],`1/3 er det samme som 2/6.`],
+    [`${brok(3,4)} − ${brok(1,8)} = ?`,null,[5,8],`3/4 er det samme som 6/8.`],
+    [`Hvilken brøk ligger midt mellom ${brok(1,4)} og ${brok(1,2)}?`,null,[3,8],`Skriv begge som åttedeler: 2/8 og 4/8.`],
+    [`Hva er halvparten av ${brok(1,3)}?`,null,[1,6],`Del hver tredel i to like deler. Hvor mange slike deler blir det i en hel?`],
+    [`${brok(2,5)} + ${brok(3,10)} = ?`,null,[7,10],`2/5 er det samme som 4/10.`]]);
+  return {tekst:t,type:'brok',svar,hint,losning:`Svar: ${svar[0]}/${svar[1]}`};
+}};
+F['U.pro']={navn:'Utfordring: Finn helheten',utf:true,gen(niva=7){
+  if(niva<=5){ const j=rnd(8,15); return {tekst:`Halvparten av elevene på et trinn er jenter. Det er ${j} jenter. Hvor mange elever er det på trinnet?`,type:'tall',svar:2*j,hint:`Halvparten er ${j}. Hvor mange blir to halvdeler?`,losning:`${j} + ${j} = ${2*j}`}; }
+  if(Math.random()<.5){ const p=pick([10,20,25,50]), hel=rnd(6,24)*(100/p===4?4:100/p===5?5:100/p===2?2:10); const del=hel*p/100;
+    return {tekst:`${p} % av et tall er ${fmt(del)}. Hva er tallet?`,type:'tall',svar:hel,hint:`${p} % er ${p===10?'en tidel':p===20?'en femdel':p===25?'en firedel':'halvparten'}. Hvor mange slike deler er det i hele?`,losning:`${fmt(del)} · ${100/p} = ${fmt(hel)}`}; }
+  const base=rnd(2,9)*100, ny=base*1.1;
+  return {tekst:`Prisen gikk opp 10 % og er nå ${fmt(ny)} kr. Hva kostet den før?`,type:'tall',svar:base,hint:`Den nye prisen er 110 % av den gamle. Finn 1 % eller 10 % først.`,losning:`${fmt(ny)} er 110 %. 10 % er ${fmt(ny/11)}, så 100 % er ${fmt(base)} kr.`};
+}};
+F['U.ops']={navn:'Utfordring: Finn tallet som mangler',utf:true,gen(niva=7){
+  if(niva<=3){ const a=rnd(3,9), b=rnd(5,9); return {tekst:`? + ${b} = ${a+b}`,type:'tall',svar:a,hint:`Hvor mye må du legge til ${b} for å komme til ${a+b}? Eller: ${a+b} − ${b}.`,losning:`${a} + ${b} = ${a+b}`}; }
+  if(niva<=5){ const a=rnd(3,9), b=rnd(3,9); return {tekst:`? · ${b} = ${a*b}`,type:'tall',svar:a,hint:`Hvilket tall ganger ${b} blir ${a*b}? Tenk på ${b}-gangen.`,losning:`${a} · ${b} = ${a*b}`}; }
+  if(Math.random()<.5){ const a=rnd(12,19), b=rnd(4,8); return {tekst:`? · ${b} = ${a*b}`,type:'tall',svar:a,hint:`Prøv 10 · ${b} = ${10*b}. Hvor mange ${b}-ere mangler opp til ${a*b}?`,losning:`${a} · ${b} = ${a*b}`}; }
+  const k=rnd(6,12), d=rnd(6,12); return {tekst:`${k*d} : ? = ${k}`,type:'tall',svar:d,hint:`Hvilket tall ganger ${k} blir ${k*d}?`,losning:`${k*d} : ${d} = ${k}`};
+}};
+F['U.hode']={navn:'Utfordring: Regn lurt i hodet',utf:true,gen(niva=7){
+  if(niva<=4){ const n=pick([9,5,11]), k=rnd(3,6); const txt=Array(k).fill(n).join(' + '); return {tekst:`${txt} = ?`,type:'tall',svar:n*k,hint:n===9?`Regn med 10 i stedet, og trekk fra 1 for hver.`:`Det er ${k} like tall. Da kan du gange.`,losning:`${k} · ${n} = ${n*k}`}; }
+  const v=Math.random();
+  if(v<.4){ const m=rnd(2,9)*4; return {tekst:`25 · ${m} = ?`,type:'tall',svar:25*m,hint:`4 · 25 = 100. Hvor mange firere er det i ${m}?`,losning:`${m/4} · 100 = ${25*m}`}; }
+  if(v<.7){ const a=round(rnd(1,9)+0.5); return {tekst:`${fixed(a,1)} · 20 = ?`,type:'tall',svar:round(a*20),hint:`Gang med 2 først, og så med 10.`,losning:`${fixed(a,1)} · 2 = ${fmt(a*2)}, og · 10 = ${fmt(a*20)}`}; }
+  const k=rnd(3,5); return {tekst:`${Array(k).fill(99).join(' + ')} = ?`,type:'tall',svar:99*k,hint:`Regn med 100 i stedet, og trekk fra 1 for hver.`,losning:`${k} · 100 − ${k} = ${99*k}`};
+}};
+F['U.skr']={navn:'Utfordring: Finn sifferet som mangler',utf:true,gen(niva=7){
+  const tre=niva>=5; const a=tre?rnd(213,689):rnd(23,68), b=tre?rnd(128,299):rnd(14,29), sum=a+b;
+  const pos=tre?1:0; const as=String(a).split(''); const svar=+as[pos]; as[pos]='?';
+  return {tekst:`Hvilket siffer skal stå der spørsmålstegnet er?<br>${as.join('')} + ${b} = ${sum}`,type:'tall',svar,hint:`Regn baklengs: ${sum} − ${b} = ? Se så hvilket siffer som mangler.`,losning:`${sum} − ${b} = ${a}, så sifferet er ${svar}.`};
+}};
+F['U.mon']={navn:'Utfordring: Finn tall nummer 10',utf:true,gen(niva=7){
+  const d=niva<=4?pick([2,5,10]):rnd(3,7), s=niva<=4?d*rnd(0,3):rnd(1,9);
+  const rek=[0,1,2,3].map(i=>s+i*d);
+  return {tekst:`Tallene øker like mye hver gang:<br>${rek.join(', ')}, …<br>Hva blir tall nummer 10?`,type:'tall',svar:s+9*d,hint:`Fra tall nummer 1 til tall nummer 10 er det 9 hopp på ${d}.`,losning:`${s} + 9 · ${d} = ${s+9*d}`};
+}};
+F['U.prob']={navn:'Utfordring: Problemløsing i flere steg',utf:true,gen(niva=7){
+  if(niva<=4){ const p=rnd(2,4), k=rnd(3,5), l=rnd(1,4); return {tekst:`Ola har ${p} poser med ${k} epler i hver og ${l} epler løse. Hvor mange epler har han?`,type:'tall',svar:p*k+l,hint:`Finn først hvor mange epler det er i posene. Legg så til de løse.`,losning:`${p} · ${k} + ${l} = ${p*k+l}`}; }
+  const b=rnd(3,8)*10-5, v=rnd(7,12)*10, nv=rnd(1,3), nb=rnd(2,4);
+  return {tekst:`En barnebillett koster ${b} kr, og en voksenbillett koster ${v} kr. Hva koster det for ${nv} voksne og ${nb} barn?`,type:'tall',svar:nv*v+nb*b,hint:`Regn ut voksne og barn hver for seg, og legg sammen.`,losning:`${nv} · ${v} + ${nb} · ${b} = ${nv*v} + ${nb*b} = ${nv*v+nb*b} kr`};
+}};
+F['U.ovs']={navn:'Utfordring: Gjør et lurt overslag',utf:true,gen(niva=7){
+  if(niva<=4){ const a=rnd(3,8)*10+pick([-1,1,2]), b=rnd(2,6)*10+pick([-1,1,-2]); const est=Math.round(a/10)*10+Math.round(b/10)*10;
+    const m=mc('ca. '+est,['ca. '+est*10,'ca. '+Math.max(10,est-50)]); return {tekst:`Omtrent hvor mye er ${a} + ${b}?`,type:'valg',valg:m.valg,svar:m.svar,hint:`Rund av til nærmeste tier: ${Math.round(a/10)*10} + ${Math.round(b/10)*10}.`,losning:`${Math.round(a/10)*10} + ${Math.round(b/10)*10} = ${est}`}; }
+  const a=rnd(2,9)*10+pick([-1,1,2]), b=rnd(2,9)*10+pick([-1,1,-2]); const est=Math.round(a/10)*10*Math.round(b/10)*10;
+  const m=mc('ca. '+fmt(est),['ca. '+fmt(est*10),'ca. '+fmt(est/10)]);
+  return {tekst:`Omtrent hvor mye er ${a} · ${b}?`,type:'valg',valg:m.valg,svar:m.svar,hint:`Rund av til nærmeste tier: ${Math.round(a/10)*10} · ${Math.round(b/10)*10}.`,losning:`${Math.round(a/10)*10} · ${Math.round(b/10)*10} = ${fmt(est)}`};
+}};
+const UTF=['U.pos','U.des','U.brok','U.pro','U.ops','U.hode','U.skr','U.mon','U.prob','U.ovs'];
+
+// Rekkefølge = progresjon (lav → høy)
+const REKKE=['1.2','2.1','2.2','2.4','2.5','2.8','2.6','2.9','3.2','3.3','8.1','8.2','3.4','3.6','4.1','4.2','4.4','4.3','5.1','5.2','5.3','5.5','5.7','5.8','6.1','9.5','9.6','9.7','10.2','10.3','10.4','10.8','10.9','14.1','15.1','15.3','16.1','18.2','18.1','16.2','16.3','17.1','17.2','19.1d','19.1','19.2','20.1','20.2','20.1d','20.3','21.1','21.2','21.3','21.4','22.2','22.4',...UTF];
+const OMRADE={'Telling og antall':['1.2','2.1','2.2','2.4','2.5','2.8','2.6','2.9','8.1'],'Posisjonssystemet':['3.2','3.3','8.2','3.4','3.6'],'Desimaltall':['4.1','4.2','4.4','4.3'],'Brøk og prosent':['5.1','5.2','5.3','5.5','5.7','5.8','6.1'],'Regnefortellinger og regneartene':['9.5','9.6','9.7','10.2','10.3','10.4','10.8','10.9'],'Tabeller og hoderegning':['14.1','15.1','15.3','16.1','18.2','18.1','16.2','16.3','17.1','17.2','19.1d','19.1','19.2'],'Skriftlig regning':['20.1','20.2','20.1d','20.3','21.1','21.2','21.3','21.4'],'Kalkulator':['22.2','22.4'],'Utfordringer (for de som er klare)':UTF};
+// Kobling oppgave → ferdighet per nivå (etter håndboka del C)
+const NIVA={
+ 2:{1:'1.2',2:'1.2',3:'2.1',4:'2.2',5:'2.2',6:'2.2',7:'2.2',8:'2.2',9:'2.2',10:'8.1',11:'9.5',12:'9.5',13:'9.5',14:'9.5',15:'9.5'},
+ 3:{1:'2.4',2:'2.4',3:'2.8',4:'2.8',5:'2.4',6:'3.2',7:'3.2',8:'3.2',9:'8.1',10:'9.5',11:'9.5',12:'9.5',13:'9.6',14:'9.6',15:'9.6',16:'14.1',17:'14.1',18:'18.1',19:'18.1',20:'19.1d'},
+ 4:{1:'2.4',2:'2.4',3:'2.5',4:'2.8',5:'2.8',6:'2.8',7:'3.2',8:'3.2',9:'3.3',10:'3.6',11:'8.2',12:'9.6',13:'9.6',14:'9.7',15:'10.2',16:'10.2',17:'10.3',18:'14.1',19:'14.1',20:'14.1',21:'16.1',22:'16.1',23:'16.2',24:'18.2',25:'18.1',26:'19.1d',27:'20.1',28:'20.1',29:'20.2',30:'22.2'},
+ 5:{1:'2.5',2:'2.5',3:'2.6',4:'3.6',5:'3.6',6:'3.4',7:'4.1',8:'4.4',9:'4.2',10:'5.1',11:'5.2',12:'9.6',13:'9.6',14:'9.7',15:'10.2',16:'10.2',17:'10.3',18:'14.1',19:'14.1',20:'16.1',21:'16.2',22:'15.1',23:'15.1',24:'18.1',25:'16.3',26:'19.1d',27:'20.1',28:'20.1',29:'20.2',30:'22.2'},
+ 6:{1:'2.6',2:'2.9',3:'2.9',4:'3.6',5:'3.6',6:'3.4',7:'4.1',8:'4.4',9:'4.4',10:'4.2',11:'4.3',12:'4.3',13:'5.1',14:'5.2',15:'5.3',16:'5.7',17:'5.5',18:'5.8',19:'10.2',20:'10.4',21:'10.8',22:'15.1',23:'15.3',24:'16.1',25:'16.2',26:'16.3',27:'17.1',28:'17.1',29:'17.1',30:'18.1',31:'18.1',32:'19.1',33:'19.1',34:'19.1',35:'19.1d',36:'19.2',37:'20.1',38:'20.2',39:'21.1',40:'22.4'},
+ 7:{1:'2.6',2:'2.9',3:'2.9',4:'3.6',5:'3.4',6:'4.1',7:'4.4',8:'4.2',9:'4.3',10:'4.3',11:'5.2',12:'5.3',13:'5.7',14:'5.5',15:'5.8',16:'6.1',17:'6.1',18:'10.8',19:'10.4',20:'10.9',21:'15.3',22:'16.2',23:'16.3',24:'17.1',25:'17.2',26:'18.1',27:'18.1',28:'19.1',29:'19.2',30:'19.2',31:'20.1',32:'20.2',33:'20.1d',34:'20.3',35:'21.1',36:'21.2',37:'21.3',38:'21.4',39:'22.4',40:'22.4'}};
+
+function parseTall(s){ s=String(s).trim().replace(/\s|\u2009/g,'').replace(',','.').replace('−','-'); if(!/^-?\d+(\.\d+)?$/.test(s)) return null; return parseFloat(s); }
+function sjekk(o, input){
+  if(o.type==='tall'){ const v=parseTall(input); return v!==null && Math.abs(v-o.svar)<1e-9; }
+  if(o.type==='valg'){ return input===o.svar; }
+  if(o.type==='brok'){ const [t,n]=input.map(parseTall); return t!==null&&n>0&&Math.abs(t*o.svar[1]-n*o.svar[0])<1e-9; }
+  if(o.type==='dele'){ const [a,b]=input.map(parseTall); return a!==null&&b!==null&&b>1&&a<=10000&&Number.isInteger(a)&&Number.isInteger(b)&&a/b===o.svar; }
+  return false;
+}
+// GEN-END
+
+// ---------- Lagring (trygg) ----------
+const lagre=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const hent=(k)=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+
+// ---------- LÆRERDEL ----------
+let ELEVER=[];
+const drop=$('#drop');
+['dragover','dragenter'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',ev=>{const f=ev.dataTransfer.files[0]; if(f) lesFil(f)});
+$('#fil').addEventListener('change',ev=>{const f=ev.target.files[0]; if(f) lesFil(f)});
+$('#perRunde').addEventListener('change',visTabell);
+$('#skrivUt').addEventListener('click',skrivKort);
+
+function visFeil(t){const e=$('#feil'); e.textContent=t; e.classList.remove('hidden');}
+function lesFil(f){
+  $('#feil').classList.add('hidden');
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+      const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+      tolk(rows);
+    }catch(err){ console.error(err); visFeil('Klarte ikke å lese fila. Er det Excel-eksporten fra kartleggingen?'); }
+  };
+  r.readAsArrayBuffer(f);
+}
+function tolk(rows){
+  // Finn raden med blokkoverskrifter (AT n) og raden under med oppgavenumre
+  const bi=rows.findIndex(r=>r.some(c=>/^AT\s*\d+$/.test(String(c).trim())));
+  if(bi<0) return visFeil('Fant ingen nivåblokker (AT 2–AT 10) i fila.');
+  const blokk=rows[bi], hdr=rows[bi+1];
+  const start={}; blokk.forEach((c,i)=>{const m=String(c).trim().match(/^AT\s*(\d+)$/); if(m) start[+m[1]]=i;});
+  const nivaer=Object.keys(start).map(Number).sort((a,b)=>a-b);
+  ELEVER=[]; let andre=0;
+  for(const r of rows.slice(bi+2)){
+    const navn=String(r[0]||'').trim(); if(!navn) continue;
+    for(const n of nivaer){
+      const s=start[n]; const tot=r[s]; if(tot===''||tot===null) continue;
+      if(!NIVA[n]){ andre++; continue; }
+      const neste=nivaer.find(x=>x>n); const slutt=neste?start[neste]:hdr.length;
+      const svar={};
+      for(let i=s+1;i<slutt;i++){ const nr=parseInt(hdr[i]); if(nr) svar[nr]=String(r[i]).trim()==='Rett'; }
+      const nrs=Object.keys(svar).map(Number).sort((a,b)=>a-b);
+      let hale=0; for(let i=nrs.length-1;i>=0&&!svar[nrs[i]];i--) hale++;
+      const hull=[...new Set(nrs.filter(k=>!svar[k]).map(k=>NIVA[n][k]))].sort((a,b)=>REKKE.indexOf(a)-REKKE.indexOf(b));
+      ELEVER.push({navn,niva:n,poeng:+tot,antall:nrs.length,hull,hale,kode:kodeFor(navn+n),utf:+tot>=0.85*nrs.length});
+    }
+  }
+  if(!ELEVER.length) return visFeil(andre?'Fila har bare resultater fra nivå 8–10, som ikke er støttet ennå.':'Fant ingen elevresultater i fila.');
+  ELEVER.sort((a,b)=>a.navn.localeCompare(b.navn,'nb'));
+  $('#resultat').classList.remove('hidden');
+  visOppsum(andre); visTabell();
+}
+function kodeFor(s){ // stabil kode per elev i denne nettleseren; et tilfeldig salt gjør at koden ikke kan regnes ut fra navnet
+  let salt=hent('tetteloypa_salt'); if(!salt){ salt=Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-'); lagre('tetteloypa_salt',salt); }
+  let h=2166136261; for(const c of salt+'|'+s){h^=c.charCodeAt(0); h=Math.imul(h,16777619);} 
+  const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let k=''; h=h>>>0; for(let i=0;i<5;i++){k+=A[h%A.length]; h=Math.floor(h/A.length)+ (i*7919);} return k;
+}
+function visOppsum(andre){
+  const gyl=ELEVER.filter(e=>e.poeng>0);
+  const niv=[...new Set(ELEVER.map(e=>e.niva))].sort((a,b)=>b-a);
+  $('#oppsum').innerHTML=niv.map(n=>{const el=ELEVER.filter(e=>e.niva===n), g=el.filter(e=>e.poeng>0), max=Object.keys(NIVA[n]).length;
+    const sn=g.reduce((a,e)=>a+e.poeng,0)/(g.length||1);
+    return `<div style="margin-bottom:10px"><b>Nivå ${n}</b> · ${el.length} elev${el.length===1?'':'er'}<div class="big" style="font-size:34px">${fmt(round(sn,1))}<span style="font-size:18px;color:var(--muted)"> / ${max} i snitt</span></div></div>`;}).join('')+
+   `<p style="margin:6px 0 0;color:var(--muted);font-size:15px">${ELEVER.filter(e=>e.poeng===0).length} uten poeng · ${ELEVER.filter(e=>e.hale>=9&&e.poeng>0).length} med lang rekke feil på slutten${andre?` · ${andre} resultat(er) fra nivå 8–10 er ikke tatt med`:''}</p>`;
+  const tell={}; gyl.forEach(e=>e.hull.forEach(k=>tell[k]=(tell[k]||0)+1));
+  const topp=Object.entries(tell).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  $('#toppHull').innerHTML=topp.map(([k,v])=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(F[k].navn)} <span style="color:var(--muted);font-size:14px">kap. ${k.replace('d','')}</span></span><b>${v}</b></div><div class="bar"><i style="width:${100*v/gyl.length}%"></i></div></div>`).join('');
+}
+function full(e){ return e.hull.concat(e.utf?UTF:[]); }
+function plan(e){ const n=+$('#perRunde').value; return full(e).slice(0,n); }
+function rundeStr(){ return Math.min(99,+$('#perRunde').value||4); }
+function lenkeFor(kode,niva,hull){ const base=location.href.split('#')[0]; return `${base}#e=${kode}&n=${niva}&r=${rundeStr()}&h=${hull.join(',')}`; }
+function lenke(e){ return lenkeFor(e.kode,e.niva,full(e)); }
+function visTabell(){
+  const rader=ELEVER.map((e,i)=>{
+    const flagg=(e.poeng===0?'<span class="flag x">ikke gjennomført?</span>':e.hale>=9?`<span class="flag u">${e.hale} feil på rad til slutt – sjekk</span>`:'')+(e.utf?'<span class="flag s">får utfordringer</span>':'');
+    const p=plan(e), alle=full(e);
+    return `<tr><td><b>${esc(e.navn)}</b>${flagg}<div style="color:var(--muted);font-size:13px">kode ${e.kode}</div></td><td>${e.poeng}/${e.antall}<div style="color:var(--muted);font-size:13px">nivå ${e.niva}</div></td>
+    <td>${e.poeng===0?'<span style="color:var(--muted)">Ingen plan – ta testen på nytt</span>':`<div class="chips">${p.map(k=>`<span class="chip${F[k].utf?' utf':''}">${esc(F[k].navn)}</span>`).join('')}${alle.length>p.length?`<span class="chip" style="color:var(--muted)">+${alle.length-p.length} senere</span>`:''}</div>`}</td>
+    <td style="white-space:nowrap">${e.poeng>0&&full(e).length?`<button class="btn sek" data-i="${i}" data-a="kopi">Kopier lenke</button> <button class="btn sek" data-i="${i}" data-a="apne">Åpne</button>`:''}</td></tr>`;
+  }).join('');
+  $('#tabell').innerHTML=`<tr><th>Elev</th><th>Poeng</th><th>Første runde i løypa (resten låses opp underveis)</th><th></th></tr>${rader}`;
+  $('#tabell').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const e=ELEVER[+b.dataset.i]; const l=lenke(e);
+    if(b.dataset.a==='apne') window.open(l,'_blank');
+    else { navigator.clipboard?.writeText(l).then(()=>{b.textContent='Kopiert ✓'; setTimeout(()=>b.textContent='Kopier lenke',1500)}).catch(()=>prompt('Kopier lenken:',l)); }
+  });
+}
+// Manuell løype
+(function(){
+  const v=$('#mValg'); if(!v) return;
+  v.innerHTML=Object.entries(OMRADE).map(([o,ks])=>`<div><b style="font-size:15px;color:var(--muted)">${o}</b>${ks.map(k=>`<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:16px"><input type="checkbox" value="${k}" style="margin-top:4px">${esc(F[k].navn)}</label>`).join('')}</div>`).join('');
+  $('#mLag').onclick=()=>{
+    const hull=[...v.querySelectorAll('input:checked')].map(i=>i.value).sort((a,b)=>REKKE.indexOf(a)-REKKE.indexOf(b));
+    if(!hull.length){ $('#mUt').innerHTML='<p style="color:var(--rod)">Velg minst én ferdighet.</p>'; return; }
+    const kode='M'+Array.from(crypto.getRandomValues(new Uint8Array(4))).map(b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
+    const l=lenkeFor(kode,+$('#mNiva').value,hull);
+    $('#mUt').innerHTML=`<div class="row" style="align-items:flex-start"><div id="mQr" style="background:#fff;padding:8px;border-radius:8px"></div><div style="flex:1;min-width:240px"><b>Kode ${kode}</b><p style="word-break:break-all;font-size:14px;color:var(--muted)">${esc(l)}</p><button class="btn sek" id="mKopi">Kopier lenke</button> <button class="btn sek" id="mApne">Åpne</button></div></div>`;
+    try{ new QRCode($('#mQr'),{text:l,width:160,height:160,correctLevel:QRCode.CorrectLevel.M}); }catch(e){}
+    $('#mApne').onclick=()=>window.open(l,'_blank');
+    $('#mKopi').onclick=()=>navigator.clipboard?.writeText(l).then(()=>$('#mKopi').textContent='Kopiert ✓').catch(()=>prompt('Kopier lenken:',l));
+  };
+})();
+function skrivKort(){
+  const k=$('#kort'); k.innerHTML='';
+  ELEVER.filter(e=>e.poeng>0&&full(e).length).forEach(e=>{
+    const d=document.createElement('div'); d.className='ekort';
+    d.innerHTML=`<div class="qr"></div><div><b>${esc(e.navn)}</b><br><small>Mattemestring · kode ${e.kode}</small><br><small>Første runde: ${plan(e).map(x=>esc(F[x].navn)).join(' · ')}${full(e).length>plan(e).length?` (+${full(e).length-plan(e).length} senere)`:''}</small></div>`;
+    k.appendChild(d);
+    try{ new QRCode(d.querySelector('.qr'),{text:lenke(e),width:256,height:256,correctLevel:QRCode.CorrectLevel.M}); }catch(err){}
+  });
+  setTimeout(()=>window.print(),400);
+}
+
+// ---------- ELEVDEL ----------
+// Runde 1: R ferdigheter. Hver runde etter det: R−1 nye + 1 repetisjon.
+// Øving: fyll fire stjerner. Riktig = +1, feil = −1 (aldri under 0).
+// Sikkerhetsnett: 2 feil på rad → hintet vises før neste oppgave. 12 forsøk uten fire stjerner → «øv med læreren», kommer tilbake som repetisjon senere.
+let S, HULL, KODE, NIV=7, R=4;
+const MAKS_FORSOK=12;
+const nyStatus=()=>({fase:'sjekk',n:0,riktig:0,rekke:0,forsok:0,feilRad:0});
+const STJERNE=(på)=>`<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="${på?'#ffc23d':'#ffffff'}" stroke="${på?'#d99a00':'#d9cdb3'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+function startElev(kode, hull, niva, r){
+  KODE=kode; NIV=niva||7; R=Math.max(1,r||hull.length);
+  $('#elev').classList.remove('hidden');
+  const nokkel='tetteloypa_'+kode+'_'+hull.join(',');
+  S=hent(nokkel)||{status:{}};
+  S.nokkel=nokkel; S.sistRep=S.sistRep||{}; S.rundeNr=S.rundeNr||1; S.ekstra=S.ekstra||[];
+  HULL=hull.concat(S.ekstra.filter(k=>!hull.includes(k)));
+  if(!HULL.length){ $('#oppg').innerHTML='<p>Denne lenken har ingen øvinger. Spør læreren din om en ny lenke.</p>'; return; }
+  HULL.forEach(k=>{ if(!S.status[k]) S.status[k]=nyStatus(); });
+  if(!S.runde) S.runde=HULL.filter(k=>S.status[k].fase!=='mestret').slice(0,R).map(k=>({k}));
+  neste();
+}
+const tettet=()=>HULL.filter(k=>S.status[k].fase==='mestret');
+const parkert=()=>HULL.filter(k=>S.status[k].fase==='parkert');
+const stFor=it=>it.rep?it.st:S.status[it.k];
+const ferdigItem=it=>['mestret','parkert'].includes(stFor(it).fase);
+function repFor(utenom){
+  const park=parkert().filter(k=>!utenom.includes(k)).sort((a,b)=>(S.status[a].parkTid||0)-(S.status[b].parkTid||0));
+  if(park.length) return park[0];
+  const kand=tettet().filter(k=>!utenom.includes(k));
+  if(!kand.length) return null;
+  return kand.sort((a,b)=>(S.sistRep[a]||0)-(S.sistRep[b]||0)||HULL.indexOf(a)-HULL.indexOf(b))[0];
+}
+function lagRunde(){
+  const nye=HULL.filter(k=>S.status[k].fase!=='mestret'&&S.status[k].fase!=='parkert');
+  let runde;
+  if(nye.length){
+    runde=nye.slice(0,R>1?R-1:1).map(k=>({k}));
+    if(R>1){ const k=repFor(runde.map(i=>i.k)); if(k) runde.push({k,rep:true,st:nyStatus()}); }
+  } else {
+    const igjen=parkert().filter(k=>!S.status[k].provdIgjen);
+    if(!igjen.length) return false;
+    runde=igjen.slice(0,R).map(k=>({k,rep:true,st:nyStatus()}));
+  }
+  S.runde=runde; S.rundeNr++; return true;
+}
+function tegnLoype(){
+  const t=tettet().length;
+  $('#loype').innerHTML=`<div style="width:100%;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:16px">Runde ${S.rundeNr}<span class="bar" style="width:200px;display:inline-block"><i style="width:${Math.round(100*t/HULL.length)}%;background:var(--bla)"></i></span><span><b style="color:var(--ink)">${t}</b> av ${HULL.length} mestret</span></div>`+
+   S.runde.map((it,i)=>{const st=stFor(it), ok=st.fase==='mestret', park=st.fase==='parkert';
+     const cls=ok?'ok':park?'park':it===S.aktiv?'na':it.rep?'rep':F[it.k].utf?'utf':'';
+     const merke=ok?'✓':park?'…':it.rep?'↻':F[it.k].utf?'★':i+1;
+     const navn=(it.rep?'Repetisjon: ':'')+F[it.k].navn+(park?' – øv med læreren':'');
+     return `<div class="node ${cls}"><span class="dot">${merke}</span>${esc(navn)}</div>`}).join('');
+}
+function neste(){
+  S.aktiv=S.runde.find(it=>!ferdigItem(it));
+  lagre(S.nokkel,S); tegnLoype();
+  if(S.aktiv) return nyOppgave();
+  if(lagRundeMulig()){
+    $('#oppg').innerHTML=`<div style="text-align:center"><div class="big">🎉</div><h2>Runde ${S.rundeNr} er ferdig!</h2><p>Nye ferdigheter er låst opp – og du får repetere én du har jobbet med før.</p><button class="btn" id="nyRunde">Start neste runde</button></div>`;
+    $('#nyRunde').onclick=()=>{ lagRunde(); neste(); };
+    return;
+  }
+  const park=parkert(); const flereUtf=UTF.filter(k=>!HULL.includes(k));
+  $('#oppg').innerHTML=`<div style="text-align:center"><div class="big">🏆</div><h2>Hele løypa er fullført!</h2>
+    <p>Du har mestret ${tettet().length} av ${HULL.length} ferdigheter.</p>
+    ${park.length?`<p style="background:var(--rodbg);color:var(--rod);border-radius:14px;padding:10px 14px">Øv sammen med læreren: ${park.map(k=>esc(F[k].navn)).join(', ')}</p>`:''}
+    <div class="row" style="justify-content:center;margin-top:14px">${flereUtf.length?`<button class="btn" id="utf">★ Prøv utfordringene</button>`:''}<button class="btn sek" id="repeter">Øv litt til på alt</button></div></div>`;
+  const ub=$('#utf'); if(ub) ub.onclick=()=>{ S.ekstra=S.ekstra.concat(flereUtf); HULL=HULL.concat(flereUtf); flereUtf.forEach(k=>S.status[k]=S.status[k]||nyStatus()); S.runde=flereUtf.slice(0,R).map(k=>({k})); S.rundeNr++; neste(); };
+  $('#repeter').onclick=()=>{ S.runde=HULL.map(k=>({k,rep:true,st:nyStatus()})); S.rundeNr++; neste(); };
+}
+function lagRundeMulig(){
+  return HULL.some(k=>!['mestret','parkert'].includes(S.status[k].fase)) || parkert().some(k=>!S.status[k].provdIgjen);
+}
+let O;
+function nyOppgave(){
+  const it=S.aktiv, k=it.k, st=stFor(it);
+  O=F[k].gen(NIV); O.k=k;
+  const fase=st.fase==='sjekk'?(it.rep?`Repetisjon ${st.n+1} av 3 – sitter det fortsatt?`:`Sjekk ${st.n+1} av 3 – vi ser hva du kan fra før`):`Øving – fyll fire stjerner`;
+  let inn='';
+  if(O.type==='tall') inn=`<div class="svar"><input id="inp" inputmode="decimal" autocomplete="off" aria-label="Svar"><button class="btn" id="ok">Sjekk</button></div>`;
+  if(O.type==='valg') inn=`<div class="mc">${O.valg.map(v=>`<button data-v="${esc(v)}">${O.visBrok&&/^\d+\/\d+$/.test(v)?brok(...v.split('/')):esc(v)}</button>`).join('')}</div>`;
+  if(O.type==='brok') inn=`<div class="svar"><div class="frac"><input id="t" class="lit" inputmode="numeric" aria-label="Teller"><hr><input id="n" class="lit" inputmode="numeric" aria-label="Nevner"></div><button class="btn" id="ok">Sjekk</button></div>`;
+  if(O.type==='dele') inn=`<div class="svar"><input id="a" class="lit" inputmode="numeric" aria-label="Tallet som skal deles"><span class="big" style="font-size:30px">:</span><input id="b" class="lit" inputmode="numeric" aria-label="Tallet du deler på"><span style="font-size:26px">= ${O.svar}</span><button class="btn" id="ok">Sjekk</button></div>`;
+  const visHint=st.fase==='ov'&&st.autoHint;
+  $('#oppg').innerHTML=`<div class="fasetopp"><span class="fase">${F[k].utf?'★ ':''}${it.rep?'↻ ':''}${esc(F[k].navn)} · ${fase}</span>
+    ${st.fase==='ov'?`<span class="stjerner">${[0,1,2,3].map(i=>STJERNE(i<st.rekke)).join('')}<span style="font-size:15px;color:var(--muted);margin-left:4px">${4-st.rekke} igjen</span></span>`:''}</div>
+    <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="tekst" style="flex:1">${O.tekst}</div>${'speechSynthesis' in window?'<button class="btn sek" id="les" title="Les opp" aria-label="Les opp oppgaven" style="margin-top:12px">🔊</button>':''}</div>${O.svg||''}
+    ${visHint?`<div class="hint" style="margin:0 0 14px">Tips før du svarer: ${O.hint}</div>`:''}${inn}<div id="tb"></div>
+    ${st.fase==='ov'&&!visHint?`<button class="btn sek" id="hintBtn" style="margin-top:14px">💡 Hint</button><div id="hintBoks"></div>`:''}`;
+  if(visHint){ st.autoHint=false; }
+  const send=v=>svar(v);
+  if(O.type==='valg') $('#oppg').querySelectorAll('.mc button').forEach(b=>b.onclick=()=>send(b.dataset.v));
+  else {
+    const hentV=()=>O.type==='tall'?$('#inp').value:O.type==='brok'?[$('#t').value,$('#n').value]:[$('#a').value,$('#b').value];
+    $('#ok').onclick=()=>send(hentV());
+    $('#oppg').querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter') send(hentV())}));
+    setTimeout(()=>$('#oppg input')?.focus(),50);
+  }
+  const lb=$('#les'); if(lb) lb.onclick=()=>lesOpp($('#oppg .tekst'));
+  const hb=$('#hintBtn'); if(hb) hb.onclick=()=>{$('#hintBoks').innerHTML=`<div class="hint">${O.hint}</div>`; hb.remove();};
+}
+function lesOpp(el){
+  try{
+    const c=el.cloneNode(true); c.querySelectorAll('[data-say]').forEach(x=>x.replaceWith(' '+x.dataset.say+' '));
+    let t=c.textContent.replace(/\u2009/g,'').replace(/·/g,' ganger ').replace(/−/g,' minus ').replace(/÷/g,' delt på ').replace(/ : /g,' delt på ').replace(/__/g,' hva ').replace(/\?(?=.)/g,' hva ').replace(/\?$/,'?');
+    speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='nb-NO'; u.rate=.9;
+    const st=speechSynthesis.getVoices().find(v=>/^(nb|no|nn)/i.test(v.lang)); if(st) u.voice=st;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function merkFerdig(it,hvordan){
+  const st=stFor(it);
+  if(it.rep){ S.sistRep[it.k]=Date.now(); const hoved=S.status[it.k];
+    if(hoved.fase==='parkert'){ if(st.fase==='mestret'){ hoved.fase='mestret'; } else { hoved.provdIgjen=true; } } }
+  if(hvordan==='park'&&!it.rep){ st.parkTid=Date.now(); }
+}
+function svar(v){
+  if((O.type==='tall'&&!String(v).trim())||(Array.isArray(v)&&v.some(x=>!String(x).trim()))) return;
+  const it=S.aktiv, st=stFor(it); const r=sjekk(O,v);
+  $('#oppg').querySelectorAll('input,.mc button,#ok').forEach(x=>x.disabled=true);
+  let mistet=false;
+  if(st.fase==='sjekk'){
+    st.n++; if(r) st.riktig++;
+    const krav=it.rep?2:3;
+    if(st.riktig>=krav){ st.fase='mestret'; merkFerdig(it,'sjekk'); return ferdig(it.rep?'rep':'sjekk'); }
+    if(st.n>=3 || (st.n-st.riktig)>3-krav){ st.fase='ov'; st.rekke=0; st.forsok=0; st.feilRad=0; }
+  } else {
+    st.forsok=(st.forsok||0)+1;
+    if(r){ st.rekke++; st.feilRad=0; } else { mistet=st.rekke>0; st.rekke=Math.max(0,st.rekke-1); st.feilRad=(st.feilRad||0)+1; if(st.feilRad>=2){ st.autoHint=true; st.feilRad=0; } }
+    if(st.rekke>=4){ st.fase='mestret'; merkFerdig(it,'ov'); return ferdig('ov'); }
+    if(st.forsok>=MAKS_FORSOK){ st.fase='parkert'; merkFerdig(it,'park'); return ferdig('park'); }
+  }
+  lagre(S.nokkel,S);
+  const feilTekst=st.fase==='ov'?(mistet?'<b>Nesten!</b> Du mistet én stjerne – resten beholder du.':'<b>Ikke helt.</b>'):'<b>Ikke helt.</b>';
+  $('#tb').innerHTML=r?`<div class="tilbake ok"><b>Riktig!</b>${st.fase==='ov'?' En stjerne til.':''}</div>`:`<div class="tilbake feil">${feilTekst} ${O.losning}</div>${st.fase==='ov'?`<div class="hint">${O.hint}</div>`:''}`;
+  $('#tb').insertAdjacentHTML('beforeend',`<button class="btn" id="neste" style="margin-top:14px">Neste</button>`);
+  $('#neste').onclick=nyOppgave; $('#neste').focus();
+  if(st.fase==='ov'){ const sj=$('#oppg .stjerner'); if(sj) sj.innerHTML=[0,1,2,3].map(i=>STJERNE(i<st.rekke)).join('')+`<span style="font-size:15px;color:var(--muted);margin-left:4px">${4-st.rekke} igjen</span>`; }
+}
+function ferdig(hvordan){
+  lagre(S.nokkel,S); $('#hintBtn')?.remove(); $('#hintBoks')?.remove();
+  const t={sjekk:'⭐ Du kunne dette allerede! Videre til neste.',rep:'⭐ Det sitter fortsatt! Bra jobba.',ov:'⭐ Fire stjerner – denne har du mestret!',park:'Denne var vrien. Vi legger den til side, så øver du på den sammen med læreren. Den kommer tilbake senere.'}[hvordan];
+  $('#tb').innerHTML=`<div class="tilbake ${hvordan==='park'?'feil':'ok'}">${t}</div><button class="btn" id="neste" style="margin-top:14px">Videre</button>`;
+  $('#neste').onclick=neste; $('#neste').focus(); tegnLoype();
+}
+// ---------- Ruting (til slutt, når alt er definert) ----------
+const hash=new URLSearchParams(location.hash.slice(1));
+if(hash.get('e')) startElev(hash.get('e'), (hash.get('h')||'').split(',').filter(k=>F[k]), +hash.get('n')||7, +hash.get('r')||0);
+else $('#laerer').classList.remove('hidden');
+window.addEventListener('hashchange',()=>location.reload());
+</script>
+</body>
+</html>
