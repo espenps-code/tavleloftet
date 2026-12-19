@@ -54,7 +54,7 @@ var MSK = (function () {
     $('app').innerHTML = '<section class="card stack smal"><h2>Velkommen til Mattesløyfa!</h2>' + mld() +
       '<p>Her øver du på matte i ditt eget tempo. Først finner guiden ut hva du kan fra før, så du starter på riktig sted.</p>' +
       '<fieldset class="guidevalg"><legend>Hvem vil du ha med på tur?</legend>' + ['jente', 'gutt'].map(function (g) {
-        return '<button type="button" class="guideknapp" data-gv="' + g + '" aria-pressed="false"><img src="' + KIMB[g].bust.glad + '" alt=""><strong>' + GUIDENAVN[g] + '</strong><span>' + (g === 'jente' ? 'Sløyfe i håret' : 'Sløyfe i halsen') + '</span></button>';
+        return '<button type="button" class="guideknapp" data-gv="' + g + '" aria-pressed="false"><img src="' + KIMB[g].bust.glad + '" alt=""><strong>' + GUIDENAVN[g] + '</strong></button>';
       }).join('') + '</fieldset>' +
       '<div class="row"><button class="primary" type="button" id="k-start">Start</button></div></section>';
     document.querySelectorAll('[data-gv]').forEach(function (b) { b.onclick = function () { document.querySelectorAll('[data-gv]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }; });

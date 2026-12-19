@@ -316,6 +316,10 @@ svg.diagram{max-width:100%;height:auto}
 </style>
 <!-- Anonym besøkstelling (Cloudflare Web Analytics, uten informasjonskapsler) -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "531751e8e88240ec9c846275fdb5f9da"}'></script>
+<link rel="icon" href="ikon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="ikon/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Mattesløyfa">
 </head>
 <body>
 <div class="wrap">
@@ -2952,7 +2956,7 @@ function visNyttBarn(){
   <form id="nb" class="stack" novalidate>
     <label for="b-navn">Fornavn eller kallenavn<input id="b-navn" maxlength="20" autocomplete="off"></label>
     <label for="b-trinn">Trinn<select id="b-trinn">${[1,2,3,4,5,6,7].map(t=>`<option value="${t}" ${t===4?'selected':''}>${t}. trinn</option>`).join('')}</select></label>
-    <fieldset class="guidevalg"><legend>Hvem vil du ha med på tur?</legend>${["jente","gutt"].map(g=>`<button type="button" class="guideknapp" data-gv="${g}" aria-pressed="false"><img src="${KIMB[g].bust.glad}" alt=""><strong>${GUIDENAVN[g]}</strong><span>${g==="jente"?"Sløyfe i håret":"Sløyfe i halsen"}</span></button>`).join("")}</fieldset>
+    <fieldset class="guidevalg"><legend>Hvem vil du ha med på tur?</legend>${["jente","gutt"].map(g=>`<button type="button" class="guideknapp" data-gv="${g}" aria-pressed="false"><img src="${KIMB[g].bust.glad}" alt=""><strong>${GUIDENAVN[g]}</strong></button>`).join("")}</fieldset>
     <fieldset class="farger"><legend>Velg en farge</legend>${FARGER.map((c,i)=>`<button type="button" class="fargeknapp ${i===valgtFarge?'valgt':''}" data-c="${i}" style="background:${c}" aria-label="Farge ${i+1}" aria-pressed="${i===valgtFarge}"></button>`).join('')}</fieldset>
     ${gammel&&forste?`<label class="sjekk"><input type="checkbox" id="b-arv" checked><span>Ta med fremgangen fra prototype versjon 8 i denne nettleseren.</span></label>`:''}
     <p class="quiet">Vi trenger ikke etternavn, fødselsdato eller bilde. Løypa dekker 1. til 7. trinn. Kartleggingen finner riktig startsted, og trinnet hjelper den å begynne på rett sted.</p>
