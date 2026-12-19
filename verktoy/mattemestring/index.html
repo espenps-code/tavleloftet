@@ -91,6 +91,11 @@ select{font:inherit;padding:8px;border-radius:10px;background:#fff;color:var(--i
 .stjerner{display:flex;align-items:center;gap:6px}
 .fasetopp{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .big{font-size:44px}
+dialog#tilLaerer{max-width:560px;width:calc(100% - 32px);border:0;border-radius:24px;padding:26px 28px;color:var(--ink);box-shadow:0 20px 60px rgba(40,30,10,.25)}
+dialog#tilLaerer::backdrop{background:rgba(31,42,68,.35)}
+button.chip{font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+button.chip:hover{border-color:var(--bla)}
+.tl{font:inherit;font-size:14px;background:none;border:0;color:var(--blamork);text-decoration:underline;cursor:pointer;padding:0 0 0 6px}
 /* Utskrift */
 #kort{display:none}
 @media print{
@@ -166,6 +171,16 @@ select{font:inherit;padding:8px;border-radius:10px;background:#fff;color:var(--i
   <div class="card oppg" id="oppg"></div>
 </main>
 
+<dialog id="tilLaerer" aria-labelledby="tlTittel">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+    <div><div style="font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.4px">TIL LÆREREN</div><h2 id="tlTittel" style="margin:4px 0 0;font-size:24px"></h2></div>
+    <button class="btn sek" id="tlLukk" aria-label="Lukk">✕</button>
+  </div>
+  <p id="tlTekst" style="font-size:18px;line-height:1.5;margin:16px 0"></p>
+  <p id="tlElever" style="font-size:15px;color:var(--muted);margin:0 0 14px"></p>
+  <a id="tlLenke" class="btn" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none"></a>
+  <p style="font-size:13px;color:var(--muted);margin:10px 0 0">Håndboka krever innlogging på alleteller.no. Aktiviteten er et forslag fra Mattemestring, ikke tekst fra håndboka.</p>
+</dialog>
 <div id="kort"></div>
 
 <script src="lib/xlsx.full.min.js"></script>
@@ -682,6 +697,74 @@ function sjekk(o, input){
 }
 // GEN-END
 
+// ---------- Til læreren: håndbokkapittel + aktivitet per ferdighet (egne formuleringer) ----------
+const HB='https://www.alleteller.no/handboka/kapittel-';
+const SIDE={'1':'1-gjenkjenne-antall','2a':'21-23-tall-og-telling','2b':'24-29-tall-og-telling','3':'3-posisjonssystemet','4.1':'41-desimaltall','4b':'42-44-desimaltall',
+ '5a':'51-53-brok','5.4':'54-brok','5.5':'55-brok','5c':'57-58-brok','6.1':'61-prosent-og-sammenhengen-mellom-brok-desimaltall-og-prosent','8a':'81-82-overslag',
+ '9a':'95-97-representasjon-regnefortellinger-og-tallsymboler','10a':'101-104-representasjon-regnefortellinger-og-tallsymboler','10c':'106-108-representasjon-regnefortellinger-og-tallsymboler','10.9':'109-representasjon-regnefortellinger-og-tallsymboler',
+ '14':'141-142-tabellkunnskaper-addisjon-og-subraksjon','15':'151-153-tabellkunnskaper-multiplikasjon-og-divisjon','16':'161-163-utvidede-tabellkunnskaper-addisjon-og-subtraksjon','17':'171-173-utvidede-tabellkunnskaper-multiplikasjon-og-divisjon',
+ '18':'181-183-hoderegning-addisjon-og-subraksjon','19':'191-192-multiplikasjon-og-divisjon-som-hoderegning','20.1':'201-skriftlig-addisjon-og-subtraksjon','20.2':'202-skriftlig-addisjon-og-subtraksjon','20.3':'203-skriftlig-addisjon-og-subtraksjon',
+ '21.1':'211-skriftlig-multiplikasjon-og-divisjon','21.2':'212-skriftlig-multiplikasjon-og-divisjon','21.3':'213-skriftlig-multiplikasjon-og-divisjon','21.4':'214-skriftlig-multiplikasjon-og-divisjon','22':'22-bruk-av-lommeregner'};
+// [kapittel som vises, side, aktivitet]
+const LAERER={
+ '1.2':['1.2','1','Legg to rader med like mange brikker, men spre den ene. Spør «Hvor er det flest?» og la eleven flytte brikkene for å sjekke.'],
+ '2.1':['2.1','2a','Vis en mengde kort på tierramme eller terning og la eleven si antallet uten å telle én og én. Bygg så mengden med brikker.'],
+ '2.2':['2.2','2a','Tallkort og tallord: eleven matcher «fjorten» med 14 (ikke 41) og legger kortene i rekkefølge på en tallinje på gulvet.'],
+ '2.4':['2.4','2b','Tell høyt sammen forbi tierne (38, 39, 40 …), også baklengs. Bruk en hundreplate og pek mens dere teller.'],
+ '2.5':['2.5','2b','Tell forbi hundrene med kilometerteller-tankegang: 198, 199, 200, 201. Bruk tallkort med plassverdi for å vise hva som «går rundt».'],
+ '2.8':['2.8','2b','Hopptelling med kroppen eller på tallinje: oddetall, partall, femmere og tiere fra ulike startpunkt. La eleven forklare mønsteret.'],
+ '2.6':['2.6','2b','Bygg tallet med base 10-materiell og legg til én enhet. La eleven veksle selv når en plass blir full.'],
+ '2.9':['2.9','2b','Tell i hopp på 10 og 0,1 forbi overganger. Vis tidelene på et metermål eller en tallinje som er delt i tideler.'],
+ '3.2':['3.2','3','Bygg tosifrede tall med tierstaver og enere. Sammenlign 47 og 74: hvor mange tiere har hvert tall?'],
+ '3.3':['3.3','3','Plassverdikort (300 + 50 + 2): legg til og trekk fra 10 og 100, og la eleven vise vekslingen med materiell.'],
+ '3.4':['3.4','3','Tegn en tom tallinje fra 0 til 10 000. La eleven plassere tall og begrunne plasseringen ut fra midten og kvartene.'],
+ '3.6':['3.6','3','Bruk plassverdiark: hva skjer med hver plass når vi tar bort 100 fra 2 006? Snakk om veksling fra tusenplassen.'],
+ '8.1':['8.1','8a','Vis en mengde i to sekunder og la eleven anslå. Tell etterpå og snakk om hvordan eleven tenkte.'],
+ '8.2':['8.2','8a','Tom tallinje 0–100: eleven plasserer tall og forklarer ut fra 50 og 25/75.'],
+ '4.1':['4.1','4.1','Bruk penger og målebånd. Insister på «sju meter og førti centimeter» eller «sju komma fire meter» – ikke «sju førti».'],
+ '4.2':['4.2','4b','10×10-rutenett: skraver 0,1, 0,25, 0,5 og 0,48. Er tallet nær 0, en halv eller en hel? Plasser på tallinje.'],
+ '4.4':['4.4','4b','Skraver ruter på 10×10-rutenett og skriv tallet som hundredeler og desimaltall. Bytt rolle: eleven skraverer et tall du sier.'],
+ '4.3':['4.3','4b','Sammenlign 0,7 og 0,65 ved å skrive nuller bak (0,70 og 0,65) og vise begge på rutenett. Ta opp at «flere sifre» ikke betyr større tall.'],
+ '5.1':['5.1','5a','Brett papir i halve og kvarte. Del en mengde (12 kuler) i to og fire like deler.'],
+ '5.2':['5.2','5a','Del en mengde med brikker i like grupper: 3/4 av 20 betyr 4 like grupper, ta 3 av dem.'],
+ '5.3':['5.3','5a','Brøkstrimler og figurer: eleven farger en brøk og forklarer hva teller og nevner betyr.'],
+ '5.5':['5.5','5.5','Plasser brøker på en tallinje fra 0 til 1: er 4/5 nær 0, en halv eller en hel? La eleven begrunne.'],
+ '5.7':['5.7','5c','Brøkstrimler: sammenlign 1/3 og 1/4. Hvorfor gir større nevner mindre deler? Bruk pizza eller sjokolade som bilde.'],
+ '5.8':['5.8','5c','Del en tallinje fra 0 til 1 i like deler og marker brøker. Sammenlign med brøkstrimler.'],
+ '6.1':['6.1','6.1','Bruk tilbudsaviser: hva er 50 %, 25 % og 10 % av prisen? Knytt prosent til halvparten, en firedel og en tidel.'],
+ '9.5':['9.5','9a','Spill ut regnefortellinger med konkreter: noen kommer til, noen går. La eleven skrive regnestykket etterpå.'],
+ '9.6':['9.6','9a','Gi et regnestykke og la eleven lage en fortelling til det – og omvendt. Ta med «hvor mange flere» (sammenligning).'],
+ '9.7':['9.7','9a','Vis 23 + 17 − 17 med brikker: legger du til og tar bort det samme, er du tilbake der du startet.'],
+ '10.2':['10.2','10a','Bygg grupper og rektangler med brikker. Hvilket gangestykke passer? Snu rektangelet og se at svaret er det samme.'],
+ '10.3':['10.3','10a','Lag regnefortellinger med like store grupper og skriv dem som gangestykker. Tegn dem som rader og kolonner.'],
+ '10.4':['10.4','10a','Arbeid med begge typer deling: fordele likt («hver får») og måle opp («hvor mange grupper»). La eleven lage fortellinger til 20 : 5.'],
+ '10.8':['10.8','10c','Bruk rutenett: 3 · 98 er 3 · 100 minus 3 · 2. La eleven tegne og forklare det lure regnestykket.'],
+ '10.9':['10.9','10.9','Handletur med forholdstall: hvis 3 boller koster 24 kr, hva koster 5? Bruk tabell og finn prisen for én først.'],
+ '14.1':['14.1','14','Tierkameratene og fylle opp til 10: bruk tierramme og 20-perlesnor for tall over 10.'],
+ '15.1':['15.1','15','Øv 2-, 5- og 10-gangen med hopptelling og mønstre. Koble 5-gangen til halvparten av 10-gangen.'],
+ '15.3':['15.3','15','Bygg de vanskelige faktaene (6–9-gangen) fra de lette: 7 · 8 er 7 · 4 doblet. Lag elevens egen liste over «vanskelige» fakta.'],
+ '16.1':['16.1','16','Tenk i tiere: 40 + 70 er 4 tiere + 7 tiere. Bruk tierstaver.'],
+ '16.2':['16.2','16','340 − 70: tenk 34 tiere minus 7 tiere. Vis med tierstaver og veksling av én hundrer.'],
+ '16.3':['16.3','16','0,7 + 0,6 med tideler på tallinje eller metermål: ti tideler blir én hel.'],
+ '17.1':['17.1','17','Unngå regelen «legg til nuller». 40 · 30 er 4 tiere ganger 3 tiere = 12 hundrere. Vis med areal.'],
+ '17.2':['17.2','17','240 : 40 som «hvor mange grupper med 4 tiere er det i 24 tiere?». Bruk tierstaver.'],
+ '18.1':['18.1','18','Del opp tallene: 47 + 35 = 47 + 30 + 5. Tegn hopp på tom tallinje og la eleven forklare strategien.'],
+ '18.2':['18.2','18','Se etter tall som blir 10 sammen før du legger til resten: 7 + 5 + 3 = 7 + 3 + 5.'],
+ '19.1d':['19.1','19','Doble tiere og enere hver for seg: det dobbelte av 36 er 60 + 12.'],
+ '19.1':['19.1','19','34 · 6 som 30 · 6 + 4 · 6. Tegn et rektangel delt i to og regn hver del.'],
+ '19.2':['19.2','19','Del opp før du deler: 84 : 4 = 80 : 4 + 4 : 4. Halvering: halvparten av 58 er 25 + 4.'],
+ '20.1':['20.1','20.1','Still opp med base 10-materiell ved siden av tallene, så vekslingen blir synlig. Elevens egne skrivemåter er godt nok.'],
+ '20.1d':['20.1','20.1','Komma under komma: skriv 3,5 som 3,50 før dere legger sammen med 12,47. Vis med penger.'],
+ '20.2':['20.2','20.2','Minus med veksling på plassverdiark, også over null (602 − 348). La eleven forklare hver veksling.'],
+ '20.3':['20.3','20.3','Brøkstrimler: 3/4 − 1/4 og 1 − 3/8. Lik nevner først, så brøker som må skrives om (1/2 = 2/4).'],
+ '21.1':['21.1','21.1','Gange med oppdeling i rektangel (arealmodellen) før standardalgoritmen: 47 · 6 = 40 · 6 + 7 · 6.'],
+ '21.2':['21.2','21.2','Del ut med materiell plass for plass: har vi mange nok hundrere til alle gruppene? Ellers veksle.'],
+ '21.3':['21.3','21.3','0,4 · 7 som 4 tideler sju ganger. Gjør overslag først: svaret må være litt under 3.'],
+ '21.4':['21.4','21.4','Les 4 : ½ som «hvor mange halve er det i 4?». Bruk brøkstrimler eller kake – ikke regelen om å snu brøken ennå.'],
+ '22.2':['22.2','22','La eleven lese regnestykket høyt før det tastes, og gjøre et overslag for å sjekke svaret på kalkulatoren.'],
+ '22.4':['22.4','22','Brøk som deling på kalkulator (3 ÷ 8), og gjør alltid om til samme enhet før dere taster inn mål.']
+};
+
 // ---------- Lagring (trygg) ----------
 const lagre=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const hent=(k)=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -753,9 +836,20 @@ function visOppsum(andre){
    `<p style="margin:6px 0 0;color:var(--muted);font-size:15px">${ELEVER.filter(e=>e.poeng===0).length} uten poeng · ${ELEVER.filter(e=>e.hale>=9&&e.poeng>0).length} med lang rekke feil på slutten${andre?` · ${andre} resultat(er) fra nivå 8–10 er ikke tatt med`:''}</p>`;
   const tell={}; gyl.forEach(e=>e.hull.forEach(k=>tell[k]=(tell[k]||0)+1));
   const topp=Object.entries(tell).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  $('#toppHull').innerHTML=topp.map(([k,v])=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>${esc(F[k].navn)} <span style="color:var(--muted);font-size:14px">kap. ${k.replace('d','')}</span></span><b>${v}</b></div><div class="bar"><i style="width:${100*v/gyl.length}%"></i></div></div>`).join('');
+  $('#toppHull').innerHTML=topp.map(([k,v])=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start"><span style="flex:1">${esc(F[k].navn)} <span style="color:var(--muted);font-size:14px">kap. ${LAERER[k]?LAERER[k][0]:k}</span>${LAERER[k]?`<button class="tl" data-tl="${k}">Til læreren</button>`:''}</span><b>${v}</b></div><div class="bar"><i style="width:${100*v/gyl.length}%"></i></div></div>`).join('');
 }
 function full(e){ return e.hull.concat(e.utf?UTF:[]); }
+function visLaerer(k){
+  const [kap,side,akt]=LAERER[k]; const d=$('#tilLaerer');
+  $('#tlTittel').textContent=F[k].navn; $('#tlTekst').textContent=akt;
+  const antall=ELEVER.filter(e=>e.poeng>0&&e.hull.includes(k)).length;
+  $('#tlElever').textContent=ELEVER.length?`${antall} elev${antall===1?'':'er'} i fila mangler denne.`:'';
+  const a=$('#tlLenke'); a.href=HB+SIDE[side]; a.textContent=`Les kapittel ${kap} i håndboka ↗`;
+  try{ d.showModal(); }catch(e){ d.setAttribute('open',''); }
+}
+document.addEventListener('click',e=>{ const t=e.target.closest('[data-tl]'); if(t&&!t.closest('#tabell')) visLaerer(t.dataset.tl); });
+$('#tlLukk').onclick=()=>$('#tilLaerer').close();
+$('#tilLaerer').addEventListener('click',e=>{ if(e.target.id==='tilLaerer') e.target.close(); });
 function plan(e){ const n=+$('#perRunde').value; return full(e).slice(0,n); }
 function rundeStr(){ return Math.min(99,+$('#perRunde').value||4); }
 function lenkeFor(kode,niva,hull){ const base=location.href.split('#')[0]; return `${base}#e=${kode}&n=${niva}&r=${rundeStr()}&h=${hull.join(',')}`; }
@@ -765,11 +859,12 @@ function visTabell(){
     const flagg=(e.poeng===0?'<span class="flag x">ikke gjennomført?</span>':e.hale>=9?`<span class="flag u">${e.hale} feil på rad til slutt – sjekk</span>`:'')+(e.utf?'<span class="flag s">får utfordringer</span>':'');
     const p=plan(e), alle=full(e);
     return `<tr><td><b>${esc(e.navn)}</b>${flagg}<div style="color:var(--muted);font-size:13px">kode ${e.kode}</div></td><td>${e.poeng}/${e.antall}<div style="color:var(--muted);font-size:13px">nivå ${e.niva}</div></td>
-    <td>${e.poeng===0?'<span style="color:var(--muted)">Ingen plan – ta testen på nytt</span>':`<div class="chips">${p.map(k=>`<span class="chip${F[k].utf?' utf':''}">${esc(F[k].navn)}</span>`).join('')}${alle.length>p.length?`<span class="chip" style="color:var(--muted)">+${alle.length-p.length} senere</span>`:''}</div>`}</td>
+    <td>${e.poeng===0?'<span style="color:var(--muted)">Ingen plan – ta testen på nytt</span>':`<div class="chips">${p.map(k=>LAERER[k]?`<button class="chip" data-tl="${k}" title="Til læreren: kapittel ${LAERER[k][0]}">${esc(F[k].navn)}</button>`:`<span class="chip${F[k].utf?' utf':''}">${esc(F[k].navn)}</span>`).join('')}${alle.length>p.length?`<span class="chip" style="color:var(--muted)">+${alle.length-p.length} senere</span>`:''}</div>`}</td>
     <td style="white-space:nowrap">${e.poeng>0&&full(e).length?`<button class="btn sek" data-i="${i}" data-a="kopi">Kopier lenke</button> <button class="btn sek" data-i="${i}" data-a="apne">Åpne</button>`:''}</td></tr>`;
   }).join('');
   $('#tabell').innerHTML=`<tr><th>Elev</th><th>Poeng</th><th>Første runde i løypa (resten låses opp underveis)</th><th></th></tr>${rader}`;
-  $('#tabell').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  $('#tabell').querySelectorAll('button[data-tl]').forEach(b=>b.onclick=()=>visLaerer(b.dataset.tl));
+  $('#tabell').querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{
     const e=ELEVER[+b.dataset.i]; const l=lenke(e);
     if(b.dataset.a==='apne') window.open(l,'_blank');
     else { navigator.clipboard?.writeText(l).then(()=>{b.textContent='Kopiert ✓'; setTimeout(()=>b.textContent='Kopier lenke',1500)}).catch(()=>prompt('Kopier lenken:',l)); }
