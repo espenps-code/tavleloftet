@@ -36,10 +36,21 @@ Elever med «jobber med nå», mestret, mulige hull og riktig på første forsø
 klassekart (elev × ferdighet) · nivåer som kanskje er for lette (≥ 95 %) eller for vanskelige (≤ 40 %) ·
 feilsvar uten kjent tankefeil (kandidater til nye tankefeil) · CSV uten navn og koder (E01, E02 …).
 
-## Før bruk
+## Publisert 19.12.2026
+
+- Databasereglene lagt ut i Firebase (firebase deploy --only database, prosjekt tavleloftet).
+- Pushet til espenps-code/tavleloftet (commit c09058d), ute på tavleloftet.no/mattesloyfa/klasse.html og /oversikt.html.
+- I de felles filene ble BARE Mattesløyfa-linjene lagt inn i GitHub-versjonen (som for Opprykk).
+- NB: klasse.html på nettet er bygd fra GitHub-versjonen av index.html (med Cloudflare-telling), ikke Dropbox-versjonen.
+- Ikke testet med ekte elevkode ennå.
+
+## Før bruk (sjekkliste brukt ved publisering)
 
 1. Publiser `database-regler.json` (verdenen `mattesloyfa` er lagt til i valideringen av `elever/$kode/info`).
 2. Last opp: `mattesloyfa/` (klasse.html, klasse.js, klasse-data.js, oversikt.html, logginn.html), `js/maal-mattesloyfa.js`, `js/tavleloftet-elev.js`, `elev/index.html`, `admin.html`, `rapport.html`.
 3. Lag elevkoder i admin og test med én kode på en iPad.
 
 Sikkerhetskopi av de delte filene før endringen: `_backups/foer-mattesloyfa-klasse-20261219/`.
+
+## Ny ferdighet 19.12.2026: G13 Symmetri i mønstre
+6. trinn, bygger på G6 Speiling og G4 Voksende mønster, ligger etter G11 i løypa. Dekker LK20 MAT01-06 6. trinn «utforske og beskrive symmetri i mønstre». Ny oppgavetype `symfyll` (trykk på ruter i rutenett) og fire nye tankefeil (symmetri-forskyver, -nesten, -uferdig, -diagonal). Lagt inn med scriptet symmetri-g13.js (kjør `node symmetri-g13.js index.html`, også på GitHub-versjonen); endrer index.html, så klasse.html er bygget på nytt med `node bygg-klasse.js`. Mangler forklaringsvideo og lydklipp til de nye tankefeilene.
