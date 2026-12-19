@@ -96,12 +96,13 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
       speechSynthesis.speak(u);
     } catch (e) {}
   }
+  var siNr = 0;   // et klipp som blir avbrutt av et nytt, skal ikke leses av PC-stemmen i stedet
   function si(tekst) {
     try {
       var t = rens(tekst); if (!t) return;
       stille();
-      var fil = LYD && LYD[nokkel(t)];
-      if (fil && spiller) { spiller.src = 'lyd/' + fil; var p = spiller.play(); if (p && p.catch) p.catch(function () { tale(t); }); return; }
+      var mitt = ++siNr, fil = LYD && LYD[nokkel(t)];
+      if (fil && spiller) { spiller.src = 'lyd/' + fil; var p = spiller.play(); if (p && p.catch) p.catch(function (e) { if (mitt === siNr && !(e && e.name === 'AbortError')) tale(t); }); return; }
       tale(t);
     } catch (e) {}
   }
@@ -871,6 +872,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
   };
   OPPG.aktiv = function () { return !!NA; };
   OPPG.si = si; OPPG.nokkel = nokkel; OPPG.stille = stille;
+  OPPG.snakker = function () { return !!(spiller && spiller.src && !spiller.paused && !spiller.ended); };
   /* Til kampen: et stykke fra gangetabellen eller hoderegningen, på nivået eleven står på */
   OPPG.sjanse = function (S, nr) {
     var id = nr % 2 ? 'pasning' : 'keeper', niv = Math.min(S.ferd[id].niv, NIVAA[id].length - 1);

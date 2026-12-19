@@ -572,7 +572,7 @@ function visKamp(){
   kom('start');
   var steg = function(){
     if(ferdig || !document.body.classList.contains('kamp-pagar')) return;
-    if(stopp) return setTimeout(steg, 200);
+    if(stopp || OPPG.snakker()) return setTimeout(steg, 200);   // la kommentatoren snakke ferdig
     var e = plan[nesteI];
     if(e && e.m <= minutt){ nesteI++; stopp = true; return hendelse(e); }
     if(minutt === 45 && !pauseVist){ pauseVist = true; stopp = true; kom('pause'); if(window.kamp3D) window.kamp3D.avspark();

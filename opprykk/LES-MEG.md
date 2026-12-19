@@ -34,6 +34,12 @@ fiskevann med ender, fyrtårn ytterst på et nes, havn med brygge, sjøbod og b�
 to seilbåter og måker. Det som beveger seg ligger i `KLOKKE` og står stille ved «redusert bevegelse».
 Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra før: `_backup/2026-12-17-opprykk/opprykk-index-foer-kart.html`.
 
+## Stemmen i kampen (19.12.2026)
+- Når et klipp blir avbrutt av et nytt, leser ikke PC-stemmen det avbrutte lenger (`siNr` i `si()`).
+  Før skjedde det ved «Spol fram», og da kom «Riktig! Et kjempeskudd, men keeperen reddet.» med PC-stemme.
+- Kampklokka venter til kommentatoren har snakket ferdig (`OPPG.snakker()`).
+- «keeper» skrives «kiper» i manuset (lydliste.js gjør det for alle klipp), ellers uttales det feil.
+
 ## Egne ikoner (19.12.2026)
 - `ikoner/*.webp` (128 px, gjennomsiktig): 22 ikoner laget i Higgsfield (nano_banana_2, ca. 35 kreditter),
   i samme low-poly-stil som kartet. `IK('navn')` (øverst i oppgaver.js) gir en `<img class="ikon">`.
