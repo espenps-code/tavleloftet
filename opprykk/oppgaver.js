@@ -817,6 +817,34 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
       var hb = d.getElementById('hintB'); if (hb) hb.textContent = 'Treneren viser neste steg';
     } catch (e) {}
   }
+  /* Minus: eleven trykker rett på ballene for å ta dem bort. Verktøyet tar bare imot trykk
+     etter at treneren har startet «ta bort»-steget, så her starter vi steget selv ved første trykk. */
+  function trykkBort(w, d, T) {
+    var mat = d.getElementById('mat'); if (!mat || mat._trykkBort) return; mat._trykkBort = true;
+    var NAVN = ['enere', 'tiere', 'hundrere', 'tusenere'], venter = null;   // trykk mens treneren snakker, tas når steget er klart
+    mat.addEventListener('pointerdown', function (e) {
+      var S = T.S; if (!S || S.op !== '-' || S.phase !== 'solve' || S.tapP != null || S.demo) return;
+      var kol = e.target.closest && e.target.closest('[id^="mc"]'); if (!kol) return;
+      var p = +kol.id.slice(2), neste = -1;
+      if (S.busy) { if (venter && venter.p === p) venter.n++; return; }
+      for (var i = 0; i < S.mcols; i++) if (!S.done[i]) { neste = i; break; }
+      if (neste < 0) return;
+      var st = S.mat[neste], har = st.t + st.g - st.r;
+      if (p !== neste) { w.say && w.say('Begynn med ' + NAVN[neste].replace(/e$/, 'ne') + '. Trykk på ballene der.'); return; }
+      if (!st.s) return;
+      if (har < st.s) { w.say && w.say(['Det er ikke mange nok ' + NAVN[p] + ' til å ta bort ' + st.s + '.', 'Trykk på den grønne knappen for å veksle.']); return; }
+      var mal = e.target.closest('.blk'); venter = { p: p, n: 1 }; T.step(p);
+      var n = 0, t = setInterval(function () {   // når steget er klart, tas ballene eleven trykket på
+        if (++n > 80) { venter = null; return clearInterval(t); }
+        if (T.S.tapP !== p) return; clearInterval(t);
+        var ant = venter ? venter.n : 1; venter = null;
+        for (var k = 0; k < ant; k++) {
+          var sone = kol.querySelector('[data-z=a]') || kol, maal = mal && mal.isConnected && !mal.classList.contains('took') ? mal : sone, r = maal.getBoundingClientRect();
+          maal.dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+        }
+      }, 100);
+    });
+  }
   function skuddStart() {
     var S = NA.S, id = 'skudd', f = S.ferd[id], niv = velgNiv(S, id), st = skuddStykke(niv);
     var stykke = st.a + (st.op === '+' ? ' + ' : ' − ') + st.b;
@@ -837,7 +865,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
         var drakt = d.createElement('link'); drakt.rel = 'stylesheet'; drakt.href = new URL('klosser-fotball.css', location.href).href; d.head.appendChild(drakt);   // fotballdrakt på klossene
         T.mGo(T.MOPS[st.op === '+' ? 0 : 1], (String(st.a).length) + ' siffer', 'm' + String(st.a).length);
         if (S.innst.klosseLes && !T.S.voice) { var vb = d.getElementById('voiceB'); if (vb) vb.click(); }
-        setTimeout(function () { try { T.setup(st.a, st.b); startet = true; fotballOrd(d); } catch (e) { feilmld(); } }, 120);
+        setTimeout(function () { try { T.setup(st.a, st.b); startet = true; fotballOrd(d); trykkBort(w, d, T); } catch (e) { feilmld(); } }, 120);
       } catch (e) { return feilmld(); }
       timer = setInterval(function () {
         if (!NA || !ifr.isConnected) { clearInterval(timer); return; }

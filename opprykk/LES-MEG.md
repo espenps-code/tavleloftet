@@ -56,6 +56,9 @@ Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra f�
   i samme low-poly-stil som kartet. `IK('navn')` (øverst i oppgaver.js) gir en `<img class="ikon">`.
 - Brukes for områdene, stasjonene, mynter, treningspoeng, kampklar, lås, pokal, merker m.m.
   Tellebilder i oppgavene (⚽, 👕) er fortsatt emoji med vilje. ⚙️, 🔊, ⏩ og ✕ er også emoji.
+- Minus i Skuddbanen: verktøyet tar bare imot trykk på klossene etter at treneren har startet «ta bort»-steget.
+  `trykkBort()` i oppgaver.js starter steget ved første trykk på riktig kolonne, teller trykk mens treneren
+  snakker, og sier fra hvis det ikke er nok (veksle) eller eleven trykker i feil kolonne. Verktøyet selv er uendret.
 - Fotballene på klossene i Skuddbanen er `ikoner/fotball.webp` (Higgsfield, sett rett forfra så den er
   tydelig også veldig liten). klosser-fotball.css peker på den med full sti: `/opprykk/ikoner/fotball.webp`.
 - Råbilder, prompter (`liste.json`) og `frilegg.py` (fjerner hvit bakgrunn) ligger i
