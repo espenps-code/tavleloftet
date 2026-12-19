@@ -34,6 +34,14 @@ fiskevann med ender, fyrtårn ytterst på et nes, havn med brygge, sjøbod og b�
 to seilbåter og måker. Det som beveger seg ligger i `KLOKKE` og står stille ved «redusert bevegelse».
 Trær og pynt strøs bare innenfor kysten og utenfor `FRITT`-sonene. Kopi fra før: `_backup/2026-12-17-opprykk/opprykk-index-foer-kart.html`.
 
+## Egne ikoner (19.12.2026)
+- `ikoner/*.webp` (128 px, gjennomsiktig): 22 ikoner laget i Higgsfield (nano_banana_2, ca. 35 kreditter),
+  i samme low-poly-stil som kartet. `IK('navn')` (øverst i oppgaver.js) gir en `<img class="ikon">`.
+- Brukes for områdene, stasjonene, mynter, treningspoeng, kampklar, lås, pokal, merker m.m.
+  Tellebilder i oppgavene (⚽, 👕) er fortsatt emoji med vilje. ⚙️, 🔊, ⏩ og ✕ er også emoji.
+- Råbilder, prompter (`liste.json`) og `frilegg.py` (fjerner hvit bakgrunn) ligger i
+  `_backup/2026-12-17-opprykk/ikoner-raa/`. Nye ikoner: bruk ball.png og stadion.png som stilreferanse.
+
 ## Kampen spilles på stadion (17.12.2026, sen kveld)
 - «Spill kamp» spiller kampen ut på 3D-stadion: klokke 0–90, resultattavle, kommentarer lest av
   Kristine (`KOM` i index.html, klipp `lyd/kamp-*.mp3`), og «Spol fram».

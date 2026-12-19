@@ -1,3 +1,5 @@
+/* Egne ikoner (bilder/ikoner laget i Higgsfield, se LES-MEG) */
+window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp" alt="" aria-hidden="true">'; };
 /* =====================================================================
    OPPRYKK – oppgavene (skreddersydd fotballverden)
    ---------------------------------------------------------------------
@@ -36,12 +38,12 @@
   var KLOSSER = '../verktoy/oppstilling/oppstilling.html';
 
   OPPG.STASJONER = [
-    { id: 'skudd',   ik: '🥅', navn: 'Skuddbanen',        fag: 'Pluss og minus med klosser', gruppe: 'matte', vekt: 2 },
-    { id: 'pasning', ik: '👟', navn: 'Pasningsfirkanten', fag: 'Hoderegning',                gruppe: 'matte', vekt: 1 },
-    { id: 'keeper',  ik: '🧤', navn: 'Keeperhjørnet',     fag: 'Gangetabellen',              gruppe: 'matte', vekt: 1 },
-    { id: 'kjegler', ik: '🚧', navn: 'Kjeglebanen',       fag: 'Matteord',                   gruppe: 'matte', vekt: 1 },
-    { id: 'taktikk', ik: '📋', navn: 'Taktikktavla',      fag: 'Stor og liten bokstav',      gruppe: 'norsk', vekt: 1 },
-    { id: 'jegser',  ik: '📸', navn: 'Fotoveggen',        fag: '«Jeg ser»-setninger',        gruppe: 'norsk', vekt: 3 }
+    { id: 'skudd',   ik: IK('skudd'), navn: 'Skuddbanen',        fag: 'Pluss og minus med klosser', gruppe: 'matte', vekt: 2 },
+    { id: 'pasning', ik: IK('pasning'), navn: 'Pasningsfirkanten', fag: 'Hoderegning',                gruppe: 'matte', vekt: 1 },
+    { id: 'keeper',  ik: IK('keeper'), navn: 'Keeperhjørnet',     fag: 'Gangetabellen',              gruppe: 'matte', vekt: 1 },
+    { id: 'kjegler', ik: IK('kjegler'), navn: 'Kjeglebanen',       fag: 'Matteord',                   gruppe: 'matte', vekt: 1 },
+    { id: 'taktikk', ik: IK('taktikk'), navn: 'Taktikktavla',      fag: 'Stor og liten bokstav',      gruppe: 'norsk', vekt: 1 },
+    { id: 'jegser',  ik: IK('jegser'), navn: 'Fotoveggen',        fag: '«Jeg ser»-setninger',        gruppe: 'norsk', vekt: 3 }
   ];
   function stasjon(id) { return OPPG.STASJONER.filter(function (s) { return s.id === id; })[0]; }
 

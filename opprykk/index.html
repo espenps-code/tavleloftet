@@ -61,6 +61,11 @@ header .luft{flex:1}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stasjon{text-align:left;background:#fff;color:var(--ink);border:2px solid var(--kant);border-radius:16px;padding:12px;display:block;width:100%}
 .stasjon .ik{font-size:1.9rem;display:block}
+.ikon{width:1.35em;height:1.35em;vertical-align:-.32em;object-fit:contain}
+.stasjon .ik .ikon{width:2.6rem;height:2.6rem}
+.o-ik .ikon{width:2.6rem;height:2.6rem}
+#tags .ikon{width:1.7em;height:1.7em;vertical-align:-.45em}
+.brikke .ikon{width:1.5em;height:1.5em;margin:-4px 2px -4px -4px}
 .stasjon small{display:block;font-weight:400;color:#4b6152;font-size:.8rem}
 .spiller{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--kant)}
 .spiller:last-child{border-bottom:0}
@@ -235,13 +240,13 @@ var LIGAER = [
 ];
 /* Områdene på anlegget. x og z er plasseringen i 3D-verdenen. */
 var OMRADER = [
-  {id:'stadion',   ik:'🏟️', navn:'Stadion',        x:0,   z:0,   h:10, om:'Her spilles kampene.'},
-  {id:'trening',   ik:'⚽', navn:'Treningsfeltet', x:38,  z:12,  h:4.5,  om:'Løs oppgaver og tjen mynter og treningspoeng.'},
-  {id:'garderobe', ik:'👕', navn:'Garderoben',     x:-4,  z:35,  h:5.5,  om:'Se troppen, tren spillere og selg spillere.'},
-  {id:'klubbhus',  ik:'🤝', navn:'Klubbhuset',     x:-40, z:12,  h:7.5,  om:'Åpner overgangsmarkedet, der du kjøper nye spillere.'},
-  {id:'kiosk',     ik:'🌭', navn:'Kiosken',        x:25,  z:37,  h:5.5,  om:'Gir ekstra mynter for hver løst oppgave.'},
-  {id:'akademi',   ik:'🌟', navn:'Akademiet',      x:37,  z:-28, h:5.5,  om:'Gir deg talenter som blir bedre mens du jobber.'},
-  {id:'pokalrom',  ik:'🏆', navn:'Pokalrommet',    x:-37, z:-29, h:10.5,  om:'Pokaler, og senere bibliotek, quiz og tidslinje.'}
+  {id:'stadion',   ik:IK('stadion'), navn:'Stadion',        x:0,   z:0,   h:10, om:'Her spilles kampene.'},
+  {id:'trening',   ik:IK('trening'), navn:'Treningsfeltet', x:38,  z:12,  h:4.5,  om:'Løs oppgaver og tjen mynter og treningspoeng.'},
+  {id:'garderobe', ik:IK('garderobe'), navn:'Garderoben',     x:-4,  z:35,  h:5.5,  om:'Se troppen, tren spillere og selg spillere.'},
+  {id:'klubbhus',  ik:IK('klubbhus'), navn:'Klubbhuset',     x:-40, z:12,  h:7.5,  om:'Åpner overgangsmarkedet, der du kjøper nye spillere.'},
+  {id:'kiosk',     ik:IK('kiosk'), navn:'Kiosken',        x:25,  z:37,  h:5.5,  om:'Gir ekstra mynter for hver løst oppgave.'},
+  {id:'akademi',   ik:IK('akademi'), navn:'Akademiet',      x:37,  z:-28, h:5.5,  om:'Gir deg talenter som blir bedre mens du jobber.'},
+  {id:'pokalrom',  ik:IK('pokal'), navn:'Pokalrommet',    x:-37, z:-29, h:10.5,  om:'Pokaler, og senere bibliotek, quiz og tidslinje.'}
 ];
 /* Pris for nivå 1, 2 og 3. Pris 0 = du har det fra start. */
 var PRIS = {tribune:[25,60,120], gress:[25,60,120], trening:[0,60,120], garderobe:[0,60,120],
@@ -385,20 +390,20 @@ function oktHtml(){
 function tegnTopp(){
   document.getElementById('topp').innerHTML = '<div class="skilt">'+drakt(S.klubb.f1,S.klubb.f2,36)+
     '<span class="navn">'+esc(S.klubb.navn)+'<span class="liga">'+LIGAER[S.liga].navn+' · sesong '+S.sesong+'</span></span></div><span class="luft"></span>'+
-    '<span class="brikke" title="Mynter">🪙 '+S.mynter+'</span><span class="brikke" title="Treningspoeng">💪 '+S.tp+'</span>'+
-    '<span class="brikke" title="Kampklar">⚽ '+S.kampklar+'/'+OPPSETT.oppgaverPerKamp+'</span><button id="gir" data-a="voksen" aria-label="Voksenmeny">⚙️</button>';
+    '<span class="brikke" title="Mynter">'+IK('mynt')+' '+S.mynter+'</span><span class="brikke" title="Treningspoeng">'+IK('tp')+' '+S.tp+'</span>'+
+    '<span class="brikke" title="Kampklar">'+IK('ball')+' '+S.kampklar+'/'+OPPSETT.oppgaverPerKamp+'</span><button id="gir" data-a="voksen" aria-label="Voksenmeny">⚙️</button>';
 }
 function tegnTags(){
   document.getElementById('tags').innerHTML = OMRADER.map(function(o){
     return eier(o.id) ? '<button data-omr="'+o.id+'" aria-label="'+o.navn+'">'+o.ik+'<span class="t"> '+o.navn+'</span></button>'
-                      : '<button class="last" data-omr="'+o.id+'" aria-label="'+o.navn+', til salgs for '+PRIS[o.id][0]+' mynter">🔒<span class="t"> Til salgs ·</span> 🪙'+PRIS[o.id][0]+'</button>'}).join('');
+                      : '<button class="last" data-omr="'+o.id+'" aria-label="'+o.navn+', til salgs for '+PRIS[o.id][0]+' mynter">'+IK('laas')+'<span class="t"> Til salgs ·</span> '+IK('mynt')+''+PRIS[o.id][0]+'</button>'}).join('');
 }
 
 /* ---------- Panelet for hvert område ---------- */
 function byggRad(id){
   var n = S.anlegg[id], maks = PRIS[id].length, b = BYGG[id], p = PRIS[id][n];
   return '<div class="spiller"><span class="voks"><strong>'+b.navn+'</strong> '+nivaa(n,maks)+'<br><span class="liten">Nå: '+(b.hva[n]||'–')+(n<maks?'. Neste: '+b.hva[n+1]:'')+'</span></span>'+
-    (n>=maks?'<span class="merke">Ferdig</span>':'<button data-bygg="'+id+'"'+(S.mynter<p?' disabled':'')+'>Bygg ut 🪙'+p+'</button>')+'</div>';
+    (n>=maks?'<span class="merke">Ferdig</span>':'<button data-bygg="'+id+'"'+(S.mynter<p?' disabled':'')+'>Bygg ut '+IK('mynt')+''+p+'</button>')+'</div>';
 }
 function tabellHtml(){
   return '<table><thead><tr><th>#</th><th>Lag</th><th>K</th><th>Mål</th><th>P</th></tr></thead><tbody>'+sortert().map(function(t,i){
@@ -414,17 +419,17 @@ var PANEL = {
   stadion: function(){
     var klar = S.kampklar >= OPPSETT.oppgaverPerKamp, k = rundeKamper(S.runde).filter(function(p){return S.tabell[p[0]].meg||S.tabell[p[1]].meg})[0];
     var mot = S.tabell[k[0]].meg ? S.tabell[k[1]] : S.tabell[k[0]];
-    return '<p class="liten">👥 '+supportere()+' supportere · Lagstyrke '+tall(lagstyrke())+'</p>'+
+    return '<p class="liten">'+IK('supportere')+' '+supportere()+' supportere · Lagstyrke '+tall(lagstyrke())+'</p>'+
       '<h3>Neste kamp: runde '+(S.runde+1)+' av 5</h3><p>Mot <strong>'+esc(mot.navn)+'</strong> (styrke '+tall(mot.styrke)+')</p>'+
       '<p class="liten">Gjør treningsøkta på treningsfeltet (tre stasjoner), så er laget kampklart.</p>'+klarRad()+
-      '<div class="rad"><button class="gull" data-a="kamp"'+(klar?'':' disabled')+'>⚽ Spill kamp</button><button class="sek" data-omr="trening">Gå til trening</button></div>'+
+      '<div class="rad"><button class="gull" data-a="kamp"'+(klar?'':' disabled')+'>'+IK('ball')+' Spill kamp</button><button class="sek" data-omr="trening">Gå til trening</button></div>'+
       '<div class="del"><h3>Bygg ut stadion</h3>'+byggRad('tribune')+byggRad('gress')+'</div>'+
       '<div class="del"><h3>'+LIGAER[S.liga].navn+'</h3>'+tabellHtml()+'</div>';
   },
   trening: function(){
     var klar = S.kampklar >= OPPSETT.oppgaverPerKamp, av = S.innst.av||{};
-    return '<h3>📋 Treningsøkta før neste kamp</h3><p class="liten">Treneren har valgt tre stasjoner. Gjør alle tre, så er laget kampklart.</p>'+oktHtml()+
-      (klar?'<p><button class="gull" data-a="kamp">⚽ Laget er kampklart – spill kamp!</button></p>':'')+
+    return '<h3>'+IK('taktikk')+' Treningsøkta før neste kamp</h3><p class="liten">Treneren har valgt tre stasjoner. Gjør alle tre, så er laget kampklart.</p>'+oktHtml()+
+      (klar?'<p><button class="gull" data-a="kamp">'+IK('ball')+' Laget er kampklart – spill kamp!</button></p>':'')+
       '<div class="del"><h3>Ekstratrening</h3><p class="liten">Gir mynter og treningspoeng, men gjør ikke laget kampklart.</p>'+
       '<div class="grid">'+STASJONER.filter(function(s){return !av[s.id]}).map(function(s){return '<button class="stasjon" data-stasjon="'+s.id+'"><span class="ik" aria-hidden="true">'+s.ik+'</span>'+s.navn+'<small>Nivå '+OPPG.nivaaNr(S,s.id)+' · '+esc(OPPG.nivaaTekst(S,s.id))+'</small></button>'}).join('')+'</div></div>'+
       '<div class="del">'+byggRad('trening')+'</div>';
@@ -434,8 +439,8 @@ var PANEL = {
     var rader = S.tropp.slice().sort(function(a,b){return (lag.indexOf(b)>=0)-(lag.indexOf(a)>=0) || b.st-a.st}).map(function(s){
       var kost = treneKost(s), verdi = Math.round(pris(s.st)*OPPSETT.salgsandel);
       if(s.kaptein) return spillerRad(s, '<span class="merke">©️ Kaptein · blir bedre når du lærer noe nytt</span>', lag.indexOf(s)<0?'benk':'');
-      return spillerRad(s, '<button class="sek" data-tren="'+s.id+'"'+(s.st>=10||S.tp<kost?' disabled':'')+' aria-label="Tren '+esc(s.navn)+' for '+kost+' treningspoeng">💪'+kost+'</button>'+
-        '<button class="sek" data-selg="'+s.id+'"'+(kanSelge?'':' disabled')+' aria-label="Selg '+esc(s.navn)+' for '+verdi+' mynter">Selg 🪙'+verdi+'</button>', lag.indexOf(s)<0?'benk':'');
+      return spillerRad(s, '<button class="sek" data-tren="'+s.id+'"'+(s.st>=10||S.tp<kost?' disabled':'')+' aria-label="Tren '+esc(s.navn)+' for '+kost+' treningspoeng">'+IK('tp')+''+kost+'</button>'+
+        '<button class="sek" data-selg="'+s.id+'"'+(kanSelge?'':' disabled')+' aria-label="Selg '+esc(s.navn)+' for '+verdi+' mynter">Selg '+IK('mynt')+''+verdi+'</button>', lag.indexOf(s)<0?'benk':'');
     }).join('');
     return '<p class="liten">Troppen: '+S.tropp.length+' av '+troppMaks()+'. De 7 beste spiller kamp, resten sitter på benken (grå). K = keeper, F = forsvar, M = midtbane, A = angrep.</p>'+rader+
       '<div class="del">'+byggRad('garderobe')+'</div>';
@@ -444,7 +449,7 @@ var PANEL = {
     var full = S.tropp.length >= troppMaks();
     return '<h3>Overgangsmarkedet</h3><p class="liten">Nye spillere kommer etter hver kamp. '+(full?'<strong>Troppen er full. Selg en spiller eller bygg ut garderoben.</strong>':'')+'</p>'+
       (S.marked.length ? S.marked.map(function(s){var p = kjopspris(s);
-        return spillerRad(s,'<button data-kjop="'+s.id+'"'+(full||S.mynter<p?' disabled':'')+'>Kjøp 🪙'+p+'</button>')}).join('') : '<p>Markedet er tomt. Spill en kamp, så kommer det nye spillere.</p>')+
+        return spillerRad(s,'<button data-kjop="'+s.id+'"'+(full||S.mynter<p?' disabled':'')+'>Kjøp '+IK('mynt')+''+p+'</button>')}).join('') : '<p>Markedet er tomt. Spill en kamp, så kommer det nye spillere.</p>')+
       '<div class="del">'+byggRad('klubbhus')+'</div>';
   },
   kiosk: function(){return '<p>Kiosken selger pølser og vafler på kampdag. Nå gir hver løst oppgave <strong>'+(OPPSETT.mynterPerOppgave+S.anlegg.kiosk)+' mynter</strong>.</p><div class="del">'+byggRad('kiosk')+'</div>'},
@@ -454,8 +459,8 @@ var PANEL = {
       '<h3>Talentene dine</h3>'+(t.length?t.map(function(s){return spillerRad(s,'')}).join(''):'<p class="liten">Ingen talenter i troppen akkurat nå.</p>')+'<div class="del">'+byggRad('akademi')+'</div>';
   },
   pokalrom: function(){
-    return (S.pokaler.length?'<ul class="logg">'+S.pokaler.map(function(p){return '<li>🏆 Vinner av '+esc(p.liga)+', sesong '+p.sesong+'</li>'}).join('')+'</ul>':'<p class="liten">Tomt ennå. Vinn en liga for å få den første pokalen.</p>')+
-      '<div class="del"><h3>🎖️ Merker for det du har lært ('+S.merker.length+')</h3>'+
+    return (S.pokaler.length?'<ul class="logg">'+S.pokaler.map(function(p){return '<li>'+IK('pokal')+' Vinner av '+esc(p.liga)+', sesong '+p.sesong+'</li>'}).join('')+'</ul>':'<p class="liten">Tomt ennå. Vinn en liga for å få den første pokalen.</p>')+
+      '<div class="del"><h3>'+IK('medalje')+' Merker for det du har lært ('+S.merker.length+')</h3>'+
       (S.merker.length?'<div class="merker">'+S.merker.map(function(m){return '<span>'+stasjon(m.st).ik+' '+esc(m.tekst)+'</span>'}).join('')+'</div>':'<p class="liten">Du får et merke hver gang du klarer et nytt nivå på treningsfeltet. Da blir kapteinen din bedre også!</p>')+'</div>'+
       '<div class="del"><h3>Nivåene dine</h3><ul class="logg">'+STASJONER.map(function(s){return '<li>'+s.ik+' '+s.navn+': nivå '+OPPG.nivaaNr(S,s.id)+' av '+OPPG.NIVAA[s.id].length+'</li>'}).join('')+'</ul></div>';
   }
@@ -466,7 +471,7 @@ function tegnPanel(){
   var o = omr(apen), topp = '<div class="rad" style="margin-bottom:8px"><h2 style="flex:1;margin:0">'+o.ik+' '+o.navn+'</h2><button class="sek" data-a="tilbake">✕ Lukk</button></div>';
   p.className = 'apen';
   p.innerHTML = topp + (eier(o.id) ? PANEL[o.id]() :
-    '<p><strong>Til salgs.</strong> '+o.om+'</p><p class="stort">🪙 '+PRIS[o.id][0]+'</p><button data-bygg="'+o.id+'"'+(S.mynter<PRIS[o.id][0]?' disabled':'')+'>Kjøp '+o.navn.toLowerCase()+'</button>'+
+    '<p><strong>Til salgs.</strong> '+o.om+'</p><p class="stort">'+IK('mynt')+' '+PRIS[o.id][0]+'</p><button data-bygg="'+o.id+'"'+(S.mynter<PRIS[o.id][0]?' disabled':'')+'>Kjøp '+o.navn.toLowerCase()+'</button>'+
     (S.mynter<PRIS[o.id][0]?'<p class="liten" style="margin-top:8px">Du mangler '+(PRIS[o.id][0]-S.mynter)+' mynter. Løs oppgaver på treningsfeltet.</p>':''));
 }
 function tegn(){tegnTopp(); tegnTags(); tegnPanel(); if(window.sync3D) window.sync3D()}
@@ -617,12 +622,12 @@ function visKamp(){
     ferdig = true; kom('slutt');
     setTimeout(function(){
       var r = fullforKamp(); avsluttKamp();
-      var tekst = r.mine > r.deres ? '🎉 Seier!' : r.mine === r.deres ? '🤝 Uavgjort' : 'Tap denne gangen';
+      var tekst = r.mine > r.deres ? ''+IK('fest')+' Seier!' : r.mine === r.deres ? '🤝 Uavgjort' : 'Tap denne gangen';
       OPPG.si(KOM[r.mine > r.deres ? 'seier' : r.mine === r.deres ? 'uavgjort' : 'tap']);
       var andre = r.andre.map(function(x){return '<li>'+esc(x.h)+' '+x.hm+'–'+x.bm+' '+esc(x.b)+'</li>'}).join('');
       var sl = '';
       if(r.slutt){var s=r.slutt; sl = '<div style="margin:12px 0;padding:12px;border-radius:14px;background:#fff3c4"><h3>Sesongen er ferdig: '+s.plass+'. plass i '+esc(s.liga)+'</h3><p>'+
-        (s.opp?'⬆️ <strong>Opprykk!</strong> Neste sesong spiller dere i '+esc(s.ny)+'.':s.mester?'🏆 Dere er mestere i den øverste ligaen!':'Dere blir i '+esc(s.ny)+' én sesong til. Tren mer og prøv igjen!')+(s.plass===1?' 🏆 Ny pokal i pokalrommet.':'')+'</p></div>';}
+        (s.opp?''+IK('opp')+' <strong>Opprykk!</strong> Neste sesong spiller dere i '+esc(s.ny)+'.':s.mester?''+IK('pokal')+' Dere er mestere i den øverste ligaen!':'Dere blir i '+esc(s.ny)+' én sesong til. Tren mer og prøv igjen!')+(s.plass===1?' '+IK('pokal')+' Ny pokal i pokalrommet.':'')+'</p></div>';}
       dialog('<h2>'+tekst+'</h2><p class="stort">'+esc(r.h)+' '+r.hm+' – '+r.bm+' '+esc(r.b)+'</p>'+
         '<p>Du løste <strong>'+r.loste+' av '+r.sjanser+'</strong> sjanser i kampen.</p>'+
         '<h3>Andre kamper</h3><ul class="logg">'+andre+'</ul>'+sl+'<button data-a="lukk">Videre</button>');
@@ -675,7 +680,7 @@ function klikk(e){
   if(d.a==='lukk') return lukk();
   if(d.a==='kamp') return visKamp();
   if(d.a==='drakt') return oppsettDialog(false);
-  if(d.a==='voksen') return dialog('<h2>For voksne</h2><p>Hold knappen inne for å åpne innstillingene.</p><div class="rad"><button id="vHold">🔒 Hold inne</button><button class="sek" data-a="drakt">Endre navn og drakt</button><button class="sek" data-a="lukk">Lukk</button></div>',
+  if(d.a==='voksen') return dialog('<h2>For voksne</h2><p>Hold knappen inne for å åpne innstillingene.</p><div class="rad"><button id="vHold">'+IK('laas')+' Hold inne</button><button class="sek" data-a="drakt">Endre navn og drakt</button><button class="sek" data-a="lukk">Lukk</button></div>',
     function(el){OPPG.holdeknapp(el.querySelector('#vHold'), voksenMeny)});
   if(d.bytt!==undefined){OPPG.byttUt(S, +d.bytt); return tegn()}
   if(d.a==='nullstill') return dialog('<h2>Nullstille alt?</h2><p>Klubben, spillerne og anlegget blir borte. Dette kan ikke angres.</p><div class="rad"><button class="rod" data-a="nullstill-ja">Ja, nullstill</button><button class="sek" data-a="lukk">Nei, behold</button></div>');
@@ -683,11 +688,11 @@ function klikk(e){
   if(d.stasjon){var st = stasjon(d.stasjon);
     return startOppgave(st, function(info){var b = belonning(st.id), klar = S.kampklar>=OPPSETT.oppgaverPerKamp;
       var neste = S.plan.filter(function(p){return !p.ok})[0], kap = S.tropp.filter(function(s){return s.kaptein})[0];
-      dialog('<h2>✅ Bra jobba!</h2><p class="stort">+'+b.m+' 🪙 &nbsp; +'+b.tp+' 💪</p>'+
-        (info.merke?'<div class="o-ordkort"><h3>🎖️ Nytt nivå!</h3><p>Du klarte «'+esc(info.merke.tekst)+'». Merket ligger i pokalrommet.</p>'+(kap?'<p>©️ Kapteinen '+esc(kap.navn)+' ble bedre: styrke '+kap.st+'.</p>':'')+'</div>':'')+
-        (b.vokst.length?'<p>📈 '+b.vokst.map(function(s){return esc(s.navn)+' er nå '+s.st}).join(', ')+'.</p>':'')+
+      dialog('<h2>'+IK('sjekk')+' Bra jobba!</h2><p class="stort">+'+b.m+' '+IK('mynt')+' &nbsp; +'+b.tp+' '+IK('tp')+'</p>'+
+        (info.merke?'<div class="o-ordkort"><h3>'+IK('medalje')+' Nytt nivå!</h3><p>Du klarte «'+esc(info.merke.tekst)+'». Merket ligger i pokalrommet.</p>'+(kap?'<p>©️ Kapteinen '+esc(kap.navn)+' ble bedre: styrke '+kap.st+'.</p>':'')+'</div>':'')+
+        (b.vokst.length?'<p>'+IK('opp')+' '+b.vokst.map(function(s){return esc(s.navn)+' er nå '+s.st}).join(', ')+'.</p>':'')+
         (b.iOkta?'<p>'+(klar?'<strong>Treningsøkta er ferdig. Laget er kampklart!</strong>':'Én stasjon mindre i treningsøkta.')+'</p>':'<p class="liten">Dette var ekstratrening.</p>')+klarRad()+
-        '<div class="rad">'+(klar?'<button class="gull" data-a="kamp">⚽ Spill kamp</button>':neste?'<button data-stasjon="'+neste.id+'">Neste: '+stasjon(neste.id).ik+' '+stasjon(neste.id).navn+'</button>':'')+
+        '<div class="rad">'+(klar?'<button class="gull" data-a="kamp">'+IK('ball')+' Spill kamp</button>':neste?'<button data-stasjon="'+neste.id+'">Neste: '+stasjon(neste.id).ik+' '+stasjon(neste.id).navn+'</button>':'')+
         '<button class="sek" data-omr="trening">Til treningsfeltet</button></div>');
       if(info.merke) OPPG.si('Nytt nivå! Du har fått et nytt merke.');
       tegnTopp();
