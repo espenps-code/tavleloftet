@@ -193,6 +193,36 @@ ul.logg li{padding:4px 0}
 .o-mal[hidden]{display:none}
 .o-mal .stort{color:#fff;font-size:3rem}
 .merker{display:flex;flex-wrap:wrap;gap:6px}
+/* Pokalrommet: mørk trevegg, gullkant, hyller med pokaler og medaljer med bånd */
+#panel.hall{background:radial-gradient(120% 70% at 50% 0,#3a2a52 0,#21182f 60%,#171021 100%);color:#f6edd5;border-color:#c99a10;box-shadow:inset 0 0 0 3px #f2c230,inset 0 0 0 6px #21182f}
+#panel.hall h2{color:#f2c230;letter-spacing:.02em}
+#panel.hall button.sek{background:#f2c230;color:#21182f}
+.hall .tittel{font-family:Fredoka,sans-serif;text-align:center;color:#f2c230;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;margin:14px 0 8px;display:flex;align-items:center;gap:10px}
+.hall .tittel::before,.hall .tittel::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#c99a10,transparent)}
+.hall .liten{color:#d8cbe8}
+.hylle{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:10px 6px 0;margin:0 0 4px;background:linear-gradient(transparent 0 calc(50% - 7px),#6b4a2b calc(50% - 7px) calc(50% - 1px),transparent calc(50% - 1px)),linear-gradient(transparent 0 calc(100% - 6px),#6b4a2b calc(100% - 6px))}
+.pk{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;position:relative}
+.pk .ikon{width:52px;height:52px;vertical-align:0;filter:drop-shadow(0 0 10px rgba(242,194,48,.55))}
+.pk.tom .ikon{filter:grayscale(1) brightness(.35);opacity:.6}
+.pk .x{position:absolute;top:-4px;right:6px;background:#d8463b;color:#fff;border-radius:999px;font-size:.7rem;font-weight:700;padding:0 6px}
+.pk .plate{margin-top:2px;background:linear-gradient(#e8c766,#b58a1c);color:#2a1d07;border-radius:4px;font-size:.62rem;font-weight:700;line-height:1.15;padding:2px 4px;width:100%;overflow-wrap:anywhere}
+.pk.tom .plate{background:#3b2f4a;color:#a99bbd}
+.medaljer{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px 8px;margin:6px 0}
+.medalje{display:flex;flex-direction:column;align-items:center;text-align:center;animation:glans .8s ease-out both}
+.medalje .baand{width:34px;height:22px;background:linear-gradient(90deg,#d8463b 0 34%,#fff 34% 42%,#2b6cb0 42% 58%,#fff 58% 66%,#d8463b 66%);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)}
+.medalje .skive{width:64px;height:64px;margin-top:-3px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff6c8,#f2c230 45%,#b58a1c 100%);box-shadow:0 0 0 3px #8a6a12,0 0 0 6px #f2c230,0 4px 14px rgba(0,0,0,.45)}
+.medalje .skive .ikon{width:36px;height:36px;vertical-align:0}
+.medalje b{display:block;font-size:.78rem;line-height:1.2;margin-top:8px;color:#fff6dc}
+.medalje small{display:block;font-size:.68rem;color:#c9b8de}
+.o-ordkort.seremoni{text-align:center;background:radial-gradient(120% 90% at 50% 0,#3a2a52,#21182f);color:#f6edd5;border:3px solid #f2c230;box-shadow:inset 0 0 0 3px #21182f,inset 0 0 0 5px #c99a10}
+.o-ordkort.seremoni h3{color:#f2c230;font-size:1.5rem;margin:8px 0 4px;letter-spacing:.03em}
+.o-ordkort.seremoni .medalje .skive{width:84px;height:84px}.o-ordkort.seremoni .medalje .skive .ikon{width:48px;height:48px}
+.o-ordkort.seremoni .medalje{animation:glans 1s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes glans{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.medalje{animation:none}}
+.nivaa{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 8px;margin:6px 0;font-size:.9rem}
+.nivaa .stav{height:10px;border-radius:999px;background:#3b2f4a;overflow:hidden}
+.nivaa .stav i{display:block;height:100%;background:linear-gradient(90deg,#c99a10,#f2c230)}
 .merker span{background:#f3ecff;border:2px solid #7b3fa0;border-radius:12px;padding:4px 8px;font-size:.85rem}
 .innst label{display:flex;gap:8px;align-items:center;padding:5px 0}
 .innst select{font:inherit;padding:6px;border-radius:8px;max-width:100%}
@@ -459,17 +489,28 @@ var PANEL = {
       '<h3>Talentene dine</h3>'+(t.length?t.map(function(s){return spillerRad(s,'')}).join(''):'<p class="liten">Ingen talenter i troppen akkurat nå.</p>')+'<div class="del">'+byggRad('akademi')+'</div>';
   },
   pokalrom: function(){
-    return (S.pokaler.length?'<ul class="logg">'+S.pokaler.map(function(p){return '<li>'+IK('pokal')+' Vinner av '+esc(p.liga)+', sesong '+p.sesong+'</li>'}).join('')+'</ul>':'<p class="liten">Tomt ennå. Vinn en liga for å få den første pokalen.</p>')+
-      '<div class="del"><h3>'+IK('medalje')+' Merker for det du har lært ('+S.merker.length+')</h3>'+
-      (S.merker.length?'<div class="merker">'+S.merker.map(function(m){return '<span>'+stasjon(m.st).ik+' '+esc(m.tekst)+'</span>'}).join('')+'</div>':'<p class="liten">Du får et merke hver gang du klarer et nytt nivå på treningsfeltet. Da blir kapteinen din bedre også!</p>')+'</div>'+
-      '<div class="del"><h3>Nivåene dine</h3><ul class="logg">'+STASJONER.map(function(s){return '<li>'+s.ik+' '+s.navn+': nivå '+OPPG.nivaaNr(S,s.id)+' av '+OPPG.NIVAA[s.id].length+'</li>'}).join('')+'</ul></div>';
+    var MND = ['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
+    var dato = function(d){ if(!d) return ''; var x = d.split('-'); return (+x[2])+'. '+MND[+x[1]-1]; };
+    var hylle = '<div class="hylle">'+LIGAER.map(function(l){
+      var vunnet = S.pokaler.filter(function(p){return p.liga===l.navn});
+      return '<div class="pk'+(vunnet.length?'':' tom')+'">'+(vunnet.length>1?'<span class="x">×'+vunnet.length+'</span>':'')+IK('pokal')+
+        '<span class="plate">'+esc(l.navn)+(vunnet.length?'<br>Sesong '+vunnet.map(function(p){return p.sesong}).join(', '):'')+'</span></div>';
+    }).join('')+'</div>';
+    return '<p class="liten" style="text-align:center;margin:0">Her står alt klubben har vunnet, og alt du har lært.</p>'+
+      '<div class="tittel">Pokaler</div>'+hylle+
+      (S.pokaler.length?'':'<p class="liten" style="text-align:center">Hyllene venter. Vinn ligaen for å sette opp den første pokalen.</p>')+
+      '<div class="tittel">Merker ('+S.merker.length+')</div>'+
+      (S.merker.length?'<div class="medaljer">'+S.merker.slice().reverse().map(function(m,i){return '<div class="medalje" style="animation-delay:'+Math.min(i,10)*.06+'s"><span class="baand"></span><span class="skive">'+stasjon(m.st).ik+'</span><b>'+esc(m.tekst)+'</b><small>'+esc(stasjon(m.st).navn)+(m.dato?' · '+dato(m.dato):'')+'</small></div>'}).join('')+'</div>'
+        :'<p class="liten" style="text-align:center">Du får en medalje hver gang du klarer et nytt nivå på treningsfeltet. Da blir kapteinen din bedre også!</p>')+
+      '<div class="tittel">Nivåene dine</div>'+STASJONER.map(function(s){var n=OPPG.nivaaNr(S,s.id), m=OPPG.NIVAA[s.id].length;
+        return '<div class="nivaa"><span>'+s.ik+' '+s.navn+'</span><span class="stav"><i style="width:'+Math.round(100*n/m)+'%"></i></span><span>'+n+'/'+m+'</span></div>'}).join('');
   }
 };
 function tegnPanel(){
   var p = document.getElementById('panel');
   if(!apen){p.className=''; p.innerHTML=''; return}
   var o = omr(apen), topp = '<div class="rad" style="margin-bottom:8px"><h2 style="flex:1;margin:0">'+o.ik+' '+o.navn+'</h2><button class="sek" data-a="tilbake">✕ Lukk</button></div>';
-  p.className = 'apen';
+  p.className = 'apen'+(o.id==='pokalrom' && eier(o.id) ? ' hall' : '');
   p.innerHTML = topp + (eier(o.id) ? PANEL[o.id]() :
     '<p><strong>Til salgs.</strong> '+o.om+'</p><p class="stort">'+IK('mynt')+' '+PRIS[o.id][0]+'</p><button data-bygg="'+o.id+'"'+(S.mynter<PRIS[o.id][0]?' disabled':'')+'>Kjøp '+o.navn.toLowerCase()+'</button>'+
     (S.mynter<PRIS[o.id][0]?'<p class="liten" style="margin-top:8px">Du mangler '+(PRIS[o.id][0]-S.mynter)+' mynter. Løs oppgaver på treningsfeltet.</p>':''));
@@ -691,7 +732,7 @@ function klikk(e){
     return startOppgave(st, function(info){var b = belonning(st.id), klar = S.kampklar>=OPPSETT.oppgaverPerKamp;
       var neste = S.plan.filter(function(p){return !p.ok})[0], kap = S.tropp.filter(function(s){return s.kaptein})[0];
       dialog('<h2>'+IK('sjekk')+' Bra jobba!</h2><p class="stort">+'+b.m+' '+IK('mynt')+' &nbsp; +'+b.tp+' '+IK('tp')+'</p>'+
-        (info.merke?'<div class="o-ordkort"><h3>'+IK('medalje')+' Nytt nivå!</h3><p>Du klarte «'+esc(info.merke.tekst)+'». Merket ligger i pokalrommet.</p>'+(kap?'<p>©️ Kapteinen '+esc(kap.navn)+' ble bedre: styrke '+kap.st+'.</p>':'')+'</div>':'')+
+        (info.merke?'<div class="o-ordkort seremoni"><div class="medalje"><span class="baand"></span><span class="skive">'+stasjon(info.merke.st).ik+'</span></div><h3>Nytt nivå!</h3><p>Du klarte <strong>«'+esc(info.merke.tekst)+'»</strong>.<br>Medaljen henger i pokalrommet.</p>'+(kap?'<p>©️ Kapteinen '+esc(kap.navn)+' ble bedre: styrke '+kap.st+'.</p>':'')+'</div>':'')+
         (b.vokst.length?'<p>'+IK('opp')+' '+b.vokst.map(function(s){return esc(s.navn)+' er nå '+s.st}).join(', ')+'.</p>':'')+
         (b.iOkta?'<p>'+(klar?'<strong>Treningsøkta er ferdig. Laget er kampklart!</strong>':'Én stasjon mindre i treningsøkta.')+'</p>':'<p class="liten">Dette var ekstratrening.</p>')+klarRad()+
         '<div class="rad">'+(klar?'<button class="gull" data-a="kamp">'+IK('ball')+' Spill kamp</button>':neste?'<button data-stasjon="'+neste.id+'">Neste: '+stasjon(neste.id).ik+' '+stasjon(neste.id).navn+'</button>':'')+

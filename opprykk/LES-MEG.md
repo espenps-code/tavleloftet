@@ -128,3 +128,9 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 - NB: I de fem felles filene (admin.html, elev/index.html, rapport.html, js/tavleloftet-elev.js,
   js/tavleloftet-apningstid.js) ble BARE Opprykk-linjene lagt inn i GitHub-versjonen. Dropbox-versjonene
   har i tillegg Galoppen og Dyrehagen, som ikke er publisert. Dropbox og GitHub er derfor ulike for disse filene.
+
+## Pokalrommet (19.12)
+- Panelet får klassen `hall`: mørk lilla vegg med gullkant. Én hylle med en plass per liga i LIGAER
+  (vunnet = gullpokal med messingskilt og sesong, ikke vunnet = mørk silhuett), merkene som medaljer med
+  norsk bånd (nyeste først, med dato), og nivåene som gullstolper.
+- «Nytt nivå!» etter en oppgave viser medaljen i samme stil (`.o-ordkort.seremoni`).
