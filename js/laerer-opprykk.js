@@ -114,7 +114,8 @@
       return '<label class="omerke"><input type="checkbox" data-merke="' + esc(k) + '"' + (sendt ? '' : ' checked') + '> <span><b>' + esc(stasjon(m.st).navn) + '</b>: ' + esc(m.tekst) +
         ' <span class="liten">· ' + datoTekst(m.dato) + (sendt ? ' · sendt hjem ' + datoTekst(sendt) : '') + '</span></span></label>';
     }).join('') + '</div>' : '<div class="otom">Eleven har ingen merker ennå. Et merke kommer hver gang eleven klarer et nytt nivå på en stasjon.</div>';
-    if (merker.length) u += '<div class="linje"><label>Hilsen: <input id="oHilsen" maxlength="40" placeholder="For eksempel Espen" value="' + esc(L.hilsen || '') + '"></label><button data-oa="glad">Skriv ut gladmeldinger</button><span class="ok" id="oMld2"></span></div>';
+    if (merker.length) u += '<div class="linje"><label>Elevens navn på lappen: <input id="oLappNavn" maxlength="40" placeholder="Fornavnet til eleven" value="' + esc(L.lappNavn || '') + '"></label></div>' +
+      '<div class="linje"><label>Hilsen: <input id="oHilsen" maxlength="40" placeholder="For eksempel Espen" value="' + esc(L.hilsen || '') + '"></label><button data-oa="glad">Skriv ut gladmeldinger</button><span class="ok" id="oMld2"></span></div>';
     u += '</div>';
     h += panel('utskrift', u);
 
@@ -167,10 +168,11 @@
       else if (a === 'glad') {
         var valgt = [].slice.call(boks.querySelectorAll('[data-merke]:checked')).map(function (x) { return x.dataset.merke; });
         if (!valgt.length) return mld('oMld2', 'Huk av minst ett merke.', true);
-        var hilsen = boks.querySelector('#oHilsen').value.trim();
-        skrivGlad(el, valgt, hilsen);
+        var hilsen = boks.querySelector('#oHilsen').value.trim(), lappNavn = boks.querySelector('#oLappNavn').value.trim();
+        if (!lappNavn) { boks.querySelector('#oLappNavn').focus(); return mld('oMld2', 'Skriv navnet til eleven først.', true); }
+        skrivGlad(el, valgt, hilsen, lappNavn);
         var idag = new Date().toISOString().slice(0, 10);
-        lagre(el, function (L) { L.hilsen = hilsen; L.hjem = L.hjem || {}; valgt.forEach(function (k) { L.hjem[k] = idag; }); })
+        lagre(el, function (L) { L.hilsen = hilsen; L.lappNavn = lappNavn; L.hjem = L.hjem || {}; valgt.forEach(function (k) { L.hjem[k] = idag; }); })
           .then(function () { mld('oMld2', 'Merket som sendt hjem i dag.'); }, function () {});
       }
       else if (a === 'innst') {
@@ -244,8 +246,8 @@
     taktikk: 'hadde 8 av de 10 siste setningene riktige med stor og liten bokstav',
     jegser: 'skrev fine «Jeg ser»-setninger som ble godkjent'
   };
-  function skrivGlad(el, nokler, hilsen) {
-    var S = spillet(el) || {}, navn = elevNavn(el), klubb = (S.klubb && S.klubb.navn) || 'klubben';
+  function skrivGlad(el, nokler, hilsen, lappNavn) {
+    var S = spillet(el) || {}, navn = lappNavn || elevNavn(el), klubb = (S.klubb && S.klubb.navn) || 'klubben';
     var f1 = (S.klubb && S.klubb.f1) || '#d8463b', f2 = (S.klubb && S.klubb.f2) || '#ffffff';
     var merker = (S.merker || []).filter(function (m) { return nokler.indexOf(merkeNokkel(m)) >= 0; });
     var css = '@page{size:A4 portrait;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font-family:Nunito,sans-serif;color:#1f2a3a}' +
