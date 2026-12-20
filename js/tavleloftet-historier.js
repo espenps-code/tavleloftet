@@ -26,7 +26,7 @@
   var VERDEN = TL.verden, LS = window.localStorage, K = 'tl-lesenivaa-' + VERDEN;
   var CFG = window.TAVLELOFTET_FIREBASE, DB = CFG && CFG.databaseURL ? CFG.databaseURL.replace(/\/$/, '') : null;
   /* Farge på lukkeknappen, så den passer til verdenen */
-  var FARGE = { dinoparken: '#1f3b2c', dinoparken2: '#1f3b2c', dinodalen: '#1f3b2c', lyslaget: '#1d2a4a', sakuradalen: '#3a2340', dyrehagen: '#4a3a22', galoppen: '#4a2e1a' };
+  var FARGE = { dinoparken: '#1f3b2c', dinoparken2: '#1f3b2c', dinodalen: '#1f3b2c', lyslaget: '#1d2a4a', sakuradalen: '#3a2340', dyrehagen: '#4a3a22', galoppen: '#4a2e1a', opprykk: '#1f3b2c' };
 
   function lagret() { try { var n = +LS.getItem(K); return n >= 1 && n <= 3 ? n : 1; } catch (e) { return 1; } }
   function hentNiva() {
@@ -58,10 +58,11 @@
     boks.querySelector('#tlHistLukk').addEventListener('click', lukk);
     document.body.appendChild(boks);
   }
-  function apne() {
+  /* apne() viser hylla. apne('fotball-07') åpner én bok direkte (eleven kan gå tilbake til hylla derfra). */
+  function apne(tekst) {
     if (!boks) lagBoks();
     hentNiva().then(function (n) {
-      var url = '../verktoy/lesebiblioteket/?verden=' + encodeURIComponent(VERDEN) + '&niva=' + n + (TL.prove ? '' : '&laas=1');
+      var url = '../verktoy/lesebiblioteket/?verden=' + encodeURIComponent(VERDEN) + '&niva=' + n + (TL.prove ? '' : '&laas=1') + (typeof tekst === 'string' ? '&tekst=' + encodeURIComponent(tekst) : '');
       boks.querySelector('iframe').src = url;
       boks.classList.add('apen');
       document.body.classList.add('tl-hist-apen');
@@ -74,6 +75,7 @@
     f.src = 'about:blank';
     boks.classList.remove('apen');
     document.body.classList.remove('tl-hist-apen');
+    if (typeof window.TLHistorier.etterLukk === 'function') { try { window.TLHistorier.etterLukk(); } catch (e) {} }
   }
   /* Stenger åpningstiden verdenen, lukkes boka også (så opplesingen ikke fortsetter bak stengt-skjermen) */
   setInterval(function () { if (boks && boks.classList.contains('apen') && document.querySelector('.tt-stengt')) lukk(); }, 3000);

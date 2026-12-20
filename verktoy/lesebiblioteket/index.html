@@ -367,7 +367,8 @@ const VERDENER={
   fotballverden:{tittel:'Historiebiblioteket',verdener:['Fotballverden']},
   fiskeverden:{tittel:'Historiebiblioteket',verdener:['Fiskeverden']},
   klosseverden:{tittel:'Historiebiblioteket',verdener:['Klosseverden']},
-  grunnstofflaben:{tittel:'Historier om oppdagelser',verdener:['Grunnstofflaben']}
+  grunnstofflaben:{tittel:'Historier om oppdagelser',verdener:['Grunnstofflaben']},
+  opprykk:{tittel:'Klubbens bibliotek',verdener:['Fotballverden']}
 };
 const VM=VERDENER[new URLSearchParams(location.search).get('verden')]||null;
 const T=(window.LESETEKSTER||[]).filter(t=>!VM||(!t.begynner&&VM.verdener.includes(t.verden)))
@@ -479,7 +480,9 @@ $('#lsporsmal').addEventListener('click',e=>{
 });
 function visResultat(){const mc=[...document.querySelectorAll('.sp.mc')];if(mc.some(x=>!x.dataset.ferdig))return;
   const r=mc.filter(x=>x.dataset.ferdig==='1').length;const el=$('#resultat');el.style.display='block';
-  el.textContent=r===mc.length?`Supert! Du hadde alle ${mc.length} riktige på første forsøk.`:`Du hadde ${r} av ${mc.length} riktige på første forsøk. Godt jobbet!`;}
+  el.textContent=r===mc.length?`Supert! Du hadde alle ${mc.length} riktige på første forsøk.`:`Du hadde ${r} av ${mc.length} riktige på første forsøk. Godt jobbet!`;
+  /* I en læringsverden: si fra til verdenen at boka er lest ferdig (verdenen kan gi belønning) */
+  if(VM&&window.parent!==window&&st.aktiv){try{window.parent.postMessage({tl:'bok-lest',tekst:st.aktiv.id,tittel:st.aktiv.tittel,niva:st.niva,riktige:r,antall:mc.length},location.origin);}catch(e){}}}
 $('#nivLeser').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&st.aktiv){settNiva(+b.dataset.n);stoppLyd();tegnLeser();}});
 const STR=['','stor','ekstrastor'];
 $('#skrivut').addEventListener('click',()=>window.print());

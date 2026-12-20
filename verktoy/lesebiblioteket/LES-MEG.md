@@ -48,6 +48,7 @@ lyslaget, sakuradalen, dyrehagen, galoppen (Galoppen gård), fotballverden, fisk
 Ny verden: legg den til i `VERDENER` øverst i skriptet i index.html.
 **Nye bøker kommer automatisk inn i riktig verden** når `verden` er satt riktig i tekster.js.
 Verdenene åpner hylla med `js/tavleloftet-historier.js` (se nettsted/LES-MEG.md). Bare lesing, ingen mynter.
+Opprykk (`verden=opprykk`) viser fotballbøkene. Der åpnes også én bok direkte (`TLHistorier.apne('fotball-07')`), og når spørsmålene er besvart, sender leseren `postMessage({tl:'bok-lest', tekst, tittel, niva, riktige, antall})` til verdenen (bare i verdensmodus). Opprykk gir mynter for det. Andre verdener bryr seg ikke om meldingen.
 Lesenivået velges per elev på rapportsiden (lagres i `elever/<kode>/innst/lesenivaa`).
 
 ## Kildearbeidet

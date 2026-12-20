@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script src="../js/tavleloftet-firebase.js"></script>
 <script src="../js/tavleloftet-elev.js" data-verden="opprykk"></script>
+<script src="../js/tavleloftet-historier.js"></script>
 <script src="../js/tavleloftet-apningstid.js"></script>
 <script src="../js/maal-opprykk.js"></script>
 <script src="../js/tavleloftet-framgang.js" data-verden="opprykk"></script>
@@ -227,6 +228,12 @@ ul.logg li{padding:4px 0}
 .hall .tittel{font-family:Fredoka,sans-serif;text-align:center;color:#f2c230;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;margin:14px 0 8px;display:flex;align-items:center;gap:10px}
 .hall .tittel::before,.hall .tittel::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,#c99a10,transparent)}
 .hall .liten{color:#d8cbe8}
+.bokhylle{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;padding:8px 6px 10px;border-bottom:6px solid #6b4a2b}
+.bok{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;background:none;border:0;box-shadow:none;color:#fff;min-width:0;cursor:pointer}
+.bok img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px 8px 8px 4px;border:2px solid #c99a10;border-left:6px solid #7b3fa0;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.bok .boktittel{font-size:.72rem;line-height:1.15;color:#f3ecff;text-align:center;overflow-wrap:anywhere}
+.bok .lestmerke{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;background:#2e9e57;color:#fff;font-weight:700;display:grid;place-items:center;border:2px solid #fff}
+.bok:not(.lest) img{filter:saturate(.85)}
 .hylle{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:10px 6px 0;margin:0 0 4px;background:linear-gradient(transparent 0 calc(50% - 7px),#6b4a2b calc(50% - 7px) calc(50% - 1px),transparent calc(50% - 1px)),linear-gradient(transparent 0 calc(100% - 6px),#6b4a2b calc(100% - 6px))}
 .pk{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;position:relative}
 .pk .ikon{width:52px;height:52px;vertical-align:0;filter:drop-shadow(0 0 10px rgba(242,194,48,.55))}
@@ -303,7 +310,7 @@ var OMRADER = [
   {id:'klubbhus',  ik:IK('klubbhus'), navn:'Klubbhuset',     x:-40, z:12,  h:7.5,  om:'Åpner overgangsmarkedet, der du kjøper nye spillere.'},
   {id:'kiosk',     ik:IK('kiosk'), navn:'Kiosken',        x:25,  z:37,  h:5.5,  om:'Gir ekstra mynter for hver løst oppgave, og kioskvakta har fem bonusoppgaver før hver kamp.'},
   {id:'akademi',   ik:IK('akademi'), navn:'Akademiet',      x:37,  z:-28, h:5.5,  om:'Gir deg talenter som blir bedre mens du jobber, og talenttreninga har fem bonusoppgaver før hver kamp.'},
-  {id:'pokalrom',  ik:IK('pokal'), navn:'Pokalrommet',    x:-37, z:-29, h:10.5,  om:'Pokaler, og senere bibliotek, quiz og tidslinje.'}
+  {id:'pokalrom',  ik:IK('pokal'), navn:'Pokalrommet',    x:-37, z:-29, h:10.5,  om:'Pokaler, medaljer og klubbens bibliotek med fotballbøker. Hver bok du leser ferdig, gir mynter.'}
 ];
 /* Pris for nivå 1, 2 og 3. Pris 0 = du har det fra start. */
 var PRIS = {tribune:[25,60,120], gress:[25,60,120], trening:[0,60,120], garderobe:[0,60,120],
@@ -316,7 +323,7 @@ var BYGG = {
   klubbhus: {navn:'Klubbhus',    hva:['','3 spillere på markedet','4 spillere','5 spillere'], gir:'Flere spillere å velge mellom på markedet.'},
   kiosk:    {navn:'Kiosk',       hva:['','+1 mynt per oppgave','+2 mynter','+3 mynter'], gir:'Ekstra mynter for hver løst oppgave.'},
   akademi:  {navn:'Akademi',     hva:['','Talenter på markedet','Talentene vokser raskere','Enda bedre talenter'], gir:'Talenter som utvikler seg.'},
-  pokalrom: {navn:'Pokalrom',    hva:['','Åpent'], gir:'Et sted å vise fram pokalene.'}
+  pokalrom: {navn:'Pokalrom',    hva:['','Åpent'], gir:'Et sted å vise fram pokalene, og klubbens bibliotek.'}
 };
 /* Treningsstasjonene og oppgavene står i oppgaver.js */
 var STASJONER = OPPG.STASJONER;
@@ -625,12 +632,55 @@ var PANEL = {
     return '<p class="liten" style="text-align:center;margin:0">Her står alt klubben har vunnet, og alt du har lært.</p>'+
       '<div class="tittel">Pokaler</div>'+hylle+
       (S.pokaler.length?'':'<p class="liten" style="text-align:center">Hyllene venter. Vinn ligaen for å sette opp den første pokalen.</p>')+
+      bibliotekHylle()+
       '<div class="tittel">Merker ('+S.merker.length+')</div>'+
       (S.merker.length?'<div class="medaljer">'+S.merker.slice().reverse().map(function(m,i){return '<div class="medalje" style="animation-delay:'+Math.min(i,10)*.06+'s"><span class="baand"></span><span class="skive">'+stasjon(m.st).ik+'</span><b>'+esc(m.tekst)+'</b><small>'+esc(stasjon(m.st).navn)+(m.dato?' · '+dato(m.dato):'')+'</small></div>'}).join('')+'</div>'
         :'<p class="liten" style="text-align:center">Du får en medalje hver gang du klarer et nytt nivå på treningsfeltet. Da blir kapteinen din bedre også!</p>')+
       '<div class="tittel">Nivåene dine</div>'+STASJONER.map(function(s){var n=OPPG.nivaaNr(S,s.id), m=OPPG.NIVAA[s.id].length;
         return '<div class="nivaarad"><span>'+s.ik+' '+s.navn+'</span><span class="stav"><i style="width:'+Math.round(100*n/m)+'%"></i></span><span>'+n+'/'+m+'</span></div>'}).join('');
   }
+};
+/* ---------- Klubbens bibliotek: fotballbøkene fra Lesebiblioteket (verden «Fotballverden» i tekster.js) ----------
+   Bøkene leses i Lesebiblioteket (js/tavleloftet-historier.js). Når eleven har svart på spørsmålene,
+   sier biblioteket fra (postMessage «bok-lest»), og første gang en bok blir lest, får klubben mynter. */
+var BOK_MYNT = 25, bokFikk = null, bokHenter = false;
+function boker(){ return (window.LESETEKSTER||[]).filter(function(t){return t.verden==='Fotballverden' && !t.begynner}); }
+function hentBoker(){
+  if(window.LESETEKSTER || bokHenter) return; bokHenter = true;
+  var sc = document.createElement('script'); sc.src = '../verktoy/lesebiblioteket/tekster.js';
+  sc.onload = function(){ if(apen==='pokalrom') tegnPanel(); };
+  sc.onerror = function(){ bokHenter = false; };
+  document.head.appendChild(sc);
+}
+function bibliotekHylle(){
+  S.lest = S.lest || {};
+  var B = boker(); if(!B.length){ hentBoker(); return '<div class="tittel">Klubbens bibliotek</div><p class="liten" style="text-align:center">Henter bøkene …</p>'; }
+  var n = B.filter(function(t){return S.lest[t.id]}).length;
+  return '<div class="tittel">Klubbens bibliotek ('+n+' av '+B.length+' lest)</div>'+
+    '<p class="liten" style="text-align:center;margin:0 0 8px">Les en bok og svar på spørsmålene til slutt. Første gang du leser en bok, får klubben <strong>'+BOK_MYNT+' mynter</strong>.</p>'+
+    '<div class="bokhylle">'+B.map(function(t){var l = S.lest[t.id];
+      return '<button class="bok'+(l?' lest':'')+'" data-bok="'+t.id+'" aria-label="'+esc(t.tittel)+(l?' (lest)':'')+'"><img src="../verktoy/lesebiblioteket/bilder/'+t.id+'-1-liten.webp" alt="" loading="lazy">'+
+        '<span class="boktittel">'+esc(t.tittel)+'</span>'+(l?'<span class="lestmerke" aria-hidden="true">✓</span>':'')+'</button>'}).join('')+'</div>'+
+    '<div class="rad" style="justify-content:center;margin-top:8px"><button class="sek" data-bok="hylle">Se hele hylla</button></div>';
+}
+function apneBok(id){ if(!window.TLHistorier) return; window.TLHistorier.apne(id==='hylle' ? undefined : id); }
+window.addEventListener('message', function(e){
+  if(e.origin !== location.origin || !e.data || e.data.tl !== 'bok-lest') return;
+  S.lest = S.lest || {};
+  var forste = !S.lest[e.data.tekst];
+  if(forste){ S.mynter += BOK_MYNT; }
+  S.lest[e.data.tekst] = {d:new Date().toISOString().slice(0,10), niva:e.data.niva, r:e.data.riktige, a:e.data.antall};
+  bokFikk = {tittel:e.data.tittel, forste:forste, r:e.data.riktige, a:e.data.antall};
+  lagre(); tegnTopp();
+});
+if(window.TLHistorier) window.TLHistorier.etterLukk = function(){
+  tegn();
+  if(!bokFikk) return; var b = bokFikk; bokFikk = null;
+  var B = boker(), n = B.filter(function(t){return S.lest[t.id]}).length;
+  dialog('<h2>📚 Du leste «'+esc(b.tittel)+'»</h2>'+
+    (b.forste?'<p class="stort">+'+BOK_MYNT+' '+IK('mynt')+'</p>':'<p>Den boka har du lest før, så det blir ingen nye mynter denne gangen. Godt å lese den igjen!</p>')+
+    '<p>'+b.r+' av '+b.a+' riktige på første forsøk.'+(B.length?' Du har lest '+n+' av '+B.length+' bøker i klubbens bibliotek.':'')+'</p>'+
+    '<div class="rad"><button data-a="lukk">Tilbake til pokalrommet</button></div>');
 };
 function tegnPanel(){
   var p = document.getElementById('panel');
@@ -888,6 +938,7 @@ function klikk(e){
   if(d.a==='nullstill') return dialog('<h2>Nullstille alt?</h2><p>Klubben, spillerne og anlegget blir borte. Dette kan ikke angres.</p><div class="rad"><button class="rod" data-a="nullstill-ja">Ja, nullstill</button><button class="sek" data-a="lukk">Nei, behold</button></div>');
   if(d.a==='nullstill-ja'){try{localStorage.removeItem(NOKKEL)}catch(x){} S=null; apen=null; document.getElementById('panel').className=''; if(window.fokus3D) window.fokus3D(null); return oppsettDialog(true)}
   if(d.bonus) return startBonus(d.bonus);
+  if(d.bok) return apneBok(d.bok);
   if(d.stasjon){var st = stasjon(d.stasjon);
     return startOppgave(st, function(info){var b = belonning(st.id), klar = S.kampklar>=OPPSETT.oppgaverPerKamp;
       var neste = S.plan.filter(function(p){return !p.ok})[0], kap = S.tropp.filter(function(s){return s.kaptein})[0];

@@ -185,3 +185,9 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 - Pasningsfirkanten nivå 5, 6, 8 og 9 (`niv` 4, 5, 7, 8) hadde nesten 3000 mulige tilfeldige stykker, og de ble lest med PC-stemmen.
 - Nå trekkes stykket fra 50 faste varianter per nivå (`PAS_VAR`, `PAS_FAST` og `PAS_LISTE` i oppgaver.js). Alle 194 nye stykker er lest inn (`pas-<a>p<b>.mp3` / `pas-<a>m<b>.mp3`).
 - Sjekk: `scratchpad/mangler2.js` lister stykker, hint og svar uten klipp. Stykker og svar er dekket. Hintene («Vis meg») i hoderegning og gangetabell er lest inn: `hint-pas-*.mp3` (464) og `hint-kee-*.mp3` (163).
+
+## Klubbens bibliotek i pokalrommet (20.12)
+- Pokalrommet viser fotballbøkene fra Lesebiblioteket (alle bøker med `verden: 'Fotballverden'` i `verktoy/lesebiblioteket/tekster.js`). Nye fotballbøker kommer med av seg selv.
+- Et trykk på en bok åpner den direkte med `TLHistorier.apne('<id>')` (js/tavleloftet-historier.js). «Se hele hylla» åpner hylla. Lesenivået velges på rapportsiden (Lesenivå i historiebøkene).
+- Når eleven har svart på alle flervalgsspørsmålene, sender biblioteket `postMessage({tl:'bok-lest', …})` til verdenen. Første gang en bok blir lest, får klubben `BOK_MYNT` (25) mynter. Lagres i `S.lest[<id>] = {d, niva, r, a}`.
+- Dialogen med belønningen vises når eleven går tilbake fra boka (`TLHistorier.etterLukk`).
