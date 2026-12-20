@@ -414,7 +414,24 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
   /* =====================================================================
      👟 PASNINGSFIRKANTEN – hoderegning
      ===================================================================== */
-  function pasning(niv) {
+  /* På nivåene med mange mulige stykker (4, 5, 7 og 8) trekkes stykket fra 50 faste varianter,
+     slik at alle stykkene er lest inn med ekte stemme (gruppe «Hoderegning» i lyd-manus.json). */
+  var PAS_VAR = 50, PAS_FAST = { 4: 1, 5: 1, 7: 1, 8: 1 };
+  function pasning(niv, v) {
+    if (!PAS_FAST[niv]) return pasningFri(niv);
+    if (v === undefined) v = rnd(PAS_VAR);
+    if (!PAS_LISTE[niv]) {   // lag de 50 faste stykkene én gang, alltid i samme rekkefølge
+      var kjr = Math.random, liste = [], sett = {}, k = 0;
+      try { while (liste.length < PAS_VAR && k < 5000) { Math.random = fro(niv * 7919 + k * 31 + 11); var o = pasningFri(niv); if (!sett[o.les]) { sett[o.les] = 1; liste.push(o); } k++; } }
+      finally { Math.random = kjr; }
+      PAS_LISTE[niv] = liste;
+    }
+    var f = PAS_LISTE[niv][v % PAS_LISTE[niv].length], ut = {};
+    for (var n in f) ut[n] = f[n];
+    return ut;
+  }
+  var PAS_LISTE = {};
+  function pasningFri(niv) {
     var a, b, plus = Math.random() < 0.5, svar, hint, tekst;
     switch (niv) {
       case 0: a = mellom(1, 9); svar = 10 - a; tekst = a + ' + ☐ = 10';
@@ -1158,5 +1175,5 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
   OPPG.svarfelt = function (el, S, onSvar) { svarfelt(el, onSvar, S); };
 
   /* For testing i node: generatorene uten skjerm */
-  OPPG._test = { KJ_VAR: KJ_VAR, ORDKORT: ORDKORT, kjOrdFor: kjOrdFor, pasning: pasning, keeper: keeper, kjegler: kjegler, skuddStykke: skuddStykke, lagSetning: lagSetning, feilVersjon: feilVersjon, jsFeil: jsFeil, mente: mente, laan: laan };
+  OPPG._test = { PAS_VAR: PAS_VAR, PAS_FAST: PAS_FAST, KJ_VAR: KJ_VAR, ORDKORT: ORDKORT, kjOrdFor: kjOrdFor, pasning: pasning, keeper: keeper, kjegler: kjegler, skuddStykke: skuddStykke, lagSetning: lagSetning, feilVersjon: feilVersjon, jsFeil: jsFeil, mente: mente, laan: laan };
 })();
