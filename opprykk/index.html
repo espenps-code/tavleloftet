@@ -54,7 +54,17 @@ header .luft{flex:1}
 .del{border-top:2px solid var(--kant);padding-top:12px;margin-top:12px}
 .bonus{border:3px solid var(--kant);border-radius:16px;padding:12px 14px;margin:10px 0;background:#fffbe9}
 .bonus h3{margin:0 0 4px}.bonus .igjen{display:flex;gap:4px;margin:8px 0;font-size:1.4rem}.bonus .igjen span{opacity:.25}.bonus .igjen span.pa{opacity:1}
-.o-varer{font-size:1.6rem;margin-right:4px}.o-gav{color:#1f6b33;white-space:nowrap}
+.o-varer{font-size:1.6rem;margin-right:4px}
+.o-prisliste{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:#13251b;color:#fff;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-family:'Atkinson Hyperlegible',sans-serif;font-size:1rem}
+.o-prisliste>b{width:100%;color:#f2c230;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.o-prisliste span{white-space:nowrap;padding:2px 6px;border-radius:8px}.o-prisliste span b{color:#ffd54a}
+.o-prisliste span.merk{background:#f2c230;color:#13251b}.o-prisliste span.merk b{color:#13251b}
+.o-prisliste .ikon{width:26px;height:26px;vertical-align:middle}
+.o-kalkinfo{margin:6px 0;display:flex;align-items:center;gap:6px}.o-kalkinfo .ikon{width:32px;height:32px}
+.o-kalk{max-width:300px;margin:0 auto;background:#2e7d4f;border:3px solid #1f3b2c;border-radius:18px;padding:10px}
+.o-kalkvindu{background:#cfe3c4;border:3px solid #1f3b2c;border-radius:10px;padding:8px 10px;text-align:right;font:700 1.5rem 'Atkinson Hyperlegible',monospace;color:#13251b;min-height:1.6em;margin-bottom:8px;white-space:nowrap;overflow:hidden}
+.o-kalktast{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.o-kalktast button{font-size:1.3rem;padding:10px 0;min-height:48px}
+.o-kalktast button.tegn{background:#f2c230;color:#13251b;font-weight:700}.o-kalktast button.slett{background:#e8a598}.o-gav{color:#1f6b33;white-space:nowrap}
 .rad{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .liten{font-size:.9rem;color:#4b6152}
 .proeve{background:#fff6d6;border:2px dashed #c99700;border-radius:12px;padding:8px 12px;font-size:.9rem;margin-bottom:12px}
@@ -464,7 +474,8 @@ function bonusBoks(id){
   var igjen = bonusIgjen(id), brukt = OPPG.BONUS - igjen, k = id==='kiosk', prikk = '';
   for(var i=0;i<OPPG.BONUS;i++) prikk += '<span class="'+(i>=brukt?'pa':'')+'">'+(k?'🌭':'🎓')+'</span>';
   return '<div class="bonus"><h3>'+(k?'🌭 Kioskvakta':'🎓 Talenttreninga')+'</h3>'+
-    '<p class="liten">'+(k?'Hjelp kundene med å regne ut hva de skal betale. Hvert riktig svar gir <strong>'+bonusMynt()+' mynter</strong>.'
+    (k?'<div class="o-prisliste"><b>Prislista i kiosken</b>'+OPPG.PRISLISTE.map(function(v){return '<span>'+OPPG.vareIk(v)+' '+v[0].charAt(0).toUpperCase()+v[0].slice(1)+' <b>'+v[3]+' kr</b></span>'}).join('')+'</div>':'')+
+    '<p class="liten">'+(k?'Hjelp kundene med å regne ut hva de skal betale. Noen av oppgavene regner du på kalkulatoren. Hvert riktig svar gir <strong>'+bonusMynt()+' mynter</strong>.'
       :'Gangetabellen og hoderegning. Hvert riktig svar gir <strong>'+bonusTp()+' treningspoeng</strong>. Klarer du alle fem, blir et talent bedre.')+'</p>'+
     '<div class="igjen" aria-label="'+igjen+' av '+OPPG.BONUS+' bonusoppgaver igjen">'+prikk+'</div>'+
     (igjen?'<button class="gull" data-bonus="'+id+'">'+(k?'Start kioskvakta':'Start talenttreninga')+' ('+igjen+' igjen)</button>'

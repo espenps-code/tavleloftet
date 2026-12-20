@@ -334,6 +334,44 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
     document.addEventListener('keydown', tast);
   }
 
+  /* Kalkulator i kiosken: eleven taster regnestykket selv, for eksempel 26 + 18 =.
+     onSvar(resultat, tom, regnetegn) kalles når eleven trykker på =. Et tall alene uten regnetegn godtas ikke. */
+  function kalkulator(el, onSvar) {
+    var a = '', op = '', b = '', ferdigVist = false;
+    var TEGN = { '+': '+', '−': '−', '×': '×', '÷': '÷' };
+    el.innerHTML = '<div class="o-kalk"><div class="o-kalkvindu" id="oTall" aria-live="polite">0</div><div class="o-kalktast">' +
+      ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', 'C', '0', '=', '+'].map(function (k) {
+        return '<button class="' + (k === '=' ? 'gull' : TEGN[k] ? 'tegn' : k === 'C' ? 'sek slett' : 'sek') + '" data-t="' + k + '" aria-label="' +
+          ({ '+': 'pluss', '−': 'minus', '×': 'gange', '÷': 'dele', '=': 'er lik', 'C': 'slett alt' }[k] || k) + '">' + k + '</button>';
+      }).join('') + '</div></div>';
+    var vis = function (res) { $('oTall').textContent = (a || '0') + (op ? ' ' + op + ' ' : '') + b + (res !== undefined ? ' = ' + String(res).replace('.', ',') : ''); };
+    var regn = function () { var x = +a, y = +b; return op === '+' ? x + y : op === '−' ? x - y : op === '×' ? x * y : Math.round(x / y * 100) / 100; };
+    var tom = function () { a = ''; op = ''; b = ''; ferdigVist = false; vis(); };
+    var trykk = function (k) {
+      if (k === 'C') return tom();
+      if (ferdigVist) { if (TEGN[k]) { ferdigVist = false; } else { tom(); } }
+      if (/^[0-9]$/.test(k)) { if (op) { if (b.length < 4) b = (b === '0' ? '' : b) + k; } else if (a.length < 4) a = (a === '0' ? '' : a) + k; }
+      else if (TEGN[k]) { if (!a) return; if (op && b) { a = String(regn()); b = ''; } op = k; }
+      else if (k === '=') {
+        if (!op || !b) { $('oMld').innerHTML = '<b class="nei">Tast hele regnestykket, for eksempel 26 + 18, og trykk på =.</b>'; return; }
+        if (op === '÷' && +b === 0) { $('oMld').innerHTML = '<b class="nei">Vi kan ikke dele på null.</b>'; return; }
+        var res = regn(), brukt = op; vis(res); ferdigVist = true; a = String(res); op = ''; b = '';
+        return onSvar(res, tom, brukt);
+      }
+      vis();
+    };
+    el.querySelectorAll('[data-t]').forEach(function (bt) { bt.onclick = function () { trykk(bt.dataset.t); }; });
+    var tast = function (e) {
+      if (!el.isConnected) { document.removeEventListener('keydown', tast); return; }
+      var m = { '+': '+', '-': '−', '*': '×', 'x': '×', '/': '÷', 'Enter': '=', '=': '=', 'Escape': 'C', 'Backspace': 'C' }[e.key];
+      if (/^[0-9]$/.test(e.key)) trykk(e.key); else if (m) { e.preventDefault(); trykk(m); }
+    };
+    document.addEventListener('keydown', tast);
+    vis();
+  }
+  var KI_TEGN = { tilsammen: ['+'], igjen: ['−'], dobbelt: ['×', '+'], halvparten: ['÷'] };
+  var KI_TEGNHINT = { tilsammen: 'Tilsammen betyr pluss. Trykk på +.', igjen: 'Igjen betyr minus. Trykk på −.', dobbelt: 'Det dobbelte er to ganger så mye. Trykk på × og 2.', halvparten: 'Halvparten betyr å dele på to. Trykk på ÷ og 2.' };
+
   /* Felles løkke for stasjoner med korte stykker (pasning, keeper, kjegler).
      lag(niv) gir { vis, les, svar, hint, bilde? }. */
   function stykkeRunde(id, lag) {
@@ -970,38 +1008,48 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
      ===================================================================== */
   OPPG.BONUS = 5;
   var KI_VAR = 10, KI_TYPER = ['tilsammen', 'igjen', 'dobbelt', 'halvparten'];
-  var VARER = [['pølse', 'pølser', '🌭'], ['vaffel', 'vafler', '🧇'], ['bolle', 'boller', '🥯'], ['iskrem', 'iskremer', '🍦'], ['sjokolade', 'sjokolader', '🍫'], ['kopp kakao', 'kopper kakao', '☕']];
+  /* Prislista i kiosken. Prisene er faste, så oppgavene bruker alltid de samme prisene.
+     Alle prisene er partall, så «halv pris» går opp. */
+  var PRISLISTE = [['pølse', 'pølser', 'vare-polse', 26, '🌭'], ['vaffel', 'vafler', 'vare-vaffel', 18, '🧇'], ['bolle', 'boller', 'vare-bolle', 12, '🥯'],
+                   ['iskrem', 'iskremer', 'vare-iskrem', 24, '🍦'], ['brus', 'brus', 'vare-brus', 16, '🥤'], ['varm sjokolade', 'varme sjokolader', 'vare-sjokolade', 14, '☕']];
+  /* Ikon for en vare. Mangler bildet, vises emojien i stedet. */
+  OPPG.vareIk = function (v) { return '<img class="ikon" src="ikoner/' + v[2] + '.webp" alt="" aria-hidden="true" onerror="this.outerHTML=\'' + v[4] + '\'">'; };
+  OPPG.PRISLISTE = PRISLISTE;
+  function prisliste(merk) {   // tavla som vises over oppgaven. merk = varene oppgaven handler om
+    return '<div class="o-prisliste" aria-label="Prisliste"><b>Prisliste</b>' + PRISLISTE.map(function (v) {
+      return '<span class="' + (merk.indexOf(v) >= 0 ? 'merk' : '') + '">' + OPPG.vareIk(v) + ' ' + stor(v[0]) + ' <b>' + v[3] + ' kr</b></span>';
+    }).join('') + '</div>';
+  }
   function kiosk(stor, type, v) {
-    var kjr = Math.random; Math.random = fro((stor ? 7919 : 0) + KI_TYPER.indexOf(type) * 1013 + v * 31 + 3);
+    var kjr = Math.random; Math.random = fro((stor ? 7919 : 0) + KI_TYPER.indexOf(type) * 1013 + v * 31 + 17);
     try {
       var n1 = velg(NAVN), n2 = velg(NAVN.filter(function (x) { return x !== n1; }));
-      var v1 = velg(VARER), v2 = velg(VARER.filter(function (x) { return x !== v1; })), a, b, svar, tekst, hint, ik = v1[2];
+      var a, b, svar, tekst, hint, ik = '', merk = [];
       var kr = function (x) { return x + ' kroner'; };
       if (!stor) switch (type) {
         case 'tilsammen':
-          do { a = mellom(6, 45); b = mellom(6, 45); } while (a % 10 + b % 10 < 10 || a + b > 99 || a % 10 === 0 || b % 10 === 0);
-          svar = a + b; ik = v1[2] + ' ' + v2[2];
-          tekst = 'En ' + v1[0] + ' koster ' + kr(a) + '. En ' + v2[0] + ' koster ' + kr(b) + '. ' + n1 + ' kjøper en ' + v1[0] + ' og en ' + v2[0] + '. Hvor mye koster det ' + B('tilsammen') + '?';
-          hint = 'Tilsammen betyr at vi legger sammen: ' + a + ' + ' + b + '. Ta tierne først, så enerne.'; break;
+          do { a = velg(PRISLISTE); b = velg(PRISLISTE); } while (a === b || a[3] % 10 + b[3] % 10 < 10);   // med minnetall
+          merk = [a, b]; svar = a[3] + b[3];
+          tekst = n1 + ' kjøper en ' + a[0] + ' og en ' + b[0] + '. Hvor mye koster det ' + B('tilsammen') + '?';
+          hint = 'Se på prislista: en ' + a[0] + ' koster ' + kr(a[3]) + ', og en ' + b[0] + ' koster ' + kr(b[3]) + '. Tilsammen betyr pluss: ' + a[3] + ' + ' + b[3] + '.'; break;
         case 'igjen':
-          do { a = mellom(11, 89); } while (a % 10 === 0);
-          b = a < 50 ? 50 : 100; svar = b - a;
-          tekst = n1 + ' kjøper en ' + v1[0] + ' til ' + kr(a) + ' og betaler med ' + kr(b) + '. Hvor mye får ' + n1 + ' ' + B('igjen') + '?';
-          hint = 'Igjen betyr det som er til overs. Vi regner minus: ' + b + ' − ' + a + '.'; break;
+          a = velg(PRISLISTE); b = Math.random() < 0.5 ? 50 : 100; merk = [a]; svar = b - a[3];
+          tekst = n1 + ' kjøper en ' + a[0] + ' og betaler med ' + kr(b) + '. Hvor mye får ' + n1 + ' ' + B('igjen') + '?';
+          hint = 'Se på prislista: en ' + a[0] + ' koster ' + kr(a[3]) + '. Igjen betyr det som er til overs. Vi regner minus: ' + b + ' − ' + a[3] + '.'; break;
         case 'dobbelt':
-          a = mellom(6, 45); svar = 2 * a; ik = v1[2] + ' ' + v1[2];
-          tekst = 'En ' + v1[0] + ' koster ' + kr(a) + '. ' + n1 + ' kjøper to ' + v1[1] + '. Det koster ' + B('det dobbelte') + '. Hvor mye må ' + n1 + ' betale?';
-          hint = 'Det dobbelte er to ganger så mye: ' + a + ' + ' + a + '.'; break;
+          a = velg(PRISLISTE); merk = [a]; svar = 2 * a[3];
+          tekst = n1 + ' kjøper to ' + a[1] + '. Det koster ' + B('det dobbelte') + ' av én. Hvor mye må ' + n1 + ' betale?';
+          hint = 'Se på prislista: en ' + a[0] + ' koster ' + kr(a[3]) + '. Det dobbelte er to ganger så mye: ' + a[3] + ' + ' + a[3] + '.'; break;
         default:
-          a = 2 * mellom(6, 49); svar = a / 2; ik = '🍿';
-          tekst = n1 + ' og ' + n2 + ' kjøper en stor pose popkorn til ' + kr(a) + '. De deler likt, og hver betaler ' + B('halvparten') + '. Hvor mye betaler hver?';
-          hint = 'Halvparten betyr to like store deler. Hvilket tall pluss det samme tallet blir ' + a + '?'; break;
+          a = velg(PRISLISTE); merk = [a]; svar = a[3] / 2;
+          tekst = 'Etter kampen er det halv pris i kiosken. Nå koster alt ' + B('halvparten') + ' av vanlig pris. ' + n1 + ' kjøper en ' + a[0] + '. Hvor mye må ' + n1 + ' betale?';
+          hint = 'Se på prislista: en ' + a[0] + ' koster ' + kr(a[3]) + '. Halvparten betyr to like store deler. Hvilket tall pluss det samme tallet blir ' + a[3] + '?'; break;
       }
       else switch (type) {
         case 'tilsammen':
           do { a = mellom(120, 680); b = mellom(105, 480); } while (a + b > 999 || !mente(a, b) || a % 10 === 0 || b % 10 === 0);
           svar = a + b; ik = '🌭 🥤';
-          tekst = 'Laget handler til kampdagen. Pølsene koster ' + kr(a) + ', og brusen koster ' + kr(b) + '. Hvor mye koster det ' + B('tilsammen') + '?';
+          tekst = 'Kiosken solgte for ' + kr(a) + ' på lørdag og for ' + kr(b) + ' på søndag. Hvor mye solgte kiosken for ' + B('tilsammen') + '?';
           hint = 'Tilsammen betyr pluss: ' + a + ' + ' + b + '. Still opp og ta enerne først.'; break;
         case 'igjen':
           do { a = mellom(300, 999); b = mellom(101, 899); } while (b >= a || !laan(a, b) || a % 10 === 0);
@@ -1011,7 +1059,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
         case 'dobbelt':
           do { a = mellom(105, 480); } while (a % 10 === 0);
           svar = 2 * a; ik = '🧇';
-          tekst = 'På lørdag solgte kiosken vafler for ' + kr(a) + '. På søndag solgte kiosken for ' + B('det dobbelte') + '. Hvor mye solgte kiosken for på søndag?';
+          tekst = 'På lørdag solgte kiosken for ' + kr(a) + '. På søndag var det cup, og kiosken solgte for ' + B('det dobbelte') + '. Hvor mye solgte kiosken for på søndag?';
           hint = 'Det dobbelte er to ganger så mye: ' + a + ' + ' + a + '.'; break;
         default:
           a = 2 * mellom(100, 499); svar = a / 2; ik = '👕';
@@ -1019,7 +1067,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
           hint = 'Halvparten betyr to like store deler. Del hundrerne, tierne og enerne hver for seg.'; break;
       }
     } finally { Math.random = kjr; }
-    return { vis: '<span class="o-varer" aria-hidden="true">' + ik + '</span> ' + tekst, lang: true, les: tekst, svar: svar, hint: hint, type: type };
+    return { vis: (stor ? '<span class="o-varer" aria-hidden="true">' + ik + '</span> ' : prisliste(merk)) + tekst, lang: true, les: tekst, svar: svar, hint: hint, type: type };
   }
   OPPG._kiosk = kiosk; OPPG.KI = { VAR: KI_VAR, TYPER: KI_TYPER };
 
@@ -1036,6 +1084,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
     var neste = function () {
       if (nr >= antall) return ferdigMed({ bonus: type, antall: nr, riktige: riktige, merke: merke });
       var id = null, niv = 0, o, forsok = 0;
+      var kalk = type === 'kiosk' && nr % 2 === 1;   // annenhver kioskoppgave regnes på kalkulatoren
       if (type === 'kiosk') o = kiosk(stor, typer[nr % typer.length], rnd(KI_VAR));
       else {
         id = nr % 2 ? 'pasning' : 'keeper';
@@ -1045,10 +1094,11 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
       prog(antall, nr, feil);
       var inn = $('oInn');
       inn.innerHTML = '<div class="o-oppg"><div class="o-rad"><div class="o-sporsmal ' + (o.lang ? 'lang' : '') + '">' + o.vis + '</div>' + lesKnapp(o.les) + '</div>' +
-        '<div id="oHjelp" class="o-hjelp"></div></div><div id="oTast"></div>' +
+        '<div id="oHjelp" class="o-hjelp"></div></div>' + (kalk ? '<p class="o-kalkinfo">' + '<img class="ikon" src="ikoner/kalkulator.webp" alt="" aria-hidden="true" onerror="this.outerHTML=\'🧮\'"> <b>Bruk kalkulatoren.</b> Tast regnestykket, og trykk på =.</p>' : '') + '<div id="oTast"></div>' +
         '<div class="rad o-under"><button class="sek" id="oVis">💡 Vis meg</button><span class="liten" id="oMld" role="status"></span></div>';
       koblLes(inn);
-      $('oVis').onclick = function () { $('oHjelp').innerHTML = o.hint; $('oHjelp').classList.add('apen'); si(o.hintLes || $('oHjelp').innerText); };
+      $('oVis').onclick = function () { $('oHjelp').innerHTML = o.hint + (kalk ? ' ' + KI_TEGNHINT[o.type] : ''); $('oHjelp').classList.add('apen'); si(o.hintLes || o.hint); };
+      if (kalk && !(S.innst && S.innst.lesOpp === false)) si('Bruk kalkulatoren. Tast regnestykket, og trykk på er lik.');
       autoLes(S, o.les);
       var ferdig = function (riktig, lost, tekst, vent) {   // riktig = løst på første forsøk
         if (id) { var m = registrer(S, id, niv, riktig); if (m) merke = m; }
@@ -1060,12 +1110,20 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
         $('oTast').querySelectorAll('button').forEach(function (b) { b.disabled = true; });
         setTimeout(neste, vent);
       };
-      svarfelt($('oTast'), function (v, tom) {
+      var sjekk = function (v, tom, tegn) {
+        if (kalk && v === o.svar && KI_TEGN[o.type].indexOf(tegn) < 0) { v = NaN; }
         if (v === o.svar) return ferdig(forsok === 0, true, '<b class="ok">' + velg(type === 'kiosk' ? ['Riktig! 🌭', 'Flott, kunden er fornøyd!', 'Riktig pris!'] : ['Riktig! 🎓', 'Flott!', 'Supert!']) + '</b>', 1100);
-        forsok++; tom();
-        if (forsok === 1) { $('oMld').innerHTML = '<b class="nei">Ikke helt. Prøv igjen!</b>'; $('oHjelp').innerHTML = o.hint; $('oHjelp').classList.add('apen'); }
+        forsok++;
+        var feilTegn = kalk && KI_TEGN[o.type].indexOf(tegn) < 0;
+        if (forsok === 1) {
+          if (kalk) setTimeout(tom, 1400); else tom();
+          $('oMld').innerHTML = '<b class="nei">' + (feilTegn ? 'Sjekk regnetegnet. ' + KI_TEGNHINT[o.type] : 'Ikke helt. Prøv igjen!') + '</b>';
+          if (feilTegn) si('Sjekk regnetegnet. ' + KI_TEGNHINT[o.type]);
+          $('oHjelp').innerHTML = o.hint + (kalk ? ' ' + KI_TEGNHINT[o.type] : ''); $('oHjelp').classList.add('apen');
+        }
         else { si('Svaret er ' + o.svar); ferdig(false, false, '<b class="nei">Svaret er ' + o.svar + '.</b>', 2600); }
-      });
+      };
+      if (kalk) kalkulator($('oTast'), sjekk); else svarfelt($('oTast'), sjekk);
     };
     neste();
   }

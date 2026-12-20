@@ -169,6 +169,10 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 ## Bonusoppgaver i kiosken og akademiet (20.12)
 - Hvert anlegg har fem bonusoppgaver per treningsøkt. Telleren ligger i `S.bonus` og nullstilles når `S.kampNr` endres, altså etter hver kamp.
 - **Kioskvakta** (`OPPG.bonus('kiosk', …)`): regnestykker med penger, med tilsammen, igjen, det dobbelte og halvparten.
+  - Fast prisliste (`OPPG.PRISLISTE`): pølse 26, vaffel 18, bolle 12, iskrem 24, brus 16 og varm sjokolade 14 kr. Prisene er partall, så halv pris går opp.
+  - Oppgave 2 og 4 regnes på kalkulatoren (`kalkulator()` i oppgaver.js). Regnetegnet sjekkes: tilsammen +, igjen −, det dobbelte × eller +, halvparten ÷. Klipp: `kalk-*.mp3`, hint: `ki-hint-*.mp3`.
+  - Vareikonene ligger i `ikoner/vare-*.webp` og `ikoner/kalkulator.webp`. Mangler et ikon, vises emojien.
+  - Prislista vises over hver tosifret oppgave, og varene oppgaven handler om, er markert. De tresifrede oppgavene handler om kassa og salget, ikke om enkeltpriser.
   - Tosifret når Skuddbanen står under nivå 5, ellers tresifret.
   - 2 × 4 × 10 faste varianter (frø), lest inn som `lyd/ki-*.mp3` (gruppe «Kioskvakta» i lyd-manus.json).
   - Gir `mynterPerOppgave + 2 × kiosknivå` mynter per riktig svar, og halvparten hvis svaret var riktig på andre forsøk.
