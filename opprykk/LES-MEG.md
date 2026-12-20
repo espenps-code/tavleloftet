@@ -165,3 +165,14 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 - Utskrift fra lærersiden (eget vindu): arbeidsark (A4, bildet + fem skrivelinjer, «Jeg ser» som sporeskrift i Andika om ønsket),
   og gladmeldinger (halvt A4, to per ark, klubbfargene, medalje med stasjonsikonet, hilsen fra læreren).
 - 16 nye klipp: `lyd/jegser-ark-*.mp3` (Kristine, manus med «arke» og «bilde» uten stum t).
+
+## Bonusoppgaver i kiosken og akademiet (20.12)
+- Hvert anlegg har fem bonusoppgaver per treningsøkt. Telleren ligger i `S.bonus` og nullstilles når `S.kampNr` endres, altså etter hver kamp.
+- **Kioskvakta** (`OPPG.bonus('kiosk', …)`): regnestykker med penger, med tilsammen, igjen, det dobbelte og halvparten.
+  - Tosifret når Skuddbanen står under nivå 5, ellers tresifret.
+  - 2 × 4 × 10 faste varianter (frø), lest inn som `lyd/ki-*.mp3` (gruppe «Kioskvakta» i lyd-manus.json).
+  - Gir `mynterPerOppgave + 2 × kiosknivå` mynter per riktig svar, og halvparten hvis svaret var riktig på andre forsøk.
+- **Talenttreninga** (`OPPG.bonus('akademi', …)`): gangetabellen og hoderegning på nivået eleven står på. Svarene teller for nivåene.
+  - Gir `2 + 2 × akademinivå` treningspoeng per riktig svar.
+  - Er alle fem riktige, blir et tilfeldig talent +1 (én gang per økt).
+- NB: `scratchpad/lydliste.js` lager ikke kioskklippene, og den kjenner heller ikke rettingene «Svar'e» og «stor bokstav først». Ikke kjør den på nytt over lyd-manus.json.

@@ -52,6 +52,9 @@ header .luft{flex:1}
 #panel.apen{display:block}
 @media(min-width:800px){#panel{left:auto;top:76px;right:12px;bottom:12px;width:410px;max-height:none;border-bottom:3px solid var(--ink);border-radius:22px}}
 .del{border-top:2px solid var(--kant);padding-top:12px;margin-top:12px}
+.bonus{border:3px solid var(--kant);border-radius:16px;padding:12px 14px;margin:10px 0;background:#fffbe9}
+.bonus h3{margin:0 0 4px}.bonus .igjen{display:flex;gap:4px;margin:8px 0;font-size:1.4rem}.bonus .igjen span{opacity:.25}.bonus .igjen span.pa{opacity:1}
+.o-varer{font-size:1.6rem;margin-right:4px}.o-gav{color:#1f6b33;white-space:nowrap}
 .rad{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .liten{font-size:.9rem;color:#4b6152}
 .proeve{background:#fff6d6;border:2px dashed #c99700;border-radius:12px;padding:8px 12px;font-size:.9rem;margin-bottom:12px}
@@ -288,8 +291,8 @@ var OMRADER = [
   {id:'trening',   ik:IK('trening'), navn:'Treningsfeltet', x:38,  z:12,  h:4.5,  om:'Løs oppgaver og tjen mynter og treningspoeng.'},
   {id:'garderobe', ik:IK('garderobe'), navn:'Garderoben',     x:-4,  z:35,  h:5.5,  om:'Se troppen, tren spillere og selg spillere.'},
   {id:'klubbhus',  ik:IK('klubbhus'), navn:'Klubbhuset',     x:-40, z:12,  h:7.5,  om:'Åpner overgangsmarkedet, der du kjøper nye spillere.'},
-  {id:'kiosk',     ik:IK('kiosk'), navn:'Kiosken',        x:25,  z:37,  h:5.5,  om:'Gir ekstra mynter for hver løst oppgave.'},
-  {id:'akademi',   ik:IK('akademi'), navn:'Akademiet',      x:37,  z:-28, h:5.5,  om:'Gir deg talenter som blir bedre mens du jobber.'},
+  {id:'kiosk',     ik:IK('kiosk'), navn:'Kiosken',        x:25,  z:37,  h:5.5,  om:'Gir ekstra mynter for hver løst oppgave, og kioskvakta har fem bonusoppgaver før hver kamp.'},
+  {id:'akademi',   ik:IK('akademi'), navn:'Akademiet',      x:37,  z:-28, h:5.5,  om:'Gir deg talenter som blir bedre mens du jobber, og talenttreninga har fem bonusoppgaver før hver kamp.'},
   {id:'pokalrom',  ik:IK('pokal'), navn:'Pokalrommet',    x:-37, z:-29, h:10.5,  om:'Pokaler, og senere bibliotek, quiz og tidslinje.'}
 ];
 /* Pris for nivå 1, 2 og 3. Pris 0 = du har det fra start. */
@@ -452,6 +455,50 @@ function belonning(id){ // kalles når en oppgave er løst. Store oppgaver (klos
   lagre();
   return {m:m, tp:tp, vokst:vokst, iOkta:iOkta};
 }
+/* ---------- Bonusoppgaver i kiosken og akademiet: fem i hvert anlegg før hver kamp ---------- */
+function bonusTeller(){ var nr = S.kampNr||0; if(!S.bonus || S.bonus.nr !== nr) S.bonus = {nr:nr, kiosk:0, akademi:0, akR:0, talent:false}; return S.bonus; }
+function bonusIgjen(id){ return Math.max(0, OPPG.BONUS - bonusTeller()[id]); }
+function bonusMynt(){ return OPPSETT.mynterPerOppgave + 2*S.anlegg.kiosk; }   // 7, 9 eller 11 mynter per riktig svar
+function bonusTp(){ return 2 + 2*S.anlegg.akademi; }                          // 4, 6 eller 8 treningspoeng per riktig svar
+function bonusBoks(id){
+  var igjen = bonusIgjen(id), brukt = OPPG.BONUS - igjen, k = id==='kiosk', prikk = '';
+  for(var i=0;i<OPPG.BONUS;i++) prikk += '<span class="'+(i>=brukt?'pa':'')+'">'+(k?'🌭':'🎓')+'</span>';
+  return '<div class="bonus"><h3>'+(k?'🌭 Kioskvakta':'🎓 Talenttreninga')+'</h3>'+
+    '<p class="liten">'+(k?'Hjelp kundene med å regne ut hva de skal betale. Hvert riktig svar gir <strong>'+bonusMynt()+' mynter</strong>.'
+      :'Gangetabellen og hoderegning. Hvert riktig svar gir <strong>'+bonusTp()+' treningspoeng</strong>. Klarer du alle fem, blir et talent bedre.')+'</p>'+
+    '<div class="igjen" aria-label="'+igjen+' av '+OPPG.BONUS+' bonusoppgaver igjen">'+prikk+'</div>'+
+    (igjen?'<button class="gull" data-bonus="'+id+'">'+(k?'Start kioskvakta':'Start talenttreninga')+' ('+igjen+' igjen)</button>'
+      :'<p class="liten"><strong>Ferdig for denne gang.</strong> Fem nye bonusoppgaver kommer etter neste kamp.</p>')+'</div>';
+}
+function startBonus(id){
+  var igjen = bonusIgjen(id); if(!igjen) return;
+  var k = id==='kiosk', fikk = {m:0, tp:0};
+  OPPG.bonus(id, S, {navn:k?'Kioskvakta':'Talenttreninga', ik:k?'🌭':'🎓', under:igjen+' bonusoppgaver før neste kamp'}, igjen,
+    function(riktig, lost){
+      var B = bonusTeller(); B[id]++;
+      if(!lost) return '';
+      if(k){ var m = riktig ? bonusMynt() : Math.ceil(bonusMynt()/2); S.mynter += m; fikk.m += m; tegnTopp(); return '+'+m+' mynter'; }
+      var t = riktig ? bonusTp() : Math.ceil(bonusTp()/2); S.tp += t; fikk.tp += t; B.akR++; tegnTopp(); return '+'+t+' treningspoeng';
+    },
+    function(info){
+      var B = bonusTeller(), talent = null;
+      if(!k && B.akR >= OPPG.BONUS && !B.talent){
+        var kand = S.tropp.filter(function(s){return !s.kaptein && s.st < s.pot});
+        if(kand.length){ talent = velg(kand); voks(talent); }
+        B.talent = true;
+      }
+      lagre();
+      var kap = S.tropp.filter(function(s){return s.kaptein})[0];
+      dialog('<h2>'+(k?'🌭 Kioskvakta':'🎓 Talenttreninga')+(info.avbrutt?'':' er ferdig')+'</h2>'+
+        (fikk.m||fikk.tp ? '<p class="stort">'+(fikk.m?'+'+fikk.m+' '+IK('mynt'):'')+(fikk.tp?' +'+fikk.tp+' '+IK('tp'):'')+'</p>' : '<p>Du fikk ingen belønning denne gangen. Prøv igjen!</p>')+
+        '<p>'+info.riktige+' av '+info.antall+' riktige.'+(bonusIgjen(id)?' Du har '+bonusIgjen(id)+' bonusoppgaver igjen før neste kamp.':' Nye bonusoppgaver kommer etter neste kamp.')+'</p>'+
+        (talent?'<p>'+IK('opp')+' Talentet <strong>'+esc(talent.navn)+'</strong> ble bedre og er nå '+talent.st+'.</p>':'')+
+        (info.merke?'<div class="o-ordkort seremoni"><div class="medalje"><span class="baand"></span><span class="skive">'+stasjon(info.merke.st).ik+'</span></div><h3>Nytt nivå!</h3><p>Du klarte <strong>«'+esc(info.merke.tekst)+'»</strong>.<br>Medaljen henger i pokalrommet.</p>'+(kap?'<p>©️ Kapteinen '+esc(kap.navn)+' ble bedre: styrke '+kap.st+'.</p>':'')+'</div>':'')+
+        '<div class="rad"><button data-a="lukk">Tilbake til '+(k?'kiosken':'akademiet')+'</button></div>');
+      if(info.merke) OPPG.si('Nytt nivå! Du har fått et nytt merke.');
+      tegnTopp();
+    });
+}
 function bygg(id){
   var n = S.anlegg[id], p = PRIS[id][n];
   if(n >= PRIS[id].length || S.mynter < p) return false;
@@ -550,11 +597,11 @@ var PANEL = {
         return spillerRad(s,'<button data-kjop="'+s.id+'"'+(full||S.mynter<p?' disabled':'')+'>Kjøp '+IK('mynt')+''+p+'</button>')}).join('') : '<p>Markedet er tomt. Spill en kamp, så kommer det nye spillere.</p>')+
       '<div class="del">'+byggRad('klubbhus')+'</div>';
   },
-  kiosk: function(){return '<p>Kiosken selger pølser og vafler på kampdag. Nå gir hver løst oppgave <strong>'+(OPPSETT.mynterPerOppgave+S.anlegg.kiosk)+' mynter</strong>.</p><div class="del">'+byggRad('kiosk')+'</div>'},
+  kiosk: function(){return '<p>Kiosken selger pølser og vafler på kampdag. Nå gir hver løst oppgave <strong>'+(OPPSETT.mynterPerOppgave+S.anlegg.kiosk)+' mynter</strong>.</p>'+bonusBoks('kiosk')+'<div class="del">'+byggRad('kiosk')+'</div>'},
   akademi: function(){
     var t = S.tropp.filter(function(s){return s.st<s.pot});
     return '<p>Talenter blir +1 bedre for hver '+[6,5,4,3][S.anlegg.akademi]+'. oppgave du løser, helt til de når toppen sin. Du finner nye talenter på markedet i klubbhuset.</p>'+
-      '<h3>Talentene dine</h3>'+(t.length?t.map(function(s){return spillerRad(s,'')}).join(''):'<p class="liten">Ingen talenter i troppen akkurat nå.</p>')+'<div class="del">'+byggRad('akademi')+'</div>';
+      bonusBoks('akademi')+'<h3>Talentene dine</h3>'+(t.length?t.map(function(s){return spillerRad(s,'')}).join(''):'<p class="liten">Ingen talenter i troppen akkurat nå.</p>')+'<div class="del">'+byggRad('akademi')+'</div>';
   },
   pokalrom: function(){
     var MND = ['jan','feb','mar','apr','mai','jun','jul','aug','sep','okt','nov','des'];
@@ -829,6 +876,7 @@ function klikk(e){
   if(d.bytt!==undefined){OPPG.byttUt(S, +d.bytt); return tegn()}
   if(d.a==='nullstill') return dialog('<h2>Nullstille alt?</h2><p>Klubben, spillerne og anlegget blir borte. Dette kan ikke angres.</p><div class="rad"><button class="rod" data-a="nullstill-ja">Ja, nullstill</button><button class="sek" data-a="lukk">Nei, behold</button></div>');
   if(d.a==='nullstill-ja'){try{localStorage.removeItem(NOKKEL)}catch(x){} S=null; apen=null; document.getElementById('panel').className=''; if(window.fokus3D) window.fokus3D(null); return oppsettDialog(true)}
+  if(d.bonus) return startBonus(d.bonus);
   if(d.stasjon){var st = stasjon(d.stasjon);
     return startOppgave(st, function(info){var b = belonning(st.id), klar = S.kampklar>=OPPSETT.oppgaverPerKamp;
       var neste = S.plan.filter(function(p){return !p.ok})[0], kap = S.tropp.filter(function(s){return s.kaptein})[0];

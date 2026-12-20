@@ -962,6 +962,120 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
   }
 
   /* =====================================================================
+     🌭 KIOSKVAKTA og 🎓 TALENTTRENINGA – bonusoppgaver i anleggene
+     Fem per treningsøkt i hvert anlegg (telleren ligger i verdenen, S.bonus).
+     Kiosken: regnestykker med penger – tilsammen, igjen, det dobbelte og halvparten.
+     Akademiet: gangetabellen og hoderegning på nivået eleven står på (teller for nivået).
+     Kioskoppgavene har faste varianter (frø), så alle kan være lest inn (lyd/ki-*.mp3).
+     ===================================================================== */
+  OPPG.BONUS = 5;
+  var KI_VAR = 10, KI_TYPER = ['tilsammen', 'igjen', 'dobbelt', 'halvparten'];
+  var VARER = [['pølse', 'pølser', '🌭'], ['vaffel', 'vafler', '🧇'], ['bolle', 'boller', '🥯'], ['iskrem', 'iskremer', '🍦'], ['sjokolade', 'sjokolader', '🍫'], ['kopp kakao', 'kopper kakao', '☕']];
+  function kiosk(stor, type, v) {
+    var kjr = Math.random; Math.random = fro((stor ? 7919 : 0) + KI_TYPER.indexOf(type) * 1013 + v * 31 + 3);
+    try {
+      var n1 = velg(NAVN), n2 = velg(NAVN.filter(function (x) { return x !== n1; }));
+      var v1 = velg(VARER), v2 = velg(VARER.filter(function (x) { return x !== v1; })), a, b, svar, tekst, hint, ik = v1[2];
+      var kr = function (x) { return x + ' kroner'; };
+      if (!stor) switch (type) {
+        case 'tilsammen':
+          do { a = mellom(6, 45); b = mellom(6, 45); } while (a % 10 + b % 10 < 10 || a + b > 99 || a % 10 === 0 || b % 10 === 0);
+          svar = a + b; ik = v1[2] + ' ' + v2[2];
+          tekst = 'En ' + v1[0] + ' koster ' + kr(a) + '. En ' + v2[0] + ' koster ' + kr(b) + '. ' + n1 + ' kjøper en ' + v1[0] + ' og en ' + v2[0] + '. Hvor mye koster det ' + B('tilsammen') + '?';
+          hint = 'Tilsammen betyr at vi legger sammen: ' + a + ' + ' + b + '. Ta tierne først, så enerne.'; break;
+        case 'igjen':
+          do { a = mellom(11, 89); } while (a % 10 === 0);
+          b = a < 50 ? 50 : 100; svar = b - a;
+          tekst = n1 + ' kjøper en ' + v1[0] + ' til ' + kr(a) + ' og betaler med ' + kr(b) + '. Hvor mye får ' + n1 + ' ' + B('igjen') + '?';
+          hint = 'Igjen betyr det som er til overs. Vi regner minus: ' + b + ' − ' + a + '.'; break;
+        case 'dobbelt':
+          a = mellom(6, 45); svar = 2 * a; ik = v1[2] + ' ' + v1[2];
+          tekst = 'En ' + v1[0] + ' koster ' + kr(a) + '. ' + n1 + ' kjøper to ' + v1[1] + '. Det koster ' + B('det dobbelte') + '. Hvor mye må ' + n1 + ' betale?';
+          hint = 'Det dobbelte er to ganger så mye: ' + a + ' + ' + a + '.'; break;
+        default:
+          a = 2 * mellom(6, 49); svar = a / 2; ik = '🍿';
+          tekst = n1 + ' og ' + n2 + ' kjøper en stor pose popkorn til ' + kr(a) + '. De deler likt, og hver betaler ' + B('halvparten') + '. Hvor mye betaler hver?';
+          hint = 'Halvparten betyr to like store deler. Hvilket tall pluss det samme tallet blir ' + a + '?'; break;
+      }
+      else switch (type) {
+        case 'tilsammen':
+          do { a = mellom(120, 680); b = mellom(105, 480); } while (a + b > 999 || !mente(a, b) || a % 10 === 0 || b % 10 === 0);
+          svar = a + b; ik = '🌭 🥤';
+          tekst = 'Laget handler til kampdagen. Pølsene koster ' + kr(a) + ', og brusen koster ' + kr(b) + '. Hvor mye koster det ' + B('tilsammen') + '?';
+          hint = 'Tilsammen betyr pluss: ' + a + ' + ' + b + '. Still opp og ta enerne først.'; break;
+        case 'igjen':
+          do { a = mellom(300, 999); b = mellom(101, 899); } while (b >= a || !laan(a, b) || a % 10 === 0);
+          svar = a - b; ik = '💰';
+          tekst = 'Det er ' + kr(a) + ' i kassa i kiosken. Treneren tar ut ' + kr(b) + ' til nye baller. Hvor mange kroner er ' + B('igjen') + ' i kassa?';
+          hint = 'Igjen betyr minus: ' + a + ' − ' + b + '. Still opp og ta enerne først.'; break;
+        case 'dobbelt':
+          do { a = mellom(105, 480); } while (a % 10 === 0);
+          svar = 2 * a; ik = '🧇';
+          tekst = 'På lørdag solgte kiosken vafler for ' + kr(a) + '. På søndag solgte kiosken for ' + B('det dobbelte') + '. Hvor mye solgte kiosken for på søndag?';
+          hint = 'Det dobbelte er to ganger så mye: ' + a + ' + ' + a + '.'; break;
+        default:
+          a = 2 * mellom(100, 499); svar = a / 2; ik = '👕';
+          tekst = 'Kiosken tjente ' + kr(a) + ' på cupen. ' + B('Halvparten') + ' skal brukes på nye drakter. Hvor mye er halvparten?';
+          hint = 'Halvparten betyr to like store deler. Del hundrerne, tierne og enerne hver for seg.'; break;
+      }
+    } finally { Math.random = kjr; }
+    return { vis: '<span class="o-varer" aria-hidden="true">' + ik + '</span> ' + tekst, lang: true, les: tekst, svar: svar, hint: hint, type: type };
+  }
+  OPPG._kiosk = kiosk; OPPG.KI = { VAR: KI_VAR, TYPER: KI_TYPER };
+
+  /* Rammen og runden for bonusoppgavene. tittel = {navn, ik, under} fra verdenen.
+     belonn(riktig) kalles etter hver oppgave og gir tilbake en kort tekst (f.eks. «+9 mynter»). */
+  function bonusRunde(type, tittel, antall, belonn) {
+    var S = NA.S, nr = 0, feil = [], merke = null, riktige = 0, stor = (S.ferd.skudd ? S.ferd.skudd.niv : 0) >= 4;
+    $('lag').innerHTML = '<div class="overlegg"><div class="dialog oppg" role="dialog" aria-modal="true" aria-label="' + esc(tittel.navn) + '">' +
+      '<div class="o-topp"><span class="o-ik" aria-hidden="true">' + tittel.ik + '</span><span class="o-tittel"><b>' + esc(tittel.navn) + '</b><small>' + esc(tittel.under) + '</small></span>' +
+      '<button class="sek o-lukk" data-o="avbryt" aria-label="Avbryt og gå tilbake">✕</button></div>' +
+      '<div id="oProg" class="o-prog"></div><div id="oInn"></div></div></div>';
+    $('lag').querySelector('[data-o="avbryt"]').onclick = function () { stille(); var cb = NA && NA.ferdig; NA = null; if (cb) cb({ bonus: type, antall: nr, riktige: riktige, merke: merke, avbrutt: true }); };
+    var typer = bland(KI_TYPER), av = (S.innst && S.innst.av) || {};
+    var neste = function () {
+      if (nr >= antall) return ferdigMed({ bonus: type, antall: nr, riktige: riktige, merke: merke });
+      var id = null, niv = 0, o, forsok = 0;
+      if (type === 'kiosk') o = kiosk(stor, typer[nr % typer.length], rnd(KI_VAR));
+      else {
+        id = nr % 2 ? 'pasning' : 'keeper';
+        if (av[id] && !av[id === 'keeper' ? 'pasning' : 'keeper']) id = id === 'keeper' ? 'pasning' : 'keeper';
+        niv = velgNiv(S, id); o = id === 'keeper' ? keeper(niv, S.ferd.keeper) : pasning(niv);
+      }
+      prog(antall, nr, feil);
+      var inn = $('oInn');
+      inn.innerHTML = '<div class="o-oppg"><div class="o-rad"><div class="o-sporsmal ' + (o.lang ? 'lang' : '') + '">' + o.vis + '</div>' + lesKnapp(o.les) + '</div>' +
+        '<div id="oHjelp" class="o-hjelp"></div></div><div id="oTast"></div>' +
+        '<div class="rad o-under"><button class="sek" id="oVis">💡 Vis meg</button><span class="liten" id="oMld" role="status"></span></div>';
+      koblLes(inn);
+      $('oVis').onclick = function () { $('oHjelp').innerHTML = o.hint; $('oHjelp').classList.add('apen'); si(o.hintLes || $('oHjelp').innerText); };
+      autoLes(S, o.les);
+      var ferdig = function (riktig, lost, tekst, vent) {   // riktig = løst på første forsøk
+        if (id) { var m = registrer(S, id, niv, riktig); if (m) merke = m; }
+        if (lost) riktige++;
+        feil[nr] = !riktig; nr++;
+        var gav = belonn(riktig, lost) || '';
+        lagre(); prog(antall, nr, feil);
+        $('oMld').innerHTML = tekst + (gav ? ' <b class="o-gav">' + gav + '</b>' : '');
+        $('oTast').querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+        setTimeout(neste, vent);
+      };
+      svarfelt($('oTast'), function (v, tom) {
+        if (v === o.svar) return ferdig(forsok === 0, true, '<b class="ok">' + velg(type === 'kiosk' ? ['Riktig! 🌭', 'Flott, kunden er fornøyd!', 'Riktig pris!'] : ['Riktig! 🎓', 'Flott!', 'Supert!']) + '</b>', 1100);
+        forsok++; tom();
+        if (forsok === 1) { $('oMld').innerHTML = '<b class="nei">Ikke helt. Prøv igjen!</b>'; $('oHjelp').innerHTML = o.hint; $('oHjelp').classList.add('apen'); }
+        else { si('Svaret er ' + o.svar); ferdig(false, false, '<b class="nei">Svaret er ' + o.svar + '.</b>', 2600); }
+      });
+    };
+    neste();
+  }
+  OPPG.bonus = function (type, S, tittel, antall, belonn, ferdig) {
+    OPPG.init(S);
+    NA = { id: 'bonus-' + type, S: S, ferdig: ferdig };
+    bonusRunde(type, tittel, antall, belonn);
+  };
+
+  /* =====================================================================
      START – kalles fra verdenen
      ===================================================================== */
   OPPG.start = function (id, S, ferdig) {

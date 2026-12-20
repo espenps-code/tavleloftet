@@ -8559,5 +8559,789 @@
   "nokkel": "finn arbeidsarket med bilde nummer tjue skriv fem setninger som begynner med jeg ser husk stor j og punktum gi arket til læreren og trykk på send til læreren",
   "vis": "Finn arbeidsarket med bilde nummer tjue. Skriv fem setninger som begynner med «Jeg ser». Husk stor J og punktum. Gi arket til læreren, og trykk på «Send til læreren».",
   "manus": "Finn arbeidsarke med bilde nummer tjue. Skriv fem setninger som begynner med «Jeg ser». Husk stor bokstav først, og punktum til slutt. Gi arke til læreren, og trykk på «Send til læreren»."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-01.mp3",
+  "nokkel": "en bolle koster 36 kroner en pølse koster 25 kroner selma kjøper en bolle og en pølse hvor mye koster det tilsammen",
+  "vis": "En bolle koster 36 kroner. En pølse koster 25 kroner. Selma kjøper en bolle og en pølse. Hvor mye koster det tilsammen?",
+  "manus": "En bolle koster trettiseks kroner. En pølse koster tjuefem kroner. Selma kjøper en bolle og en pølse. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-02.mp3",
+  "nokkel": "en pølse koster 14 kroner en bolle koster 18 kroner tuva kjøper en pølse og en bolle hvor mye koster det tilsammen",
+  "vis": "En pølse koster 14 kroner. En bolle koster 18 kroner. Tuva kjøper en pølse og en bolle. Hvor mye koster det tilsammen?",
+  "manus": "En pølse koster fjorten kroner. En bolle koster atten kroner. Tuva kjøper en pølse og en bolle. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-03.mp3",
+  "nokkel": "en iskrem koster 19 kroner en sjokolade koster 14 kroner sara kjøper en iskrem og en sjokolade hvor mye koster det tilsammen",
+  "vis": "En iskrem koster 19 kroner. En sjokolade koster 14 kroner. Sara kjøper en iskrem og en sjokolade. Hvor mye koster det tilsammen?",
+  "manus": "En iskrem koster nitten kroner. En sjokolade koster fjorten kroner. Sara kjøper en iskrem og en sjokolade. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-04.mp3",
+  "nokkel": "en vaffel koster 37 kroner en kopp kakao koster 36 kroner emil kjøper en vaffel og en kopp kakao hvor mye koster det tilsammen",
+  "vis": "En vaffel koster 37 kroner. En kopp kakao koster 36 kroner. Emil kjøper en vaffel og en kopp kakao. Hvor mye koster det tilsammen?",
+  "manus": "En vaffel koster trettisju kroner. En kopp kakao koster trettiseks kroner. Emil kjøper en vaffel og en kopp kakao. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-05.mp3",
+  "nokkel": "en kopp kakao koster 37 kroner en bolle koster 25 kroner ida kjøper en kopp kakao og en bolle hvor mye koster det tilsammen",
+  "vis": "En kopp kakao koster 37 kroner. En bolle koster 25 kroner. Ida kjøper en kopp kakao og en bolle. Hvor mye koster det tilsammen?",
+  "manus": "En kopp kakao koster trettisju kroner. En bolle koster tjuefem kroner. Ida kjøper en kopp kakao og en bolle. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-06.mp3",
+  "nokkel": "en kopp kakao koster 29 kroner en bolle koster 29 kroner emil kjøper en kopp kakao og en bolle hvor mye koster det tilsammen",
+  "vis": "En kopp kakao koster 29 kroner. En bolle koster 29 kroner. Emil kjøper en kopp kakao og en bolle. Hvor mye koster det tilsammen?",
+  "manus": "En kopp kakao koster tjueni kroner. En bolle koster tjueni kroner. Emil kjøper en kopp kakao og en bolle. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-07.mp3",
+  "nokkel": "en kopp kakao koster 28 kroner en vaffel koster 27 kroner emil kjøper en kopp kakao og en vaffel hvor mye koster det tilsammen",
+  "vis": "En kopp kakao koster 28 kroner. En vaffel koster 27 kroner. Emil kjøper en kopp kakao og en vaffel. Hvor mye koster det tilsammen?",
+  "manus": "En kopp kakao koster tjueåtte kroner. En vaffel koster tjuesju kroner. Emil kjøper en kopp kakao og en vaffel. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-08.mp3",
+  "nokkel": "en bolle koster 16 kroner en kopp kakao koster 36 kroner nora kjøper en bolle og en kopp kakao hvor mye koster det tilsammen",
+  "vis": "En bolle koster 16 kroner. En kopp kakao koster 36 kroner. Nora kjøper en bolle og en kopp kakao. Hvor mye koster det tilsammen?",
+  "manus": "En bolle koster seksten kroner. En kopp kakao koster trettiseks kroner. Nora kjøper en bolle og en kopp kakao. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-09.mp3",
+  "nokkel": "en iskrem koster 7 kroner en kopp kakao koster 7 kroner oskar kjøper en iskrem og en kopp kakao hvor mye koster det tilsammen",
+  "vis": "En iskrem koster 7 kroner. En kopp kakao koster 7 kroner. Oskar kjøper en iskrem og en kopp kakao. Hvor mye koster det tilsammen?",
+  "manus": "En iskrem koster sju kroner. En kopp kakao koster sju kroner. Oskar kjøper en iskrem og en kopp kakao. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-tilsammen-10.mp3",
+  "nokkel": "en kopp kakao koster 18 kroner en pølse koster 8 kroner thea kjøper en kopp kakao og en pølse hvor mye koster det tilsammen",
+  "vis": "En kopp kakao koster 18 kroner. En pølse koster 8 kroner. Thea kjøper en kopp kakao og en pølse. Hvor mye koster det tilsammen?",
+  "manus": "En kopp kakao koster atten kroner. En pølse koster åtte kroner. Thea kjøper en kopp kakao og en pølse. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-01.mp3",
+  "nokkel": "vilde kjøper en vaffel til 33 kroner og betaler med 50 kroner hvor mye får vilde igjen",
+  "vis": "Vilde kjøper en vaffel til 33 kroner og betaler med 50 kroner. Hvor mye får Vilde igjen?",
+  "manus": "Vilde kjøper en vaffel til trettitre kroner og betaler med femti kroner. Hvor mye får Vilde igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-02.mp3",
+  "nokkel": "ella kjøper en iskrem til 77 kroner og betaler med 100 kroner hvor mye får ella igjen",
+  "vis": "Ella kjøper en iskrem til 77 kroner og betaler med 100 kroner. Hvor mye får Ella igjen?",
+  "manus": "Ella kjøper en iskrem til syttisju kroner og betaler med hundre kroner. Hvor mye får Ella igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-03.mp3",
+  "nokkel": "isak kjøper en pølse til 51 kroner og betaler med 100 kroner hvor mye får isak igjen",
+  "vis": "Isak kjøper en pølse til 51 kroner og betaler med 100 kroner. Hvor mye får Isak igjen?",
+  "manus": "Isak kjøper en pølse til femtien kroner og betaler med hundre kroner. Hvor mye får Isak igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-04.mp3",
+  "nokkel": "nora kjøper en bolle til 81 kroner og betaler med 100 kroner hvor mye får nora igjen",
+  "vis": "Nora kjøper en bolle til 81 kroner og betaler med 100 kroner. Hvor mye får Nora igjen?",
+  "manus": "Nora kjøper en bolle til åttien kroner og betaler med hundre kroner. Hvor mye får Nora igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-05.mp3",
+  "nokkel": "mats kjøper en kopp kakao til 84 kroner og betaler med 100 kroner hvor mye får mats igjen",
+  "vis": "Mats kjøper en kopp kakao til 84 kroner og betaler med 100 kroner. Hvor mye får Mats igjen?",
+  "manus": "Mats kjøper en kopp kakao til åttifire kroner og betaler med hundre kroner. Hvor mye får Mats igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-06.mp3",
+  "nokkel": "aisha kjøper en sjokolade til 79 kroner og betaler med 100 kroner hvor mye får aisha igjen",
+  "vis": "Aisha kjøper en sjokolade til 79 kroner og betaler med 100 kroner. Hvor mye får Aisha igjen?",
+  "manus": "Aisha kjøper en sjokolade til syttini kroner og betaler med hundre kroner. Hvor mye får Aisha igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-07.mp3",
+  "nokkel": "aisha kjøper en pølse til 21 kroner og betaler med 50 kroner hvor mye får aisha igjen",
+  "vis": "Aisha kjøper en pølse til 21 kroner og betaler med 50 kroner. Hvor mye får Aisha igjen?",
+  "manus": "Aisha kjøper en pølse til tjueen kroner og betaler med femti kroner. Hvor mye får Aisha igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-08.mp3",
+  "nokkel": "ella kjøper en iskrem til 49 kroner og betaler med 50 kroner hvor mye får ella igjen",
+  "vis": "Ella kjøper en iskrem til 49 kroner og betaler med 50 kroner. Hvor mye får Ella igjen?",
+  "manus": "Ella kjøper en iskrem til førtini kroner og betaler med femti kroner. Hvor mye får Ella igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-09.mp3",
+  "nokkel": "selma kjøper en pølse til 17 kroner og betaler med 50 kroner hvor mye får selma igjen",
+  "vis": "Selma kjøper en pølse til 17 kroner og betaler med 50 kroner. Hvor mye får Selma igjen?",
+  "manus": "Selma kjøper en pølse til sytten kroner og betaler med femti kroner. Hvor mye får Selma igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-igjen-10.mp3",
+  "nokkel": "nora kjøper en vaffel til 34 kroner og betaler med 50 kroner hvor mye får nora igjen",
+  "vis": "Nora kjøper en vaffel til 34 kroner og betaler med 50 kroner. Hvor mye får Nora igjen?",
+  "manus": "Nora kjøper en vaffel til trettifire kroner og betaler med femti kroner. Hvor mye får Nora igjen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-01.mp3",
+  "nokkel": "en pølse koster 31 kroner thea kjøper to pølser det koster det dobbelte hvor mye må thea betale",
+  "vis": "En pølse koster 31 kroner. Thea kjøper to pølser. Det koster det dobbelte. Hvor mye må Thea betale?",
+  "manus": "En pølse koster trettien kroner. Thea kjøper to pølser. Det koster det dobbelte. Hvor mye må Thea betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-02.mp3",
+  "nokkel": "en iskrem koster 31 kroner jonas kjøper to iskremer det koster det dobbelte hvor mye må jonas betale",
+  "vis": "En iskrem koster 31 kroner. Jonas kjøper to iskremer. Det koster det dobbelte. Hvor mye må Jonas betale?",
+  "manus": "En iskrem koster trettien kroner. Jonas kjøper to iskremer. Det koster det dobbelte. Hvor mye må Jonas betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-03.mp3",
+  "nokkel": "en pølse koster 20 kroner amir kjøper to pølser det koster det dobbelte hvor mye må amir betale",
+  "vis": "En pølse koster 20 kroner. Amir kjøper to pølser. Det koster det dobbelte. Hvor mye må Amir betale?",
+  "manus": "En pølse koster tjue kroner. Amir kjøper to pølser. Det koster det dobbelte. Hvor mye må Amir betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-04.mp3",
+  "nokkel": "en bolle koster 40 kroner elias kjøper to boller det koster det dobbelte hvor mye må elias betale",
+  "vis": "En bolle koster 40 kroner. Elias kjøper to boller. Det koster det dobbelte. Hvor mye må Elias betale?",
+  "manus": "En bolle koster førti kroner. Elias kjøper to boller. Det koster det dobbelte. Hvor mye må Elias betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-05.mp3",
+  "nokkel": "en vaffel koster 27 kroner aisha kjøper to vafler det koster det dobbelte hvor mye må aisha betale",
+  "vis": "En vaffel koster 27 kroner. Aisha kjøper to vafler. Det koster det dobbelte. Hvor mye må Aisha betale?",
+  "manus": "En vaffel koster tjuesju kroner. Aisha kjøper to vafler. Det koster det dobbelte. Hvor mye må Aisha betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-06.mp3",
+  "nokkel": "en iskrem koster 36 kroner noah kjøper to iskremer det koster det dobbelte hvor mye må noah betale",
+  "vis": "En iskrem koster 36 kroner. Noah kjøper to iskremer. Det koster det dobbelte. Hvor mye må Noah betale?",
+  "manus": "En iskrem koster trettiseks kroner. Noah kjøper to iskremer. Det koster det dobbelte. Hvor mye må Noah betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-07.mp3",
+  "nokkel": "en kopp kakao koster 24 kroner nora kjøper to kopper kakao det koster det dobbelte hvor mye må nora betale",
+  "vis": "En kopp kakao koster 24 kroner. Nora kjøper to kopper kakao. Det koster det dobbelte. Hvor mye må Nora betale?",
+  "manus": "En kopp kakao koster tjuefire kroner. Nora kjøper to kopper kakao. Det koster det dobbelte. Hvor mye må Nora betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-08.mp3",
+  "nokkel": "en kopp kakao koster 23 kroner maja kjøper to kopper kakao det koster det dobbelte hvor mye må maja betale",
+  "vis": "En kopp kakao koster 23 kroner. Maja kjøper to kopper kakao. Det koster det dobbelte. Hvor mye må Maja betale?",
+  "manus": "En kopp kakao koster tjuetre kroner. Maja kjøper to kopper kakao. Det koster det dobbelte. Hvor mye må Maja betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-09.mp3",
+  "nokkel": "en kopp kakao koster 33 kroner nora kjøper to kopper kakao det koster det dobbelte hvor mye må nora betale",
+  "vis": "En kopp kakao koster 33 kroner. Nora kjøper to kopper kakao. Det koster det dobbelte. Hvor mye må Nora betale?",
+  "manus": "En kopp kakao koster trettitre kroner. Nora kjøper to kopper kakao. Det koster det dobbelte. Hvor mye må Nora betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-dobbelt-10.mp3",
+  "nokkel": "en pølse koster 11 kroner nora kjøper to pølser det koster det dobbelte hvor mye må nora betale",
+  "vis": "En pølse koster 11 kroner. Nora kjøper to pølser. Det koster det dobbelte. Hvor mye må Nora betale?",
+  "manus": "En pølse koster elleve kroner. Nora kjøper to pølser. Det koster det dobbelte. Hvor mye må Nora betale?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-01.mp3",
+  "nokkel": "elias og maja kjøper en stor pose popkorn til 76 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Elias og Maja kjøper en stor pose popkorn til 76 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Elias og Maja kjøper en stor pose popkorn til syttiseks kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-02.mp3",
+  "nokkel": "amir og sander kjøper en stor pose popkorn til 72 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Amir og Sander kjøper en stor pose popkorn til 72 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Amir og Sander kjøper en stor pose popkorn til syttito kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-03.mp3",
+  "nokkel": "nora og jonas kjøper en stor pose popkorn til 16 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Nora og Jonas kjøper en stor pose popkorn til 16 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Nora og Jonas kjøper en stor pose popkorn til seksten kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-04.mp3",
+  "nokkel": "maja og thea kjøper en stor pose popkorn til 88 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Maja og Thea kjøper en stor pose popkorn til 88 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Maja og Thea kjøper en stor pose popkorn til åttiåtte kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-05.mp3",
+  "nokkel": "maja og amir kjøper en stor pose popkorn til 38 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Maja og Amir kjøper en stor pose popkorn til 38 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Maja og Amir kjøper en stor pose popkorn til trettiåtte kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-06.mp3",
+  "nokkel": "nora og selma kjøper en stor pose popkorn til 56 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Nora og Selma kjøper en stor pose popkorn til 56 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Nora og Selma kjøper en stor pose popkorn til femtiseks kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-07.mp3",
+  "nokkel": "emil og noah kjøper en stor pose popkorn til 56 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Emil og Noah kjøper en stor pose popkorn til 56 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Emil og Noah kjøper en stor pose popkorn til femtiseks kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-08.mp3",
+  "nokkel": "elias og isak kjøper en stor pose popkorn til 52 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Elias og Isak kjøper en stor pose popkorn til 52 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Elias og Isak kjøper en stor pose popkorn til femtito kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-09.mp3",
+  "nokkel": "amir og vilde kjøper en stor pose popkorn til 76 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Amir og Vilde kjøper en stor pose popkorn til 76 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Amir og Vilde kjøper en stor pose popkorn til syttiseks kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-liten-halvparten-10.mp3",
+  "nokkel": "jonas og tuva kjøper en stor pose popkorn til 64 kroner de deler likt og hver betaler halvparten hvor mye betaler hver",
+  "vis": "Jonas og Tuva kjøper en stor pose popkorn til 64 kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?",
+  "manus": "Jonas og Tuva kjøper en stor pose popkorn til sekstifire kroner. De deler likt, og hver betaler halvparten. Hvor mye betaler hver?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-01.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 457 kroner og brusen koster 118 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 457 kroner, og brusen koster 118 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster fire hundre og femtisju kroner, og brusen koster hundre og atten kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-575.mp3",
+  "nokkel": "svaret er 575",
+  "vis": "Svaret er 575",
+  "manus": "Svar'e er fem hundre og syttifem."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-02.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 471 kroner og brusen koster 385 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 471 kroner, og brusen koster 385 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster fire hundre og syttien kroner, og brusen koster tre hundre og åttifem kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-856.mp3",
+  "nokkel": "svaret er 856",
+  "vis": "Svaret er 856",
+  "manus": "Svar'e er åtte hundre og femtiseks."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-03.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 338 kroner og brusen koster 149 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 338 kroner, og brusen koster 149 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster tre hundre og trettiåtte kroner, og brusen koster hundre og førtini kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-487.mp3",
+  "nokkel": "svaret er 487",
+  "vis": "Svaret er 487",
+  "manus": "Svar'e er fire hundre og åttisju."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-04.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 629 kroner og brusen koster 221 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 629 kroner, og brusen koster 221 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster seks hundre og tjueni kroner, og brusen koster to hundre og tjueen kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-05.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 314 kroner og brusen koster 207 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 314 kroner, og brusen koster 207 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster tre hundre og fjorten kroner, og brusen koster to hundre og sju kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-521.mp3",
+  "nokkel": "svaret er 521",
+  "vis": "Svaret er 521",
+  "manus": "Svar'e er fem hundre og tjueen."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-06.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 387 kroner og brusen koster 119 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 387 kroner, og brusen koster 119 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster tre hundre og åttisju kroner, og brusen koster hundre og nitten kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-506.mp3",
+  "nokkel": "svaret er 506",
+  "vis": "Svaret er 506",
+  "manus": "Svar'e er fem hundre og seks."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-07.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 469 kroner og brusen koster 105 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 469 kroner, og brusen koster 105 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster fire hundre og sekstini kroner, og brusen koster hundre og fem kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-574.mp3",
+  "nokkel": "svaret er 574",
+  "vis": "Svaret er 574",
+  "manus": "Svar'e er fem hundre og syttifire."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-08.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 356 kroner og brusen koster 144 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 356 kroner, og brusen koster 144 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster tre hundre og femtiseks kroner, og brusen koster hundre og førtifire kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-09.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 353 kroner og brusen koster 447 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 353 kroner, og brusen koster 447 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster tre hundre og femtitre kroner, og brusen koster fire hundre og førtisju kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-tilsammen-10.mp3",
+  "nokkel": "laget handler til kampdagen pølsene koster 182 kroner og brusen koster 353 kroner hvor mye koster det tilsammen",
+  "vis": "Laget handler til kampdagen. Pølsene koster 182 kroner, og brusen koster 353 kroner. Hvor mye koster det tilsammen?",
+  "manus": "Laget handler til kampdagen. Pølsene koster hundre og åttito kroner, og brusen koster tre hundre og femtitre kroner. Hvor mye koster det tilsammen?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-535.mp3",
+  "nokkel": "svaret er 535",
+  "vis": "Svaret er 535",
+  "manus": "Svar'e er fem hundre og trettifem."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-01.mp3",
+  "nokkel": "det er 719 kroner i kassa i kiosken treneren tar ut 549 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 719 kroner i kassa i kiosken. Treneren tar ut 549 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er sju hundre og nitten kroner i kassa i kiosken. Treneren tar ut fem hundre og førtini kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-02.mp3",
+  "nokkel": "det er 602 kroner i kassa i kiosken treneren tar ut 478 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 602 kroner i kassa i kiosken. Treneren tar ut 478 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er seks hundre og to kroner i kassa i kiosken. Treneren tar ut fire hundre og syttiåtte kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-124.mp3",
+  "nokkel": "svaret er 124",
+  "vis": "Svaret er 124",
+  "manus": "Svar'e er hundre og tjuefire."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-03.mp3",
+  "nokkel": "det er 886 kroner i kassa i kiosken treneren tar ut 769 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 886 kroner i kassa i kiosken. Treneren tar ut 769 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er åtte hundre og åttiseks kroner i kassa i kiosken. Treneren tar ut sju hundre og sekstini kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-117.mp3",
+  "nokkel": "svaret er 117",
+  "vis": "Svaret er 117",
+  "manus": "Svar'e er hundre og sytten."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-04.mp3",
+  "nokkel": "det er 834 kroner i kassa i kiosken treneren tar ut 417 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 834 kroner i kassa i kiosken. Treneren tar ut 417 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er åtte hundre og trettifire kroner i kassa i kiosken. Treneren tar ut fire hundre og sytten kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-417.mp3",
+  "nokkel": "svaret er 417",
+  "vis": "Svaret er 417",
+  "manus": "Svar'e er fire hundre og sytten."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-05.mp3",
+  "nokkel": "det er 573 kroner i kassa i kiosken treneren tar ut 184 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 573 kroner i kassa i kiosken. Treneren tar ut 184 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er fem hundre og syttitre kroner i kassa i kiosken. Treneren tar ut hundre og åttifire kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-389.mp3",
+  "nokkel": "svaret er 389",
+  "vis": "Svaret er 389",
+  "manus": "Svar'e er tre hundre og åttini."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-06.mp3",
+  "nokkel": "det er 488 kroner i kassa i kiosken treneren tar ut 359 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 488 kroner i kassa i kiosken. Treneren tar ut 359 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er fire hundre og åttiåtte kroner i kassa i kiosken. Treneren tar ut tre hundre og femtini kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-129.mp3",
+  "nokkel": "svaret er 129",
+  "vis": "Svaret er 129",
+  "manus": "Svar'e er hundre og tjueni."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-07.mp3",
+  "nokkel": "det er 801 kroner i kassa i kiosken treneren tar ut 423 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 801 kroner i kassa i kiosken. Treneren tar ut 423 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er åtte hundre og en kroner i kassa i kiosken. Treneren tar ut fire hundre og tjuetre kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-378.mp3",
+  "nokkel": "svaret er 378",
+  "vis": "Svaret er 378",
+  "manus": "Svar'e er tre hundre og syttiåtte."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-08.mp3",
+  "nokkel": "det er 584 kroner i kassa i kiosken treneren tar ut 565 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 584 kroner i kassa i kiosken. Treneren tar ut 565 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er fem hundre og åttifire kroner i kassa i kiosken. Treneren tar ut fem hundre og sekstifem kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-09.mp3",
+  "nokkel": "det er 518 kroner i kassa i kiosken treneren tar ut 289 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 518 kroner i kassa i kiosken. Treneren tar ut 289 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er fem hundre og atten kroner i kassa i kiosken. Treneren tar ut to hundre og åttini kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-229.mp3",
+  "nokkel": "svaret er 229",
+  "vis": "Svaret er 229",
+  "manus": "Svar'e er to hundre og tjueni."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-igjen-10.mp3",
+  "nokkel": "det er 693 kroner i kassa i kiosken treneren tar ut 425 kroner til nye baller hvor mange kroner er igjen i kassa",
+  "vis": "Det er 693 kroner i kassa i kiosken. Treneren tar ut 425 kroner til nye baller. Hvor mange kroner er igjen i kassa?",
+  "manus": "Det er seks hundre og nittitre kroner i kassa i kiosken. Treneren tar ut fire hundre og tjuefem kroner til nye baller. Hvor mange kroner er igjen i kassa?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-268.mp3",
+  "nokkel": "svaret er 268",
+  "vis": "Svaret er 268",
+  "manus": "Svar'e er to hundre og sekstiåtte."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-01.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 439 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 439 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for fire hundre og trettini kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-878.mp3",
+  "nokkel": "svaret er 878",
+  "vis": "Svaret er 878",
+  "manus": "Svar'e er åtte hundre og syttiåtte."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-02.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 107 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 107 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for hundre og sju kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-214.mp3",
+  "nokkel": "svaret er 214",
+  "vis": "Svaret er 214",
+  "manus": "Svar'e er to hundre og fjorten."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-03.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 435 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 435 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for fire hundre og trettifem kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-04.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 109 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 109 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for hundre og ni kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-218.mp3",
+  "nokkel": "svaret er 218",
+  "vis": "Svaret er 218",
+  "manus": "Svar'e er to hundre og atten."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-05.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 364 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 364 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for tre hundre og sekstifire kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-728.mp3",
+  "nokkel": "svaret er 728",
+  "vis": "Svaret er 728",
+  "manus": "Svar'e er sju hundre og tjueåtte."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-06.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 436 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 436 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for fire hundre og trettiseks kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-872.mp3",
+  "nokkel": "svaret er 872",
+  "vis": "Svaret er 872",
+  "manus": "Svar'e er åtte hundre og syttito."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-07.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 209 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 209 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for to hundre og ni kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-418.mp3",
+  "nokkel": "svaret er 418",
+  "vis": "Svaret er 418",
+  "manus": "Svar'e er fire hundre og atten."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-08.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 318 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 318 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for tre hundre og atten kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-636.mp3",
+  "nokkel": "svaret er 636",
+  "vis": "Svaret er 636",
+  "manus": "Svar'e er seks hundre og trettiseks."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-09.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 176 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 176 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for hundre og syttiseks kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-352.mp3",
+  "nokkel": "svaret er 352",
+  "vis": "Svaret er 352",
+  "manus": "Svar'e er tre hundre og femtito."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-dobbelt-10.mp3",
+  "nokkel": "på lørdag solgte kiosken vafler for 356 kroner på søndag solgte kiosken for det dobbelte hvor mye solgte kiosken for på søndag",
+  "vis": "På lørdag solgte kiosken vafler for 356 kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?",
+  "manus": "På lørdag solgte kiosken vafler for tre hundre og femtiseks kroner. På søndag solgte kiosken for det dobbelte. Hvor mye solgte kiosken for på søndag?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-712.mp3",
+  "nokkel": "svaret er 712",
+  "vis": "Svaret er 712",
+  "manus": "Svar'e er sju hundre og tolv."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-01.mp3",
+  "nokkel": "kiosken tjente 418 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 418 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente fire hundre og atten kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-209.mp3",
+  "nokkel": "svaret er 209",
+  "vis": "Svaret er 209",
+  "manus": "Svar'e er to hundre og ni."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-02.mp3",
+  "nokkel": "kiosken tjente 810 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 810 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente åtte hundre og ti kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-03.mp3",
+  "nokkel": "kiosken tjente 500 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 500 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente fem hundre kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-04.mp3",
+  "nokkel": "kiosken tjente 978 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 978 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente ni hundre og syttiåtte kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-489.mp3",
+  "nokkel": "svaret er 489",
+  "vis": "Svaret er 489",
+  "manus": "Svar'e er fire hundre og åttini."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-05.mp3",
+  "nokkel": "kiosken tjente 502 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 502 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente fem hundre og to kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-251.mp3",
+  "nokkel": "svaret er 251",
+  "vis": "Svaret er 251",
+  "manus": "Svar'e er to hundre og femtien."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-06.mp3",
+  "nokkel": "kiosken tjente 472 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 472 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente fire hundre og syttito kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-236.mp3",
+  "nokkel": "svaret er 236",
+  "vis": "Svaret er 236",
+  "manus": "Svar'e er to hundre og trettiseks."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-07.mp3",
+  "nokkel": "kiosken tjente 454 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 454 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente fire hundre og femtifire kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-227.mp3",
+  "nokkel": "svaret er 227",
+  "vis": "Svaret er 227",
+  "manus": "Svar'e er to hundre og tjuesju."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-08.mp3",
+  "nokkel": "kiosken tjente 316 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 316 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente tre hundre og seksten kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-158.mp3",
+  "nokkel": "svaret er 158",
+  "vis": "Svaret er 158",
+  "manus": "Svar'e er hundre og femtiåtte."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-09.mp3",
+  "nokkel": "kiosken tjente 294 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 294 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente to hundre og nittifire kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-147.mp3",
+  "nokkel": "svaret er 147",
+  "vis": "Svaret er 147",
+  "manus": "Svar'e er hundre og førtisju."
+ },
+ {
+  "gruppe": "Kioskvakta",
+  "fil": "ki-stor-halvparten-10.mp3",
+  "nokkel": "kiosken tjente 802 kroner på cupen halvparten skal brukes på nye drakter hvor mye er halvparten",
+  "vis": "Kiosken tjente 802 kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?",
+  "manus": "Kiosken tjente åtte hundre og to kroner på cupen. Halvparten skal brukes på nye drakter. Hvor mye er halvparten?"
+ },
+ {
+  "gruppe": "Svaret er",
+  "fil": "svar-401.mp3",
+  "nokkel": "svaret er 401",
+  "vis": "Svaret er 401",
+  "manus": "Svar'e er fire hundre og en."
  }
 ]
