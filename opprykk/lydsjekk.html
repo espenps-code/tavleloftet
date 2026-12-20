@@ -37,7 +37,12 @@ function visFeil() {
   document.getElementById('ant').textContent = L.length + ' klipp · ' + f.length + ' merket feil';
 }
 fetch('lyd-manus.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-  L = d; var h = '', g = null;
+  var bare = new URLSearchParams(location.search).get('gruppe');
+  L = bare ? d.filter(function (x) { return x.gruppe === bare; }) : d; var h = '', g = null;
+  if (bare) {
+    document.querySelector('h1').textContent = 'Lydsjekk – ' + bare;
+    document.querySelector('.boks').innerHTML = 'Her er bare klippene i gruppen <b>' + bare.replace(/</g, '&lt;') + '</b>. Trykk <b>Ctrl + F5</b> først, så du ikke hører gamle klipp. Hør etter svensk tonefall og feil uttale, og kryss av <b>«Feil»</b> på klipp som må leses inn på nytt. Lista nederst kan du kopiere og sende til Claude. <a href="lydsjekk.html">Vis alle klippene</a>';
+  }
   L.forEach(function (x, i) {
     if (x.gruppe !== g) { g = x.gruppe; h += '<h2>' + g + ' <button data-g="' + g + '">▶ Spill alle i gruppen</button></h2>'; }
     h += '<div class="rad' + (FEIL[x.fil] ? ' feil' : '') + '"><button class="spill" data-i="' + i + '" aria-label="Spill">▶</button><span>' + x.manus.replace(/</g, '&lt;') +
