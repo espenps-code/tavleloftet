@@ -124,7 +124,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
               'Alle ordene, også «hver» (opp til 20)', 'Alle ordene (opp til 100)', 'Alle ordene (opp til 1000)'],
     taktikk: ['Stor bokstav først i setningen', 'Navn på personer', 'Navn på steder og klubber', 'Små bokstaver også',
               'To setninger etter hverandre', 'Skriv setningen riktig selv'],
-    jegser: ['Første bilde', 'Fem bilder', 'Ti bilder']
+    jegser: ['Første bilde', 'Fem bilder', 'Ti bilder', 'Alle tjue bilder']
   };
   OPPG.NIVAA = NIVAA;
 
@@ -133,8 +133,11 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
     OPPG.STASJONER.forEach(function (s) { if (!S.ferd[s.id]) S.ferd[s.id] = { niv: 0, s: '', n: 0 }; });
     if (!S.ferd.kjegler.sett) S.ferd.kjegler.sett = {};
     if (!S.ferd.jegser.ferdig) S.ferd.jegser.ferdig = [];
+    if (!S.ferd.jegser.venter) S.ferd.jegser.venter = [];     // ark sendt til læreren: [{bilde, t}]
     S.innst = S.innst || {};
-    var std = { lesOpp: true, klosseLes: true, haandskrift: false, tastatur: false, av: {}, jegserHver: 4 };
+    if (!S.innst.jegser) S.innst.jegser = S.innst.haandskrift ? 'ark' : 'ipad';   // 'ipad' eller 'ark' (arbeidsark, læreren godkjenner på lærersiden)
+    delete S.innst.haandskrift;
+    var std = { lesOpp: true, klosseLes: true, tastatur: false, av: {}, jegserHver: 4 };
     for (var k in std) if (!(k in S.innst)) S.innst[k] = std[k];
     S.merker = S.merker || [];
     S.brukt = S.brukt || {};              // stasjon → kampnummer den sist var med i økta
@@ -672,7 +675,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
      Bildene: legg nye fotballbilder i BILDER. Ordlista sier hva som finnes i
      bildet (stammer: «ball» dekker ball/ballen/baller). Står ikke ordet på lista,
      får eleven et «sjekk stavingen»-tips, og den voksne ser setningen merket.
-     Tolv fotball-myldrebilder i bilder/ (laget i Higgsfield, nano_banana_2, 17.12.2026).
+     Tjue fotball-myldrebilder i bilder/ (laget i Higgsfield, nano_banana_2: 1–12 17.12.2026, 13–20 20.12.2026).
      ===================================================================== */
   var LB = 'bilder/jegser-';
   function bilde(nr, alt, ord) { return { src: LB + nr + '.jpg', alt: alt, ord: ord.split(' ') }; }
@@ -688,7 +691,15 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
     bilde('09', 'Fest i klubbhuset', 'fest pokal medalj ballong konfetti kak pizz saft brus kopp glass bord duk stol gitar høyttaler musikk kamera bild foto flagg girland gave pakk ball fotball hund hatt tallerken lys gardin vindu vegg flask'),
     bilde('10', 'Sportsbutikken', 'butikk sko fotballsko ball fotball drakt skjort genser kleshenger henger hanske keeperhansk leggskinn speil kasseapparat kass pose bag veske sokk caps lue flask dukk gardin forheng plant blomst pott klokk mål nett hyll kurv ekspeditør gulv'),
     bilde('11', 'Gjørmekamp i regnet', 'regn sky dråp regndråp paraply støvl gummistøvl regnjakk jakk sølepytt pytt gjørm søle ball fotball mål nett frosk snegl mark meitemark and regnbue bil vindusvisker termos kopp håndkle telt kirk hus tre trær gjerd'),
-    bilde('12', 'Fotballeir i skogen', 'leir telt bål pølse pinn sovepos pose lommelykt lykt gitar måne stjern ugl tre trær pinnsvin hjort rådyr dyr ball fotball mål nett vann sjø kano båt åre årer brygg sekk skumfidus stokk sti skog gress siv blomst keeper flagg')
+    bilde('12', 'Fotballeir i skogen', 'leir telt bål pølse pinn sovepos pose lommelykt lykt gitar måne stjern ugl tre trær pinnsvin hjort rådyr dyr ball fotball mål nett vann sjø kano båt åre årer brygg sekk skumfidus stokk sti skog gress siv blomst keeper flagg'),
+    bilde('13', 'Kveldstrening under flomlyset', 'kveld flomlys lys lyskaster mast kunstgress mål nett ball fotball kjegl ballsekk sekk flask vannflask benk bag veske bil frontlys lykt sykkel lamp måne stjern ugl rev gate gatelys lyktestolp hus vindu gjerd tavl resultattavl snømann trener fløyt notatblokk klipptavl drakt'),
+    bilde('14', 'Utstyrsboden', 'bod skur hyll ball fotball pump ballpump nett ballnett sekk kjegl vest overtrekksvest knagg gressklipper klipper kritt merkemaskin rive spade trillebår maling boks stig verktøy verktøykass hammer skrutrekker kost bøtt skrin førstehjelp hjørneflagg flagg lommelykt lykt edderkopp spindelvev nett mus vindu trener'),
+    bilde('15', 'Høstkamp i løvfall', 'høst løv blad blader haug mål nett ball fotball keeper hanske dommer fløyt støvl gummistøvl rive epl epletre tre trær ekorn nøtt pinnsvin sopp kråk fugl trillebår fugleskremsel drag sky vind sølepytt pytt benk hund bånd paraply termos kopp foreldre'),
+    bilde('16', 'Friminutt i skolegården', 'skole skolegård friminutt vindu klokk bjell flagg flaggstang mål ball fotball basketball kurv huske sklie sandkass sand bøtt spade hoppetau paradis kritt benk sekk skolesekk matboks matpakk lærer fløyt kopp kaffe sykkel sykkelstativ sparkesykkel fugl gjerd katt tre trær søppel søppelkass'),
+    bilde('17', 'Sommercup med telt og grill', 'sommer cup turnering bane mål nett ball fotball telt grill pølse is iskrem kiosk pokal medalj bord høyttaler stolpe flagg vimpel ballong stol campingstol pledd teppe kurv piknik parasoll kran vann bøtt kors førstehjelp hund baby barnevogn vogn sol sky fugl tre trær bil parkering'),
+    bilde('18', 'Fotball på gården', 'gård låv fjøs hus våningshus traktor høyvogn vogn høy høyball rundball ball fotball høne hane kylling gris søle ku kyr sau hest gjerd geit katt stolpe hund høygaffel gaffel melkespann spann trau vann epletre tre epl fugleskremsel trillebår vindfløy dam and ender åker fjell sol sky bonde'),
+    bilde('19', 'Fotball på 17. mai', 'syttende mai nasjonaldag tog barnetog flagg bunad korps tromm trompet basun trombone ballong is iskrem pølse barnevogn vogn baby sykkel bånd sløyfe bjørk tre trær flaggstang hus kirk benk hund kamera mål ball fotball sol sky fugl drakt lag'),
+    bilde('20', 'Med ferja til bortekamp', 'ferje ferj båt dekk kaptein lue bil buss livbøye bøye redningsvest vest livbåt anker tau skorstein røyk flagg måk fugl ball fotball bag veske sekk kikkert kafé kafe vaffel vafler kakao sjokolade benk fyrtårn tårn fjell foss fiskebåt seilbåt seil sel stein fisk fjord sjø vann sky sol trener')
   ];
   var JS_FELLES = ['barn', 'gutt', 'jent', 'spiller', 'venn', 'lag', 'mann', 'menn', 'dame', 'voksn', 'voksen', 'trener', 'ball', 'fotball'];
   var JS_END = ['', 'e', 'en', 'a', 'er', 'ene', 'et', 'r', 'ne', 'n', 's', 'ar', 'ane', 't', 'te'];
@@ -723,12 +734,62 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
   function jegserStart() {
     var S = NA.S, f = S.ferd.jegser;
     if (!f.aktivt) {
-      var igjen = []; for (var n = 0; n < BILDER.length; n++) if (f.ferdig.indexOf(n) < 0) igjen.push(n);
-      f.aktivt = { bilde: igjen.length ? igjen[0] : rnd(BILDER.length), setn: ['', '', '', '', ''], sendt: false };
+      f.aktivt = { bilde: nesteBilde(f), setn: ['', '', '', '', ''], sendt: false };
       lagre();
     }
-    if (f.aktivt.sendt || S.innst.haandskrift) jsVoksen(); else jsSkriv();
+    if (S.innst.jegser === 'ark') jsArk(); else if (f.aktivt.sendt) jsVoksen(); else jsSkriv();
   }
+  function venterPaa(f, n) { return (f.venter || []).some(function (v) { return v.bilde === n; }); }
+  function nesteBilde(f) {   // første bilde som ikke er godkjent eller ligger hos læreren
+    var igjen = []; for (var n = 0; n < BILDER.length; n++) if (f.ferdig.indexOf(n) < 0 && !venterPaa(f, n)) igjen.push(n);
+    if (igjen.length) return igjen[0];
+    var ledig = []; for (n = 0; n < BILDER.length; n++) if (!venterPaa(f, n)) ledig.push(n);
+    return ledig.length ? velg(ledig) : rnd(BILDER.length);
+  }
+  /* «Jeg ser» på arbeidsark: eleven skriver på arket (skrives ut fra lærersiden) og sender det til læreren.
+     Økta regnes som gjort når arket er sendt. Merket og målet kommer når læreren godkjenner. */
+  function jsArk() {
+    var S = NA.S, f = S.ferd.jegser, a = f.aktivt, b = BILDER[a.bilde];
+    var instr = 'Finn arbeidsarket med bilde nummer ' + TALLORD[a.bilde + 1] + '. Skriv fem setninger som begynner med «Jeg ser». Husk stor J og punktum. Gi arket til læreren, og trykk på «Send til læreren».';
+    $('oInn').innerHTML = '<div class="o-js">' + jsBilde(b) + '<div><div class="o-rad"><p class="o-instr">' + instr + '</p>' + lesKnapp(instr) + '</div>' +
+      '<p class="o-arknr">📄 Arbeidsark nr. <b>' + (a.bilde + 1) + '</b> · ' + esc(b.alt) + '</p>' +
+      ((f.venter || []).length ? '<p class="liten">Hos læreren nå: ' + f.venter.map(function (v) { return 'nr. ' + (v.bilde + 1); }).join(', ') + '</p>' : '') +
+      '</div></div><div class="rad o-under"><button class="gull" id="oSend">📨 Send til læreren</button><span class="liten" id="oMld" role="status"></span></div>';
+    koblLes($('oInn')); autoLes(S, instr);
+    $('oBilde').onclick = function () { jsStort(b); };
+    $('oSend').onclick = function () {
+      if (!venterPaa(f, a.bilde)) f.venter.push({ bilde: a.bilde, t: Date.now() });
+      delete f.aktivt; lagre();
+      var t = 'Arket er sendt. Du får beskjed når læreren har godkjent det.';
+      $('oInn').innerHTML = '<div class="o-sendt"><div class="o-sendtik">📨</div><p class="o-instr">' + t + '</p>' + lesKnapp(t) + '<div class="rad"><button id="oVidere">Videre ▶</button></div></div>';
+      koblLes($('oInn')); si(t);
+      $('oVidere').onclick = function () { ferdigMed({ sendt: true }); };
+    };
+  }
+  var TALLORD = ['null', 'en', 'to', 'tre', 'fire', 'fem', 'seks', 'sju', 'åtte', 'ni', 'ti', 'elleve', 'tolv', 'tretten', 'fjorten', 'femten', 'seksten', 'sytten', 'atten', 'nitten', 'tjue'];
+  /* Bildet er godkjent (på iPaden eller på lærersiden). Gir mål i rapporten og merke. */
+  function jegserGodkjent(S, bilde) {
+    var f = S.ferd.jegser;
+    if (f.ferdig.indexOf(bilde) < 0) f.ferdig.push(bilde);
+    var antall = f.ferdig.length, mid = antall <= 1 ? 0 : antall <= 5 ? 1 : antall <= 10 ? 2 : 3;
+    for (var i = 0; i < JEGSER_SETNINGER; i++) logg('jegser-' + (mid + 1), true);
+    var merke = null;
+    if ((antall === 1 && f.niv === 0) || (antall === 5 && f.niv === 1) || (antall === 10 && f.niv === 2) || (antall === 20 && f.niv === 3)) merke = nyttNivaa(S, 'jegser');
+    return merke;
+  }
+  OPPG.BILDER = function () { return BILDER.map(function (b, i) { return { nr: i + 1, navn: b.alt, src: b.src }; }); };
+  /* Svar fra lærersiden (elever/<kode>/innst/opprykk). Gir tilbake det eleven skal få beskjed om. */
+  OPPG.brukLaerer = function (S, L) {
+    OPPG.init(S);
+    var ut = [], f = S.ferd.jegser, svar = (L && L.svar) || {};
+    f.venter = (f.venter || []).filter(function (v) {
+      var x = svar[v.bilde]; if (!x || !(x.t >= v.t)) return true;
+      if (x.s === 'ok') ut.push({ type: 'ok', bilde: v.bilde, navn: BILDER[v.bilde].alt, merke: jegserGodkjent(S, v.bilde) });
+      else ut.push({ type: 'nei', bilde: v.bilde, navn: BILDER[v.bilde].alt });
+      return false;
+    });
+    return ut;
+  };
   function jsBilde(b) { return '<button class="o-jsbilde" id="oBilde" aria-label="Se bildet stort"><img src="' + b.src + '" alt="' + esc(b.alt) + '"><span>🔍 Større</span></button>'; }
   function jsStort(b) { var d = document.createElement('div'); d.className = 'o-jsstor'; d.innerHTML = '<img src="' + b.src + '" alt=""><span>Trykk for å lukke</span>'; d.onclick = function () { d.remove(); }; document.body.appendChild(d); }
   function jsSkriv() {
@@ -763,7 +824,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
     };
   }
   function jsVoksen() {
-    var S = NA.S, a = S.ferd.jegser.aktivt, b = BILDER[a.bilde], hand = S.innst.haandskrift && !a.sendt;
+    var S = NA.S, a = S.ferd.jegser.aktivt, b = BILDER[a.bilde], hand = false;
     var instr = hand ? 'Se godt på bildet. Skriv fem setninger på arket ditt. Alle begynner med «Jeg ser». Husk stor J og punktum. Vis arket til en voksen når du er ferdig.' : 'Bra jobba! Vis setningene til en voksen.';
     $('oInn').innerHTML = '<div class="o-js">' + jsBilde(b) + '<div><div class="o-rad"><p class="o-instr">' + instr + '</p>' + lesKnapp(instr) + '</div>' +
       (hand ? '<p class="liten">✏️ Skriv for hånd på et ark. Fem setninger.</p>' : '<ol class="o-jsliste les">' + a.setn.map(function (t) { return '<li' + (jsOrdOk(t, b) ? '' : ' class="ukjent"') + '>' + esc(t) + '</li>'; }).join('') + '</ol>') +
@@ -774,13 +835,8 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
     $('oBilde').onclick = function () { jsStort(b); };
     if ($('oRett')) $('oRett').onclick = function () { a.sendt = false; lagre(); jsSkriv(); };
     holdeknapp($('oGodkjenn'), function () {
-      var f = S.ferd.jegser;
-      if (f.ferdig.indexOf(a.bilde) < 0) f.ferdig.push(a.bilde);
-      delete f.aktivt;                           // setningene slettes når de er godkjent
-      var antall = f.ferdig.length, mid = antall <= 1 ? 0 : antall <= 5 ? 1 : 2;
-      for (var i = 0; i < JEGSER_SETNINGER; i++) logg('jegser-' + (mid + 1), true);
-      var merke = null;
-      if ((antall === 1 && f.niv === 0) || (antall === 5 && f.niv === 1) || (antall === 10 && f.niv === 2)) merke = nyttNivaa(S, 'jegser');
+      var merke = jegserGodkjent(S, a.bilde);
+      delete S.ferd.jegser.aktivt;               // setningene slettes når de er godkjent
       lagre();
       ferdigMed({ merke: merke });
     });

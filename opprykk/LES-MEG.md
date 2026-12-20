@@ -10,7 +10,7 @@ støtte og motivasjon. Det skal vare fra januar til sommeren.
 - `sifferleser.js` – kjenner igjen håndskrevne siffer (fra Oppstilling med klosser).
 - `oppgaver.js` – alle oppgavene, nivåene og treningsøkta. Forklaring øverst i fila.
 - `logginn.html` – innlogging med elevkode.
-- `bilder/jegser-01..12.jpg` – tolv fotball-myldrebilder til Fotoveggen (Higgsfield, nano_banana_2, 17.12.2026).
+- `bilder/jegser-01..20.jpg` – tjue fotball-myldrebilder til Fotoveggen (Higgsfield, nano_banana_2: 1–12 17.12.2026, 13–20 20.12.2026). Merker ved 1, 5, 10 og 20 godkjente bilder.
   Ordlista til hvert bilde står i `BILDER` i oppgaver.js. Nye bilder: legg til en linje der.
 - `../js/maal-opprykk.js` – målene til lærerrapporten.
 
@@ -25,8 +25,7 @@ støtte og motivasjon. Det skal vare fra januar til sommeren.
   Til sammen 8 + 9 + 28 + 6 + 6 nivåer.
 - **Balanse:** en bot som spiller optimalt når toppligaen (liga 8) etter 420–510 oppgaver.
   En elev bruker lenger tid. Med 8–10 oppgaver om dagen, 3–4 dager i uka, blir det mai–juni.
-- **Voksenmeny:** tannhjulet, hold inne. Velg nivå per stasjon, slå av stasjoner, opplesing,
-  og «Jeg ser» for hånd på ark.
+- **Voksenmeny:** tannhjulet, hold inne. Viser nå bare at innstillingene ligger på lærersiden (rapport.html), og «Nullstill».
 
 ## Kartet (17.12.2026, kveld)
 Øya har ujevn kyst med klipper (`kyst(a)` i 3D-delen av index.html), fjell (`fjell()`: ujevn kjegle med gress, stein og snø etter høyden) og foss ned i et
@@ -150,3 +149,19 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 - «Jeg ser»-bildene 01 (garderoben), 02 (trening) og 05 (bussen) ble laget på nytt 20.12 med bare gutter på laget.
   De gamle ligger i `_backup/2026-12-17-opprykk/jegser-foer-guttelag/`. På bussen var et engelsk skilt («Away Match») som er malt over.
   Bilder med publikum, familier og lek (kiosk, strand, park, fest osv.) har både gutter og jenter. Råbilder og prompter: `_backup/2026-12-17-opprykk/avatarer-raa/`.
+
+## Lærersiden (20.12)
+- Innstillingene er flyttet fra voksenmenyen til lærersiden: `rapport.html` (voksenkoden) får et eget kort for Opprykk,
+  laget i `../js/laerer-opprykk.js`. rapport.html har bare tre kroker (laster fila, `data` på eleven, `TL_LAERER[verden].kort/koble`).
+  Krokene er lagt inn både i GitHub-versjonen og Dropbox-versjonen av rapport.html.
+  Kortet har tre faner: Godkjenning, Utskrift og Innstillinger. Nivåvelgeren ligger i en lukket meny («Nivåvelger»).
+  Guttelag/jentelag velges ikke på lærersiden (Espen ordner det). Lagringen tar med lagvalget som allerede står.
+- Lagring: `elever/<kode>/innst/opprykk` (JSON-tekst, ny regel i database-regler.json). Inneholder innstillinger, nivå (`niv` + `nivT`,
+  brukes bare når nivT er nyere enn sist), svar på ark (`svar[bilde] = {s:'ok'|'nei', t}`), merker sendt hjem (`hjem`) og hilsenen.
+  Verdenen henter den ved start, hvert minutt og når fanen blir synlig (`hentLaerer`/`brukLaerer` i index.html).
+- «Jeg ser» på iPad eller ark (`S.innst.jegser`). Ark: eleven ser bildet og nummeret, skriver på arbeidsarket og trykker
+  «Send til læreren» (`S.ferd.jegser.venter`). Økta regnes som gjort med en gang. Når læreren godkjenner, kommer målet og merket
+  med en melding (`S.beskjeder`). «Skriv på nytt» gir bildet tilbake. Gammel innstilling `haandskrift` blir til `jegser:'ark'`.
+- Utskrift fra lærersiden (eget vindu): arbeidsark (A4, bildet + fem skrivelinjer, «Jeg ser» som sporeskrift i Andika om ønsket),
+  og gladmeldinger (halvt A4, to per ark, klubbfargene, medalje med stasjonsikonet, hilsen fra læreren).
+- 16 nye klipp: `lyd/jegser-ark-*.mp3` (Kristine, manus med «arke» og «bilde» uten stum t).

@@ -16,6 +16,7 @@
 <script src="js/maal-lyslaget.js"></script>
 <script src="js/maal-sakuradalen.js"></script>
 <script src="js/maal-opprykk.js"></script>
+<script src="js/laerer-opprykk.js"></script>
 <script src="js/maal-mattesloyfa.js"></script>
 <script src="js/tavleloftet-framgang.js"></script>
 <style>
@@ -246,7 +247,7 @@ function velg(vk){
       try { logg = JSON.parse((e.data || {})[V && V.nokkel]); } catch (x) {}
       var pakke = null;   // oppgavepakke (verdener som har det): rapporten viser bare målene i elevens pakke
       if (V && V.pakkeNokkel) { pakke = (e.data || {})[V.pakkeNokkel] || null; try { var pj = JSON.parse(pakke); if (typeof pj === 'string') pakke = pj; } catch (x) {} pakke = pakke || V.standardPakke; }
-      elever[vk] = { navn: kjente[vk].navn, verden: e.info.verden, kode: v.info.elev, pakke: pakke, innst: e.innst || {} };
+      elever[vk] = { navn: kjente[vk].navn, verden: e.info.verden, kode: v.info.elev, pakke: pakke, innst: e.innst || {}, data: e.data || {} };
       logger[vk] = { logg: vaskLogg(logg), oppdatert: Number(e.oppdatert) || 0 };
       if (valgt === vk) tegn();
     });
@@ -294,6 +295,7 @@ function tegn(){
   h += tidKort(el);
   h += grenseKort(el);
   h += lesKort(el);
+  if (window.TL_LAERER && TL_LAERER[el.verden]) h += TL_LAERER[el.verden].kort(el, demo);   // egne lærerverktøy for verdenen (js/laerer-<verden>.js)
 
   /* --- Oppsummering i klartekst --- */
   h += '<h2>Oppsummering</h2><ul class="oppsum">';
@@ -346,6 +348,7 @@ function tegn(){
   h += '<div class="fot">Et mål regnes som nådd når eleven har løst minst ' + kk.oppgaver + ' oppgaver i målet og hatt minst ' + kk.riktige + ' riktige av de ' + kk.oppgaver + ' siste på første forsøk' + (kk.dager > 1 ? ', fordelt på minst ' + kk.dager + ' ulike dager' : '') + '. Datoen viser første gang kravet ble oppfylt. «Bør repeteres» betyr at eleven har bommet mye på målet i det siste. En voksen kan godkjenne eller oppheve mål manuelt. Hvert mål har en dagsgrense: når den er nådd, hviler målet til neste dag, og eleven får forslag til andre mål. ' +
        'Elevkode ' + fmtKode(el.kode) + ' · tavleloftet.no</div>';
   ark.innerHTML = h;
+  if (window.TL_LAERER && TL_LAERER[el.verden]) TL_LAERER[el.verden].koble(ark, el, function(){ var k = ($('kommentar') || {}).value || ''; tegn(); if ($('kommentar')) $('kommentar').value = k; });
   document.title = 'Framgangsrapport – ' + (el.navn || 'elev') + ' – ' + F.idag();
 }
 function mangler(r){

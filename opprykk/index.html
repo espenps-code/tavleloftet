@@ -182,6 +182,9 @@ ul.logg li{padding:4px 0}
 .o-pkt{font-size:1.6rem;margin-left:-4px}
 #oSkriv{font-size:1.3rem}
 .o-js{display:grid;grid-template-columns:1fr;gap:12px}
+.o-arknr{background:#fff8e1;border:2px dashed #c9a227;border-radius:12px;padding:10px 12px;font-size:1.1rem;margin:10px 0}
+.o-sendt{text-align:center;padding:20px 10px}.o-sendtik{font-size:3.4rem;animation:sprett .6s ease}
+@keyframes sprett{0%{transform:translateY(30px) scale(.6);opacity:0}70%{transform:translateY(-6px) scale(1.08)}100%{transform:none;opacity:1}}
 @media(min-width:760px){.o-js{grid-template-columns:1.1fr 1fr}}
 .o-jsbilde{position:relative;padding:0;background:none;border-radius:14px;overflow:hidden;display:block;width:100%}
 .o-jsbilde img{width:100%;display:block}
@@ -590,7 +593,7 @@ function dialog(html, etter){
   var d = l.querySelector('.dialog'); if(etter) etter(d);
   var f = d.querySelector('button,input'); if(f) f.focus();
 }
-function lukk(){document.getElementById('lag').innerHTML=''; tegn()}
+function lukk(){document.getElementById('lag').innerHTML=''; tegn(); setTimeout(visBeskjed, 600)}
 function oppsettDialog(forste){
   var f1 = S?S.klubb.f1:FARGER[0], f2 = S?S.klubb.f2:FARGER[6];
   function rad(hvilken, valgt){return '<div class="farger" data-rad="'+hvilken+'">'+FARGER.map(function(c){return '<button style="background:'+c+'" data-farge="'+c+'" aria-pressed="'+(c===valgt)+'" aria-label="Farge '+c+'"></button>'}).join('')+'</div>'}
@@ -749,37 +752,66 @@ function motFarge(f1, f2){   // en draktfarge som skiller seg tydelig fra vår e
   var c = ['#2b6cb0','#f2c230','#ffffff','#7a3fb0','#1f2a33','#d8463b','#2f8f46'].filter(function(x){ var b = rgb(x); return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]) > 190; });
   return c[(S.runde + S.sesong) % c.length]; }
 
-/* ---------- Voksenmenyen: stasjoner, nivåer og opplesing ---------- */
+/* ---------- Voksenmenyen: innstillingene ligger på lærersiden (rapport.html) ---------- */
 function voksenMeny(){
-  var I = S.innst, av = I.av||{};
-  dialog('<h2>Innstillinger</h2><div class="innst">'+
+  dialog('<h2>Innstillinger</h2>'+
+    '<p>Innstillingene for Opprykk ligger på <strong>lærersiden</strong>. Der velger du stasjoner og nivå, opplesing, om «Jeg ser» skal gjøres på iPaden eller på ark, og om laget er et guttelag eller et jentelag. Der godkjenner du også arbeidsarkene, og skriver ut arbeidsark og gladmeldinger.</p>'+
+    '<p>Åpne <strong>tavleloftet.no/rapport.html</strong> og skriv inn voksenkoden. Endringer kommer fram her innen ett minutt.</p>'+
     '<p class="liten">Løste oppgaver totalt: '+S.oppg+' · Kamper: '+(S.kampNr||0)+' · Merker: '+S.merker.length+'</p>'+
-    '<h3>Stasjoner og nivå</h3>'+STASJONER.map(function(s){
-      return '<label><input type="checkbox" data-pa="'+s.id+'"'+(av[s.id]?'':' checked')+'> '+s.ik+' '+s.navn+'</label>'+
-        (s.id==='jegser'?'':'<label style="padding-left:32px"><select data-niv="'+s.id+'">'+OPPG.NIVAA[s.id].map(function(n,i){return '<option value="'+i+'"'+(S.ferd[s.id].niv===i?' selected':'')+'>'+(i+1)+'. '+esc(n)+'</option>'}).join('')+'</select></label>');
-    }).join('')+
-    '<h3 style="margin-top:12px">Støtte</h3>'+
-    '<label><input type="checkbox" data-i="lesOpp"'+(I.lesOpp?' checked':'')+'> Les oppgavene høyt automatisk</label>'+
-    '<label><input type="checkbox" data-i="klosseLes"'+(I.klosseLes?' checked':'')+'> Opplesing i klosseverktøyet (Skuddbanen)</label>'+
-    '<label><input type="checkbox" data-i="tastatur"'+(I.tastatur?' checked':'')+'> Talltastatur i stedet for å skrive svarene for hånd</label>'+
-    '<label><input type="checkbox" data-i="haandskrift"'+(I.haandskrift?' checked':'')+'> «Jeg ser» skrives for hånd på ark (den voksne godkjenner arket)</label>'+
-    '<h3 style="margin-top:12px">Laget</h3>'+
-    '<label><select data-lag><option value="gutter"'+(I.lag!=='jenter'?' selected':'')+'>Guttelag</option><option value="jenter"'+(I.lag==='jenter'?' selected':'')+'>Jentelag</option></select> Spillernavn og ansikter (kapteinen beholder navnet)</label>'+
-    '<label>«Jeg ser» i treningsøkta hver <select data-hver>'+[2,3,4,5,6].map(function(n){return '<option'+(I.jegserHver===n?' selected':'')+'>'+n+'</option>'}).join('')+'</select>. kamp</label>'+
-    '</div><div class="rad" style="margin-top:14px"><button data-a="lagre-innst">Lagre</button><button class="sek" data-a="lukk">Avbryt</button><button class="rod" data-a="nullstill">Nullstill spillet</button></div>',
-  function(el){
-    el.querySelector('[data-a="lagre-innst"]').onclick = function(){
-      var nyAv = {}; el.querySelectorAll('[data-pa]').forEach(function(c){ if(!c.checked) nyAv[c.dataset.pa] = true });
-      if(!STASJONER.some(function(s){return !nyAv[s.id] && s.gruppe==='matte'})) nyAv = {};   // minst én mattestasjon må være på
-      I.av = nyAv;
-      el.querySelectorAll('[data-niv]').forEach(function(s){ var f = S.ferd[s.dataset.niv], n = +s.value; if(f.niv!==n){f.niv=n; f.s=''; f.n=0} });
-      el.querySelectorAll('[data-i]').forEach(function(c){ I[c.dataset.i] = c.checked });
-      I.jegserHver = +el.querySelector('[data-hver]').value;
-      var nyLag = el.querySelector('[data-lag]').value; if((I.lag||'gutter') !== nyLag){ I.lag = nyLag; tilpassLag(S); }
-      if(S.plan.some(function(p){return I.av[p.id] && !p.ok})) { var gjort = S.plan.filter(function(p){return p.ok}).length; OPPG.lagPlan(S); for(var i=0;i<gjort;i++) S.plan[i].ok = true; S.kampklar = gjort }
-      lagre(); lukk();
-    };
-  });
+    '<div class="rad" style="margin-top:14px"><button data-a="laererside">Åpne lærersiden</button><button class="sek" data-a="lukk">Lukk</button><button class="rod" data-a="nullstill">Nullstill spillet</button></div>');
+}
+
+/* ---------- Lærersiden: innstillinger og godkjente arbeidsark ----------
+   Lærersiden skriver elever/<kode>/innst/opprykk (JSON-tekst):
+     { innst:{lesOpp,klosseLes,tastatur,jegser:'ipad'|'ark',jegserHver,lag,av:{stasjon:true}},
+       niv:{stasjon:nivå}, nivT:tid, svar:{bildeNr0:{s:'ok'|'nei',t:tid}}, hjem:[…] }
+   Verdenen henter den ved start og hvert minutt. Nivå brukes bare når nivT er nyere enn sist. */
+function laererUrl(){var C = window.TAVLELOFTET_FIREBASE, T = window.TL; if(!C || !C.databaseURL || !T || !T.kode) return null; return C.databaseURL.replace(/\/$/,'')+'/elever/'+T.kode+'/innst/opprykk.json'}
+function hentLaerer(){
+  var u = laererUrl(); if(!u || !S) return;
+  fetch(u, {cache:'no-store'}).then(function(r){return r.ok ? r.json() : null}).then(function(t){
+    if(!t || !S) return; var L; try{L = JSON.parse(t)}catch(e){return}
+    brukLaerer(L);
+  }).catch(function(){});
+}
+function brukLaerer(L){
+  OPPG.init(S);
+  var I = S.innst, endret = false, x = L.innst || {};
+  ['lesOpp','klosseLes','tastatur'].forEach(function(k){ if(typeof x[k]==='boolean' && I[k]!==x[k]){I[k] = x[k]; endret = true} });
+  if((x.jegser==='ark' || x.jegser==='ipad') && I.jegser!==x.jegser){I.jegser = x.jegser; endret = true}
+  if(x.jegserHver>=2 && x.jegserHver<=6 && I.jegserHver!==x.jegserHver){I.jegserHver = x.jegserHver; endret = true}
+  if(x.av && typeof x.av==='object'){
+    var nyAv = {}; STASJONER.forEach(function(s){ if(x.av[s.id]) nyAv[s.id] = true });
+    if(!STASJONER.some(function(s){return !nyAv[s.id] && s.gruppe==='matte'})) nyAv = {};   // minst én mattestasjon må være på
+    if(JSON.stringify(nyAv)!==JSON.stringify(I.av||{})){
+      I.av = nyAv; endret = true;
+      if(S.plan.some(function(p){return I.av[p.id] && !p.ok})){var gjort = S.plan.filter(function(p){return p.ok}).length; OPPG.lagPlan(S); for(var i=0;i<gjort;i++) S.plan[i].ok = true; S.kampklar = gjort}
+    }
+  }
+  var nyLag = x.lag==='jenter' ? 'jenter' : 'gutter';
+  if(x.lag && (I.lag||'gutter')!==nyLag){I.lag = nyLag; tilpassLag(S); endret = true}
+  if(L.niv && L.nivT && L.nivT > (S.nivT||0)){
+    Object.keys(L.niv).forEach(function(id){ var f = S.ferd[id], n = +L.niv[id]; if(!f || !OPPG.NIVAA[id] || !(n>=0 && n<OPPG.NIVAA[id].length)) return; if(f.niv!==n){f.niv = n; f.s = ''; f.n = 0} });
+    S.nivT = L.nivT; endret = true;
+  }
+  var meld = OPPG.brukLaerer(S, L);
+  if(meld.length){S.beskjeder = (S.beskjeder||[]).concat(meld); endret = true}
+  if(endret){lagre(); if(!document.getElementById('lag').innerHTML) tegn()}
+  visBeskjed();
+}
+function visBeskjed(){
+  if(!S || !S.beskjeder || !S.beskjeder.length) return;
+  if(document.getElementById('lag').innerHTML || OPPG.aktiv() || document.body.classList.contains('kamp-pagar')) return;
+  var b = S.beskjeder.shift(); lagre();
+  if(b.type==='ok'){
+    dialog('<h2>📨 Arket er godkjent!</h2><p>Læreren har godkjent <strong>arbeidsark nr. '+(b.bilde+1)+' «'+esc(b.navn)+'»</strong>. Bra skrevet!</p>'+
+      (b.merke?'<div class="o-ordkort seremoni"><div class="medalje"><span class="baand"></span><span class="skive">'+stasjon('jegser').ik+'</span></div><h3>Nytt nivå!</h3><p>Du klarte <strong>«'+esc(b.merke.tekst)+'»</strong>.<br>Medaljen henger i pokalrommet.</p></div>':'')+
+      '<div class="rad"><button data-a="lukk">Hurra!</button></div>');
+    OPPG.si(b.merke ? 'Læreren har godkjent arket ditt. Du har fått et nytt merke.' : 'Læreren har godkjent arket ditt. Bra skrevet!');
+  } else {
+    dialog('<h2>📄 Prøv arket en gang til</h2><p>Læreren vil at du skriver <strong>arbeidsark nr. '+(b.bilde+1)+' «'+esc(b.navn)+'»</strong> en gang til.</p><p>Du får bildet igjen på Fotoveggen.</p><div class="rad"><button data-a="lukk">Den er grei</button></div>');
+    OPPG.si('Læreren vil at du skriver arket en gang til. Du får bildet igjen på Fotoveggen.');
+  }
 }
 
 /* ---------- Klikk ---------- */
@@ -789,6 +821,7 @@ function klikk(e){
   if(d.omr){document.getElementById('lag').innerHTML=''; return apne(d.omr)}
   if(d.a==='tilbake'){apen = null; tegnPanel(); if(window.fokus3D) window.fokus3D(null); return}
   if(d.a==='lukk') return lukk();
+  if(d.a==='laererside'){window.open('../rapport.html','_blank'); return}
   if(d.a==='kamp') return visKamp();
   if(d.a==='drakt') return oppsettDialog(false);
   if(d.a==='voksen') return dialog('<h2>For voksne</h2><p>Hold knappen inne for å åpne innstillingene.</p><div class="rad"><button id="vHold">'+IK('laas')+' Hold inne</button><button class="sek" data-a="drakt">Endre navn og drakt</button><button class="sek" data-a="lukk">Lukk</button></div>',
@@ -820,6 +853,8 @@ if(typeof document !== 'undefined'){
   S = hent();
   if(S){S.tropp.concat(S.marked).forEach(function(s){idTeller = Math.max(idTeller, s.id+1)}); if(S.kamp) fullforKamp(); tegn()}
   else oppsettDialog(true);
+  setTimeout(hentLaerer, 1500); setInterval(hentLaerer, 60000);
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='visible') hentLaerer(); });
 }
 </script>
 

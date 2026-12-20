@@ -37,7 +37,8 @@
   grupper.push({ id: 'jegser', navn: 'Fotoveggen – «Jeg ser»-setninger', ikon: '📸', skjulTom: true, maal: [
     { id: 'jegser-1', navn: 'Første bilde godkjent (5 setninger)', krav: { oppgaver: 5, andel: 1, dager: 1 } },
     { id: 'jegser-2', navn: 'Fem bilder godkjent', krav: { oppgaver: 20, andel: 1, dager: 1 } },
-    { id: 'jegser-3', navn: 'Ti bilder godkjent', krav: { oppgaver: 25, andel: 1, dager: 1 } } ] });
+    { id: 'jegser-3', navn: 'Ti bilder godkjent', krav: { oppgaver: 25, andel: 1, dager: 1 } },
+    { id: 'jegser-4', navn: 'Alle tjue bilder godkjent', krav: { oppgaver: 50, andel: 1, dager: 1 } } ] });
   (window.TL_MAAL = window.TL_MAAL || {}).opprykk = {
     navn: 'Opprykk',
     nokkel: 'opprykk-framgang-v1',              // må starte med verdenens prefiks («opprykk-»)
