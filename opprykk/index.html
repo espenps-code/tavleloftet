@@ -247,9 +247,9 @@ ul.logg li{padding:4px 0}
 .o-ordkort.seremoni .medalje{animation:glans 1s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes glans{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.medalje{animation:none}}
-.nivaa{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 8px;margin:6px 0;font-size:.9rem}
-.nivaa .stav{height:10px;border-radius:999px;background:#3b2f4a;overflow:hidden}
-.nivaa .stav i{display:block;height:100%;background:linear-gradient(90deg,#c99a10,#f2c230)}
+.nivaarad{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 8px;margin:6px 0;font-size:.9rem}
+.nivaarad .stav{height:10px;border-radius:999px;background:#3b2f4a;overflow:hidden}
+.nivaarad .stav i{display:block;height:100%;background:linear-gradient(90deg,#c99a10,#f2c230)}
 .merker span{background:#f3ecff;border:2px solid #7b3fa0;border-radius:12px;padding:4px 8px;font-size:.85rem}
 .innst label{display:flex;gap:8px;align-items:center;padding:5px 0}
 .innst select{font:inherit;padding:6px;border-radius:8px;max-width:100%}
@@ -629,7 +629,7 @@ var PANEL = {
       (S.merker.length?'<div class="medaljer">'+S.merker.slice().reverse().map(function(m,i){return '<div class="medalje" style="animation-delay:'+Math.min(i,10)*.06+'s"><span class="baand"></span><span class="skive">'+stasjon(m.st).ik+'</span><b>'+esc(m.tekst)+'</b><small>'+esc(stasjon(m.st).navn)+(m.dato?' · '+dato(m.dato):'')+'</small></div>'}).join('')+'</div>'
         :'<p class="liten" style="text-align:center">Du får en medalje hver gang du klarer et nytt nivå på treningsfeltet. Da blir kapteinen din bedre også!</p>')+
       '<div class="tittel">Nivåene dine</div>'+STASJONER.map(function(s){var n=OPPG.nivaaNr(S,s.id), m=OPPG.NIVAA[s.id].length;
-        return '<div class="nivaa"><span>'+s.ik+' '+s.navn+'</span><span class="stav"><i style="width:'+Math.round(100*n/m)+'%"></i></span><span>'+n+'/'+m+'</span></div>'}).join('');
+        return '<div class="nivaarad"><span>'+s.ik+' '+s.navn+'</span><span class="stav"><i style="width:'+Math.round(100*n/m)+'%"></i></span><span>'+n+'/'+m+'</span></div>'}).join('');
   }
 };
 function tegnPanel(){
