@@ -191,3 +191,9 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 - Et trykk på en bok åpner den direkte med `TLHistorier.apne('<id>')` (js/tavleloftet-historier.js). «Se hele hylla» åpner hylla. Lesenivået velges på rapportsiden (Lesenivå i historiebøkene).
 - Når eleven har svart på alle flervalgsspørsmålene, sender biblioteket `postMessage({tl:'bok-lest', …})` til verdenen. Første gang en bok blir lest, får klubben `BOK_MYNT` (25) mynter. Lagres i `S.lest[<id>] = {d, niva, r, a}`.
 - Dialogen med belønningen vises når eleven går tilbake fra boka (`TLHistorier.etterLukk`).
+
+
+## Skuddbanen: lyd i starten og større baller (20.12.2026)
+- Første setning («Skriv … på første linje») ble ikke lest. Årsak: verdenen slo på lyden ved å trykke på lydknappen i verktøyet. Da leste verktøyet opp det som sto i boblen fra før (et stykke det hadde satt opp selv), og hoppet deretter over setninger som var «sagt fra før». Nå slås lyden på uten knappetrykk, og boblen tømmes før stykket settes opp.
+- Ballene er så store som banen har plass til: `ballPlass()` i oppgaver.js prøver seg fram per kolonne og setter CSS-variabelen `--b` (klosser-fotball.css). Enere og tiere får alltid like store baller.
+- En tier er ti baller i to rader med fem. Verdenen setter `window.__tier25 = true` i verktøyet. Da samles ti enere i to rader med fem ved veksling, og en tier deles opp på samme måte ved lån. Bryteren ligger i `verktoy/oppstilling/oppstilling.html`; uten den virker verktøyet som før.

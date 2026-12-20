@@ -977,6 +977,48 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
       T.step(p); kø(p, 1);
     });
   }
+  /* Ballene på banen: så store som det er plass til (CSS-variabelen --b i klosser-fotball.css).
+     Verktøyet regner ut plassen for sine egne, mindre klosser (--u og min-height på #mat).
+     Her prøver vi oss fram, kolonne for kolonne, til den største ballstørrelsen der alt får plass
+     innenfor den høyden. Enerne og tierne får like store baller (en tier er ti slike baller).
+     Ballene blir ikke større i løpet av et stykke, bare mindre hvis det trengs (f.eks. etter veksling). */
+  function ballPlass(w, d) {
+    var mat = d.getElementById('mat'); if (!mat || mat._ballPlass) return; mat._ballPlass = true;
+    var maks = {}, venter = false, TAK = 46;
+    function settB(k, b) { k.style.setProperty('--b', b + 'px'); }
+    function passer(k, H) {
+      if (mat.getBoundingClientRect().height > H + 1) return false;
+      return [].every.call(k.querySelectorAll('.zone'), function (z) { return z.scrollWidth <= z.clientWidth + 1; });
+    }
+    function storst(k, H, lo, hi) {   // største b for kolonne k (de andre står små imens)
+      settB(k, hi); if (passer(k, H)) return hi;
+      for (var i = 0; i < 8; i++) { var m = (lo + hi) / 2; settB(k, m); if (passer(k, H)) lo = m; else hi = m; }
+      settB(k, lo); return lo;
+    }
+    function tilpass() {
+      venter = false;
+      var u = parseFloat(mat.style.getPropertyValue('--u')) || 17, H = parseFloat(mat.style.minHeight) || 0;
+      var kol = [].slice.call(mat.querySelectorAll('.mcol'));
+      if (!H || !kol.length || !mat.querySelector('.blk')) return;
+      var mh = mat.style.minHeight; mat.style.minHeight = '0px';
+      var lo = Math.floor(u * 0.55);
+      kol.forEach(function (k) { settB(k, lo); });
+      var b = {};
+      kol.forEach(function (k) { b[k.id] = storst(k, H, lo, Math.min(maks[k.id] || TAK, TAK)); settB(k, lo); });
+      var et = Math.min(b.mc0 || TAK, b.mc1 || TAK);   // enere og tiere: samme ballstørrelse
+      kol.forEach(function (k) {
+        var v = (k.id === 'mc0' || k.id === 'mc1') ? et : Math.min(b[k.id], et);
+        v = Math.floor(v * 10) / 10; settB(k, v);
+        if (!maks[k.id]) maks[k.id] = v;
+      });
+      mat.style.minHeight = mh;
+    }
+    function snart() { if (!venter) { venter = true; w.requestAnimationFrame(tilpass); } }
+    new w.MutationObserver(snart).observe(mat, { childList: true, subtree: true });
+    w.addEventListener('resize', function () { maks = {}; snart(); });
+    mat._nyttStykke = function () { maks = {}; snart(); };   // brukes ved testing
+    snart();
+  }
   function skuddStart() {
     var S = NA.S, id = 'skudd', f = S.ferd[id], niv = velgNiv(S, id), st = skuddStykke(niv);
     var stykke = st.a + (st.op === '+' ? ' + ' : ' − ') + st.b;
@@ -995,9 +1037,13 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
         css.textContent = '#menuB,#newB,#demoB{display:none!important}';
         d.head.appendChild(css);
         var drakt = d.createElement('link'); drakt.rel = 'stylesheet'; drakt.href = new URL('klosser-fotball.css', location.href).href; d.head.appendChild(drakt);   // fotballdrakt på klossene
+        w.__tier25 = true;   // tierne er to rader med fem baller, også når ti enere samles eller en tier deles opp
         T.mGo(T.MOPS[st.op === '+' ? 0 : 1], (String(st.a).length) + ' siffer', 'm' + String(st.a).length);
-        if (S.innst.klosseLes && !T.S.voice) { var vb = d.getElementById('voiceB'); if (vb) vb.click(); }
-        setTimeout(function () { try { T.setup(st.a, st.b); startet = true; fotballOrd(d); trykkBort(w, d, T); } catch (e) { feilmld(); } }, 120);
+        /* Lyden slås på uten å trykke på knappen: et trykk leser opp det som står i boblen fra før
+           (stykket verktøyet satte opp selv), og da hoppet verktøyet over setninger som var «sagt fra før».
+           Boblen tømmes også, så begge setningene i starten blir lest. */
+        if (S.innst.klosseLes && !T.S.voice) { T.S.voice = true; var vb = d.getElementById('voiceB'); if (vb) vb.setAttribute('aria-pressed', 'true'); }
+        setTimeout(function () { try { var bb = d.getElementById('bub'); if (bb) bb.innerHTML = ''; T.setup(st.a, st.b); startet = true; fotballOrd(d); trykkBort(w, d, T); ballPlass(w, d); } catch (e) { feilmld(); } }, 120);
       } catch (e) { return feilmld(); }
       timer = setInterval(function () {
         if (!NA || !ifr.isConnected) { clearInterval(timer); return; }
