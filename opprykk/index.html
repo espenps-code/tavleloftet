@@ -70,10 +70,21 @@ header .luft{flex:1}
 .spiller{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--kant)}
 .spiller:last-child{border-bottom:0}
 .spiller .voks{flex:1;min-width:0}
+.spiller.kort{align-items:flex-start}
+.avatar{position:relative;flex:none;width:64px;height:64px}
+.avatar img{width:64px;height:64px;border-radius:14px;background:#e8eddc;border:3px solid var(--ink);object-fit:cover;display:block}
+.avatar .pos{position:absolute;right:-6px;bottom:-6px;width:28px;height:28px;font-size:.8rem;border:2px solid #fff}
+.navnlinje{display:flex;align-items:center;gap:8px}.navnlinje strong{flex:1;min-width:0}
+.ferd{display:grid;grid-template-columns:64px 1fr 20px auto;align-items:center;gap:6px;font-size:.85rem;margin-top:3px}
+.ferd .fs{height:9px;border-radius:999px;background:#e3e8d4;overflow:hidden}.ferd .fs i{display:block;height:100%;background:var(--gress)}
+.ferd.viktig .fs i{background:linear-gradient(90deg,#c99a10,#f2c230)}.ferd.viktig .fn{font-weight:700}
+.ferd b{text-align:right}
+.spiller .ferd button.pluss{padding:3px 7px;font-size:.78rem;min-height:30px}
+.knapper{margin-top:6px;gap:6px;flex-wrap:wrap}
 .spiller button{padding:8px 10px;font-size:.9rem}
 .pos{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
 .pos.K{background:#9a6412}.pos.F{background:var(--bla)}.pos.M{background:var(--gress)}.pos.A{background:var(--rod)}
-.styrke{font-weight:700;font-size:1.25rem;width:30px;text-align:center}
+.styrke{font-weight:700;font-size:1.25rem;min-width:30px;text-align:center}
 .benk{opacity:.6}
 .merke{display:inline-block;background:#e9e2ff;color:#44307a;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700}
 table{width:100%;border-collapse:collapse}
@@ -295,7 +306,10 @@ var BYGG = {
 var STASJONER = OPPG.STASJONER;
 function stasjon(id){return STASJONER.filter(function(s){return s.id===id})[0]}
 var FARGER = ['#d8463b','#2b6cb0','#2f8f46','#f2b632','#7b3fa0','#111827','#ffffff','#f28c28'];
-var FORNAVN = ['Aksel','Nora','Emil','Sara','Jonas','Ida','Oskar','Maja','Elias','Thea','Mats','Ella','Sander','Live','Henrik','Tuva','Noah','Frida','Isak','Selma','Amir','Leah','Kasper','Aisha','Storm','Vilde'];
+var GUTTENAVN = ['Aksel','Emil','Jonas','Oskar','Elias','Mats','Sander','Henrik','Noah','Isak','Amir','Kasper','Storm','Filip','Magnus','Tobias','Liam','Adrian','Mohammed','Theo','Ludvig','Johannes','Sebastian','Even','Leon','Markus'];
+var JENTENAVN = ['Nora','Sara','Ida','Maja','Thea','Ella','Live','Tuva','Frida','Selma','Leah','Aisha','Vilde','Emma','Ingrid','Sofie','Hedda','Astrid','Mia','Amalie','Sigrid','Iben','Yasmin','Julie','Hanna','Linnea'];
+function jentelag(){return !!(S && S.innst && S.innst.lag === 'jenter')}
+function fornavnListe(){return jentelag() ? JENTENAVN : GUTTENAVN}
 var ETTERNAVN = ['Berg','Dahl','Lie','Moen','Strand','Haugen','Solvik','Nygård','Bakken','Lund','Aas','Vik','Rønning','Foss','Holm','Myhre','Tangen','Sæther','Brekke','Eide'];
 var KLUBBER = ['Tindevik FK','Måkeberget IL','Rognlia BK','Steinsund FK','Havblikk IL','Furumo SK','Ørnefjell FK','Lyngholmen IL','Bjørkevoll FK','Nordtangen IL','Sølvbekken BK','Granstua SK','Vardefjell IL','Kvitsand FK','Elgtråkket IL'];
 
@@ -312,12 +326,56 @@ function omr(id){return OMRADER.filter(function(o){return o.id===id})[0]}
 var S = null, apen = null, idTeller = 1;
 var NOKKEL = 'opprykk-spill';
 function lagre(){try{localStorage.setItem(NOKKEL, JSON.stringify(S))}catch(e){}}
-function hent(){try{var t=localStorage.getItem(NOKKEL);t=t?JSON.parse(t):null;if(t&&t.v===3){OPPG.init(t);return t}return null}catch(e){return null}}
+function hent(){try{var t=localStorage.getItem(NOKKEL);t=t?JSON.parse(t):null;if(t&&t.v===3) oppgrader(t); if(t&&t.v===4){OPPG.init(t);tilpassLag(t);return t}return null}catch(e){return null}}
 
 function pris(st){return 10 + st*st*8}
 function kjopspris(s){return pris(s.st)+(s.st<s.pot?15:0)}
+/* ---------- Ferdigheter: fart, teknikk og styrke (1–10) ----------
+   st er spillerens samlede verdi, regnet ut fra de tre med vekt etter plass. */
+var FERD = [{k:'f', navn:'Fart'}, {k:'t', navn:'Teknikk'}, {k:'s', navn:'Styrke'}];
+var VEKT = {K:{f:.2,t:.35,s:.45}, F:{f:.3,t:.2,s:.5}, M:{f:.25,t:.5,s:.25}, A:{f:.45,t:.35,s:.2}};
+// Guttelag er standard (avatarer/00–49). Jentelag slås på i voksenmenyen (avatarer/jenter/00–24).
+function antAvatarer(){return jentelag() ? 25 : 50}
+function avatarSti(n){return 'avatarer/'+(jentelag() ? 'jenter/' : '')+String(n||0).padStart(2,'0')+'.webp'}
+// Alle spillere får navn og ansikt som passer laget. Kapteinen heter det eleven skrev og beholder navnet.
+function tilpassLag(t){
+  var navn = t.innst && t.innst.lag === 'jenter' ? JENTENAVN : GUTTENAVN, feil = t.innst && t.innst.lag === 'jenter' ? GUTTENAVN : JENTENAVN, n = navn === JENTENAVN ? 25 : 50, brukt = {};
+  (t.tropp||[]).concat(t.marked||[]).forEach(function(s){
+    var ord = String(s.navn).split(' ');
+    if(!s.kaptein && feil.indexOf(ord[0]) >= 0){
+      var iBruk = (t.tropp||[]).concat(t.marked||[]).map(function(x){return String(x.navn).split(' ')[0]});
+      var k = (feil.indexOf(ord[0]) + s.id) % navn.length, tries = 0; while(iBruk.indexOf(navn[k]) >= 0 && tries++ < navn.length) k = (k+1) % navn.length;
+      ord[0] = navn[k]; s.navn = ord.join(' '); }
+    if(s.av == null || s.av >= n || s.lag !== (navn === JENTENAVN ? 'j' : 'g')){ var a = s.id % n; while(brukt[a] && Object.keys(brukt).length < n) a = (a+1) % n; s.av = a; }
+    s.lag = navn === JENTENAVN ? 'j' : 'g'; brukt[s.av] = true;
+  });
+}
+function eksakt(s){var v = VEKT[s.pos]||VEKT.M; return s.e.f*v.f + s.e.t*v.t + s.e.s*v.s}
+function regnUt(s){s.st = klem(Math.round(eksakt(s)),1,10); return s}
+function lagFerd(s, st){   // tre ferdigheter som sammen blir st, med litt variasjon
+  s.e = {f:klem(st+rnd(3)-1,1,10), t:klem(st+rnd(3)-1,1,10), s:klem(st+rnd(3)-1,1,10)};
+  for(var n=0; n<30 && Math.round(eksakt(s)) !== st; n++){
+    var opp = Math.round(eksakt(s)) < st, ks = FERD.map(function(x){return x.k}).filter(function(k){return opp ? s.e[k]<10 : s.e[k]>1});
+    if(!ks.length) break; var k = ks.sort(function(a,b){return opp ? s.e[a]-s.e[b] : s.e[b]-s.e[a]})[0]; s.e[k] += opp ? 1 : -1;
+  }
+  return regnUt(s);
+}
+function voks(s){   // +1 i samlet verdi: den svakeste ferdigheten blir bedre til tallet går opp
+  var fra = s.st;
+  for(var n=0; n<12 && s.st === fra && s.st < 10; n++){
+    var v = VEKT[s.pos]||VEKT.M, ks = FERD.map(function(x){return x.k}).filter(function(k){return s.e[k]<10});
+    if(!ks.length) break; ks.sort(function(a,b){return s.e[a]-s.e[b] || v[b]-v[a]}); s.e[ks[0]]++; regnUt(s);
+  }
+  return s;
+}
+function oppgrader(t){   // lagringer fra før ferdighetene: samme verdi som før, fordelt på tre
+  (t.tropp||[]).concat(t.marked||[]).forEach(function(s){ if(!s.e){ var st = s.st; lagFerd(s, st); s.st = st; } });
+  t.tp = (t.tp||0)*3;   // treningspoengene er verdt en tredjedel nå, så beholdningen ganges med tre
+  t.v = 4;
+}
 function nySpiller(pos, st, pot){
-  return {id:idTeller++, navn:velg(FORNAVN)+' '+velg(ETTERNAVN), pos:pos, st:st, pot:pot||st};
+  var s = {id:idTeller++, navn:velg(fornavnListe())+' '+velg(ETTERNAVN), pos:pos, av:rnd(antAvatarer()), lag:jentelag()?'j':'g'};
+  lagFerd(s, st); s.pot = Math.max(pot||st, s.st); return s;
 }
 function nyTabell(){
   var L = LIGAER[S.liga], navn = KLUBBER.slice().sort(function(){return Math.random()-.5}).slice(0,5);
@@ -333,15 +391,15 @@ function nyttMarked(){
 }
 function nyttSpill(navn, f1, f2, kaptein){
   idTeller = 1;
-  var k = nySpiller('M',2); k.navn = kaptein||'Kapteinen'; k.kaptein = true; k.pot = 2;
-  S = {v:3, klubb:{navn:navn||'Min klubb', f1:f1||FARGER[0], f2:f2||FARGER[6]}, mynter:OPPSETT.startmynter, tp:0, kampklar:0,
+  var k = nySpiller('M',2); k.navn = kaptein||'Kapteinen'; k.kaptein = true; k.pot = k.st;
+  S = {v:4, klubb:{navn:navn||'Min klubb', f1:f1||FARGER[0], f2:f2||FARGER[6]}, mynter:OPPSETT.startmynter, tp:0, kampklar:0,
        liga:0, sesong:1, runde:0, oppg:0, tabell:[], marked:[], pokaler:[],
        anlegg:{tribune:0,gress:0,trening:1,garderobe:1,klubbhus:0,kiosk:0,akademi:0,pokalrom:0},
        tropp:[k,nySpiller('K',2),nySpiller('F',2),nySpiller('F',1),nySpiller('M',1),nySpiller('A',2),nySpiller('A',1),nySpiller('A',1,4)]};
-  OPPG.init(S); nyTabell(); nyttMarked(); lagre();
+  OPPG.init(S); tilpassLag(S); nyTabell(); nyttMarked(); lagre();
 }
 /* Kapteinen er eleven selv: blir +1 bedre for hvert nytt nivå eleven klarer i oppgavene */
-function kapteinVokser(){var k = S.tropp.filter(function(s){return s.kaptein})[0]; if(k && k.st < 10){k.st++; k.pot = Math.max(k.pot,k.st)} return k}
+function kapteinVokser(){var k = S.tropp.filter(function(s){return s.kaptein})[0]; if(k && k.st < 10){voks(k); k.pot = Math.max(k.pot,k.st)} return k}
 
 /* ---------- Regler ---------- */
 function eier(id){return id==='stadion' || S.anlegg[id]>0}
@@ -354,11 +412,12 @@ function startelleve(){ // de 7 beste, men alltid med beste keeper hvis laget ha
 }
 function lagstyrke(){
   var l = startelleve(); if(!l.length) return 0;
-  var snitt = l.reduce(function(a,s){return a+s.st},0)/OPPSETT.lagStr;
+  var snitt = l.reduce(function(a,s){return a+eksakt(s)},0)/OPPSETT.lagStr;
   return snitt + S.anlegg.gress*0.15 + S.anlegg.tribune*0.1;
 }
 function supportere(){return 20 + S.anlegg.tribune*150 + S.liga*80 + S.pokaler.length*40}
-function treneKost(s){return (s.st+1)*10}   // trening er dyrt, så framgangen varer hele våren
+function treneKost(s, k){return (s.e[k]+1)*10}   // én ferdighet +1. Trening er dyrt, så framgangen varer hele våren
+function lagTeknikk(){var l = startelleve(); return l.length ? l.reduce(function(a,s){return a+s.e.t},0)/l.length : 0}
 function meg(){return S.tabell.filter(function(t){return t.meg})[0]}
 function sortert(){return S.tabell.slice().sort(function(a,b){return b.p-a.p || (b.mf-b.mm)-(a.mf-a.mm) || b.mf-a.mf})}
 function rundeKamper(r){ // alle møter alle én gang (5 runder med 6 lag)
@@ -382,11 +441,11 @@ function sesongSlutt(){
   return {plass:plass, liga:liga, opp:opp, mester:mester, ny:LIGAER[S.liga].navn};
 }
 function belonning(id){ // kalles når en oppgave er løst. Store oppgaver (klossene, «Jeg ser») gir mer.
-  var v = (stasjon(id)||{}).vekt||1, m = (OPPSETT.mynterPerOppgave + S.anlegg.kiosk)*v, tp = S.anlegg.trening, vokst = [];
+  var v = (stasjon(id)||{}).vekt||1, m = (OPPSETT.mynterPerOppgave + S.anlegg.kiosk)*v, tp = 3*S.anlegg.trening, vokst = [];   // treningspoeng: 3, 6 eller 9 per oppgave
   S.mynter += m; S.tp += tp; S.oppg++;
   var iOkta = OPPG.kryssAv(S, id);
   var hver = [6,5,4,3][S.anlegg.akademi];   // talenter vokser for hver 6., 5., 4. eller 3. oppgave
-  if(S.oppg % hver === 0) S.tropp.forEach(function(s){ if(!s.kaptein && s.st < s.pot){s.st++; vokst.push(s)} });
+  if(S.oppg % hver === 0) S.tropp.forEach(function(s){ if(!s.kaptein && s.st < s.pot){voks(s); vokst.push(s)} });
   lagre();
   return {m:m, tp:tp, vokst:vokst, iOkta:iOkta};
 }
@@ -440,10 +499,17 @@ function tabellHtml(){
     return '<tr class="'+(t.meg?'meg ':'')+(i<OPPSETT.opprykksplasser?'opp':'')+'"><td>'+(i+1)+'</td><td>'+esc(t.navn)+'</td><td>'+t.k+'</td><td>'+t.mf+'–'+t.mm+'</td><td>'+t.p+'</td></tr>'}).join('')+
     '</tbody></table><p class="liten" style="margin-top:8px">Grønn strek = opprykk (bare vinneren rykker opp). Alle møter alle én gang.</p>';
 }
-function spillerRad(s, knapper, ekstra){
-  return '<div class="spiller '+(ekstra||'')+'"><span class="pos '+s.pos+'" title="'+{K:'Keeper',F:'Forsvar',M:'Midtbane',A:'Angrep'}[s.pos]+'">'+s.pos+'</span>'+
-    '<span class="voks"><strong>'+esc(s.navn)+'</strong> '+(s.st<s.pot?'<span class="merke">Talent · kan bli '+s.pot+'</span>':'')+'</span>'+
-    '<span class="styrke" aria-label="Styrke '+s.st+'">'+s.st+'</span>'+knapper+'</div>';
+function avatar(s){return '<span class="avatar"><img src="'+avatarSti(s.av)+'" alt="" loading="lazy"><span class="pos '+s.pos+'" title="'+{K:'Keeper',F:'Forsvar',M:'Midtbane',A:'Angrep'}[s.pos]+'">'+s.pos+'</span></span>'}
+// tren = true: knapp for å trene hver ferdighet (garderoben)
+function spillerRad(s, knapper, ekstra, tren){
+  var v = VEKT[s.pos]||VEKT.M;
+  var stolper = FERD.map(function(f){ var x = s.e[f.k], k = tren ? treneKost(s, f.k) : 0, viktig = v[f.k] >= .45;
+    return '<div class="ferd'+(viktig?' viktig':'')+'"><span class="fn">'+f.navn+'</span><span class="fs"><i style="width:'+x*10+'%"></i></span><b>'+x+'</b>'+
+      (tren ? '<button class="sek pluss" data-tren="'+s.id+'" data-ferd="'+f.k+'"'+(x>=10||S.tp<k?' disabled':'')+' aria-label="Tren '+f.navn.toLowerCase()+' for '+esc(s.navn)+', '+k+' treningspoeng">+1 '+IK('tp')+k+'</button>' : '')+'</div>';
+  }).join('');
+  return '<div class="spiller kort '+(ekstra||'')+'">'+avatar(s)+
+    '<div class="voks"><div class="navnlinje"><strong>'+esc(s.navn)+'</strong><span class="styrke" aria-label="Samlet '+tall(eksakt(s))+'">'+tall(eksakt(s))+'</span></div>'+
+    (s.st<s.pot?'<span class="merke">Talent · kan bli '+s.pot+'</span>':'')+stolper+(knapper?'<div class="rad knapper">'+knapper+'</div>':'')+'</div></div>';
 }
 var PANEL = {
   stadion: function(){
@@ -467,12 +533,11 @@ var PANEL = {
   garderobe: function(){
     var lag = startelleve(), kanSelge = S.tropp.length > OPPSETT.lagStr;
     var rader = S.tropp.slice().sort(function(a,b){return (lag.indexOf(b)>=0)-(lag.indexOf(a)>=0) || b.st-a.st}).map(function(s){
-      var kost = treneKost(s), verdi = Math.round(pris(s.st)*OPPSETT.salgsandel);
-      if(s.kaptein) return spillerRad(s, '<span class="merke">©️ Kaptein · blir bedre når du lærer noe nytt</span>', lag.indexOf(s)<0?'benk':'');
-      return spillerRad(s, '<button class="sek" data-tren="'+s.id+'"'+(s.st>=10||S.tp<kost?' disabled':'')+' aria-label="Tren '+esc(s.navn)+' for '+kost+' treningspoeng">'+IK('tp')+''+kost+'</button>'+
-        '<button class="sek" data-selg="'+s.id+'"'+(kanSelge?'':' disabled')+' aria-label="Selg '+esc(s.navn)+' for '+verdi+' mynter">Selg '+IK('mynt')+''+verdi+'</button>', lag.indexOf(s)<0?'benk':'');
+      var verdi = Math.round(pris(s.st)*OPPSETT.salgsandel);
+      if(s.kaptein) return spillerRad(s, '<span class="merke">©️ Kaptein · blir bedre når du lærer noe nytt</span><button class="sek" data-ansikt="'+s.id+'">Bytt ansikt</button>', lag.indexOf(s)<0?'benk':'', true);
+      return spillerRad(s, '<button class="sek" data-selg="'+s.id+'"'+(kanSelge?'':' disabled')+' aria-label="Selg '+esc(s.navn)+' for '+verdi+' mynter">Selg '+IK('mynt')+''+verdi+'</button>', lag.indexOf(s)<0?'benk':'', true);
     }).join('');
-    return '<p class="liten">Troppen: '+S.tropp.length+' av '+troppMaks()+'. De 7 beste spiller kamp, resten sitter på benken (grå). K = keeper, F = forsvar, M = midtbane, A = angrep.</p>'+rader+
+    return '<p class="liten">Troppen: '+S.tropp.length+' av '+troppMaks()+'. De 7 beste spiller kamp, resten sitter på benken (grå). K = keeper, F = forsvar, M = midtbane, A = angrep.</p><p class="liten">Bruk treningspoeng '+IK('tp')+' på fart, teknikk eller styrke. Ferdigheten med gull strek teller mest for plassen spilleren har.</p>'+rader+
       '<div class="del">'+byggRad('garderobe')+'</div>';
   },
   klubbhus: function(){
@@ -575,7 +640,7 @@ function startKamp(){
     if(h.meg || b.meg){ hi = k[0]; bi = k[1]; } else { var r = spillEn(h,b); andre.push({h:h.navn, b:b.navn, hm:r.hm, bm:r.bm}); } });
   var h = rek[hi], b = rek[bi], megH = !!h.meg, d = styrkeTil(h)-styrkeTil(b);
   var lh = klem(1.3 + d*0.55, .15, 5), lb = klem(1.1 - d*0.55, .15, 5), lm = megH ? lh : lb, ld = megH ? lb : lh;
-  S.kamp = {hi:hi, bi:bi, megH:megH, mine:pois(Math.max(.15, lm-.6)), deres:pois(ld), sjanser:Math.random()<.35?3:2, sjanseMaal:0, losteSjanser:0, tatt:0, andre:andre};
+  S.kamp = {hi:hi, bi:bi, megH:megH, mine:pois(Math.max(.15, lm-.6)), deres:pois(ld), sjanser:Math.random()<klem(.35 + (lagTeknikk()-LIGAER[S.liga].styrke)*.1, .2, .6)?3:2, sjanseMaal:0, losteSjanser:0, tatt:0, andre:andre};
   S.runde++; S.kampNr = (S.kampNr||0)+1; OPPG.lagPlan(S); nyttMarked(); lagre();
   return S.kamp;
 }
@@ -611,7 +676,7 @@ function visKamp(){
   var kom = function(n, ekstra){ $k('kKom').textContent = KOM[n] + (ekstra ? ' ' + ekstra : ''); OPPG.si(KOM[n]); $k('kLes').onclick = function(){ OPPG.si(KOM[n]); }; };
   var still = function(){ $k('kStill').textContent = mine + ' – ' + deres; };   // tavla viser alltid oss til venstre
   $k('kFart').onclick = function(){ fart = fart === 1 ? 4 : 1; this.textContent = fart === 1 ? '⏩ Spol fram' : '▶ Vanlig fart'; };
-  if(window.kamp3D) window.kamp3D.start(S.klubb.f1, motFarge(S.klubb.f1, S.klubb.f2));
+  if(window.kamp3D) window.kamp3D.start(S.klubb.f1, motFarge(S.klubb.f1, S.klubb.f2), startelleve().map(function(s){return .85 + s.e.f*.03}), .85 + LIGAER[S.liga].styrke*.03);   // fart: 0,88–1,15
   kom('start');
   var steg = function(){
     if(ferdig || !document.body.classList.contains('kamp-pagar')) return;
@@ -698,6 +763,8 @@ function voksenMeny(){
     '<label><input type="checkbox" data-i="klosseLes"'+(I.klosseLes?' checked':'')+'> Opplesing i klosseverktøyet (Skuddbanen)</label>'+
     '<label><input type="checkbox" data-i="tastatur"'+(I.tastatur?' checked':'')+'> Talltastatur i stedet for å skrive svarene for hånd</label>'+
     '<label><input type="checkbox" data-i="haandskrift"'+(I.haandskrift?' checked':'')+'> «Jeg ser» skrives for hånd på ark (den voksne godkjenner arket)</label>'+
+    '<h3 style="margin-top:12px">Laget</h3>'+
+    '<label><select data-lag><option value="gutter"'+(I.lag!=='jenter'?' selected':'')+'>Guttelag</option><option value="jenter"'+(I.lag==='jenter'?' selected':'')+'>Jentelag</option></select> Spillernavn og ansikter (kapteinen beholder navnet)</label>'+
     '<label>«Jeg ser» i treningsøkta hver <select data-hver>'+[2,3,4,5,6].map(function(n){return '<option'+(I.jegserHver===n?' selected':'')+'>'+n+'</option>'}).join('')+'</select>. kamp</label>'+
     '</div><div class="rad" style="margin-top:14px"><button data-a="lagre-innst">Lagre</button><button class="sek" data-a="lukk">Avbryt</button><button class="rod" data-a="nullstill">Nullstill spillet</button></div>',
   function(el){
@@ -708,6 +775,7 @@ function voksenMeny(){
       el.querySelectorAll('[data-niv]').forEach(function(s){ var f = S.ferd[s.dataset.niv], n = +s.value; if(f.niv!==n){f.niv=n; f.s=''; f.n=0} });
       el.querySelectorAll('[data-i]').forEach(function(c){ I[c.dataset.i] = c.checked });
       I.jegserHver = +el.querySelector('[data-hver]').value;
+      var nyLag = el.querySelector('[data-lag]').value; if((I.lag||'gutter') !== nyLag){ I.lag = nyLag; tilpassLag(S); }
       if(S.plan.some(function(p){return I.av[p.id] && !p.ok})) { var gjort = S.plan.filter(function(p){return p.ok}).length; OPPG.lagPlan(S); for(var i=0;i<gjort;i++) S.plan[i].ok = true; S.kampklar = gjort }
       lagre(); lukk();
     };
@@ -740,7 +808,8 @@ function klikk(e){
       if(info.merke) OPPG.si('Nytt nivå! Du har fått et nytt merke.');
       tegnTopp();
     })}
-  if(d.tren){var s = finn(S.tropp,d.tren), k = treneKost(s); if(S.tp>=k && s.st<10){S.tp-=k; s.st++; if(s.pot<s.st) s.pot=s.st; lagre(); tegn()} return}
+  if(d.tren){var s = finn(S.tropp,d.tren), f = d.ferd, k = treneKost(s, f); if(S.tp>=k && s.e[f]<10){S.tp-=k; s.e[f]++; regnUt(s); if(s.pot<s.st) s.pot=s.st; lagre(); tegn()} return}
+  if(d.ansikt){var a = finn(S.tropp,d.ansikt); a.av = (a.av+1) % antAvatarer(); lagre(); tegn(); return}
   if(d.selg){var x = finn(S.tropp,d.selg); if(S.tropp.length>OPPSETT.lagStr){S.mynter += Math.round(pris(x.st)*OPPSETT.salgsandel); S.tropp.splice(S.tropp.indexOf(x),1); lagre(); tegn()} return}
   if(d.kjop){var n = finn(S.marked,d.kjop), p = kjopspris(n); if(S.mynter>=p && S.tropp.length<troppMaks()){S.mynter-=p; S.tropp.push(n); S.marked.splice(S.marked.indexOf(n),1); lagre(); tegn()} return}
   if(d.bygg){if(bygg(d.bygg)){if(window.sprett3D) window.sprett3D(apen||d.bygg); tegn()} return}
@@ -1306,11 +1375,12 @@ let K = null;
 const retning = s => (s ? -1 : 1) * K.vend;   // hvilken vei lag s angriper (+x eller -x); lagene bytter side i pausen
 function kampMal(x, z, v, cb, hoy){ K.vei.push({ x, z, v:v||9, hoy:hoy||0 }); if(cb) K.vei[K.vei.length-1].cb = cb; }
 window.kamp3D = {
-  start(f1, f2){
+  start(f1, f2, fartMine, fartDeres){
     const g = G.stadion; (g.userData.statiske||[]).forEach(o => o.visible = false);
     const kg = new THREE.Group(); g.add(kg);
     const lag = [f1, f2].map((f, s) => OPPST.map(([x,z], i) => { const p = figur(kg, s ? -x : x, z, i===0 ? (s ? 0x22282e : 0xf2c230) : f);
-      return { p, hx: s ? -x : x, hz: z, x: s ? -x : x, z, s, i }; }));
+      const fk = s ? (fartDeres||1) : ((fartMine||[])[i]||1);   // ferdigheten fart gjør spilleren litt raskere
+      return { p, hx: s ? -x : x, hz: z, x: s ? -x : x, z, s, i, fk }; }));
     const b = kule(kg, .3, 0xffffff, 0, .4, 0); flat(b);
     K = { kg, lag, b, bx:0, bz:0, by:.4, vei:[], fri:true, vend:1, jubel:0, jubelLag:0, nesteFri:0 };
     maal3 = { x:0, z:0, zoom:2.1 }; flytter = true;
@@ -1373,7 +1443,7 @@ function kampSteg(t, dt){
         }
       }
       if(K.dod && mm === n && s === 0){ tx = K.dod.x - retning(0)*.9; tz = K.dod.z; }
-      const dx = tx-mm.x, dz = tz-mm.z, d = Math.hypot(dx,dz), v = (d > 5 ? Math.max(fart, 9) : fart)*dt;   // langt unna (som ved sidebyttet): jogg raskere
+      const dx = tx-mm.x, dz = tz-mm.z, d = Math.hypot(dx,dz), v = (d > 5 ? Math.max(fart, 9) : fart)*dt*(mm === n && s === K.angriper ? 1 : mm.fk||1);   // langt unna (som ved sidebyttet): jogg raskere
       if(d > .05){ const k = Math.min(1, v/d); mm.x += dx*k; mm.z += dz*k; }
       mm.p.position.set(mm.x, jubler && s===K.jubelLag && !rolig ? Math.abs(Math.sin(t/140 + mm.i))*.6 : 0, mm.z);
       mm.p.rotation.y = Math.atan2(K.bx-mm.x, K.bz-mm.z);

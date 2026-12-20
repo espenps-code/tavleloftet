@@ -134,3 +134,19 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
   (vunnet = gullpokal med messingskilt og sesong, ikke vunnet = mørk silhuett), merkene som medaljer med
   norsk bånd (nyeste først, med dato), og nivåene som gullstolper.
 - «Nytt nivå!» etter en oppgave viser medaljen i samme stil (`.o-ordkort.seremoni`).
+
+## Fart, teknikk og styrke (20.12)
+- Hver spiller har `e = {f, t, s}` (1–10). `st` er samlet verdi, regnet ut av `regnUt()` med vekt etter plass
+  (VEKT: keeper styrke/teknikk, forsvar styrke, midtbane teknikk, angrep fart/teknikk). Kortet viser verdien med én desimal.
+- Trening: én ferdighet +1 koster (verdi+1)×10 treningspoeng. Treningsfeltet gir 3/6/9 poeng per oppgave
+  (før 1/2/3), så tempoet er omtrent som før. Kaptein og talenter vokser i den svakeste ferdigheten (`voks()`).
+- Fart gjør spilleren litt raskere i 3D-kampen (0,88–1,15). Teknikken i startelleveren gir litt større sjanse for tre mattesjanser.
+- Lagring v3 gjøres om til v4 ved lasting (`oppgrader()`): samme verdi som før, fordelt på tre, og treningspoengene ganges med 3.
+- Avatarer (Higgsfield, 128 px): `avatarer/00–49.webp` er gutter, `avatarer/jenter/00–24.webp` er jenter.
+  Kapteinen kan bytte ansikt i garderoben.
+- Guttelag er standard (GUTTENAVN). I voksenmenyen under «Laget» kan det byttes til jentelag (JENTENAVN og jenteansikter).
+  `tilpassLag()` kjører ved lasting og ved bytte: spillere med navn fra feil liste får nytt fornavn (ikke et som er i bruk),
+  og ansiktet byttes. Kapteinen beholder navnet eleven skrev.
+- «Jeg ser»-bildene 01 (garderoben), 02 (trening) og 05 (bussen) ble laget på nytt 20.12 med bare gutter på laget.
+  De gamle ligger i `_backup/2026-12-17-opprykk/jegser-foer-guttelag/`. På bussen var et engelsk skilt («Away Match») som er malt over.
+  Bilder med publikum, familier og lek (kiosk, strand, park, fest osv.) har både gutter og jenter. Råbilder og prompter: `_backup/2026-12-17-opprykk/avatarer-raa/`.
