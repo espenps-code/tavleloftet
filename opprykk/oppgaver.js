@@ -873,32 +873,53 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
       var hb = d.getElementById('hintB'); if (hb) hb.textContent = 'Treneren viser neste steg';
     } catch (e) {}
   }
-  /* Minus: eleven trykker rett på ballene for å ta dem bort. Verktøyet tar bare imot trykk
-     etter at treneren har startet «ta bort»-steget, så her starter vi steget selv ved første trykk. */
+  /* Minus: eleven trykker på ballene for å ta dem bort.
+     Verktøyet selv tar bare imot trykk oppe blant ballene, og bare når treneren har startet
+     «ta bort»-steget. Her gjør vi resten:
+     – trykk hvor som helst i kolonnen pila viser (også på «tatt bort»-merket nederst) tar en ball
+     – trykk før steget er startet, starter steget, og trykkene tas når steget er klart
+     – trykk mens treneren snakker, huskes og tas når steget er klart */
   function trykkBort(w, d, T) {
     var mat = d.getElementById('mat'); if (!mat || mat._trykkBort) return; mat._trykkBort = true;
-    var NAVN = ['enere', 'tiere', 'hundrere', 'tusenere'], venter = null;   // trykk mens treneren snakker, tas når steget er klart
+    var NAVN = ['enere', 'tiere', 'hundrere', 'tusenere'], NAVNE = ['enerne', 'tierne', 'hundrerne', 'tusenerne'];
+    var venter = null, vakt = null;
+    function taBall(p) {   // tar én ball i kolonne p ved å trykke på den for eleven
+      var kol = d.getElementById('mc' + p), sone = kol && kol.querySelector('[data-z=a]'); if (!sone) return false;
+      var b = [].slice.call(sone.querySelectorAll('.blk:not(.took)')).pop(); if (!b) return false;
+      var r = b.getBoundingClientRect();
+      b.dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
+      return true;
+    }
+    function kø(p, n) {   // husk trykk til steget for kolonne p er klart
+      if (venter && venter.p === p) venter.n += n; else venter = { p: p, n: n };
+      if (vakt) return;
+      var runder = 0;
+      vakt = setInterval(function () {
+        if (++runder > 200 || !venter) { clearInterval(vakt); vakt = null; venter = null; return; }
+        if (T.S.tapP !== venter.p) return;
+        var v = venter; venter = null; clearInterval(vakt); vakt = null;
+        for (var k = 0; k < v.n; k++) taBall(v.p);
+      }, 100);
+    }
     mat.addEventListener('pointerdown', function (e) {
-      var S = T.S; if (!S || S.op !== '-' || S.phase !== 'solve' || S.tapP != null || S.demo) return;
+      var S = T.S; if (!S || S.op !== '-' || S.phase !== 'solve' || S.demo) return;
       var kol = e.target.closest && e.target.closest('[id^="mc"]'); if (!kol) return;
-      var p = +kol.id.slice(2), neste = -1;
-      if (S.busy) { if (venter && venter.p === p) venter.n++; return; }
+      var p = +kol.id.slice(2);
+      if (S.tapP != null) {   // treneren venter på at ballene trykkes bort
+        if (p !== S.tapP) { w.say && w.say('Trykk på ballene hos ' + NAVNE[S.tapP] + ', der pila viser.'); return; }
+        var sone = kol.querySelector('[data-z=a]');
+        if (sone && sone.contains(e.target)) return;   // blant ballene: verktøyet tar trykket selv
+        e.preventDefault(); taBall(p); return;
+      }
+      var neste = -1;
       for (var i = 0; i < S.mcols; i++) if (!S.done[i]) { neste = i; break; }
       if (neste < 0) return;
       var st = S.mat[neste], har = st.t + st.g - st.r;
-      if (p !== neste) { w.say && w.say('Begynn med ' + NAVN[neste].replace(/e$/, 'ne') + '. Trykk på ballene der.'); return; }
+      if (S.busy) { if (p === neste && st.s && har >= st.s) kø(p, 1); return; }   // treneren snakker: ta trykket når steget er klart
+      if (p !== neste) { w.say && w.say('Begynn med ' + NAVNE[neste] + '. Trykk på ballene der.'); return; }
       if (!st.s) return;
       if (har < st.s) { w.say && w.say(['Det er ikke mange nok ' + NAVN[p] + ' til å ta bort ' + st.s + '.', 'Trykk på den grønne knappen for å veksle.']); return; }
-      var mal = e.target.closest('.blk'); venter = { p: p, n: 1 }; T.step(p);
-      var n = 0, t = setInterval(function () {   // når steget er klart, tas ballene eleven trykket på
-        if (++n > 80) { venter = null; return clearInterval(t); }
-        if (T.S.tapP !== p) return; clearInterval(t);
-        var ant = venter ? venter.n : 1; venter = null;
-        for (var k = 0; k < ant; k++) {
-          var sone = kol.querySelector('[data-z=a]') || kol, maal = mal && mal.isConnected && !mal.classList.contains('took') ? mal : sone, r = maal.getBoundingClientRect();
-          maal.dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }));
-        }
-      }, 100);
+      T.step(p); kø(p, 1);
     });
   }
   function skuddStart() {
