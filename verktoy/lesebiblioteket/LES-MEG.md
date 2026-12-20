@@ -77,3 +77,7 @@ Fem nye bøker i uka, ikke flere. Tempoet styres av hvor mye Espen rekker å les
 - **Bestillinger går foran:** trenger en elev eller lærer tekster i et bestemt tema (Skreddersydd), byttes ukas pulje ut med det.
 - **Hver pulje leveres komplett:** tekst, forsidebilde (begynnerbøker), hovedbilde og lyd, pluss en kort liste over hva som bør ses og høres gjennom.
 - **Kostnad:** rundt 15 Higgsfield-kreditter per pulje på fem begynnerbøker (to bilder per bok), pluss ElevenLabs for lyden.
+
+
+## Forkortelsen VM i opplesingen (20.12.2026)
+Stemmen leste «VM» rart uansett skrivemåte (prøvd: VM, ve-emm, Ve Emm, veæmm, vé-ém, V-M, V. M. m.fl.). Espen valgte at stemmen sier ordet: der teksten har VM, sier manuset «verdensmesterskapet» eller «mesterskapet». Bare definisjonen «VM betyr verdensmesterskap» har «Ve-emm,». Gjelder fotball-02 (alle nivåer) og fotball-01 nivå 3. Gamle klipp: `_backup/2026-12-20-opprykk-laerer/bokklipp-foer-vm/`.
