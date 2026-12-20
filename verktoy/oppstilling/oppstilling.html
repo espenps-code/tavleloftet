@@ -726,8 +726,9 @@ const TA=new Audio();TA.preload='auto';let tQ=[],tG=0,tBusy=false,tUnl=false,tWD
 const TSIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAA/oAR0dHR0dHR0dHR0dHYmJiYmJiYmJiYmJifHx8fHx8fHx8fHx8fJaWlpaWlpaWlpaWlrGxsbGxsbGxsbGxsbHLy8vLy8vLy8vLy8vl5eXl5eXl5eXl5eXl////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQC1AAAAAAAAAP6yysejgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
 function tStop(){tG++;tBusy=false;clearTimeout(tWD);try{TA.pause()}catch(e){}if('speechSynthesis'in window)speechSynthesis.cancel()}
 // iPad: lyd må «låses opp» av et trykk før den kan spilles senere uten trykk
-document.addEventListener('pointerdown',()=>{if(tUnl||tBusy||!S.voice)return;try{TA.onended=TA.onerror=TA.onloadedmetadata=null;TA.src=TSIL;const p=TA.play();if(p&&p.then)p.then(()=>{tUnl=true}).catch(()=>{})}catch(e){}},true);
-function taleSay(lines){if(!S.voice||S.demo||document.body.classList.contains('menu'))return;tStop();const g=tG;
+let tVent=null;   // det som ble stoppet fordi siden ikke var trykket på ennå (iPad)
+document.addEventListener('pointerdown',()=>{if(tVent&&S.voice){const L=tVent;tVent=null;taleSay(L);return}if(tUnl||tBusy||!S.voice)return;try{TA.onended=TA.onerror=TA.onloadedmetadata=null;TA.src=TSIL;const p=TA.play();if(p&&p.then)p.then(()=>{tUnl=true}).catch(()=>{})}catch(e){}},true);
+function taleSay(lines){if(!S.voice||S.demo||document.body.classList.contains('menu'))return;tStop();const g=tG;const tAlle=[].concat(lines);tVent=null;
   tQ=[].concat(lines).map(l=>{const t=talen(l);return t===null?{tts:l}:t===''?null:{t}}).filter(Boolean);tBusy=tQ.length>0;
   const wd=ms=>{clearTimeout(tWD);tWD=setTimeout(()=>{if(g===tG)next()},ms)};
   const next=()=>{if(g!==tG)return;clearTimeout(tWD);const it=tQ.shift();if(!it){tBusy=false;return}
@@ -735,7 +736,7 @@ function taleSay(lines){if(!S.voice||S.demo||document.body.classList.contains('m
     if(it.tts){tts(it.tts);return}
     let fell=false;const fb=()=>{if(fell||g!==tG)return;fell=true;tts(it.t)};
     TA.onended=()=>{if(g===tG){tUnl=true;next()}};TA.onerror=fb;TA.onloadedmetadata=()=>{if(g===tG&&isFinite(TA.duration))wd(TA.duration*1000+1500)};
-    wd(8000);TA.src='lyd/'+tHash(it.t)+'.mp3';const p=TA.play();if(p&&p.catch)p.catch(fb)};
+    wd(8000);TA.src='lyd/'+tHash(it.t)+'.mp3';const p=TA.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='NotAllowedError'&&g===tG){tStop();tVent=tAlle;try{dispatchEvent(new Event('tale-blokkert'))}catch(x){}return}fb()})};
   next()}
 // Vent til opplesingen av det som nettopp ble sagt er ferdig (høyst 15 s). Brukes i stedet for faste pauser.
 async function sleepT(ms){const g=tG;await sleep(ms);if(!S.voice||S.demo)return;const t0=Date.now();while(tBusy&&tG===g&&Date.now()-t0<15000)await sleep(100);if(tG===g&&S.voice&&!S.demo)await sleep(250)}

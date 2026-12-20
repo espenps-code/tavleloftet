@@ -982,9 +982,33 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
      Her prøver vi oss fram, kolonne for kolonne, til den største ballstørrelsen der alt får plass
      innenfor den høyden. Enerne og tierne regnes med samme ballstørrelse (tierens baller tegnes litt mindre, se CSS).
      Ballene blir ikke større i løpet av et stykke, bare mindre hvis det trengs (f.eks. etter veksling). */
-  function ballPlass(w, d) {
+  /* Hvor mange baller hver sone får på det meste i stykket (alle sifrene skrevet, minnetall og veksling med).
+     Brukes så ballene har rett størrelse fra første siffer, og ikke krymper når eleven skriver det andre tallet. */
+  function ballMaks(T, p) {
+    var a = T.S.a || 0, b = T.S.b || 0, z = { a: dig(a, p), b: dig(b, p), c: 0 };
+    if (T.S.op === '-') {   // lån: kolonnen kan få 10 til
+      var l = 0; for (var q = 0; q <= p; q++) { var e = dig(a, q) - l, lan = e < dig(b, q); if (q === p && lan) z.a += 10; l = lan ? 1 : 0; }
+    } else {   // minnetall inn i kolonnen
+      var k = 0; for (var q2 = 0; q2 < p; q2++) k = (dig(a, q2) + dig(b, q2) + k) >= 10 ? 1 : 0; z.c = k;
+    }
+    return z;
+  }
+  function ballPlass(w, d, T) {
     var mat = d.getElementById('mat'); if (!mat || mat._ballPlass) return; mat._ballPlass = true;
-    var maks = {}, venter = false, TAK = 46;
+    var maks = {}, venter = false, TAK = 46, obs;
+    function fyllOpp() {   // usynlige plassholdere, så målingen gjelder hele stykket
+      var lagt = [];
+      [].forEach.call(mat.querySelectorAll('.mcol'), function (k) {
+        var p = +k.id.slice(2), mx = ballMaks(T, p);
+        ['a', 'b', 'c'].forEach(function (zn) {
+          var z = k.querySelector('.zone[data-z=' + zn + ']'); if (!z || z.classList.contains('zs')) return;
+          for (var n = z.querySelectorAll('.blk').length; n < mx[zn]; n++) {
+            var e = d.createElement('div'); e.className = 'blk p' + Math.min(p, 3) + ' ca'; e.style.visibility = 'hidden'; z.appendChild(e); lagt.push(e);
+          }
+        });
+      });
+      return lagt;
+    }
     function settB(k, b) { k.style.setProperty('--b', b + 'px'); }
     function passer(k, H) {
       if (mat.getBoundingClientRect().height > H + 1) return false;
@@ -999,8 +1023,9 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
       venter = false;
       var u = parseFloat(mat.style.getPropertyValue('--u')) || 17, H = parseFloat(mat.style.minHeight) || 0;
       var kol = [].slice.call(mat.querySelectorAll('.mcol'));
-      if (!H || !kol.length || !mat.querySelector('.blk')) return;
+      if (!H || !kol.length) return;
       var mh = mat.style.minHeight; mat.style.minHeight = '0px';
+      var lagt = fyllOpp();
       var lo = Math.floor(u * 0.55);
       kol.forEach(function (k) { settB(k, lo); });
       var b = {};
@@ -1011,13 +1036,25 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
         v = Math.floor(v * 10) / 10; settB(k, v);
         if (!maks[k.id]) maks[k.id] = v;
       });
+      lagt.forEach(function (e) { e.remove(); }); if (obs) obs.takeRecords();
       mat.style.minHeight = mh;
     }
     function snart() { if (!venter) { venter = true; w.requestAnimationFrame(tilpass); } }
-    new w.MutationObserver(snart).observe(mat, { childList: true, subtree: true });
+    obs = new w.MutationObserver(snart); obs.observe(mat, { childList: true, subtree: true });
     w.addEventListener('resize', function () { maks = {}; snart(); });
     mat._nyttStykke = function () { maks = {}; snart(); };   // brukes ved testing
     snart();
+  }
+  /* iPad: lyden i verktøyet spilles først når eleven har trykket inne i det. Verktøyet sier fra
+     (hendelsen «tale-blokkert») og spiller det som ble stoppet ved første trykk. Her vises en knapp å trykke på. */
+  function taleKnapp(w, d) {
+    w.addEventListener('tale-blokkert', function () {
+      if (d.getElementById('fbTale')) return;
+      var k = d.createElement('button'); k.id = 'fbTale'; k.type = 'button'; k.textContent = '🔊 Trykk for å høre treneren';
+      k.style.cssText = 'position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:99;font-family:inherit;font-weight:700;font-size:26px;line-height:1.2;padding:22px 34px;border-radius:999px;border:4px solid #1f3b2c;background:#f2c230;color:#1f3b2c;box-shadow:0 10px 30px rgba(0,0,0,.35);cursor:pointer';
+      k.addEventListener('click', function () { k.remove(); });
+      d.body.appendChild(k);
+    });
   }
   function skuddStart() {
     var S = NA.S, id = 'skudd', f = S.ferd[id], niv = velgNiv(S, id), st = skuddStykke(niv);
@@ -1043,7 +1080,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
            (stykket verktøyet satte opp selv), og da hoppet verktøyet over setninger som var «sagt fra før».
            Boblen tømmes også, så begge setningene i starten blir lest. */
         if (S.innst.klosseLes && !T.S.voice) { T.S.voice = true; var vb = d.getElementById('voiceB'); if (vb) vb.setAttribute('aria-pressed', 'true'); }
-        setTimeout(function () { try { var bb = d.getElementById('bub'); if (bb) bb.innerHTML = ''; T.setup(st.a, st.b); startet = true; fotballOrd(d); trykkBort(w, d, T); ballPlass(w, d); } catch (e) { feilmld(); } }, 120);
+        setTimeout(function () { try { var bb = d.getElementById('bub'); if (bb) bb.innerHTML = ''; taleKnapp(w, d); T.setup(st.a, st.b); startet = true; fotballOrd(d); trykkBort(w, d, T); ballPlass(w, d, T); } catch (e) { feilmld(); } }, 120);
       } catch (e) { return feilmld(); }
       timer = setInterval(function () {
         if (!NA || !ifr.isConnected) { clearInterval(timer); return; }
