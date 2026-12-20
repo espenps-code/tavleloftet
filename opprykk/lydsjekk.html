@@ -38,7 +38,14 @@ function visFeil() {
 }
 fetch('lyd-manus.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
   var bare = new URLSearchParams(location.search).get('gruppe');
-  L = bare ? d.filter(function (x) { return x.gruppe === bare; }) : d; var h = '', g = null;
+  var filer = (new URLSearchParams(location.search).get('fil') || '').split(',').filter(Boolean);
+  L = bare ? d.filter(function (x) { return x.gruppe === bare; }) : d;
+  if (filer.length) L = L.filter(function (x) { return filer.some(function (f) { return x.fil.indexOf(f) === 0; }); });
+  var h = '', g = null;
+  if (filer.length && !bare) {
+    document.querySelector('h1').textContent = 'Lydsjekk – utvalgte klipp';
+    document.querySelector('.boks').innerHTML = 'Her er bare klippene som begynner med <b>' + filer.join(', ').replace(/</g, '&lt;') + '</b>. Trykk <b>Ctrl + F5</b> først, så du ikke hører gamle klipp. Hør etter svensk tonefall og feil uttale, og kryss av <b>«Feil»</b> på klipp som må leses inn på nytt. Lista nederst kan du kopiere og sende til Claude. <a href="lydsjekk.html">Vis alle klippene</a>';
+  }
   if (bare) {
     document.querySelector('h1').textContent = 'Lydsjekk – ' + bare;
     document.querySelector('.boks').innerHTML = 'Her er bare klippene i gruppen <b>' + bare.replace(/</g, '&lt;') + '</b>. Trykk <b>Ctrl + F5</b> først, så du ikke hører gamle klipp. Hør etter svensk tonefall og feil uttale, og kryss av <b>«Feil»</b> på klipp som må leses inn på nytt. Lista nederst kan du kopiere og sende til Claude. <a href="lydsjekk.html">Vis alle klippene</a>';
