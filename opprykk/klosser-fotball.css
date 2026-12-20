@@ -25,7 +25,7 @@ html body .matc .key span:nth-child(3) i{box-shadow:inset 0 0 0 3px var(--c)}
 html body .matc #xchB:not(:disabled){box-shadow:0 0 0 4px var(--rav)}
 
 /* Klossene blir baller: ener = ball, tier = ballrekke, hundrer = ballnett */
-html body .blk{background-color:#fff;box-shadow:inset 0 0 0 2.5px var(--k)}
+html body .blk{background-color:#fff;box-shadow:0 0 0 1.5px var(--k)}   /* tynn farget ring utenpå ballen */
 /* Ballstørrelse --b: oppgaver.js (ballPlass) gjør ballene så store som banen har plass til. */
 html body .matc .mat{--b:var(--u)}
 html body .blk.p0{width:var(--b);height:var(--b);border-radius:50%;background-image:var(--fb-ball);background-size:92% 92%;background-position:center;background-repeat:no-repeat}
