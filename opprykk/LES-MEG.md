@@ -184,4 +184,4 @@ Skuddbanen åpner `../verktoy/oppstilling/oppstilling.html` i en ramme og styrer
 ## Faste stykker i hoderegningen (20.12)
 - Pasningsfirkanten nivå 5, 6, 8 og 9 (`niv` 4, 5, 7, 8) hadde nesten 3000 mulige tilfeldige stykker, og de ble lest med PC-stemmen.
 - Nå trekkes stykket fra 50 faste varianter per nivå (`PAS_VAR`, `PAS_FAST` og `PAS_LISTE` i oppgaver.js). Alle 194 nye stykker er lest inn (`pas-<a>p<b>.mp3` / `pas-<a>m<b>.mp3`).
-- Sjekk: `scratchpad/mangler2.js` lister stykker, hint og svar uten klipp. Stykker og svar er dekket. Hintene («Vis meg») i hoderegning og gangetabell er ikke lest inn (627 tekster).
+- Sjekk: `scratchpad/mangler2.js` lister stykker, hint og svar uten klipp. Stykker og svar er dekket. Hintene («Vis meg») i hoderegning og gangetabell er lest inn: `hint-pas-*.mp3` (464) og `hint-kee-*.mp3` (163).
