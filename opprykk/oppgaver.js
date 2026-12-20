@@ -980,7 +980,7 @@ window.IK = function (n) { return '<img class="ikon" src="ikoner/' + n + '.webp"
   /* Ballene på banen: så store som det er plass til (CSS-variabelen --b i klosser-fotball.css).
      Verktøyet regner ut plassen for sine egne, mindre klosser (--u og min-height på #mat).
      Her prøver vi oss fram, kolonne for kolonne, til den største ballstørrelsen der alt får plass
-     innenfor den høyden. Enerne og tierne får like store baller (en tier er ti slike baller).
+     innenfor den høyden. Enerne og tierne regnes med samme ballstørrelse (tierens baller tegnes litt mindre, se CSS).
      Ballene blir ikke større i løpet av et stykke, bare mindre hvis det trengs (f.eks. etter veksling). */
   function ballPlass(w, d) {
     var mat = d.getElementById('mat'); if (!mat || mat._ballPlass) return; mat._ballPlass = true;

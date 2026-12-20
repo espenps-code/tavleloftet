@@ -29,8 +29,8 @@ html body .blk{background-color:#fff;box-shadow:inset 0 0 0 2.5px var(--k)}
 /* Ballstørrelse --b: oppgaver.js (ballPlass) gjør ballene så store som banen har plass til. */
 html body .matc .mat{--b:var(--u)}
 html body .blk.p0{width:var(--b);height:var(--b);border-radius:50%;background-image:var(--fb-ball);background-size:92% 92%;background-position:center;background-repeat:no-repeat}
-/* Tieren: ti baller i to rader med fem, like store som enerne */
-html body .blk.p1{width:calc(var(--b)*5 + 6px);height:calc(var(--b)*2 + 4px);border-radius:calc(var(--b)*.35);background-image:var(--fb-ball);background-size:calc(20% - 1px) calc(50% - 1px);background-repeat:space;background-origin:content-box;padding:2px 3px;box-sizing:border-box}
+/* Tieren: ti baller i to kolonner med fem, litt mindre enn enerne (0,85) */
+html body .blk.p1{--bt:calc(var(--b)*.85);width:calc(var(--bt)*2 + 6px);height:calc(var(--bt)*5 + 4px);border-radius:calc(var(--bt)*.35);background-image:var(--fb-ball);background-size:calc(50% - 1px) calc(20% - 1px);background-repeat:space;background-origin:content-box;padding:2px 3px;box-sizing:border-box}
 html body .blk.p2{width:calc(var(--b)*3);height:calc(var(--b)*3);border-radius:6px;background-color:#f4f7ef;background-image:var(--fb-ball);background-size:10% 10%;background-repeat:repeat}
 html body .blk.p3{width:calc(var(--b)*3.2);height:calc(var(--b)*3.2);background-color:#fff;background-image:var(--fb-ball);background-size:30% 30%;background-repeat:repeat}
 

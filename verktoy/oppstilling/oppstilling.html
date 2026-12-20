@@ -991,7 +991,7 @@ async function stepSub(p){S.busy=true;hl(p);const st=S.mat[p],have=()=>st.t+st.g
 async function borrow(q,p){/*lånemetoden*/const sq=S.mat[q];
   if(sq.t+sq.g-sq.r<=0){say([`Men det er ingen ${many(q)} å veksle! Da må vi først veksle 1 ${one(q+1)} om til 10 ${many(q)}.`]);await sleepT(1800);await borrow(q+1,q);await sleep(300)}
   hl(q);const colQ=$('mc'+q),colP=$('mc'+p),src=[...colQ.querySelectorAll('[data-z=a] .blk:not(.took)')].pop();
-  const U=parseFloat(getComputedStyle($('mat')).getPropertyValue('--u'))||17,s0=[{w:.83*U,h:5.3*U},{w:2.45*U,h:2.45*U}][Math.min(q,2)-1],K=1.7,T25=window.__tier25&&q===1,w=T25?Math.max(130,src.getBoundingClientRect().width*1.3):s0.w*K,h=T25?w*2/5:s0.h*K;
+  const U=parseFloat(getComputedStyle($('mat')).getPropertyValue('--u'))||17,s0=[{w:.83*U,h:5.3*U},{w:2.45*U,h:2.45*U}][Math.min(q,2)-1],K=1.7,T25=window.__tier25&&q===1,w=T25?Math.max(52,src.getBoundingClientRect().width*1.3):s0.w*K,h=T25?w*5/2:s0.h*K;
   const qr=colQ.getBoundingClientRect(),pr=colP.getBoundingClientRect(),tx=(qr.right+pr.left)/2-w/2,ty=Math.max(pr.top+70,pr.top+pr.height*.45-h/2);
   const sr=src.getBoundingClientRect(),big=mk(src.className+' clone');place(big,sr.left,sr.top,sr.width,sr.height);src.classList.add('hide');
   const ghost=mk('ghost');place(ghost,tx-5,ty-5,w+10,h+10);const cnt=mk('cnt');cnt.style.left=(tx+w/2)+'px';cnt.style.top=(ty-14)+'px';cnt.textContent='1 '+one(q);
@@ -999,7 +999,7 @@ async function borrow(q,p){/*lånemetoden*/const sq=S.mat[q];
   await sleepT(1000);big.classList.add('snap');if(sq.g>0)sq.g--;else sq.t--;renderCol(q);
   const col=PAIR[S.pairN++%PAIR.length];S.pairC[p]=col;const giv=S.got[q]?S.cells.carry[q]:S.cells.A[q];if(giv)strikeOn(giv,col);
   say([`Vi veksler 1 ${one(q)} om til 10 ${many(p)}.`,`Vi stryker over ${S.got[q]?'10-tallet':'sifferet'} hos ${def(q)}.`]);await sleepT(1100);
-  const pieces=[];for(let k=0;k<10;k++){const e=mk(`blk p${Math.min(p,3)} cc clone`);if(T25)place(e,tx+(k%5)*w/5,ty+Math.floor(k/5)*h/2,w/5,h/2);else{if(p===1)place(e,tx+k*w/10,ty,w/10,h);else place(e,tx,ty+k*h/10,w,h/10);e.style.borderRadius='1px'}pieces.push(e)}
+  const pieces=[];for(let k=0;k<10;k++){const e=mk(`blk p${Math.min(p,3)} cc clone`);if(T25)place(e,tx+(k%2)*w/2,ty+Math.floor(k/2)*h/5,w/2,h/5);else{if(p===1)place(e,tx+k*w/10,ty,w/10,h);else place(e,tx,ty+k*h/10,w,h/10);e.style.borderRadius='1px'}pieces.push(e)}
   big.remove();ghost.remove();cnt.textContent='= 10 '+many(p);say([`1 ${one(q)} er like mye som 10 ${many(p)}. Vi deler den opp og teller …`]);await sleepT(1000);
   S.mat[p].g+=10;renderCol(p);const dest=[...$('mc'+p).querySelectorAll('[data-z=a] .blk.cc')].slice(-10);dest.forEach(d=>d.classList.add('hide'));
   for(let k=0;k<10;k++){const r=dest[k].getBoundingClientRect();place(pieces[k],r.left,r.top,r.width,r.height);pieces[k].style.borderRadius='';cnt.textContent=k+1;cnt.classList.remove('tick');void cnt.offsetWidth;cnt.classList.add('tick');await sleep(300)}
@@ -1012,13 +1012,13 @@ const SHAPE=[{w:15,h:96,dx:0,dy:9.6},{w:44,h:44,dx:4.4,dy:0},{w:50,h:50,dx:0,dy:
 function segBg(p,w,h){const L='rgba(255,255,255,.55)';if(p===1){const g=h/10;return `repeating-linear-gradient(to bottom,transparent 0 ${g-1}px,${L} ${g-1}px ${g}px)`}if(p===2){const g=w/10;return `repeating-linear-gradient(to bottom,transparent 0 ${g-1}px,${L} ${g-1}px ${g}px),repeating-linear-gradient(to right,transparent 0 ${g-1}px,${L} ${g-1}px ${g}px)`}return 'none'}
 function place(e,x,y,w,h){e.style.left=x+'px';e.style.top=y+'px';e.style.width=w+'px';e.style.height=h+'px'}
 function mk(cl,parent){const e=document.createElement('div');e.className=cl;(parent||document.body).append(e);return e}
-async function exchange(p,lead,tot){const col=$('mc'+p),nx=$('mc'+(p+1)),bl=[...col.querySelectorAll('.blk')].slice(0,10),U=parseFloat(getComputedStyle($('mat')).getPropertyValue('--u'))||17,s0=[{w:.83*U,h:5.3*U,dx:0,dy:.53*U},{w:2.45*U,h:2.45*U,dx:.245*U,dy:0},{w:2.8*U,h:2.8*U,dx:0,dy:.28*U}][Math.min(p,2)],K=1.7,sh={w:s0.w*K,h:s0.h*K,dx:s0.dx*K,dy:s0.dy*K};/* window.__tier25 (Opprykk): tieren er to rader med fem */const T25=window.__tier25&&p===0,bc=T25?Math.max(26,bl[0].getBoundingClientRect().width):0;if(T25){sh.w=5*bc;sh.h=2*bc}
+async function exchange(p,lead,tot){const col=$('mc'+p),nx=$('mc'+(p+1)),bl=[...col.querySelectorAll('.blk')].slice(0,10),U=parseFloat(getComputedStyle($('mat')).getPropertyValue('--u'))||17,s0=[{w:.83*U,h:5.3*U,dx:0,dy:.53*U},{w:2.45*U,h:2.45*U,dx:.245*U,dy:0},{w:2.8*U,h:2.8*U,dx:0,dy:.28*U}][Math.min(p,2)],K=1.7,sh={w:s0.w*K,h:s0.h*K,dx:s0.dx*K,dy:s0.dy*K};/* window.__tier25 (Opprykk): tieren er to rader med fem */const T25=window.__tier25&&p===0,bc=T25?Math.max(22,bl[0].getBoundingClientRect().width*.85):0;if(T25){sh.w=2*bc;sh.h=5*bc}
   const cr=col.getBoundingClientRect(),nr=nx.getBoundingClientRect(),tx=(nr.right+cr.left)/2-sh.w/2,ty=Math.max(cr.top+70,cr.top+cr.height*.45-sh.h/2);
   bl.forEach(b=>b.classList.add('grp'));say([lead,`Vi har ${tot} ${many(p)}. Det er mange nok til å veksle! Vi teller 10 ${many(p)} …`]);await sleepT(1400);bl.forEach(b=>b.classList.remove('grp'));
   const ghost=mk('ghost'),cnt=mk('cnt');place(ghost,tx-5,ty-5,sh.w+10,sh.h+10);cnt.style.left=(tx+sh.w/2)+'px';cnt.style.top=(ty-14)+'px';cnt.textContent='0';
   const cl=bl.map(b=>{const r=b.getBoundingClientRect(),c=mk(b.className+' clone');place(c,r.left,r.top,r.width,r.height);b.classList.add('hide');return c});
   await sleep(300);
-  for(let k=0;k<10;k++){const c=cl[k];if(T25)place(c,tx+(k%5)*bc,ty+Math.floor(k/5)*bc,bc,bc);else{place(c,tx+k*sh.dx,ty+k*sh.dy,sh.dx||sh.w,sh.dy||sh.h);c.style.borderRadius='1px'}cnt.textContent=k+1;cnt.classList.remove('tick');void cnt.offsetWidth;cnt.classList.add('tick');await sleep(420)}
+  for(let k=0;k<10;k++){const c=cl[k];if(T25)place(c,tx+(k%2)*bc,ty+Math.floor(k/2)*bc,bc,bc);else{place(c,tx+k*sh.dx,ty+k*sh.dy,sh.dx||sh.w,sh.dy||sh.h);c.style.borderRadius='1px'}cnt.textContent=k+1;cnt.classList.remove('tick');void cnt.offsetWidth;cnt.classList.add('tick');await sleep(420)}
   await sleep(500);
   const big=mk(`blk p${Math.min(p+1,3)} cc clone snap`);place(big,tx,ty,sh.w,sh.h);if(!T25)big.style.backgroundImage=segBg(p+1,sh.w,sh.h);cl.forEach(c=>c.remove());ghost.remove();cnt.textContent='= 1 '+one(p+1);
   say([lead,`10 ${many(p)} klikker sammen til 1 ${one(p+1)}. Det er like mye!`]);await sleepT(1700);
