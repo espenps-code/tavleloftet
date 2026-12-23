@@ -2,6 +2,7 @@
 // Ny ting ut? Legg en linje ØVERST i lista. Forsiden viser de seks nyeste, og merket «Ny» står i 7 dager.
 // dato: åååå-mm-dd · tittel · tekst (én kort setning) · lenke · bilde (ekte skjermbilde, helst 16:10) · hvor (hvilken del av loftet)
 window.TL_NYHETER = [
+  { dato: '2026-12-23', tittel: 'Innstemt', tekst: 'Få klassen inn fra friminuttet med et morsomt dilemma, nedtelling og stemmer på tavla. Seks temaer å velge mellom.', lenke: 'verktoy/innstemt/', bilde: 'img/verktoy-innstemt.webp', hvor: 'Lærerverktøy' },
   { dato: '2026-12-09', tittel: 'Lyslenka', tekst: 'Julespill: vri ledningene på juletreet til alle lysene får strøm.', lenke: 'spill/lyslenka.html', bilde: 'img/spill-lyslenka.webp', hvor: 'Spillrommet' },
   { dato: '2026-12-08', tittel: 'Oppstilling med klosser', tekst: 'Skriv regnestykket, og se klossene vise minnetall, lån og veksling. Pluss, minus, gange og deling.', lenke: 'verktoy/oppstilling/', bilde: 'img/verktoy-oppstilling.webp', hvor: 'Lærerverktøy' },
   { dato: '2026-12-08', tittel: 'Lucialøp', tekst: 'Julespill: løp luciatoget, hold lysene tent og smil når foreldrene tar bilde.', lenke: 'spill/lucialop.html', bilde: 'img/spill-lucialop.webp', hvor: 'Spillrommet' },
