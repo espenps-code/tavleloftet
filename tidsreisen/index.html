@@ -52,7 +52,7 @@ h1,h2,h3{font-family:Saga,Georgia,serif;font-weight:500;margin:0}
 .forside #scene,.apen #scene{opacity:0;pointer-events:none}
 .apen #aar{visibility:hidden}
 /* forside og infopanel, samme form som spillforsidene */
-.panel{position:fixed;left:0;top:0;bottom:0;width:min(560px,46vw);padding:74px 24px 84px max(7vw,24px);display:flex;overflow:auto;z-index:2;opacity:0;visibility:hidden;transform:translateX(-26px);transition:opacity .45s,transform .5s,visibility 0s .5s;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.panel{position:fixed;left:0;top:0;bottom:0;width:min(calc(7vw + 580px),46vw);padding:74px 24px 84px max(7vw,24px);display:flex;overflow:auto;z-index:2;opacity:0;visibility:hidden;transform:translateX(-26px);transition:opacity .45s,transform .5s,visibility 0s .5s;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .panel>div{margin:auto 0;width:100%;max-width:430px}
 .forside #forside,.apen #info{opacity:1;visibility:visible;transform:none;transition:opacity .6s .15s,transform .7s .15s,visibility 0s}
 #forside h1{font-size:clamp(44px,6.3vw,96px);line-height:1.15;margin:14px 0 6px;color:var(--krem);text-shadow:0 3px 19px #0006}
