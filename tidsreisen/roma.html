@@ -5976,14 +5976,26 @@ function pine(x,y,z,s){
  O(x+dx,y+s*.96-r*.35,z+dz,s*.225,s*(.08+rnd()*.06),s*.2,[0x465c31,0x627631,0x78863d,0x344f34][j%4],a)
  }}
 for(let i=0;i<42;i++){let a=i*P/21;O(Math.sin(a)*142,-7,Math.cos(a)*142,39,23+rnd()*23,27,0x77898e,a)}
+// Husene får hver sin tomt: er den opptatt, letes det i en spiral etter nærmeste ledige
+const tomter=[],gavl=new T.ExtrudeGeometry(new T.Shape([[-.5,0],[.5,0],[0,1]].map(v=>new T.Vector2(...v))),{depth:1,bevelEnabled:false}).translate(0,0,-.5)
+function tomt(x,z,b,d){
+ for(let n=0;n<260;n++){
+ let r=.62*Math.sqrt(n),u=x+r*Math.cos(n*2.4),v=z+r*Math.sin(n*2.4)
+ if(v>-52||v<-92||v<-73&&Math.abs(u-14)<38||tomter.some(q=>Math.abs(q[0]-u)<b&&Math.abs(q[1]-v)<d))continue
+ return[u,v]}}
 for(let i=0;i<120;i++){
  let x=rnd()*150-75,z=-55-rnd()*35,h=6+rnd()*6
  if(z<-73&&Math.abs(x-14)<38)continue
+ const fri=tomt(x,z,8.1,7.1);if(!fri)continue
+ [x,z]=fri;tomter.push(fri)
  B(x,h/2,z,7,h,6,puss[i%6])
+ part(gavl,x,h-.02,z,6.9,1.2,5.98,puss[i%6])
+ B(x,h+1.36,z,.62,.24,6.7,[0xb64f2e,0x9f3e22,0x934026,0xbf5e33][i%4])
  for(let k of [-1,1])B(x+k*1.83,h+.6,z,4.1,.34,6.5,[0xce5935,0xb64828,0xa94b2c,0xda6e39][i%4],0,-k*.34)
  for(let j=-2;j<=2;j+=2)B(x+j,h-1.5,z+3,.73,1.2,.1,wood)
 }
-for(let i=0;i<38;i++)pine(rnd()*130-65,0,-52-rnd()*23,6+rnd()*8)
+for(let i=0;i<38;i++){let x=rnd()*130-65,z=-52-rnd()*23,s=6+rnd()*8,iHus=tomter.some(q=>Math.abs(q[0]-x)<5&&Math.abs(z-q[1])<4.6);if(iHus)for(let j=0;j<20;j++)rnd();else pine(x,0,z,s)} // 20 trekk: resten av byen skal bli lik som før
+{const fro=seed;for(const[x,z,s]of[[-7,-71,9],[-12.5,-75,11],[-17,-70,9],[-3,-79,10],[5,-80,10],[12,-74,9],[-30,-74,11],[-24,-79,11],[20,-74,9],[29,-71,10]])if(!tomter.some(q=>Math.abs(q[0]-x)<4.4&&Math.abs(q[1]-z)<4))pine(x,0,z,s);seed=fro}
 pine(13,0,-44,17);pine(-9,0,-46,14)
 flush(bg)
 const sky=new T.Mesh(new T.SphereGeometry(190,36,24),new T.ShaderMaterial({
