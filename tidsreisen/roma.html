@@ -480,7 +480,7 @@ body.lag #kart,body.lag #joy,body.inside #kart{display:none}
 <div id="collection" hidden><h2 id="countObjects"></h2><p>Undersøk gjenstandene der du finner dem. Du kan snu dem og se nærmere på dem her senere.</p><div id="shelf" class="tiles"></div><p id="streetNotes"></p></div>
 </div></div></div>
 <div id="objectBox" class="travel" hidden role="dialog" aria-label="Undersøk en gjenstand"><div class="paper"><div class="tray"><b id="objectTitle"></b><button id="closeObject">Tilbake ×</button></div><canvas id="inspectCanvas" width="768" height="360"></canvas><div id="objInfo"></div></div></div>
-<div id="ny"><div id="oppdrag"><b id="oDag"></b><div id="oMaal" role="status"></div><div id="oSide" role="status" hidden></div><div id="tall"><span id="hMynt" title="Mynter"></span><span id="hTj" title="Tjenester"></span><span id="hSide" title="Sideoppdrag i dag"></span><span id="hVann" title="Vann i krukka" hidden><b></b></span></div></div><div id="tools"><button id="bBok">Dagbok</button><button id="bKart">Kart</button></div><button id="handling" hidden></button><button id="ut" hidden>Ut i gata</button></div><div id="under" hidden role="status"></div><div id="melding" hidden role="status"></div><div id="telle" hidden></div><div id="svart"></div>
+<div id="ny"><div id="oppdrag"><b id="oDag"></b><div id="oMaal" role="status"></div><div id="oSide" role="status" hidden></div><div id="tall"><span id="hMynt" title="Mynter"></span><span id="hTj" title="Tjenester"></span><span id="hSide" title="Sideoppdrag i dag"></span><span id="hVann" title="Vann i krukka" hidden><b></b></span></div></div><div id="tools"><button id="bBok">Dagbok</button><button id="bKart">Kart</button><button id="bSlutt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:19px;height:19px;vertical-align:-4px;margin-right:7px"><path d="M13 3H5V21H13M10 12H21M17 8L21 12L17 16"/></svg>Avslutt</button></div><button id="handling" hidden></button><button id="ut" hidden>Ut i gata</button></div><div id="under" hidden role="status"></div><div id="melding" hidden role="status"></div><div id="telle" hidden></div><div id="svart"></div>
 <div id="kort" hidden><div><div id="kTopp"></div><h2 id="kTittel"></h2><div id="kTekst"></div><button id="kVidere">Videre</button></div></div>
 <div id="spill" hidden><div id="sTopp"><div id="sTittel"></div><div id="sHjelp" role="status"></div></div><div id="sFlate"><canvas id="sLerret"></canvas></div><div id="sKnapper"></div></div>
 <div class="ark" id="bok" hidden><div class="paper"><div class="tray">Dagboka<button id="bLukk">Lukk</button></div><div id="bFaner"><button data-f="oppdrag">Oppdrag</button><button data-f="dagbok">Dagbok</button><button data-f="tjenester">Tjenester</button><button data-f="funn">Funn</button><button data-f="meny">Innstillinger</button></div><div class="inn" id="bInn"></div></div></div>
@@ -7372,7 +7372,7 @@ box(3.4,.4,1.5,0x6b4f33,MX,.2,MZ,marked);box(.12,1.9,.12,0x4a3320,MX-1.9,.95,MZ,
 ;[[-1.1,{tunika:0xb8ad98,hud:0xc99a6e,haar:0x2a1c12}],[0,{tunika:0xa89c86,hud:0xb07c52,haar:0x15100c,langt:true}],[1.05,{tunika:0xb8ad98,hud:0xd9a679,haar:0x6b4a2c,skala:.8}]].forEach(([dx,o])=>{
  const g=person(Object.assign({slave:true},o));g.position.set(MX+dx,.4,MZ);marked.add(g);g.userData.lapp&&(g.userData.lapp.visible=false)
  box(.16,.1,.3,0xf7f4ec,-.1,.05,.05,g);box(.16,.1,.3,0xf7f4ec,.1,.05,.05,g);box(.3,.22,.03,0xe6d6b0,0,1.2*(o.skala||1),.27,g)})
-const ballbarn=[fast({tunika:0xb86a4a,hud:0xd9a679,haar:0x2a1c12,skala:.8},33.2,-13.4,.9),fast({tunika:0x348584,hud:0xcc9369,haar:0x422418,langt:true,skala:.78},35.4,-12.2,-2.2)]
+const ballbarn=[fast({tunika:0xb86a4a,hud:0xd9a679,haar:0x2a1c12,skala:.8},33.2,-13.4,1.07),fast({tunika:0x348584,hud:0xcc9369,haar:0x422418,langt:true,skala:.78},35.4,-12.2,-2.07)]
 const ball9=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),new THREE.MeshLambertMaterial({color:0x8a5a34}));scene.add(ball9)
 const handler9=person({navn:'Slavehandleren',tunika:0x6d3b2a,hud:0xc99a6e,haar:0x2a1c12});handler9.position.set(MX+2.4,0,MZ+.7);handler9.rotation.y=-.5;marked.add(handler9);marked.visible=false
 function seMarked(){laert.slave=1;const r=S.role,m=S.memory,l=['På en plattform av tre står tre mennesker. Føttene deres er hvite av kritt. Rundt halsen har hver av dem en tavle.','På tavla til gutten står det hvor han kommer fra, hvor gammel han er, og at han er frisk og ikke pleier å rømme. Handleren roper ut en pris.']
@@ -7388,8 +7388,22 @@ function around9(){
  if(S.role===2&&nar(-1.9,-23.3,2.3))return {t:'Snakk med Felix',f:()=>spillTali('Felix','«Jeg prøver å huske et nytt tegn hver dag.»')}
  if(S.role===1&&syrus.visible&&nar(syrus.position.x,syrus.position.z,1.7))return {t:'Snakk med Syrus',f:()=>si('Syrus',[syrusSier[(S.memory.syr=(S.memory.syr||0)+1)%3===1?0:S.memory.syr%3]])}
  return null}
+// Barna kaster ballen til hverandre. Tid regnes fra de tar imot: [sekund, overarm, underarm]
+const HOLD9=.8,FLY9=.85,RUND9=2*(HOLD9+FLY9),KAST9=[[0,-1,-.6],[.28,-.4,-1.4],[.6,-.02,-1.15],[HOLD9,-1.3,-.4],[HOLD9+.2,-1.6,-.25],[HOLD9+.75,-.3,-.5],[RUND9-.5,-.3,-.6],[RUND9,-1,-.6]]
+const h9=new THREE.Vector3(),v9=new THREE.Vector3(),fra9=new THREE.Vector3();let fly9=-1
+function armer9(u,s){let i=0;while(i<KAST9.length-2&&s>=KAST9[i+1][0])i++;const a=KAST9[i],b=KAST9[i+1];let k=Math.max(0,Math.min(1,(s-a[0])/(b[0]-a[0])));k=k*k*(3-2*k)
+ for(let j=0;j<2;j++){const side=Math.sign(u.arm[j].position.x);u.arm[j].rotation.set(a[1]+(b[1]-a[1])*k,0,0);u.uarm[j].rotation.set(a[2]+(b[2]-a[2])*k,-side*.42,0,'YXZ')}}
+function hender9(u,ut){ut.set(0,0,0);for(const f of u.uarm){f.updateWorldMatrix(true,false);ut.addScaledVector(f.localToWorld(v9.set(0,-.27,.05)),.5)}return ut}
+function ball9Steg(t){const[a,b]=ballbarn.map(g=>g.userData)
+ if(!a.legg||!b.legg){const u=(Math.sin(t*2.2)+1)/2;ball9.position.set(33.2+2.2*u,1+Math.sin(u*Math.PI)*.9,-13.4+1.2*u);return}
+ if(dist(34.3,-12.8)>32)return
+ const c=lowMotion?.4:t%RUND9,halv=RUND9/2,n=c<halv?0:1,s=c-n*halv;armer9(a,c);armer9(b,(c+halv)%RUND9)
+ const kaster=n?b:a,mottar=n?a:b
+ if(s<HOLD9){fly9=-1;ball9.position.copy(hender9(kaster,h9));return}
+ if(fly9!==n){fly9=n;fra9.copy(hender9(kaster,h9))}
+ const k=(s-HOLD9)/FLY9;ball9.position.lerpVectors(fra9,hender9(mottar,h9),k);ball9.position.y+=2.6*k*(1-k)}
 window.liv9Steg=function(dt,t){
- {const u=(Math.sin(t*2.2)+1)/2;ball9.position.set(33.2+(35.4-33.2)*u,1.0+Math.sin(u*Math.PI)*.9,-13.4+(-12.2+13.4)*u)}
+ ball9Steg(t)
  const paa=S.startet&&S.fase==='life'&&!S.ferdig,d=S.dag
  marked.visible=!!S.marked;markedH.r=marked.visible?1.9:0
  const sv=0
@@ -8009,20 +8023,24 @@ function spillFat(ferdig){
    for(const q of[-1,1])el(g,480+q*206,350,30,22,'#d9a679',q*.4,'#9a6a40',2);boks(g,300,560,360,16,8,'#0007');boks(g,300,560,360*min(1,s/D),16,8,'#ffda96');if(s>D){Lyd.ok();return lukk(mist)}if(mist>=5)return lukk(5)},ferdig})}
 
 // ── SKRIVE: bokstav for bokstav, i voks, sand eller rett i veggen ──
+// Er hele streken skrevet? Alle små ruter langs bokstaven må ha blekk, så ingen strek kan hoppes over
+const strekSjekk=(d,s,R)=>{const paa=([x,y])=>d[(y*SW+x)*4+3]>80;if(!s.ruter){const m={};for(const q of s.p){const k=floor(q[0]/R)+'_'+floor(q[1]/R);(m[k]=m[k]||[]).push(q)}s.ruter=Object.values(m).filter(l=>l.length>3)}
+ const andel=s.p.filter(paa).length/max(1,s.p.length);return{andel,hel:andel>.9&&s.ruter.every(l=>l.filter(paa).length>=l.length*.5)}}
 function spillSkriv(ord,o,ferdig){
  const tavle=g=>{bordflate(g);boks(g,66,96,850,400,14,'#0006');plank(g,56,84,850,400,14,'#9a6b3c',3);boks(g,56,84,850,400,14,null,'#4a3018',5);boks(g,92,120,778,328,6,'#33261d');for(let i=0;i<26;i++){g.globalAlpha=.09;el(g,130+(i*131)%710,140+(i*67)%290,60,7,'#fff0cc',.1*sin(i));g.globalAlpha=1}}
  const sand=g=>{const l=g.createRadialGradient(430,250,60,480,300,800);l.addColorStop(0,'#e6cfa0');l.addColorStop(1,'#a98654');g.fillStyle=l;g.fillRect(-300,-100,1560,800);for(let i=0;i<500;i++)sirk(g,-300+(i*389)%1560,-100+(i*211)%800,1.6,i%2?'#fff0c866':'#7a582f44')}
  const [flate1,farge,lys]={voks:[tavle,'#e9c98a','#fff0cc'],sand:[sand,'#5a3418','#a5402e'],vegg:[vegg,'#4a2d1c','#a5402e']}[o.flate],opp0=o.flate==='voks'?.16:.15
- let mal=null,lag=null,mg,lg,del=0,dels=[],sist=null,vent=0,tl=0;const gn=gnister(),W=ord.length,FS=min(210,740/(W*.78))
+ let mal=null,lag=null,mg,lg,del=0,dels=[],sist=null,vent=0,tl=0,nede=false,ro=0;const gn=gnister(),W=ord.length,FS=min(210,740/(W*.78)),HJ=o.hjelp||'Følg hele den lyse bokstaven med fingeren. Løft fingeren når den er ferdig.'
+ const status=()=>strekSjekk(lg.getImageData(0,0,SW,SH).data,dels[del],FS*.17),neste=()=>{const D=dels[del];lg.fillRect(D.x0,0,D.x1-D.x0,SH);del++;Lyd.bala(3+del%7,.12);if(dels[del])hjelp(HJ);else{vent=2;Lyd.ok();hjelp(o.etter||'Der står det.')}}
  const bygg=()=>{mal=document.createElement('canvas');lag=document.createElement('canvas');for(const c of[mal,lag]){c.width=SW;c.height=SH}mg=mal.getContext('2d',{willReadFrequently:true});lg=lag.getContext('2d',{willReadFrequently:true});mg.font='700 '+FS+'px Cinzel';mg.textBaseline='middle';mg.fillStyle=mg.strokeStyle='#000';mg.lineWidth=7;const b=[...ord].map(c=>mg.measureText(c).width+FS*.06),sum=b.reduce((a,x)=>a+x,0);let x=480-sum/2
   dels=[...ord].map((c,i)=>{const r={x0:x-2,x1:x+b[i]+2,c,p:[]};if(c!==' '){mg.fillText(c,x,292);mg.strokeText(c,x,292)}x+=b[i];return r}).filter(d=>d.c!==' ');const d=mg.getImageData(0,0,SW,SH).data;for(const q of dels)for(let xx=max(0,floor(q.x0));xx<q.x1;xx+=6)for(let y=120;y<470;y+=6)if(d[(y*SW+xx)*4+3]>90)q.p.push([xx,y])}
- const mal1=(x,y)=>{const D=dels[del];if(vent||!D)return;lg.lineCap='round';lg.lineWidth=FS*.34;lg.strokeStyle='#000';lg.save();lg.beginPath();lg.rect(D.x0,0,D.x1-D.x0,SH);lg.clip();lg.beginPath();lg.moveTo(...(sist||[x,y]));lg.lineTo(x+.1,y);lg.stroke();lg.restore();sist=[x,y];if(random()<.25)o.flate==='voks'?Lyd.stoy(1800,.07,.08,1.4):Lyd.stoy(2600,.12,.1,.8);if(o.flate!=='voks'&&random()<.5)gn.ny(x,y,2,['#fff0c8','#c98a4d'],60)}
- aapne({tittel:o.tittel,hjelp:o.hjelp||'Følg den lyse bokstaven med fingeren. Én om gangen, fra venstre mot høyre.',auto:1,bunn:'#4a3018',ned(x,y){sist=null;mal1(x,y)},flytt(x,y,n){if(n)mal1(x,y)},opp(){sist=null},tast(k,n){if(n&&(k===' '||k==='arrowright')&&dels[del]&&!vent){lg.fillRect(dels[del].x0,0,dels[del].x1-dels[del].x0,SH);Lyd.papir()}},
+ const mal1=(x,y)=>{const D=dels[del];if(vent||!D)return;lg.lineCap='round';lg.lineWidth=FS*.3;lg.strokeStyle='#000';lg.save();lg.beginPath();lg.rect(D.x0,0,D.x1-D.x0,SH);lg.clip();lg.beginPath();lg.moveTo(...(sist||[x,y]));lg.lineTo(x+.1,y);lg.stroke();lg.restore();sist=[x,y];if(random()<.25)o.flate==='voks'?Lyd.stoy(1800,.07,.08,1.4):Lyd.stoy(2600,.12,.1,.8);if(o.flate!=='voks'&&random()<.5)gn.ny(x,y,2,['#fff0c8','#c98a4d'],60)}
+ aapne({tittel:o.tittel,hjelp:HJ,auto:1,bunn:'#4a3018',ned(x,y){const D=dels[del];if(D&&!vent&&x>D.x1+FS*.08&&status().hel)neste();nede=true;ro=0;sist=null;mal1(x,y)},flytt(x,y,n){if(n)mal1(x,y)},opp(){sist=null;nede=false;ro=0},tast(k,n){if(n&&(k===' '||k==='arrowright')&&dels[del]&&!vent){lg.fillRect(dels[del].x0,0,dels[del].x1-dels[del].x0,SH);Lyd.papir()}},
   tegn(g,t,dt){if(!mal)bygg();flate1(g);const s=dels[del];g.globalAlpha=vent?0:opp0;if(o.flate==='voks')g.filter='invert(1)';g.drawImage(mal,0,0);g.filter='none';g.globalAlpha=1
    if(s&&!vent){g.save();g.beginPath();g.rect(s.x0,0,s.x1-s.x0,SH);g.clip();g.globalAlpha=.45+.2*sin(t*4);const c=mal.lys||(mal.lys=(()=>{const c=document.createElement('canvas');c.width=SW;c.height=SH;const q=c.getContext('2d');q.drawImage(mal,0,0);q.globalCompositeOperation='source-in';q.fillStyle=lys;q.fillRect(0,0,SW,SH);return c})());g.drawImage(c,0,0);g.restore();g.globalAlpha=1;skr(g,'↓',(s.x0+s.x1)/2,150+5*sin(t*4),34,o.flate==='voks'?'#ffda96':'#7c2b28')}
    const q=mal.ut||(mal.ut=(()=>{const c=document.createElement('canvas');c.width=SW;c.height=SH;return c})()),qg=q.getContext('2d');qg.globalCompositeOperation='source-over';qg.clearRect(0,0,SW,SH);qg.drawImage(mal,0,0);qg.globalCompositeOperation='destination-in';qg.drawImage(lag,0,0);qg.globalCompositeOperation='source-in';qg.fillStyle=farge;qg.fillRect(0,0,SW,SH);g.drawImage(q,0,0)
    gn.tegn(g,dt,60);if(o.under)skr(g,o.under,480,o.flate==='voks'?520:470,20,o.flate==='voks'?'#ffe9c0':'#4a2d1c')
-   if((tl+=dt)>.12&&s&&!vent){tl=0;const d=lg.getImageData(0,0,SW,SH).data;let n=0;for(const[x,y]of s.p)if(d[(y*SW+x)*4+3]>80)n++;if(n/max(1,s.p.length)>.72){del++;Lyd.bala(3+del%7,.12);if(!dels[del]){vent=2;Lyd.ok();hjelp(o.etter||'Der står det.')}}}
+   if(!nede)ro+=dt;if((tl+=dt)>.12&&s&&!vent&&!nede&&ro>.55){tl=0;const q=status();if(q.hel)neste();else if(ro>2.5&&q.andel>.5)hjelp('Nesten. Det mangler litt der det lyser.')}
    if(vent){vent-=dt;if(vent<=.05)return lukk(1)}},ferdig})}
 
 // ── ROMERTALL: bygg tallet av I, V og X ──
@@ -8669,7 +8687,13 @@ function lukkBok(){$('bok').hidden=true;apent=false;pause(false);document.body.c
 function aapneKart(){if(!kanAapne())return;$('melding').hidden=true;kartApent=true;pause(true);document.body.classList.add('lag');$('bykart').hidden=false;tegnStort()}
 function lukkKart(){$('bykart').hidden=true;kartApent=false;pause(false);document.body.classList.remove('lag')}
 const LAERT=[['romer','lese romertallene over kornlukene'],['brod','sette stempel på et brød'],['skriv','skrive navnet ditt i voks'],['tall','lage romertall'],['felix','lære bort noe du nettopp har lært'],['stein','finne den tryggeste trappa når det brenner']]
-function visFane(f){for(const b of $('bFaner').children)b.setAttribute('aria-pressed',String(b.dataset.f===f));const c=$('bInn');c.replaceChildren()
+// «Avslutt»: lagrer, sjekker at det gikk, og spør før eleven går til tidslinjen
+function avsluttSide(c){lagre();let ok=false;try{const d=JSON.parse(localStorage.getItem(LAGER)||'null');ok=!!d&&d.dag===S.dag&&d.steg===S.steg}catch(e){}
+ const ny=(t,x,k)=>{const e=document.createElement(t);e.textContent=x;if(k)e.className=k;return e},rad=document.createElement('div'),ut=ny('button','Avslutt for nå','hoved'),bli=ny('button','Spill videre')
+ rad.style.cssText='display:flex;gap:12px;flex-wrap:wrap;margin-top:22px';for(const b of[ut,bli]){b.style.minHeight='50px';b.style.padding='12px 24px';b.style.fontSize='17px'}bli.style.color=ut.style.color='#fff0cc'
+ ut.onclick=()=>{location.href='index.html#tidslinje'};bli.onclick=lukkBok;rad.append(ut,bli)
+ c.append(ny('h2','Avslutt for nå?'),...(ok?[ny('p','Spillet er lagret. Neste gang trykker du «Fortsett på dag '+S.dag+'».'),ny('p','Bruk samme maskin og samme nettleser. Det er bare der spillet er lagret.')]:[ny('p','Spillet kunne ikke lagres her. Avslutter du nå, må du begynne på nytt neste gang.')]),rad)}
+function visFane(f){for(const b of $('bFaner').children)b.setAttribute('aria-pressed',String(b.dataset.f===f));const c=$('bInn');c.replaceChildren();if(f==='avslutt')return avsluttSide(c)
  const h4=t=>{const h=document.createElement('h4');h.textContent=t;c.append(h)}
  if(f==='oppdrag'){const hs=document.createElement('p');hs.className='hovedmaal';hs.textContent=maalTekst();c.append(hs);if(sideTekst())c.append(P1('Akkurat nå: '+sideTekst()))
   h4('Sideoppdrag i dag');for(const o of iDag()){const ok=oppFerdig(o),d=document.createElement('div');d.className='opprad'+(ok?' ok':o.naar()?'':' vent');d.innerHTML=ok?IK.hake:IK.ring;const t=document.createElement('div'),b=document.createElement('b');b.textContent=o.navn;t.append(b,P1(ok?'Gjort.':o.naar()?(typeof o.tips==='function'?o.tips():o.tips):'Det er ikke tid for dette akkurat nå.'));d.append(t);c.append(d)}
@@ -8684,7 +8708,7 @@ function visFane(f){for(const b of $('bFaner').children)b.setAttribute('aria-pre
   c.append(P1('Framgangen lagres bare på denne enheten. Ingenting sendes noe sted.'))}}
 
 // ───── START ─────
-function klar(){for(const[i,k]of[['bBok','bok'],['bKart','kart']])$(i).insertAdjacentHTML('afterbegin',IK[k]);$('bBok').onclick=()=>aapneBok();$('bKart').onclick=aapneKart;$('kart').onclick=aapneKart;$('kLukk').onclick=lukkKart;$('bLukk').onclick=lukkBok;for(const b of $('bFaner').children)b.onclick=()=>visFane(b.dataset.f)
+function klar(){for(const[i,k]of[['bBok','bok'],['bKart','kart']])$(i).insertAdjacentHTML('afterbegin',IK[k]);$('bBok').onclick=()=>aapneBok();$('bKart').onclick=aapneKart;$('kart').onclick=aapneKart;$('kLukk').onclick=lukkKart;$('bLukk').onclick=lukkBok;$('bSlutt').onclick=()=>aapneBok('avslutt');for(const b of $('bFaner').children)b.onclick=()=>visFane(b.dataset.f)
  $('kVidere').onclick=()=>kortFerdig&&kortFerdig();$('igjen').onclick=()=>{try{localStorage.removeItem(LAGER)}catch(e){}location.reload()};$('skrivut').onclick=()=>print();$('handling').onclick=()=>bruk();$('ut').onclick=()=>{if(!prater&&!opptatt())gaUt()}
  lagVerden();const d=hent();if(d){const f=$('fortsett');f.style.display='block';f.textContent='Fortsett på dag '+d.dag;f.onclick=()=>start(d.kj,d)}klar3=true
  addEventListener('pointerdown',()=>Lyd.vakn());document.addEventListener('visibilitychange',()=>{if(document.hidden)stille()})}
