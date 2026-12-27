@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekstoppgaver – matte om det elevene liker | Tavleloftet</title>
+<link rel="canonical" href="https://tavleloftet.no/verktoy/tekstoppgaver/">
+<meta name="description" content="Lag arbeidsark med tekstoppgaver for 4.–7. trinn. Velg blant 20 interesser, og få utskrift med ruter og fasit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tavleloftet.no/verktoy/tekstoppgaver/">
+<meta property="og:title" content="Tekstoppgaver – matte om det elevene liker">
+<meta property="og:description" content="Lag arbeidsark med tekstoppgaver for 4.–7. trinn. Velg blant 20 interesser, og få utskrift med ruter og fasit.">
+<meta property="og:image" content="https://tavleloftet.no/verktoy/tekstoppgaver/delebilde.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="nb_NO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../fonts/skrifter.css">
+<link rel="stylesheet" href="ark.css">
+<link rel="stylesheet" href="side.css">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="kritt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="4" result="s"/><feDisplacementMap in="SourceGraphic" in2="s" scale="4"/></filter></svg>
+<header class="topp">
+ <div class="tittel"><h1>Tekstoppgaver</h1><a href="../../verktoy.html">Alle lærerverktøy</a></div>
+ <form class="hent" id="hentform"><label for="kode">Har du en arkkode?</label><input id="kode" placeholder="A3A22-2DRUM" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="submit">Hent arket</button><p id="kodefeil" role="alert" hidden></p></form>
+</header>
+<main class="app">
+ <section class="liker" aria-labelledby="hl"><h2 id="hl">Hva liker elevene?</h2><p>Velg gjerne flere. Alle får samme matte, i hver sin interesse.</p><div class="fliser" id="int"></div></section>
+ <section class="tavle" aria-label="Arket">
+  <div class="topprad">
+   <div role="group" aria-labelledby="h1"><h2 id="h1">Hvilket trinn?</h2><div class="korta" id="trinn"></div></div>
+   <div role="group" aria-labelledby="h2"><h2 id="h2">Hvor mange oppgaver?</h2><div class="korta" id="antall"></div></div>
+   <div role="group" aria-labelledby="h3"><h2 id="h3">Hvor vanskelig?</h2><div class="trapp" id="niva"></div></div>
+  </div>
+  <div role="group" aria-labelledby="h4"><h2 id="h4">Hva skal de øve på? <small>Velg gjerne flere. Temaet står bare på fasiten.</small></h2><div class="temaer" id="tema"></div></div>
+  <div class="ekstra" id="ekstra" role="group" aria-label="Ekstra"></div>
+  <div class="faner" id="faner" role="group" aria-label="Hvilket ark vises"></div>
+  <div class="pult">
+   <div class="tiltak"><button type="button" id="ny"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M15 7A6.3 6.3 0 0 0 3.600 5.600M3 11a6.300 6.300 0 0 0 11.400 1.400M3.300 2v3.800h3.800M14.700 16v-3.800h-3.800"/></svg>Bytt alle oppgavene</button><button type="button" id="snu"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2v18M8 5 2.500 7.500v7L8 17M14 5l5.500 2.500v7L14 17"/></svg><span></span></button><button type="button" id="stor"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M14.500 14.500 20 20M9 2.500a6.500 6.500 0 1 0 .01 0M6 9h6M9 6v6"/></svg><span></span></button></div>
+   <div class="omslag"><div class="papir" id="ut"></div><div id="merker"></div></div>
+  </div>
+  <p class="koden">Arkkoden er <b id="visk"></b>. Skriv den ned, så finner du igjen akkurat dette arket.</p>
+ </section>
+ <section class="skriv" aria-labelledby="hs"><h2 id="hs">Hvor mange skal ha hvert ark?</h2><div id="bunke"></div>
+  <label class="tosidig" id="tol"><input type="checkbox" id="tosidig"><span>Vi skriver ut på begge sider<small>Hver elev får begynne på et nytt papir.</small></span></label>
+  <div class="knapper"><button type="button" class="hoved" id="pelev"></button><button type="button" class="bi" id="pfasit">Skriv ut fasit</button></div>
+  <p class="tips">Velg «Faktisk størrelse» eller 100 % i utskriftsvinduet, så blir rutene 5 mm brede og 10 mm høye. Du kan også lagre som PDF der. Ingen elevnavn lagres.</p></section>
+</main>
+<div id="trykk" aria-hidden="true"></div>
+<div id="maal" aria-hidden="true"></div>
+<script src="motor.js"></script><script src="tegn.js"></script><script src="ord.js"></script>
+<!-- Nye interesser: legg til én fil her, ALLTID nederst (rekkefølgen er med i arkkoden) -->
+<script src="interesser/fotball.js"></script>
+<script src="interesser/handball.js"></script>
+<script src="interesser/ski.js"></script>
+<script src="interesser/turn.js"></script>
+<script src="interesser/sykling.js"></script>
+<script src="interesser/gaming.js"></script>
+<script src="interesser/klosser.js"></script>
+<script src="interesser/samlekort.js"></script>
+<script src="interesser/film.js"></script>
+<script src="interesser/sjakk.js"></script>
+<script src="interesser/hest.js"></script>
+<script src="interesser/kjaeledyr.js"></script>
+<script src="interesser/dinosaurer.js"></script>
+<script src="interesser/fiske.js"></script>
+<script src="interesser/baking.js"></script>
+<script src="interesser/musikk.js"></script>
+<script src="interesser/klaer.js"></script>
+<script src="interesser/biler.js"></script>
+<script src="interesser/verdensrommet.js"></script>
+<script src="interesser/detektiv.js"></script>
+<script src="ark.js"></script><script src="side.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "531751e8e88240ec9c846275fdb5f9da"}'></script>
+</body></html>
