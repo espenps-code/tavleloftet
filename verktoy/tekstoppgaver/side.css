@@ -52,7 +52,7 @@ h1,.app h2{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.2;margin
 .omslag{position:relative}.papir{display:flex;flex-wrap:wrap;gap:20px 46px;padding-right:40px;min-height:420px}.papir .side{zoom:var(--z,.5);border-radius:1mm;box-shadow:0 10px 26px rgba(0,0,0,.32)}
 .bytt{position:absolute;width:50px;height:48px;padding:3px 0 0;border:0;border-radius:0 8px 8px 0;background:#FFD25E;color:#2B2350;font-weight:700;font-size:14px;line-height:1.1;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform .16s}.bytt svg{display:block;width:20px;height:20px;margin:0 auto 1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .koden{margin:16px 0 0;text-align:center;color:#D5E6E1}.koden b{color:#fff}
-#maal{position:absolute;left:-9999px;top:0;visibility:hidden;width:180mm}#trykk{display:none}
+#maal{position:absolute;left:-9999px;top:0;visibility:hidden;width:174.5mm}#trykk{display:none}
 @media (hover:hover){.flis:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(43,35,80,.14)}.kort:not(:disabled):not([aria-pressed=true]):hover{transform:translateY(-3px)}.kort:not(:disabled):not([aria-pressed=true]):hover::before{border-color:#fff}.trinn:hover{filter:brightness(1.12)}.bytt:hover{transform:translateX(5px)}.tiltak button:hover{text-decoration:underline;text-underline-offset:4px}}
 @media (max-width:1020px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"liker" "tavle" "skriv";grid-template-rows:none}.topprad{justify-content:flex-start;gap:22px 44px}}
 @media (max-width:480px){.tavle{border-width:7px;border-radius:18px;padding:16px 12px}.hent input{width:160px}}
