@@ -17,7 +17,7 @@ finn:[['Hvor gammel var Abraham da han dro hjemmefra?','75 år.'],['Hva ba Gud A
 mellom:[['Hvorfor klaget Abraham til Gud?','Han var blitt lovet et stort folk, men han og Sara var gamle og hadde ingen barn. Løftet så ut til å være umulig.'],['Hvorfor tror du Gud viste ham stjernene i stedet for bare å gjenta løftet?','Stjernene gjorde løftet til noe han kunne se. Det er lettere å huske og tro på et bilde.']],
 snakk:'Abraham dro uten å vite hvor han skulle. Når kan det være riktig å gå i gang med noe uten å vite hvordan det ender?'},
 
-{id:'sivkurven',tittel:'Kurven i sivet',kilde:'bibel',henvisning:'Gjenfortalt etter Andre Mosebok 1–2',bilde:'sivkurven.webp',
+{id:'sivkurven',tittel:'Kurven i sivet',film:{fil:'film/kurven-i-sivet',tid:'1 min 49 s'},kilde:'bibel',henvisning:'Gjenfortalt etter Andre Mosebok 1–2',bilde:'sivkurven.webp',
 ord:[['farao','kongen i det gamle Egypt'],['hebreere','et gammelt navn på israelittene'],['papyrus','en høy sivplante som vokser ved Nilen'],['amme','en kvinne som gir et spedbarn melk']],
 tekst:[
 'Israelittene hadde bodd i Egypt i mange slektsledd, og de var blitt mange. Det gjorde den nye faraoen redd. «De kan slå seg sammen med fiendene våre,» sa han. Han gjorde dem til slaver og satte dem til å lage murstein og bygge byer.',
