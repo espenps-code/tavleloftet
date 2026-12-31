@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Korte spill til en ledig stund, en belønning på fredag eller en pause mellom øktene. Alle kjører rett i nettleseren.">
 <link rel="stylesheet" href="css/tavleloftet.css">
-<style>.spillgrid .kort[hidden]{display:none}</style>
+<link rel="stylesheet" href="julevindu/julevindu.css">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -61,35 +61,10 @@
 
 <main class="seksjon" style="padding-top:64px">
   <div class="wrap">
-    <!-- Julespill har data-jul og hidden, og vises bare fra 1. til 31. desember (skriptet rett etter lista) -->
+    <!-- Julevinduet: nedtelling 24.–30. november, åpent 1.–31. desember. Spillene i vinduet står i julevindu/julevindu.js -->
+    <section class="jv" id="julevindu" aria-labelledby="jv-tittel" data-spill="spill/" data-bilder="julevindu/" hidden></section>
+    <script src="julevindu/julevindu.js"></script>
     <div class="spillgrid">
-      <article class="kort" data-jul hidden>
-        <div class="kort-bilde"><img src="img/spill-lyslenka.webp" alt="Skjermbilde fra Lyslenka: et juletre i snøen med lyslenke og ledning til en stikkontakt, og startmenyen ved siden av" loading="lazy"><span class="kort-merke">Julespill</span></div>
-        <div class="kort-tekst">
-          <span class="tag">Hjernetrim · Jul · 1 spiller</span>
-          <h2>Lyslenka</h2>
-          <p>Vri ledningsbitene på juletreet til hver eneste lyspære får strøm fra kontakten. Tre størrelser, og nytt tre hver gang.</p>
-          <a class="btn btn-amber" href="spill/lyslenka.html">Spill nå</a>
-        </div>
-      </article>
-      <article class="kort" data-jul hidden>
-        <div class="kort-bilde"><img src="img/spill-lucialop.webp" alt="Skjermbilde fra Lucialøp: Lucia løper mellom snølykter og juletrær mens foreldre tar bilde" loading="lazy"><span class="kort-merke">Julespill</span></div>
-        <div class="kort-tekst">
-          <span class="tag">Fart · Jul · 1 spiller</span>
-          <h2>Lucialøp</h2>
-          <p>Løp luciatoget gjennom skolegården, korridoren og gymsalen. Hold lysene i kransen tent, løp sakte når det blåser, og smil når foreldrene tar bilde.</p>
-          <a class="btn btn-amber" href="spill/lucialop.html">Spill nå</a>
-        </div>
-      </article>
-      <article class="kort" data-jul hidden>
-        <div class="kort-bilde"><img src="img/spill-nisseverkstedet.webp" alt="Skjermbilde fra Nisseverkstedet: ønskelapper, verkstedbenk med et tretog og pakkebord" loading="lazy"><span class="kort-merke">Julespill</span></div>
-        <div class="kort-tekst">
-          <span class="tag">Økonomi · Jul · 1–4 spillere</span>
-          <h2>Nisseverkstedet</h2>
-          <p>Ønskemaskinen skriver ut ønskelapper. Lag gavene, pakk dem inn og fyll nissens sekk før sleden drar. Ansett nisser, oppgrader verkstedet og inviter opptil tre venner.</p>
-          <a class="btn btn-amber" href="spill/nisseverkstedet.html">Spill nå</a>
-        </div>
-      </article>
       <article class="kort">
         <div class="kort-bilde"><img src="img/spill-livet-pa-egne-bein.webp" alt="Skjermbilde fra startsiden til Livet på egne bein med tre vanskelighetsgrader" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
         <div class="kort-tekst">
@@ -199,10 +174,6 @@
         </div>
       </article>
     </div>
-    <script>
-    // Måned 11 er desember
-    if (new Date().getMonth() === 11) document.querySelectorAll('.spillgrid [data-jul]').forEach(function (k) { k.hidden = false; });
-    </script>
   </div>
 </main>
 

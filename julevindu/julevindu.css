@@ -1,0 +1,59 @@
+/* Julevinduet. Samme fil på Mykje Spill og Tavleloftet.
+   Siden kan bytte knappefarge med --jv-knapp, --jv-knapp-kant og --jv-knapp-tekst. */
+.jv{
+  position:relative;overflow:hidden;margin:0 0 36px;padding:74px 28px 30px;
+  border-radius:28px;color:#fff;background:#8a1c2e;
+  box-shadow:0 14px 30px rgba(0,0,0,.35);
+}
+.jv[hidden]{display:none}
+/* snøkant øverst */
+.jv::before{
+  content:"";position:absolute;inset:0 0 auto;height:34px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 34'%3E%3Cpath fill='%23fff' d='M0 0h320v16c-14 0-16 9-32 9s-20-11-40-11-22 18-44 18-24-15-46-15-20 8-38 8-22-13-42-13-20 14-40 14S14 16 0 16z'/%3E%3C/svg%3E") 0 0/320px 34px repeat-x;
+}
+/* lyslenke under snøen */
+.jv::after{
+  content:"";position:absolute;inset:30px 0 auto;height:34px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 34'%3E%3Cpath d='M0 4q40 18 80 9t80-9' fill='none' stroke='%2335100f' stroke-width='2'/%3E%3Cellipse cx='20' cy='18' rx='5' ry='7' fill='%23ffd257'/%3E%3Cellipse cx='60' cy='23' rx='5' ry='7' fill='%237fe0b0'/%3E%3Cellipse cx='100' cy='19' rx='5' ry='7' fill='%23ffd257'/%3E%3Cellipse cx='140' cy='14' rx='5' ry='7' fill='%238fd0ff'/%3E%3C/svg%3E") 0 0/160px 34px repeat-x;
+}
+.jv-topp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.jv h2,.jv h3,.jv-tid b,.jv-knapp{font-family:'Fredoka',system-ui,sans-serif}
+.jv h2{margin:0;color:#fff;font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1;text-wrap:balance}
+.jv-topp p{margin:8px 0 0;color:#ffe3dc;font-size:1.1rem;line-height:1.45}
+.jv-tid{display:flex;gap:10px}
+.jv-tid div{min-width:82px;padding:10px 8px 9px;border-radius:14px;text-align:center;background:#5f101f}
+.jv-tid b{display:block;font-weight:700;font-size:2rem;line-height:1;color:#ffd257;font-variant-numeric:tabular-nums}
+.jv-tid span{display:block;margin-top:5px;font-size:.9rem;color:#ffe3dc}
+.jv-liste{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.jv-liste li{display:flex}
+.jv-kort{
+  flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;border-radius:20px;
+  background:#fff7e6;color:#1b2b27;text-decoration:none;transition:transform .2s ease;
+}
+a.jv-kort:hover{transform:translateY(-5px);color:#1b2b27}
+a.jv-kort:focus-visible{outline:4px solid #ffd257;outline-offset:3px}
+.jv-kort img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e8dcc4}
+.jv-kort.stengt img{filter:grayscale(.7) brightness(.6)}
+.jv-tekst{flex:1;display:flex;flex-direction:column;gap:8px;padding:16px 18px 20px}
+.jv h3{margin:0;font-size:1.4rem;font-weight:700;line-height:1.1;color:#1b2b27}
+.jv-tekst p{margin:0;flex:1;font-size:1rem;line-height:1.45;color:#3d5650}
+.jv-knapp{
+  align-self:flex-start;margin-top:6px;padding:11px 24px;border-radius:14px;font-weight:600;font-size:1.1rem;
+  color:var(--jv-knapp-tekst,#1b2b27);background:var(--jv-knapp,#f4b942);border-bottom:4px solid var(--jv-knapp-kant,#b9861f);
+}
+.jv-stengt{align-self:flex-start;margin-top:6px;font-weight:700;color:#8a1c2e}
+@media (max-width:760px){
+  .jv{padding:72px 16px 20px;border-radius:24px}
+  .jv-tid{width:100%;gap:8px}
+  .jv-tid div{flex:1;min-width:0;padding-inline:4px}
+  .jv-tid b{font-size:1.7rem}
+  .jv-tid span{font-size:.8rem}
+  .jv-liste{grid-template-columns:1fr;gap:14px}
+  .jv-kort{flex-direction:row}
+  .jv-kort img{width:36%;height:auto;aspect-ratio:auto;flex:none}
+  .jv-kort img[src*="lyslenka"]{object-position:12% 50%}
+  .jv-tekst{padding:14px 14px 18px}
+  .jv h3{font-size:1.2rem}
+  .jv-stengt{white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.jv-kort{transition:none}a.jv-kort:hover{transform:none}}
