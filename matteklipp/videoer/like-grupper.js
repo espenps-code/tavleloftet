@@ -91,7 +91,7 @@
     },
 
     /* ----- oppgaven: bygg gangestykket ----- */
-    oppgaver:[[4,2],[2,5],[5,3]],
+    oppgave:{ type:"bygg", liste:[[4,2],[2,5],[5,3]], tittel:([a,b])=>`Lag <span class="a">${a}</span> · <span class="b">${b}</span>`, hjelp:"Legg fram tallerkener. Trykk på en tallerken for å legge på en bolle.", klipp:([a,b])=>[`o-${a}-${b}`,`r-${a}-${b}`,`b-${a}-${b}`] },
     vurder([a,b],t){ const n=t.length;
       if(n===a&&t.every(x=>x===b)) return "riktig";
       if(!n||!t.some(x=>x)) return "grupper";

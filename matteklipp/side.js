@@ -20,7 +20,7 @@
     "dele-likt":rute(53,13,4,1,18)+[40,120].map(x=>`<path d="M${x<80?66:94} 24L${x} 36" stroke="${B}" stroke-width="3" stroke-linecap="round"/>`+ring(x,60,21,[[-8,0],[8,0]])).join(""),
     "hvor-mange-grupper":[14,62].map(x=>`<rect x="${x}" y="24" width="38" height="44" rx="9" fill="#E3F4F1" stroke="${G}" stroke-width="3"/>`+fire.map(([a,b])=>P(x+19+a,46+b)).join("")).join("")+`<rect x="110" y="24" width="38" height="44" rx="9" fill="none" stroke="${G}" stroke-width="3" stroke-dasharray="6 5"/>`+tx("?",129,56,28,G),
     "divisjon-gange":`<path d="M80 34L44 62M80 34L116 62M50 68H110" stroke="${B}" stroke-width="3"/>`+[[80,24,"12",B],[38,68,"3",G],[122,68,"4","#B8500F"]].map(([x,y,t,f])=>`<circle cx="${x}" cy="${y}" r="18" fill="#fff" stroke="${f}" stroke-width="3"/>`+tx(t,x,y+7,20,f)).join(""),
-    "rest":[34,82].map(x=>ring(x,45,21,tre)).join("")+P(122,38,7,"#B3261E")+P(140,52,7,"#B3261E") };
+    "rest":[34,82].map(x=>ring(x,45,21,tre)).join("")+P(122,38,7,"#6B3FA0")+P(140,52,7,"#6B3FA0") };
   const bilde=(id,kl="")=>`<svg class="${kl}" viewBox="0 0 160 90" aria-hidden="true">${BILDE[id]||""}</svg>`;
   const IK={ spill:'<path d="M8 5v14l11-7z" fill="currentColor"/>', pause:'<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>', igjen:'<path d="M5 12a7 7 0 1 0 2.3-5.2M5 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     lyd:'<path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/><path d="M15 9a4 4 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/>',
@@ -70,7 +70,7 @@
 
   function voksenboks(id){ const t=T[id],v=t.voksen; return `<section class="papir"><h2>For voksne</h2><div class="to">
       <div><h3>Læreplanen</h3><p>${t.trinn}. trinn: «${t.maal}»</p>${v?`<p class="liten">${v.fordi}</p>`:""}<p class="liten"><a href="https://www.udir.no/lk20/mat01-06?lang=nob">Læreplan i matematikk (MAT01-06)</a></p></div>
-      ${v?`<div><h3>Vanlige tankefeil</h3><p>${v.tankefeil}</p></div>
+      ${v?`<div><h3>Pass på dette</h3><p>${v.tankefeil}</p>${v.kilder?`<p class="liten">Kilde: ${v.kilder.map(([n,u])=>`<a href="${u}">${n}</a>`).join(" og ")}</p>`:""}</div>
       <div><h3>Prøv med ekte ting: ${v.konkret.tittel}</h3><p>Du trenger ${v.konkret.utstyr}.</p><ol>${v.konkret.steg.map(s=>`<li>${s}</li>`).join("")}</ol></div>
       <div><h3>Snakk sammen</h3><ul>${v.snakk.map(s=>`<li>${s}</li>`).join("")}</ul></div>`:""}</div></section>`; }
 
@@ -95,8 +95,8 @@
       tid(s,p){ deler.forEach((d,i)=>{ d.querySelector("b").style.transform=`scaleX(${i<s?1:i===s?p:0})`; }); },
       tilstand(g){ $("spill").innerHTML=ik(g?"pause":"spill",32); $("spill").setAttribute("aria-label",g?"Pause":"Spill av"); },
       tekst(x){ tekst.textContent=x; },
-      stopp(){ tekst.innerHTML=`<div class="valg" role="group" aria-label="${v.tipp.sporsmal} Hva tror du?">${v.tipp.valg.map(n=>`<button type="button">${n}</button>`).join("")}</div>`;
-        tekst.querySelectorAll("button").forEach(b=>b.onclick=()=>spiller.svarGitt(+b.textContent)); },
+      stopp(){ tekst.innerHTML=`<div class="valg" role="group" aria-label="${v.tipp.sporsmal} Hva tror du?">${v.tipp.valg.map(n=>`<button type="button" data-v="${n.v??n}"${n.t?' class="ord"':""}>${n.t??n}</button>`).join("")}</div>`;
+        tekst.querySelectorAll("button").forEach(b=>b.onclick=()=>spiller.svarGitt(+b.dataset.v)); },
       ferdig(){ const s=minne.les("sett",[]); if(!s.includes(id)) minne.skriv("sett",[...s,id]); oppgave(id,0); } });
     $("spill").innerHTML=ik("spill",32); $("spill").setAttribute("aria-label","Spill av"); spiller.vis(); spiller.plakat(); vislyd();
     $("start").onclick=()=>{start();spiller.spill();};
@@ -105,27 +105,22 @@
     $("lyd").onclick=()=>{ MK.lydPaa=!MK.lydPaa; vislyd(); };
     if($("full")) $("full").onclick=()=>{ const b=$("boks"); if(document.fullscreenElement||document.webkitFullscreenElement) (document.exitFullscreen||document.webkitExitFullscreen).call(document); else (b.requestFullscreen||b.webkitRequestFullscreen).call(b); }; }
 
-  /* ----- oppgaven: bygg gangestykket med boller og tallerkener ----- */
-  function oppgave(id,nr){ const v=MK.videoer[id], [a,b]=v.oppgaver[nr%v.oppgaver.length], bord=[]; let feil=0, ferdig=false;
-    const film=document.getElementById("film"), o=document.getElementById("oppgave"); film.hidden=true; o.hidden=false;
-    const M=window.MK_TEKST.klipp;
-    o.className="oppgave"; o.innerHTML=`<h2 tabindex="-1">Lag <span class="a">${a}</span> · <span class="b">${b}</span></h2><p class="hjelp">Legg fram tallerkener. Trykk på en tallerken for å legge på en bolle.</p><div class="bord"></div><div class="melding" aria-live="polite"></div>
+  /* ----- oppgaven: rammen er felles, innholdet kommer fra oppgaver.js ----- */
+  function oppgave(id,nr){ const v=MK.videoer[id], t=T[id], O=v.oppgave, opg=O.liste[nr%O.liste.length], [kO,kR,kB]=O.klipp(opg).map(k=>`${id}-${k}`), M=window.MK_TEKST.klipp; let feil=0, ferdig=false;
+    const film=document.getElementById("film"), gammel=document.getElementById("oppgave"), o=gammel.cloneNode(false); gammel.replaceWith(o); film.hidden=true; o.hidden=false;
+    o.className="oppgave"; o.innerHTML=`<h2 tabindex="-1">${O.tittel(opg)}</h2><p class="hjelp">${O.hjelp||M[kO].vis}</p><div class="flate"></div><div class="melding" aria-live="polite"></div>
       <div class="knapper"><button type="button" class="btn hoved" id="sjekk">Sjekk</button><button type="button" class="btn" id="hor">Hør oppgaven</button><button type="button" class="btn" id="seigjen">Se videoen igjen</button></div>`;
-    const flate=o.querySelector(".bord"), meld=o.querySelector(".melding"), melding=k=>{meld.textContent=M[k].vis;return MK.si(k);};
-    const tegn=(fokus,ny)=>{ flate.innerHTML=bord.map((n,i)=>`<div class="plass"><button type="button" class="tallerken" data-k="t${i}" ${ferdig?"disabled":""} aria-label="Tallerken ${i+1}, ${n} ${n===1?"bolle":"boller"}. Legg på en bolle">${Array.from({length:n},(_,j)=>`<i${ny===i&&j===n-1?' class="ny"':""}></i>`).join("")}</button>${ferdig?`<output>${(i+1)*b}</output>`:`<button type="button" class="bort" data-b="${i}" aria-label="${n?"Ta bort en bolle fra":"Ta bort"} tallerken ${i+1}">Ta bort</button>`}</div>`).join("")+(ferdig||bord.length>=6?"":`<button type="button" class="leggtil" data-k="ny"><span>+</span>Ny tallerken</button>`);
-      if(fokus){ const f=flate.querySelector(fokus); f&&f.focus({preventScroll:true}); } };
-    flate.onclick=e=>{ const k=e.target.closest("button"); if(!k||ferdig) return;
-      if(k.dataset.k==="ny"){ bord.push(0); tegn(bord.length>=6?`[data-k="t5"]`:`[data-k="ny"]`); }
-      else if(k.dataset.b!==undefined){ const i=+k.dataset.b; if(bord[i]>0) bord[i]--; else bord.splice(i,1); tegn(`[data-b="${Math.min(i,bord.length-1)}"]`); }
-      else { const i=+k.dataset.k.slice(1); if(bord[i]<6) bord[i]++; tegn(`[data-k="t${i}"]`,i); } };
-    o.querySelector("#hor").onclick=()=>MK.si(`${id}-o-${a}-${b}`);
+    const meld=o.querySelector(".melding"), sjekk=o.querySelector("#sjekk"), her=()=>meld.isConnected&&!o.hidden, melding=k=>{meld.textContent=M[k].vis;return MK.si(k);};
+    const flate=o.querySelector(".flate"), brett=MK.oppgavetyper[O.type](flate,opg,v);
+    flate.addEventListener("click",e=>{ if(!ferdig&&e.target.closest("button")) meld.textContent=""; });
+    o.querySelector("#hor").onclick=()=>MK.si(kO);
     o.querySelector("#seigjen").onclick=()=>{ MK.stopp(); o.hidden=true; film.hidden=false; lys(""); spiller.svar=null; spiller.hopp(0); };
-    o.querySelector("#sjekk").onclick=async()=>{ if(ferdig){ lys(""); oppgave(id,nr+1); return; }
-      const r=v.vurder([a,b],bord);
-      if(r==="riktig"){ ferdig=true; tegn(); o.querySelector(".hjelp").textContent=""; o.querySelector("#sjekk").textContent="Ny oppgave"; o.querySelector("#sjekk").focus({preventScroll:true}); o.querySelector("#hor").hidden=true; const lett=feil<2; lys(lett?"neste":"lettere");
-        await melding(`${id}-r-${a}-${b}`); if(ferdig&&o.isConnected&&!o.hidden&&lett&&meld.isConnected) MK.si("slutt-bra"); }
-      else { feil++; if(feil===2) lys("lettere"); await melding(`${id}-f-${r}`); if(feil===2&&!ferdig&&meld.isConnected&&!o.hidden) MK.si("slutt-vanskelig"); } };
-    tegn(); o.querySelector("h2").focus({preventScroll:true}); MK.si(`${id}-o-${a}-${b}`); }
+    sjekk.onclick=async()=>{ if(ferdig){ lys(""); oppgave(id,nr+1); return; }
+      const r=brett.sjekk();
+      if(r==="riktig"){ ferdig=true; brett.laas(); o.querySelector(".hjelp").textContent=""; sjekk.textContent="Ny oppgave"; sjekk.focus({preventScroll:true}); o.querySelector("#hor").hidden=true; const lett=feil<2; lys(lett||!t.lettere.length?"neste":"lettere");
+        await melding(kB&&brett.byttet&&brett.byttet()?kB:kR); if(her()&&lett) MK.si(t.neste?"slutt-bra":"slutt-sti"); }
+      else { feil++; if(feil===2) lys("lettere"); const k=`${id}-f-${r}`; await melding(M[k]?k:`like-grupper-f-${r}`); if(feil===2&&!ferdig&&her()) MK.si(t.lettere.length?"slutt-vanskelig":"slutt-forst"); } };
+    o.querySelector("h2").focus({preventScroll:true}); MK.si(kO); }
 
   /* ----- navigasjon ----- */
   side.addEventListener("click",e=>{ const k=e.target.closest("[data-si]"); if(k) MK.si(k.dataset.si); });
