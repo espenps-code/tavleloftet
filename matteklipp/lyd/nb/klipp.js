@@ -913,7 +913,7 @@ window.MK_LYD={
   }
  },
  "storst-brok-o": {
-  "v": 3.74
+  "v": 4.16
  },
  "storst-brok-r-1": {
   "v": 4.0
@@ -931,7 +931,7 @@ window.MK_LYD={
   "v": 4.39
  },
  "storst-brok-f-alle": {
-  "v": 2.61
+  "v": 2.3
  },
  "brok-tallinje-1": {
   "v": 5.83,
@@ -1065,7 +1065,7 @@ window.MK_LYD={
   }
  },
  "like-mye-o": {
-  "v": 4.39
+  "v": 4.7
  },
  "like-mye-r-1-3": {
   "v": 4.16
