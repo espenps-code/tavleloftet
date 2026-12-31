@@ -60,11 +60,30 @@
       for(const n in tall){ const pa=naadd.has(+n); tall[n].setAttribute("fill",pa?F.BLEKK:F.DEMPET); tall[n].setAttribute("font-size",pa?46:34); }
       ball.setAttribute("cx",bx); ball.setAttribute("cy",by-12); } }; }
   /* lappen «Du tippet 7» */
-  function tippLapp(svg){ const g=gr(svg,{opacity:0}); lag(g,"rect",{x:762,y:14,width:180,height:44,rx:22,fill:F.MINT}); const t=lag(g,"text",{x:852,y:44,"font-size":24,"font-weight":700,"text-anchor":"middle",fill:F.GRONN,"font-family":"Nunito, sans-serif"},"");
-    return (svar,vis,ord="Du tippet")=>{ if(svar!==null) t.textContent=ord+" "+svar; op(g,svar!==null&&vis?1:0); }; }
+  function tippLapp(svg){ const g=gr(svg,{opacity:0}); const r=lag(g,"rect",{x:762,y:14,width:180,height:44,rx:22,fill:F.MINT}); const t=lag(g,"text",{x:852,y:44,"font-size":24,"font-weight":700,"text-anchor":"middle",fill:F.GRONN,"font-family":"Nunito, sans-serif"},"");
+    return (svar,vis,ord="Du tippet")=>{ if(svar!==null){ const s=ord+" "+svar, w=Math.max(180,s.length*12.4+40); t.textContent=s; r.setAttribute("width",w); r.setAttribute("x",942-w); t.setAttribute("x",942-w/2); } op(g,svar!==null&&vis?1:0); }; }
   /* flytt i bue fra a til b */
   const bue=(a,b,p,h=70)=>[lerp(a[0],b[0],p),lerp(a[1],b[1],p)-Math.sin(Math.PI*klem(p))*h];
   /* rad med plasser midtstilt om cx */
   const plasser=(n,perRad,cx,y0,dx,dy)=>Array.from({length:n},(_,i)=>[cx+((i%perRad)-(perRad-1)/2)*dx,y0+Math.floor(i/perRad)*dy]);
-  MK.T={F,lag,gr,m,op,sett,lerp,blend,tekst,stykke,bolleFarge,bolle,tallerken,pose,sjokolade,barn,tallinje,tippLapp,bue,plasser,HUD,HAR};
+  /* brøk med midtstrek i 0,0: teller oransje, nevner grønn */
+  function brok(f,t,n,fs=72,ft=F.ORANSJE,fn=F.GRONN){ const g=gr(f), o=tekst(g,t,0,-fs*.2,fs,ft), u=tekst(g,n,0,fs*.92,fs,fn), b=fs*(.34*Math.max(String(t).length,String(n).length)+.2);
+    const l=lag(g,"line",{x1:-b,x2:b,y1:0,y2:0,stroke:F.BLEKK,"stroke-width":fs*.085,"stroke-linecap":"round"});
+    return {g,o,u,l,b, vis(x,y,v=1,k=1){ op(g,v); sett(g,x,y,k); }, deler(a,s,c){ op(o,a); op(l,s); op(u,c); }, sett(a,c){ o.textContent=a; u.textContent=c; },
+      puls(i,p){ const e=i?u:o, q=fs*(1+.26*p); e.setAttribute("font-size",q); e.setAttribute("y",i?fs*.92+fs*.05*p:-fs*.2); } }; }
+  /* rekke av tekst og brøker på én linje, midtstilt. deler: "=" eller [teller, nevner] eller {t:"9",f:farge} */
+  function rekke(f,deler,fs=72,luft=.3){ const g=gr(f), d=deler.map(x=>{ if(Array.isArray(x)) return {b:brok(g,x[0],x[1],fs,x[2],x[3])}; const e=tekst(g,x.t??x,0,fs*.35,fs,x.f||F.BLEKK); return {e}; });
+    const bredde=x=>x.b?x.b.b*2:x.e.getComputedTextLength()||fs*.6*x.e.textContent.length;
+    return {g,d, vis(x,y,v,fram=99,k=1){ op(g,v); if(v<=.001) return; const w=d.map(bredde), sum=w.reduce((s,a)=>s+a,0)+(d.length-1)*fs*luft; let p=-sum/2; d.forEach((q,i)=>{ const m=p+w[i]/2; p+=w[i]+fs*luft; if(q.b) q.b.vis(m,0,klem(fram-i)); else { q.e.setAttribute("x",m); op(q.e,klem(fram-i)); } }); sett(g,x,y,k); } }; }
+  /* strimmel med midtpunkt i 0,0, delt i n like deler (eller i gitte andeler). sjoko = tegnet som sjokolade */
+  function strimmel(f,{b,h,n,andeler,sjoko=false,tom="#F6E7D3",fyll="#E08A3C",kant="#7A4A2A"}){ const g=gr(f), a=andeler||Array(n).fill(1/n), del=[]; let p=-b/2;
+    a.forEach((w,i)=>{ const e=gr(g), W=w*b, x=p+W/2; p+=W; const r=lag(e,"rect",{x:-W/2+1.5,y:-h/2,width:W-3,height:h,rx:Math.min(9,h*.12),fill:sjoko?"#6B3F22":tom,stroke:sjoko?"none":kant,"stroke-width":sjoko?0:4});
+      const ik=sjoko?lag(e,"rect",{x:-W/2+10,y:-h/2+9,width:Math.max(2,W-20),height:h-18,rx:6,fill:"#8A5631"}):null; sett(e,x,0); del.push({g:e,x,w:W,r,ik}); });
+    return {g,del, flytt(i,dx=0,dy=0,k=1){ sett(del[i].g,del[i].x+dx,dy,k); }, fyll(i,v){ const q=del[i]; if(sjoko){ q.ik.setAttribute("fill",blend("#8A5631","#E08A3C",klem(v))); q.r.setAttribute("fill",blend("#6B3F22","#B8500F",klem(v))); } else q.r.setAttribute("fill",blend(tom,fyll,klem(v))); }, svak(i,v){ del[i].g.setAttribute("opacity",v); } }; }
+  /* kakestykker (sirkel) med spissen i 0,0 */
+  const sektor=(r,i,n,g0=-90)=>{ const v=x=>(g0+360*x/n)*Math.PI/180, a=v(i), b=v(i+1); return `M0 0L${r*Math.cos(a)} ${r*Math.sin(a)}A${r} ${r} 0 ${n<2?1:0} 1 ${r*Math.cos(b)} ${r*Math.sin(b)}Z`; };
+  function pizza(f,r,n){ const g=gr(f), del=Array.from({length:n},(_,i)=>{ const e=gr(g), m=(-90+360*(i+.5)/n)*Math.PI/180, p=(d,v=0)=>[d*r*Math.cos(m+v),d*r*Math.sin(m+v)];
+      lag(e,"path",{d:sektor(r,i,n),fill:"#C98A45",stroke:"#FFFBF1","stroke-width":5,"stroke-linejoin":"round"}); lag(e,"path",{d:sektor(r*.87,i,n),fill:"#F3C24B"});
+      [[.42,.08],[.68,-.2],[.7,.22]].forEach(([d,v])=>{ const [x,y]=p(d,v); lag(e,"circle",{cx:x,cy:y,r:r*.075,fill:"#C5402F"}); }); return {g:e,m,midt:p(.6)}; }); return {g,del}; }
+  MK.T={brok,rekke,strimmel,sektor,pizza,F,lag,gr,m,op,sett,lerp,blend,tekst,stykke,bolleFarge,bolle,tallerken,pose,sjokolade,barn,tallinje,tippLapp,bue,plasser,HUD,HAR};
 })();

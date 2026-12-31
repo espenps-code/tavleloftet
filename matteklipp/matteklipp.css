@@ -153,6 +153,45 @@ main{max-width:1160px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,4vw,
 @media (hover:hover){.tallene button:not(:disabled):hover{background:var(--mint)}}
 .angre{margin-top:10px}.btn:disabled{opacity:.45;cursor:default}
 
+/* brøk i tekst */
+.br{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;font-size:.82em;line-height:1.02;font-weight:800;white-space:nowrap}
+.br span{padding:0 .2em}.br span:first-child{border-bottom:.1em solid currentColor;padding-bottom:.04em}.br span:last-child{padding-top:.06em}
+.valg .br{font-size:.95em}.valg button:has(.br){min-height:88px}
+.oppgave h2 .br span:first-child{color:var(--oransje);border-color:var(--blekk)}.oppgave h2 .br span:last-child{color:var(--gronn)}
+/* brøkoppgavene */
+.velg{display:grid;grid-template-columns:repeat(4,minmax(0,190px));justify-content:center;gap:16px;margin:22px auto}
+.velg button{padding:10px;border:4px solid #C3D2D3;border-radius:20px;background:#fff}
+.velg button svg{display:block;width:100%;height:auto}
+.velg button[aria-pressed=true]{border-color:var(--gronn);background:var(--mint);box-shadow:0 0 0 4px var(--mint)}
+.velg button:disabled{cursor:default}.velg button.ut{opacity:.4}
+.rekke{display:flex;flex-direction:column;align-items:center;gap:14px;margin:20px 0}
+.rekke .kortene{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.rekke .kortene button{position:relative;width:118px;height:132px;border:4px solid #C3D2D3;border-radius:22px;background:#fff;font:700 46px/1 var(--display)}
+.rekke .kortene .br{font-size:44px;font-weight:700}
+.rekke .kortene em{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border-radius:50%;background:var(--gronn);color:#fff;font:700 21px/38px var(--display);font-style:normal}
+.rekke .kortene button.valgt{border-color:var(--gronn);background:var(--mint)}
+.rekke .fasit{display:grid;grid-template-columns:auto minmax(0,520px);align-items:center;gap:10px 18px;width:min(100%,600px)}
+.rekke .fasit .br{font-size:26px}.rekke .fasit svg,.skriv .bilde svg.figur{display:block;width:100%;height:auto}
+.plasser{margin:18px auto;max-width:860px}
+.plasser .ramme{position:relative}.plasser svg{display:block;width:100%;height:auto}
+.plasser .ramme button{position:absolute;top:30%;height:52%;border:0;background:none;padding:0;border-radius:14px;translate:-50% 0}
+.plasser .ramme button::before{content:"";position:absolute;box-sizing:border-box;left:50%;top:44.9%;width:28px;height:28px;margin:-14px;border-radius:50%;border:4px solid var(--gronn);background:#fff}
+.plasser .ramme button[aria-pressed=true]::before{background:var(--oransje);border-color:var(--oransje);scale:1.35}
+.plasser .ramme button:disabled{cursor:default}.plasser .ramme button:disabled:not([aria-pressed=true])::before{display:none}
+@media (hover:hover){.plasser .ramme button:not(:disabled):hover{background:var(--mint)}}
+.ta{margin:18px auto;max-width:640px}
+.ta .bollene{display:grid;grid-template-columns:repeat(var(--k),auto);justify-content:center;gap:10px}
+.ta .bollene button{width:72px;height:72px;border:4px solid transparent;border-radius:50%;background:none;display:grid;place-items:center;padding:0}
+.ta i{display:block;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#F0BE74,#D08A3C 70%,#A9652A)}
+.ta .bollene button[aria-pressed=true]{border-color:var(--oransje);background:#FBE3CC}
+.ta output{display:block;margin-top:10px;font:700 24px/1.3 var(--display)}
+.ta .gruppene{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ta .gruppene div{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;width:112px;min-height:112px;padding:10px;border:4px solid var(--gronn);border-radius:22px;background:#fff}
+.ta .gruppene i{width:36px;height:36px}.ta .gruppene .tatt{background:#FBE3CC;border-color:var(--oransje)}
+.skriv .bilde:has(.figur){width:380px;max-width:100%;margin:0 auto}.skriv .bilde svg.figur{max-height:210px}.skriv .bilde .figur+.figur{margin-top:8px}
+.skriv:has(.brokfelt){display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:0 56px;margin-top:18px}.skriv:has(.brokfelt) .del{display:contents}.skriv:has(.brokfelt) .linjer{margin:0}.skriv:has(.brokfelt) .taster{grid-column:1/-1;justify-self:center;margin-top:20px}
+.brokfelt{display:inline-flex;flex-direction:column;align-items:center;gap:8px}.brokfelt::before{content:"";order:1;width:100%;min-width:64px;height:6px;border-radius:3px;background:var(--blekk)}.brokfelt>:last-child{order:2}.brokfelt>span{display:grid;place-items:center;height:72px}
+
 /* ---- veien videre ---- */
 .videre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:26px}
 .vei{display:flex;align-items:center;gap:18px;padding:16px;border-radius:22px;background:var(--kort);color:var(--lys);text-decoration:none;border:3px solid transparent}
@@ -175,8 +214,9 @@ main{max-width:1160px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,4vw,
 .papir a{color:var(--gronn)}
 .papir .liten{font-size:15px;color:var(--dempet);margin-top:6px}
 @media (max-width:560px){
+ .velg{grid-template-columns:1fr 1fr;gap:12px}.rekke .kortene{gap:14px}.rekke .kortene button{width:92px;height:116px}.ta .bollene{gap:4px}.ta .bollene button{width:48px;height:48px;border-width:3px}.ta .bollene i{width:36px;height:36px}.ta .gruppene div{width:92px;min-height:92px}.ta .gruppene i{width:28px;height:28px}
  .rad{grid-template-columns:1fr 1fr;gap:12px}.tema .navn{font-size:18px;padding:12px 12px 0}.tema .kort{font-size:15px;padding:4px 12px 62px}
  .styring{gap:4px}.styring button{min-width:46px}.plass,.tallerken,.leggtil,.posen{width:112px}.tallerken,.leggtil{height:112px}.posen,.leggtil.firkant{height:120px}.posen{padding:8px}.haug i{width:25px;height:25px}
- .regnestykke{font-size:36px;gap:8px}.felt{min-width:62px;height:62px;padding:0 6px}.taster button{width:50px;height:50px}.taster .slett{width:64px}.skriv:has(.trekant){grid-template-columns:1fr;justify-items:center}.trekant{width:170px}.brekk .rad{grid-template-columns:24px repeat(var(--k),38px)}.tallerken{padding:9px}.tallerken i{width:26px;height:26px;gap:4px}
+ .regnestykke{font-size:36px;gap:8px}.felt{min-width:62px;height:62px;padding:0 6px}.taster button{width:50px;height:50px}.taster .slett{width:64px}.skriv:has(.trekant),.skriv:has(.brokfelt){grid-template-columns:1fr;justify-items:center;gap:12px}.skriv .bilde:has(.figur){width:240px}.brokfelt>span{height:62px}.skriv:has(.brokfelt) .taster{margin-top:4px}.trekant{width:170px}.brekk .rad{grid-template-columns:24px repeat(var(--k),38px)}.tallerken{padding:9px}.tallerken i{width:26px;height:26px;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){.tema,.tallerken i.ny,.posen i.ny,.vend,.brekk .rad{transition:none;animation:none}}

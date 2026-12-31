@@ -73,6 +73,9 @@
     settLyd(){ if(this.gaar){ this.gaar=false; lyd.pause(); this.spill(); } }
     slutt(){ this.gaar=false; stopp(); if(aktiv===this) aktiv=null; }
   }
-  window.MK = { lyd, Spiller, si, stopp, spor, puls, klem, myk, sprett, info, videoer:{},
+  /* 3/4 i teksten blir vist som en brøk med strek */
+  const brok = (t,n)=>`<span class="br" role="math" aria-label="${t}/${n}"><span>${t}</span><span>${n}</span></span>`;
+  const pen = s=>String(s).replace(/(^|[^\d/])(\d{1,2})\/(\d{1,3})(?![\d/])/g,(_,f,t,n)=>f+brok(t,n));
+  window.MK = { lyd, Spiller, brok, pen, si, stopp, spor, puls, klem, myk, sprett, info, videoer:{},
     get lydPaa(){ return lydPaa; }, set lydPaa(v){ lydPaa=v; if(aktiv) aktiv.settLyd(); if(!v&&!(aktiv&&aktiv.gaar)) stopp(); } };
 })();

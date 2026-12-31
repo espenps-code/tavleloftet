@@ -29,7 +29,8 @@
   /* tallfelter og talltastatur. linjer: [["a","·","b","=","svar"]] der ord i felt{} er felter */
   function skrivdel(rot,linjer,fasit,farger={},par=[]){ const verdi={}; let byttet=false; fasit={...fasit}; farger={...farger}; let aktiv=Object.keys(fasit)[0], laast=false; for(const k in fasit) verdi[k]="";
     const NAVN={a:"første tall",b:"andre tall"};
-    const tegn=()=>{ rot.innerHTML=`<div class="linjer">${linjer.map(l=>h("regnestykke",l.map(x=>x in fasit?`<button type="button" class="felt${x===aktiv&&!laast?" aktiv":""} ${laast&&farger[x]||""}" data-f="${x}" ${laast?"disabled":""} aria-label="Felt: ${verdi[x]||"tomt"}">${verdi[x]||(laast?"":"&nbsp;")}</button>`:`<span class="${farger[x]||""}">${x}</span>`).join(""))).join("")}</div>${laast?"":`<div class="taster" role="group" aria-label="Tall">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("")}<button type="button" data-n="slett" class="slett" aria-label="Slett">⌫</button></div>`}`; };
+    const bit=x=>x in fasit?`<button type="button" class="felt${x===aktiv&&!laast?" aktiv":""} ${laast&&farger[x]||""}" data-f="${x}" ${laast?"disabled":""} aria-label="Felt: ${verdi[x]||"tomt"}">${verdi[x]||(laast?"":"&nbsp;")}</button>`:`<span class="${farger[x]||""}">${x}</span>`;
+    const tegn=()=>{ rot.innerHTML=`<div class="linjer">${linjer.map(l=>h("regnestykke",l.map(x=>Array.isArray(x)?`<span class="brokfelt">${x.map(bit).join("")}</span>`:bit(x)).join(""))).join("")}</div>${laast?"":`<div class="taster" role="group" aria-label="Tall">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join("")}<button type="button" data-n="slett" class="slett" aria-label="Slett">⌫</button></div>`}`; };
     const tast=n=>{ if(laast||!aktiv) return; verdi[aktiv]=n==="slett"?verdi[aktiv].slice(0,-1):(verdi[aktiv].length<3?verdi[aktiv]+n:verdi[aktiv]); rot.querySelector(`[data-f="${aktiv}"]`).innerHTML=verdi[aktiv]||"&nbsp;"; rot.querySelector(`[data-f="${aktiv}"]`).classList.remove("feil"); };
     const velg=f=>{ aktiv=f; rot.querySelectorAll(".felt").forEach(e=>e.classList.toggle("aktiv",e.dataset.f===f)); };
     rot.onclick=e=>{ const k=e.target.closest("button"); if(!k) return; if(k.dataset.f) velg(k.dataset.f); else if(k.dataset.n) tast(k.dataset.n); };
@@ -71,5 +72,41 @@
     flate.onclick=e=>{ const k=e.target.closest("button"); if(!k||laast) return; gale=[]; if(k.dataset.angre!==undefined){ H.pop(); tegn("[data-angre]"); } else { H.push(+k.dataset.t); tegn(`[data-t="${Math.min(o.til,pos()+1)}"]`); } };
     tegn(); return { sjekk(){ gale=H.map((n,i)=>n-(i?H[i-1]:o.fra)!==o.steg?i:-1).filter(i=>i>=0); if(gale.length){ tegn(); return "lengde"; } return H.length===o.antall?"riktig":"antall"; }, laas(){ laast=true; tegn(); } }; }
 
-  MK.oppgavetyper={bygg,fordel,skriv,snu,brekk,hopp};
+  /* ---------- brøk ---------- */
+  /* figur({form, deler, farget}): strimmel (n eller liste med andeler), pizza, rute ([rader, kolonner]) eller kryss (delt på skrå) */
+  function figur({form="strimmel",deler=1,farget=[],hoyde=64}){ const S=`stroke="#7A4A2A" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"`, F=i=>farget.includes(i)?"#E08A3C":"#FBF1E2"; let inn="", H=110;
+    if(form==="strimmel"){ const a=Array.isArray(deler)?deler:Array(deler).fill(1/deler); let x=5; H=hoyde; a.forEach((w,i)=>{ inn+=`<rect x="${x}" y="3" width="${w*150}" height="${H-6}" fill="${F(i)}" ${S}/>`; x+=w*150; }); }
+    else if(form==="pizza") inn=`<g transform="translate(80 55)">${Array.from({length:deler},(_,i)=>`<path d="${MK.T.sektor(51,i,deler)}" fill="${F(i)}" ${S}/>`).join("")}</g>`;
+    else if(form==="rute"){ const [r,k]=deler, s=Math.min(104/r,150/k); inn=Array.from({length:r*k},(_,i)=>`<rect x="${80-k*s/2+(i%k)*s}" y="${3+Math.floor(i/k)*s}" width="${s}" height="${s}" fill="${F(i)}" ${S}/>`).join(""); }
+    else inn=`<path d="M10 10H150L10 100Z" fill="${F(0)}" ${S}/><path d="M150 10V100H10Z" fill="${F(1)}" ${S}/>`;
+    return `<svg class="figur" viewBox="0 0 160 ${H}" aria-hidden="true">${inn}</svg>`; }
+
+  /* velg alle figurene som passer. Hver figur: {…figur, ok, feil:"ulike"|"antall", navn} */
+  function velg(flate,o){ const V=new Set(); let laast=false; flate.className="velg";
+    const tegn=()=>{ flate.innerHTML=o.figurer.map((f,i)=>`<button type="button" data-i="${i}" aria-pressed="${V.has(i)}" class="${laast&&!f.ok?"ut":""}" ${laast?"disabled":""} aria-label="${f.navn}">${figur(f)}</button>`).join(""); };
+    flate.onclick=e=>{ const k=e.target.closest("button"); if(!k||laast) return; const i=+k.dataset.i; V.has(i)?V.delete(i):V.add(i); k.setAttribute("aria-pressed",V.has(i)); };
+    tegn(); return { sjekk(){ const gale=[...V].map(i=>o.figurer[i]).filter(f=>!f.ok); if(gale.length) return gale.some(f=>f.feil==="ulike")?"ulike":"antall"; return o.figurer.every((f,i)=>!f.ok||V.has(i))?"riktig":"mangler"; }, laas(){ laast=true; tegn(); } }; }
+
+  /* trykk brøkene i rekkefølge fra minst til størst */
+  function rekke(flate,liste){ const R=[]; let laast=false; flate.className="rekke"; const verdi=([t,n])=>t/n, fasit=[...liste].sort((a,b)=>verdi(a)-verdi(b));
+    const tegn=fq=>{ flate.innerHTML=laast?`<div class="fasit">${fasit.map(([t,n])=>MK.brok(t,n)+figur({deler:n,farget:Array.from({length:t},(_,i)=>i),hoyde:26})).join("")}</div>`
+      :`<div class="kortene">${liste.map(([t,n],i)=>{ const p=R.indexOf(i); return `<button type="button" data-i="${i}" class="${p>=0?"valgt":""}" aria-label="${t}/${n}${p>=0?`, nummer ${p+1}`:""}">${MK.brok(t,n)}${p>=0?`<em>${p+1}</em>`:""}</button>`; }).join("")}</div>`; fokus(flate,fq); };
+    flate.onclick=e=>{ const k=e.target.closest("button"); if(!k||laast) return; const i=+k.dataset.i, p=R.indexOf(i); p>=0?R.splice(p,1):R.push(i); tegn(`[data-i="${i}"]`); };
+    tegn(); return { sjekk(){ if(R.length<liste.length) return "alle"; if(R.every((i,p)=>liste[i]===fasit[p])) return "riktig"; return liste.every(x=>x[1]===liste[0][1])?"teller":"nevner"; }, laas(){ laast=true; tegn(); } }; }
+
+  /* finn plassen til t/n på tallinja fra 0 til hele */
+  function plasser(flate,[t,n,hele]){ let valgt=null, laast=false; flate.className="plasser"; const N=n*hele, X=i=>50+i*700/N, Y=112;
+    const tegn=fq=>{ flate.innerHTML=`<div class="ramme"><svg viewBox="0 0 800 210" aria-hidden="true"><line x1="24" x2="776" y1="${Y}" y2="${Y}" stroke="#6A7B75" stroke-width="5" stroke-linecap="round"/>${Array.from({length:N+1},(_,i)=>{ const hel=i%n===0; return `<line x1="${X(i)}" x2="${X(i)}" y1="${Y-(hel?20:13)}" y2="${Y+(hel?20:13)}" stroke="#6A7B75" stroke-width="${hel?6:4}" stroke-linecap="round"/>${hel?`<text x="${X(i)}" y="190" text-anchor="middle" font-size="44" font-weight="700" font-family="Fredoka, sans-serif" fill="#1B2B27">${i/n}</text>`:""}`; }).join("")}${laast?Array.from({length:t},(_,i)=>`<path d="M${X(i)} ${Y-18}Q${(X(i)+X(i+1))/2} ${Y-118} ${X(i+1)} ${Y-18}" fill="none" stroke="#B8500F" stroke-width="7" stroke-linecap="round"/>`).join(""):""}</svg>${Array.from({length:N+1},(_,i)=>`<button type="button" data-i="${i}" style="left:${X(i)/8}%;width:${Math.min(12,700/N/8)}%" aria-pressed="${valgt===i}" ${laast?"disabled":""} aria-label="Strek ${i+1} av ${N+1}${i%n===0?`, tallet ${i/n}`:""}"></button>`).join("")}</div>`; fokus(flate,fq); };
+    flate.onclick=e=>{ const k=e.target.closest("button"); if(!k||laast) return; valgt=+k.dataset.i; tegn(`[data-i="${valgt}"]`); };
+    tegn(); return { sjekk:()=>valgt===null?"velg":valgt===t?"riktig":valgt===t-1?"strek":"hopp", laas(){ laast=true; tegn(); } }; }
+
+  /* ta t/n av bollene */
+  function ta(flate,[t,n,antall]){ const V=new Set(); let laast=false; flate.className="ta"; const hver=antall/n;
+    const tegn=()=>{ flate.innerHTML=laast?`<div class="gruppene">${Array.from({length:n},(_,i)=>`<div class="${i<t?"tatt":""}">${"<i></i>".repeat(hver)}</div>`).join("")}</div>`
+      :`<div class="bollene" style="--k:${antall/2}">${Array.from({length:antall},(_,i)=>`<button type="button" data-i="${i}" aria-pressed="${V.has(i)}" aria-label="Bolle ${i+1}"><i></i></button>`).join("")}</div><output aria-live="polite">Du har tatt ${V.size}</output>`; };
+    flate.onclick=e=>{ const k=e.target.closest("button"); if(!k||laast) return; const i=+k.dataset.i; V.has(i)?V.delete(i):V.add(i); k.setAttribute("aria-pressed",V.has(i)); flate.querySelector("output").textContent=`Du har tatt ${V.size}`; };
+    tegn(); return { sjekk(){ const s=V.size; return s===t*hver?"riktig":t>1&&s===hver?"teller":s===t||s===n?"tall":"grupper"; }, laas(){ laast=true; tegn(); } }; }
+
+  MK.figur=figur;
+  MK.oppgavetyper={bygg,fordel,skriv,snu,brekk,hopp,velg,rekke,plasser,ta};
 })();

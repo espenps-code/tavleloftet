@@ -705,6 +705,459 @@ window.MK_LYD={
  "rest-f-runde": {
   "v": 2.38
  },
+ "hva-er-brok-1": {
+  "v": 5.44,
+  "m": {
+   "kake": 1.12,
+   "barn": 2.4
+  }
+ },
+ "hva-er-brok-2": {
+  "v": 4.23,
+  "m": {
+   "sporsmal": 1.6
+  }
+ },
+ "hva-er-brok-3": {
+  "v": 9.01,
+  "m": {
+   "a": 0.24,
+   "c": 3.6,
+   "b": 6.16
+  }
+ },
+ "hva-er-brok-4": {
+  "v": 5.17,
+  "m": {
+   "firedel": 4.0
+  }
+ },
+ "hva-er-brok-5": {
+  "v": 8.39,
+  "m": {
+   "skriver": 0.2,
+   "fire": 1.6,
+   "en": 5.2
+  }
+ },
+ "hva-er-brok-6": {
+  "v": 13.12,
+  "m": {
+   "flagg": 0.32,
+   "nei": 4.8,
+   "til": 9.92,
+   "halve": 11.88
+  }
+ },
+ "hva-er-brok-7": {
+  "v": 6.3,
+  "m": {
+   "husk": 0.56,
+   "halv": 3.84,
+   "tredel": 4.6,
+   "fdel": 5.56
+  }
+ },
+ "hva-er-brok-o-3": {
+  "v": 3.58
+ },
+ "hva-er-brok-o-4": {
+  "v": 3.66
+ },
+ "hva-er-brok-o-2": {
+  "v": 3.35
+ },
+ "hva-er-brok-r-3": {
+  "v": 5.28
+ },
+ "hva-er-brok-r-4": {
+  "v": 5.44
+ },
+ "hva-er-brok-r-2": {
+  "v": 5.36
+ },
+ "hva-er-brok-f-ulike": {
+  "v": 4.94
+ },
+ "hva-er-brok-f-antall": {
+  "v": 6.22
+ },
+ "hva-er-brok-f-mangler": {
+  "v": 4.47
+ },
+ "teller-nevner-1": {
+  "v": 3.42,
+  "m": {
+   "pizza": 0.32,
+   "atte": 1.48
+  }
+ },
+ "teller-nevner-2": {
+  "v": 5.1,
+  "m": {
+   "spist": 1.2,
+   "sporsmal": 3.64
+  }
+ },
+ "teller-nevner-3": {
+  "v": 9.82,
+  "m": {
+   "under": 0.48,
+   "atte": 7.68
+  }
+ },
+ "teller-nevner-4": {
+  "v": 8.15,
+  "m": {
+   "over": 0.48,
+   "n1": 5.28,
+   "n2": 5.96,
+   "n3": 6.56,
+   "n4": 7.04,
+   "n5": 7.64
+  }
+ },
+ "teller-nevner-5": {
+  "v": 4.86,
+  "m": {
+   "svar": 0.88,
+   "spist": 3.12
+  }
+ },
+ "teller-nevner-6": {
+  "v": 8.0,
+  "m": {
+   "stripe": 0.64,
+   "fem": 2.32,
+   "to": 4.16,
+   "svar": 6.4
+  }
+ },
+ "teller-nevner-7": {
+  "v": 6.87,
+  "m": {
+   "nevner": 0.88,
+   "teller": 4.32
+  }
+ },
+ "teller-nevner-o": {
+  "v": 4.0
+ },
+ "teller-nevner-r-3-4": {
+  "v": 4.78
+ },
+ "teller-nevner-r-5-6": {
+  "v": 4.78
+ },
+ "teller-nevner-r-4-9": {
+  "v": 4.78
+ },
+ "teller-nevner-f-nevner": {
+  "v": 5.91
+ },
+ "teller-nevner-f-teller": {
+  "v": 4.78
+ },
+ "storst-brok-1": {
+  "v": 7.19,
+  "m": {
+   "plater": 0.8,
+   "tredel": 3.48,
+   "firedel": 5.44
+  }
+ },
+ "storst-brok-2": {
+  "v": 2.88,
+  "m": {
+   "sporsmal": 0.75
+  }
+ },
+ "storst-brok-3": {
+  "v": 5.1,
+  "m": {
+   "tre": 1.6,
+   "fire": 4.48
+  }
+ },
+ "storst-brok-4": {
+  "v": 4.94,
+  "m": {
+   "ta": 0.64,
+   "svar": 2.08
+  }
+ },
+ "storst-brok-5": {
+  "v": 14.13,
+  "m": {
+   "flere": 4.96,
+   "halv": 7.28,
+   "tdel": 8.12,
+   "fdel": 9.12,
+   "adel": 10.24,
+   "mindre": 12.72
+  }
+ },
+ "storst-brok-6": {
+  "v": 8.0,
+  "m": {
+   "nevner": 0.32,
+   "tre": 5.04,
+   "to": 6.96
+  }
+ },
+ "storst-brok-7": {
+  "v": 8.0,
+  "m": {
+   "stor": 4.24,
+   "liten": 7.36
+  }
+ },
+ "storst-brok-o": {
+  "v": 3.74
+ },
+ "storst-brok-r-1": {
+  "v": 4.0
+ },
+ "storst-brok-r-2": {
+  "v": 4.47
+ },
+ "storst-brok-r-3": {
+  "v": 4.39
+ },
+ "storst-brok-f-nevner": {
+  "v": 5.17
+ },
+ "storst-brok-f-teller": {
+  "v": 4.39
+ },
+ "storst-brok-f-alle": {
+  "v": 2.61
+ },
+ "brok-tallinje-1": {
+  "v": 5.83,
+  "m": {
+   "linje": 1.4,
+   "stopp": 4.4
+  }
+ },
+ "brok-tallinje-2": {
+  "v": 2.72,
+  "m": {
+   "sporsmal": 0.24
+  }
+ },
+ "brok-tallinje-3": {
+  "v": 6.3,
+  "m": {
+   "fire": 2.48,
+   "del": 5.2
+  }
+ },
+ "brok-tallinje-4": {
+  "v": 6.72,
+  "m": {
+   "h1": 2.0,
+   "h2": 3.16,
+   "h3": 4.4
+  }
+ },
+ "brok-tallinje-5": {
+  "v": 7.58,
+  "m": {
+   "ett": 3.08,
+   "plass": 4.96
+  }
+ },
+ "brok-tallinje-6": {
+  "v": 7.58,
+  "m": {
+   "en": 3.52,
+   "h5": 5.16
+  }
+ },
+ "brok-tallinje-7": {
+  "v": 3.27,
+  "m": {
+   "hopp": 0.84,
+   "strek": 2.48
+  }
+ },
+ "brok-tallinje-o-2-3": {
+  "v": 3.03
+ },
+ "brok-tallinje-o-3-5": {
+  "v": 3.03
+ },
+ "brok-tallinje-o-5-4": {
+  "v": 3.11
+ },
+ "brok-tallinje-r-2-3": {
+  "v": 4.39
+ },
+ "brok-tallinje-r-3-5": {
+  "v": 4.63
+ },
+ "brok-tallinje-r-5-4": {
+  "v": 4.31
+ },
+ "brok-tallinje-f-hopp": {
+  "v": 4.16
+ },
+ "brok-tallinje-f-strek": {
+  "v": 4.63
+ },
+ "brok-tallinje-f-velg": {
+  "v": 2.61
+ },
+ "like-mye-1": {
+  "v": 6.64,
+  "m": {
+   "halv": 0.56,
+   "to": 3.6
+  }
+ },
+ "like-mye-2": {
+  "v": 2.14,
+  "m": {
+   "sporsmal": 0.52
+  }
+ },
+ "like-mye-3": {
+  "v": 6.45,
+  "m": {
+   "side": 0.6,
+   "svar": 2.4
+  }
+ },
+ "like-mye-4": {
+  "v": 8.0,
+  "m": {
+   "del": 0.0,
+   "samme": 6.56
+  }
+ },
+ "like-mye-5": {
+  "v": 3.11,
+  "m": {
+   "teller": 0.4,
+   "nevner": 1.12
+  }
+ },
+ "like-mye-6": {
+  "v": 4.94,
+  "m": {
+   "tre": 2.24,
+   "halv": 4.32
+  }
+ },
+ "like-mye-7": {
+  "v": 9.01,
+  "m": {
+   "feil": 4.04,
+   "mer": 5.8,
+   "gang": 7.2
+  }
+ },
+ "like-mye-8": {
+  "v": 6.22,
+  "m": {
+   "husk": 0.88
+  }
+ },
+ "like-mye-o": {
+  "v": 4.39
+ },
+ "like-mye-r-1-3": {
+  "v": 4.16
+ },
+ "like-mye-r-1-2": {
+  "v": 3.82
+ },
+ "like-mye-r-3-4": {
+  "v": 4.31
+ },
+ "like-mye-f-pluss": {
+  "v": 6.56
+ },
+ "like-mye-f-teller": {
+  "v": 5.17
+ },
+ "brok-av-antall-1": {
+  "v": 3.89,
+  "m": {
+   "boller": 0.64,
+   "firedel": 2.48
+  }
+ },
+ "brok-av-antall-2": {
+  "v": 2.8,
+  "m": {
+   "sporsmal": 0.24
+  }
+ },
+ "brok-av-antall-3": {
+  "v": 6.87,
+  "m": {
+   "alle": 1.36,
+   "del": 4.56
+  }
+ },
+ "brok-av-antall-4": {
+  "v": 6.3,
+  "m": {
+   "en": 1.28,
+   "svar": 3.08,
+   "stykke": 4.8
+  }
+ },
+ "brok-av-antall-5": {
+  "v": 4.94,
+  "m": {
+   "tre": 1.52,
+   "ni": 4.0
+  }
+ },
+ "brok-av-antall-6": {
+  "v": 5.91,
+  "m": {
+   "tjue": 2.88,
+   "fem": 5.36
+  }
+ },
+ "brok-av-antall-7": {
+  "v": 6.79,
+  "m": {
+   "nevner": 0.96,
+   "teller": 4.16
+  }
+ },
+ "brok-av-antall-o-1-3": {
+  "v": 3.58
+ },
+ "brok-av-antall-o-1-5": {
+  "v": 3.58
+ },
+ "brok-av-antall-o-3-4": {
+  "v": 3.89
+ },
+ "brok-av-antall-r-1-3": {
+  "v": 3.11
+ },
+ "brok-av-antall-r-1-5": {
+  "v": 2.88
+ },
+ "brok-av-antall-r-3-4": {
+  "v": 5.51
+ },
+ "brok-av-antall-f-tall": {
+  "v": 6.45
+ },
+ "brok-av-antall-f-grupper": {
+  "v": 5.67
+ },
+ "brok-av-antall-f-teller": {
+  "v": 4.47
+ },
  "slutt-bra": {
   "v": 3.42
  },
@@ -743,5 +1196,23 @@ window.MK_LYD={
  },
  "tema-rest": {
   "v": 3.82
+ },
+ "tema-hva-er-brok": {
+  "v": 3.03
+ },
+ "tema-teller-nevner": {
+  "v": 3.11
+ },
+ "tema-storst-brok": {
+  "v": 3.89
+ },
+ "tema-brok-tallinje": {
+  "v": 2.95
+ },
+ "tema-like-mye": {
+  "v": 5.02
+ },
+ "tema-brok-av-antall": {
+  "v": 3.89
  }
 };
