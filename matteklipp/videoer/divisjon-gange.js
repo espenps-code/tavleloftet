@@ -35,7 +35,7 @@
         H.vis(480,190,v(S.H),v(S.Hh)); op(bob,v(S.bob)); tenk.vis(480,384,v(S.bob));
         tipp(svar,s>1&&s<4); }; },
     oppgave:{ type:"skriv", liste:[[20,4],[18,3],[14,2]], tittel:([n,a])=>`${n} : <span class="a">${a}</span>`, klipp:([n,a])=>["o",`r-${n}-${a}`] },
-    skriv:([n,a])=>{ const tr=x=>`<svg class="trekant" viewBox="0 0 220 170" role="img" aria-label="${n}, ${a} og ${x} hører sammen"><path d="M110 40L44 132H176Z" fill="none" stroke="#6A7B75" stroke-width="4"/>${[[110,40,n,F.BLEKK],[44,132,a,F.GRONN],[176,132,x,F.ORANSJE]].map(([cx,cy,t,f])=>`<circle cx="${cx}" cy="${cy}" r="33" fill="#fff" stroke="${f}" stroke-width="4"/><text x="${cx}" y="${cy+11}" text-anchor="middle" font-size="32" font-weight="700" font-family="Fredoka, sans-serif" fill="${f}">${t}</text>`).join("")}</svg>`;
+    skriv:([n,a])=>{ const tr=x=>MK.T.trekant(n,a,x);
       return { bilde:tr("?"), bildeFerdig:tr(n/a), linjer:[[String(a),"·","g","=",String(n)],[String(n),":",String(a),"=","d"]], fasit:{g:n/a,d:n/a}, farger:{g:"b",d:"b"}, feil:f=>f.includes("g")?"gange":"samme", gjelder:{gange:["g"],samme:["d"]} }; }
   };
 })();

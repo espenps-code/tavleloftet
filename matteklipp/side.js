@@ -13,6 +13,12 @@
     br=(t,n,x)=>tx(t,x,38,30,"#B8500F")+`<path d="M${x-15} 46h30" stroke="#1B2B27" stroke-width="4" stroke-linecap="round"/>`+tx(n,x,76,30,G),
     rute=(x,y,k,r,s,f=R)=>Array.from({length:k*r},(_,i)=>P(x+(i%k)*s,y+Math.floor(i/k)*s,5,f)).join("");
   const BILDE={
+    "tiervenner":MK.T.KARTONG(26,"aaaaaaabbb",80,45),
+    "over-tieren":MK.T.KARTONG(18,"aaaaaaaa",56,45)+[[122,24],[142,24],[118,60],[134,60],[150,60]].map(([x,y])=>MK.T.EGG("b",x,y,.36)).join(""),
+    "store-pluss":[20,46,72].map(y=>MK.T.KARTONG(10,"a".repeat(10),38,y)).join("")+tx("+",80,53,24,B)+[104,122,140].map(x=>MK.T.EGG("a",x,32,.34)+MK.T.EGG("a",x,58,.34)).join(""),
+    "minus-tallinje":`<path d="M12 66H148" stroke="${B}" stroke-width="3"/>`+[0,1,2,3].map(i=>`<path d="M${26+i*36} 60v12" stroke="${B}" stroke-width="3"/>`).join("")+[0,1,2].map(i=>`<path d="M${26+i*36} 58q18-34 36 0" fill="none" stroke="${R}" stroke-width="4" stroke-linecap="round"/>`).join("")+`<g transform="translate(26 65) scale(.5)">${MK.T.FROSK()}</g>`,
+    "pluss-minus-sammen":`<path d="M8 66H152" stroke="#8C7A5E" stroke-width="3"/>`+[0,1,2,3].map(i=>`<rect x="${10+i*23}" y="44" width="20" height="16" rx="3" fill="${G}"/><circle cx="${15+i*23}" cy="62" r="3.500" fill="${B}"/><circle cx="${25+i*23}" cy="62" r="3.500" fill="${B}"/>`).join("")+`<path d="M98 68V52Q104 16 130 18T156 68Z" fill="#7FA06F"/>`+tx("?",130,56,28,"#fff"),
+    "minus-veksling":MK.T.KARTONG(11,"a".repeat(10),36,45)+`<path d="M72 45H88M81 38l8 7l-8 7" fill="none" stroke="${B}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`+[0,1,2,3,4,5,6,7,8,9].map(i=>MK.T.EGG("a",101+(i%5)*12.500,33+Math.floor(i/5)*24,.28)).join(""),
     "telle-hopp":`<path d="M14 62H146" stroke="${B}" stroke-width="3"/>`+[0,1,2,3].map(i=>`<path d="M${20+i*30} 56q15-36 30 0" fill="none" stroke="${R}" stroke-width="4" stroke-linecap="round"/>`).join("")+[0,1,2,3,4].map(i=>`<path d="M${20+i*30} 56v12" stroke="${B}" stroke-width="3"/>`+tx(i*2,20+i*30,83,14)).join(""),
     "like-grupper":[32,80,128].map(x=>ring(x,45,21,fire)).join(""),
     "gange":[32,80,128].map(x=>ring(x,28,17,[[-7,-7],[7,-7],[-7,7],[7,7]])).join("")+tx(`<tspan fill="${G}">3</tspan> · <tspan fill="#B8500F">4</tspan>`,80,80,30),

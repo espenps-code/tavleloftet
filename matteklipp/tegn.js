@@ -48,12 +48,12 @@
     [-16,16].forEach(x=>lag(h,"circle",{cx:x,cy:2,r:5,fill:"#1B2B27"})); const munn=lag(h,"path",{fill:"none",stroke:"#1B2B27","stroke-width":4,"stroke-linecap":"round"});
     g.humor=p=>munn.setAttribute("d",`M-14 ${lerp(26,18,p)}Q0 ${lerp(14,32,p)} 14 ${lerp(26,18,p)}`); g.humor(1); return g; }
   /* tallinje med hopp */
-  function tallinje(f,{x0,enhet,fra,til,merk=()=>true,hopp,y=0,hoyde=100,etikett="",farge=F.ORANSJE}){ const g=gr(f), X=n=>x0+(n-fra)*enhet;
+  function tallinje(f,{x0,enhet,fra,til,merk=()=>true,hopp,y=0,hoyde=100,etikett="",farge=F.ORANSJE,visBall=true}){ const g=gr(f), X=n=>x0+(n-fra)*enhet;
     lag(g,"line",{x1:X(fra)-34,x2:X(til)+34,y1:y,y2:y,stroke:F.DEMPET,"stroke-width":5,"stroke-linecap":"round"}); const tall={};
     for(let n=fra;n<=til;n++){ const st=merk(n); lag(g,"line",{x1:X(n),x2:X(n),y1:y-(st?13:7),y2:y+(st?13:7),stroke:F.DEMPET,"stroke-width":st?5:3,"stroke-linecap":"round"}); if(st) tall[n]=tekst(g,n,X(n),y+56,34,F.DEMPET); }
     const buer=hopp.map(([a,b,fl=farge])=>{ const h=Math.min(hoyde,hoyde*.4+Math.abs(b-a)*enhet*.45), e=lag(g,"path",{d:`M${X(a)} ${y-8}Q${(X(a)+X(b))/2} ${y-8-2*h} ${X(b)} ${y-8}`,fill:"none",stroke:fl,"stroke-width":8,"stroke-linecap":"round",pathLength:1,"stroke-dasharray":"1 1"});
       return {e,a,b,h,fl,lapp:tekst(g,etikett,(X(a)+X(b))/2,y-h-26,38,fl)}; });
-    const ball=lag(g,"circle",{r:15,fill:farge,stroke:"#fff","stroke-width":4});
+    const ball=lag(g,"circle",{r:15,fill:farge,stroke:"#fff","stroke-width":4}); if(!visBall) ball.style.display="none";
     return {g,buer,tall, sett(p,lapp=0,pu=0){ let bx=X(hopp[0][0]),by=y-8;
       buer.forEach((o,i)=>{ const q=klem(p-i); op(o.e,q>0?1:0); o.e.setAttribute("stroke-dashoffset",1-q); o.e.setAttribute("stroke-width",8+pu*5); op(o.lapp,q>=1?lapp:0); if(q>0){ bx=lerp(X(o.a),X(o.b),q); by=y-8-4*o.h*q*(1-q); } });
       const naadd=new Set([p>0||lapp?hopp[0][0]:null,...hopp.filter((_,i)=>p>=i+.95).map(h=>h[1])]);
@@ -85,5 +85,19 @@
   function pizza(f,r,n){ const g=gr(f), del=Array.from({length:n},(_,i)=>{ const e=gr(g), m=(-90+360*(i+.5)/n)*Math.PI/180, p=(d,v=0)=>[d*r*Math.cos(m+v),d*r*Math.sin(m+v)];
       lag(e,"path",{d:sektor(r,i,n),fill:"#C98A45",stroke:"#FFFBF1","stroke-width":5,"stroke-linejoin":"round"}); lag(e,"path",{d:sektor(r*.87,i,n),fill:"#F3C24B"});
       [[.42,.08],[.68,-.2],[.7,.22]].forEach(([d,v])=>{ const [x,y]=p(d,v); lag(e,"circle",{cx:x,cy:y,r:r*.075,fill:"#C5402F"}); }); return {g:e,m,midt:p(.6)}; }); return {g,del}; }
-  MK.T={brok,rekke,strimmel,sektor,pizza,F,lag,gr,m,op,sett,lerp,blend,tekst,stykke,bolleFarge,bolle,tallerken,pose,sjokolade,barn,tallinje,tippLapp,bue,plasser,HUD,HAR};
+  /* ---------- pluss og minus: egg, kartong med plass til ti, frosk. Tekstbiter, så oppgavene og kortene kan bruke de samme ---------- */
+  /* egg med midtpunkt i 0,0, ca. 40 × 52. farge "a" = brunt (oransje tall), "b" = hvitt (grønne tall) */
+  const EGG=(farge="a",x=0,y=0,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -27C13 -27 20 -6 20 6C20 18 11 25 0 25S-20 18 -20 6C-20 -6 -13 -27 0 -27Z" fill="${farge==="a"?"#DFA469":"#F4FBF8"}" stroke="${farge==="a"?"#9C6430":F.GRONN}" stroke-width="3"/><ellipse cx="-7" cy="-9" rx="4" ry="7" transform="rotate(18 -7 -9)" fill="#fff" opacity="${farge==="a"?.45:.9}"/></g>`;
+  const plassI=(i,p)=>[(i%5-2)*p,(Math.floor(i/5)-.5)*p];
+  /* kartong med to rader på fem, midtpunkt i 0,0. egg = "aaaaaaabbb" */
+  const KARTONG=(p,egg="",x=0,y=0)=>`<g transform="translate(${x} ${y})"><rect x="${-2.65*p}" y="${-1.15*p}" width="${5.3*p}" height="${2.3*p}" rx="${.26*p}" fill="#A9BBBE" stroke="#5E767A" stroke-width="${Math.max(2.5,p*.05)}"/>${Array.from({length:10},(_,i)=>{ const [a,b]=plassI(i,p); return `<circle cx="${a}" cy="${b}" r="${.41*p}" fill="#7C9498"/>`+(egg[i]?EGG(egg[i],a,b,p/62):""); }).join("")}</g>`;
+  const FROSK=(farge="#5B9A4B",mork="#3C6E31")=>`<ellipse cx="-26" cy="-8" rx="17" ry="9" fill="${mork}"/><ellipse cx="26" cy="-8" rx="17" ry="9" fill="${mork}"/><path d="M-32 -20Q-32 -56 0 -56T32 -20Q30 0 0 0T-32 -20Z" fill="${farge}"/><ellipse cy="-14" rx="18" ry="12" fill="#EAF2CF"/><circle cx="-17" cy="-56" r="13" fill="${farge}"/><circle cx="17" cy="-56" r="13" fill="${farge}"/><circle cx="-17" cy="-57" r="8.500" fill="#fff"/><circle cx="17" cy="-57" r="8.500" fill="#fff"/><circle cx="-16" cy="-56" r="4.500" fill="${F.BLEKK}"/><circle cx="16" cy="-56" r="4.500" fill="${F.BLEKK}"/><path d="M-15 -34Q0 -23 15 -34" fill="none" stroke="${F.BLEKK}" stroke-width="3.500" stroke-linecap="round"/>`;
+  const av=(f,html)=>{ const g=gr(f); g.innerHTML=html; return g; };
+  const egg=(f,farge)=>av(f,EGG(farge)), kartong=(f,p,e)=>av(f,KARTONG(p,e)), frosk=(f,a,b)=>av(f,FROSK(a,b));
+  /* tre tall som hører sammen: helheten øverst, delene nederst */
+  const trekant=(n,a,x)=>`<svg class="trekant" viewBox="0 0 220 170" role="img" aria-label="${n}, ${a} og ${x} hører sammen"><path d="M110 40L44 132H176Z" fill="none" stroke="#6A7B75" stroke-width="4"/>${[[110,40,n,F.BLEKK],[44,132,a,F.GRONN],[176,132,x,F.ORANSJE]].map(([cx,cy,t,f])=>`<circle cx="${cx}" cy="${cy}" r="33" fill="#fff" stroke="${f}" stroke-width="4"/><text x="${cx}" y="${cy+11}" text-anchor="middle" font-size="32" font-weight="700" font-family="Fredoka, sans-serif" fill="${f}">${t}</text>`).join("")}</svg>`;
+  /* tid i korte trekk. i(a,b): synlig fra scene a til og med b. e(n,merke): 0→1 fra merket i scene n, og 1 i scenene etter */
+  const tid=(s,t,k)=>({ i:(a,b=a)=>s<a||s>b+1?0:s===b+1?1-klem(t/.35):s===a?klem((t-.05)/.4):1,
+    e:(n,merke,pluss=-.1,d=.4)=>s>n?1:s<n?0:klem((t-(typeof merke==="number"?merke:k[merke])-pluss)/d), p:(n,merke,pluss=-.1,d=.8)=>s===n?puls(t,k[merke]+pluss,d):0 });
+  MK.T={EGG,KARTONG,FROSK,egg,kartong,frosk,plassI,trekant,tid,brok,rekke,strimmel,sektor,pizza,F,lag,gr,m,op,sett,lerp,blend,tekst,stykke,bolleFarge,bolle,tallerken,pose,sjokolade,barn,tallinje,tippLapp,bue,plasser,HUD,HAR};
 })();

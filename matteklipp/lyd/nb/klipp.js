@@ -1158,6 +1158,465 @@ window.MK_LYD={
  "brok-av-antall-f-teller": {
   "v": 4.47
  },
+ "tiervenner-1": {
+  "v": 3.5,
+  "m": {
+   "ti": 2.64
+  }
+ },
+ "tiervenner-2": {
+  "v": 4.31,
+  "m": {
+   "sju": 0.68,
+   "sporsmal": 2.64
+  }
+ },
+ "tiervenner-3": {
+  "v": 5.91,
+  "m": {
+   "n1": 2.08,
+   "n2": 2.96,
+   "n3": 3.76,
+   "svar": 5.12
+  }
+ },
+ "tiervenner-4": {
+  "v": 5.1,
+  "m": {
+   "stykke": 0.0,
+   "venner": 4.16
+  }
+ },
+ "tiervenner-5": {
+  "v": 4.63,
+  "m": {
+   "snu": 0.0,
+   "tre": 1.84
+  }
+ },
+ "tiervenner-6": {
+  "v": 7.58,
+  "m": {
+   "v1": 2.24,
+   "v2": 3.56,
+   "v3": 5.0,
+   "v4": 6.64
+  }
+ },
+ "tiervenner-7": {
+  "v": 9.28,
+  "m": {
+   "sju": 3.04,
+   "tre": 4.24,
+   "svar": 6.8
+  }
+ },
+ "tiervenner-8": {
+  "v": 4.08,
+  "m": {
+   "husk": 0.88
+  }
+ },
+ "tiervenner-o": {
+  "v": 3.66
+ },
+ "tiervenner-r-6": {
+  "v": 2.61
+ },
+ "tiervenner-r-8": {
+  "v": 2.8
+ },
+ "tiervenner-r-3": {
+  "v": 2.61
+ },
+ "tiervenner-f-tom": {
+  "v": 2.38
+ },
+ "over-tieren-1": {
+  "v": 3.66,
+  "m": {
+   "atte": 0.56,
+   "fem": 2.32
+  }
+ },
+ "over-tieren-2": {
+  "v": 3.03,
+  "m": {
+   "sporsmal": 1.24
+  }
+ },
+ "over-tieren-3": {
+  "v": 4.63,
+  "m": {
+   "fyll": 3.2
+  }
+ },
+ "over-tieren-4": {
+  "v": 4.63,
+  "m": {
+   "mangler": 0.64,
+   "flytt": 3.16
+  }
+ },
+ "over-tieren-5": {
+  "v": 7.11,
+  "m": {
+   "full": 1.04,
+   "tre": 3.04,
+   "svar": 6.4
+  }
+ },
+ "over-tieren-6": {
+  "v": 6.14,
+  "m": {
+   "h1": 2.2,
+   "h2": 4.12
+  }
+ },
+ "over-tieren-7": {
+  "v": 7.26,
+  "m": {
+   "stykke": 0.88,
+   "en": 3.2,
+   "fem": 4.32,
+   "svar": 6.52
+  }
+ },
+ "over-tieren-8": {
+  "v": 4.39,
+  "m": {
+   "fyll": 0.88,
+   "rest": 2.8
+  }
+ },
+ "over-tieren-o": {
+  "v": 3.66
+ },
+ "over-tieren-r-9-4": {
+  "v": 4.78
+ },
+ "over-tieren-r-8-6": {
+  "v": 4.7
+ },
+ "over-tieren-r-7-5": {
+  "v": 4.55
+ },
+ "over-tieren-f-fyll": {
+  "v": 2.95
+ },
+ "over-tieren-f-igjen": {
+  "v": 4.86
+ },
+ "over-tieren-f-sum": {
+  "v": 4.31
+ },
+ "store-pluss-1": {
+  "v": 4.0,
+  "m": {
+   "a": 0.88,
+   "b": 3.12
+  }
+ },
+ "store-pluss-2": {
+  "v": 3.11,
+  "m": {
+   "sporsmal": 1.36
+  }
+ },
+ "store-pluss-3": {
+  "v": 5.59,
+  "m": {
+   "to": 2.4,
+   "tre": 2.84,
+   "femti": 4.56
+  }
+ },
+ "store-pluss-4": {
+  "v": 4.31,
+  "m": {
+   "lose": 0.72,
+   "tretten": 3.52
+  }
+ },
+ "store-pluss-5": {
+  "v": 4.47,
+  "m": {
+   "fyll": 1.2,
+   "tre": 3.44
+  }
+ },
+ "store-pluss-6": {
+  "v": 5.17,
+  "m": {
+   "seks": 0.64,
+   "tre": 2.32,
+   "svar": 4.16
+  }
+ },
+ "store-pluss-7": {
+  "v": 9.9,
+  "m": {
+   "l1": 1.84,
+   "l2": 4.68,
+   "l3": 7.24
+  }
+ },
+ "store-pluss-8": {
+  "v": 5.91,
+  "m": {
+   "tiere": 0.88,
+   "enere": 2.16,
+   "ny": 4.96
+  }
+ },
+ "store-pluss-o": {
+  "v": 4.86
+ },
+ "store-pluss-r-27-15": {
+  "v": 3.27
+ },
+ "store-pluss-r-36-28": {
+  "v": 3.58
+ },
+ "store-pluss-r-45-37": {
+  "v": 3.35
+ },
+ "store-pluss-f-tiere": {
+  "v": 3.58
+ },
+ "store-pluss-f-enere": {
+  "v": 3.35
+ },
+ "store-pluss-f-sum": {
+  "v": 2.61
+ },
+ "minus-tallinje-1": {
+  "v": 2.54,
+  "m": {
+   "tolv": 1.84
+  }
+ },
+ "minus-tallinje-2": {
+  "v": 4.0,
+  "m": {
+   "sporsmal": 1.04
+  }
+ },
+ "minus-tallinje-3": {
+  "v": 5.17,
+  "m": {
+   "n1": 1.12,
+   "n2": 2.04,
+   "n3": 2.8,
+   "svar": 4.64
+  }
+ },
+ "minus-tallinje-4": {
+  "v": 4.94,
+  "m": {
+   "stykke": 0.0,
+   "tolv": 2.96,
+   "tilbake": 4.16
+  }
+ },
+ "minus-tallinje-5": {
+  "v": 6.22,
+  "m": {
+   "to": 0.68,
+   "ni": 2.68,
+   "tolv": 3.88,
+   "mellom": 5.49
+  }
+ },
+ "minus-tallinje-6": {
+  "v": 5.75,
+  "m": {
+   "tre": 1.6,
+   "forskjell": 3.01,
+   "svar": 5.2
+  }
+ },
+ "minus-tallinje-7": {
+  "v": 9.35,
+  "m": {
+   "stykke": 2.96,
+   "h1": 5.28,
+   "h2": 6.88,
+   "svar": 8.72
+  }
+ },
+ "minus-tallinje-8": {
+  "v": 5.44,
+  "m": {
+   "tilbake": 2.16,
+   "forskjell": 4.6
+  }
+ },
+ "minus-tallinje-o": {
+  "v": 2.61
+ },
+ "minus-tallinje-r-11-4": {
+  "v": 3.03
+ },
+ "minus-tallinje-r-21-18": {
+  "v": 3.11
+ },
+ "minus-tallinje-r-63-58": {
+  "v": 3.74
+ },
+ "minus-tallinje-f-tell": {
+  "v": 2.61
+ },
+ "minus-tallinje-f-strek": {
+  "v": 3.58
+ },
+ "pluss-minus-sammen-1": {
+  "v": 4.0,
+  "m": {
+   "tretten": 0.96,
+   "tunnel": 3.24
+  }
+ },
+ "pluss-minus-sammen-2": {
+  "v": 4.7,
+  "m": {
+   "atte": 0.0,
+   "sporsmal": 2.84
+  }
+ },
+ "pluss-minus-sammen-3": {
+  "v": 6.22,
+  "m": {
+   "noe": 2.56,
+   "fem": 4.92
+  }
+ },
+ "pluss-minus-sammen-4": {
+  "v": 3.74,
+  "m": {
+   "minus": 1.92,
+   "svar": 3.12
+  }
+ },
+ "pluss-minus-sammen-5": {
+  "v": 4.63,
+  "m": {
+   "hele": 0.0,
+   "deler": 2.48
+  }
+ },
+ "pluss-minus-sammen-6": {
+  "v": 9.98,
+  "m": {
+   "p1": 3.04,
+   "p2": 4.68,
+   "m1": 6.44,
+   "m2": 8.32
+  }
+ },
+ "pluss-minus-sammen-7": {
+  "v": 5.28,
+  "m": {
+   "husk": 4.0
+  }
+ },
+ "pluss-minus-sammen-o": {
+  "v": 4.63
+ },
+ "pluss-minus-sammen-r-14-9": {
+  "v": 5.02
+ },
+ "pluss-minus-sammen-r-12-7": {
+  "v": 5.1
+ },
+ "pluss-minus-sammen-r-16-9": {
+  "v": 5.44
+ },
+ "pluss-minus-sammen-f-pluss": {
+  "v": 3.19
+ },
+ "pluss-minus-sammen-f-samme": {
+  "v": 4.47
+ },
+ "minus-veksling-1": {
+  "v": 5.1,
+  "m": {
+   "femtito": 0.56,
+   "fem": 2.36,
+   "to": 3.96
+  }
+ },
+ "minus-veksling-2": {
+  "v": 6.14,
+  "m": {
+   "stykke": 0.96,
+   "bare": 4.16,
+   "sporsmal": 5.56
+  }
+ },
+ "minus-veksling-3": {
+  "v": 6.72,
+  "m": {
+   "apne": 0.24,
+   "tolv": 3.96,
+   "fire": 5.28
+  }
+ },
+ "minus-veksling-4": {
+  "v": 5.02,
+  "m": {
+   "samme": 0.84,
+   "veksle": 2.48
+  }
+ },
+ "minus-veksling-5": {
+  "v": 4.08,
+  "m": {
+   "sju": 1.04,
+   "fem": 3.12
+  }
+ },
+ "minus-veksling-6": {
+  "v": 5.67,
+  "m": {
+   "to": 0.8,
+   "igjen": 2.92,
+   "svar": 4.8
+  }
+ },
+ "minus-veksling-7": {
+  "v": 7.26,
+  "m": {
+   "snu": 1.28,
+   "feil": 5.04,
+   "mye": 6.72
+  }
+ },
+ "minus-veksling-8": {
+  "v": 3.89,
+  "m": {
+   "fa": 1.36,
+   "veksle": 2.64
+  }
+ },
+ "minus-veksling-o": {
+  "v": 4.94
+ },
+ "minus-veksling-r-32-15": {
+  "v": 3.58
+ },
+ "minus-veksling-r-41-26": {
+  "v": 3.66
+ },
+ "minus-veksling-r-53-28": {
+  "v": 3.82
+ },
+ "minus-veksling-f-mangler": {
+  "v": 4.0
+ },
+ "minus-veksling-f-formange": {
+  "v": 3.74
+ },
  "slutt-bra": {
   "v": 3.42
  },
@@ -1214,5 +1673,23 @@ window.MK_LYD={
  },
  "tema-brok-av-antall": {
   "v": 3.89
+ },
+ "tema-tiervenner": {
+  "v": 2.72
+ },
+ "tema-over-tieren": {
+  "v": 4.23
+ },
+ "tema-store-pluss": {
+  "v": 3.27
+ },
+ "tema-minus-tallinje": {
+  "v": 3.27
+ },
+ "tema-pluss-minus-sammen": {
+  "v": 3.89
+ },
+ "tema-minus-veksling": {
+  "v": 3.42
  }
 };

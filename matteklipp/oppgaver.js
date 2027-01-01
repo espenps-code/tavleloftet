@@ -107,6 +107,12 @@
     flate.onclick=e=>{ const k=e.target.closest("button"); if(!k||laast) return; const i=+k.dataset.i; V.has(i)?V.delete(i):V.add(i); k.setAttribute("aria-pressed",V.has(i)); flate.querySelector("output").textContent=`Du har tatt ${V.size}`; };
     tegn(); return { sjekk(){ const s=V.size; return s===t*hver?"riktig":t>1&&s===hver?"teller":s===t||s===n?"tall":"grupper"; }, laas(){ laast=true; tegn(); } }; }
 
+  /* ta bort b av a egg. En full kartong kan åpnes (ti løse) eller tas bort hel */
+  function veksle(flate,[a,b]){ let K,L,laast=false; flate.className="veksle"; const start=()=>{ K=Math.floor(a/10); L=a%10; }; start(); const tatt=()=>a-K*10-L, full=`<svg viewBox="-82 -37 164 74" aria-hidden="true">${MK.T.KARTONG(30,"a".repeat(10))}</svg>`, ett=`<svg viewBox="-24 -30 48 58" aria-hidden="true">${MK.T.EGG("a")}</svg>`, ord=(n,e,f)=>`${n} ${n===1?e:f}`;
+    const tegn=fq=>{ flate.innerHTML=`<div class="kartonger">${Array.from({length:K},(_,i)=>`<div>${full}${laast?"":`<span><button type="button" data-k="apne" data-i="${i}" aria-label="Åpne kartong ${i+1}">Åpne</button><button type="button" data-k="hel" data-i="${i}" aria-label="Ta bort kartong ${i+1}">Ta bort</button></span>`}</div>`).join("")}${laast?`<output>${ord(K,"tier","tiere")}</output>`:""}</div><div class="lose">${Array.from({length:L},(_,i)=>laast?`<b>${ett}</b>`:`<button type="button" data-k="egg" data-i="${i}" aria-label="Ta bort et løst egg">${ett}</button>`).join("")}${laast?`<output>${ord(L,"ener","enere")}</output>`:""}</div>${laast?"":`<div class="status"><output aria-live="polite">Du har tatt bort ${tatt()} av ${b}</output><button type="button" class="btn" data-k="nytt" ${tatt()||K<Math.floor(a/10)?"":"disabled"}>Begynn på nytt</button></div>`}`; if(fq) fokus(flate,fq); };
+    flate.onclick=e=>{ const k=e.target.closest("button"); if(!k||laast) return; const q=k.dataset.k, i=+k.dataset.i; if(q==="apne"){ K--; L+=10; } else if(q==="hel") K--; else if(q==="egg") L--; else start(); tegn(q==="egg"?`[data-k="egg"][data-i="${Math.min(i,L-1)}"]`:`[data-k="${q}"][data-i="${Math.min(i,K-1)}"]`); };
+    tegn(); return { sjekk:()=>tatt()===b?"riktig":tatt()<b?"mangler":"formange", laas(){ laast=true; tegn(); } }; }
+
   MK.figur=figur;
-  MK.oppgavetyper={bygg,fordel,skriv,snu,brekk,hopp,velg,rekke,plasser,ta};
+  MK.oppgavetyper={bygg,fordel,skriv,snu,brekk,hopp,velg,rekke,plasser,ta,veksle};
 })();
