@@ -16,6 +16,33 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Små verktøy som gjør hverdagen i klasserommet enklere – stasjonsundervisning, gloseøving, gruppebilder, oppgavegeneratorer og tavlespill. Alle kjører rett i nettleseren.">
 <link rel="stylesheet" href="css/tavleloftet.css">
+<style>
+/* Verktøyene er sortert etter fag. Nytt verktøy: legg kortet i riktig fagdel og øk tallet i .faglinje. */
+.faglinje{position:sticky;top:0;z-index:4;background:var(--tavle-mork);border-bottom:1px solid var(--linje)}
+.faglinje-indre{max-width:1240px;margin:0 auto;padding:8px 20px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.faglinje-indre::-webkit-scrollbar{display:none}
+.faglinje-indre::before,.faglinje-indre::after{content:"";margin:auto}
+.faglinje a{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 11px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;color:var(--lys);white-space:nowrap;transition:background .2s,color .2s}
+.faglinje a:hover{background:rgba(255,255,255,.08);color:var(--lys)}
+.faglinje a:focus-visible{outline-offset:-3px}
+.faglinje .antall{min-width:24px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--f);font-size:13px;text-align:center}
+.faglinje a[aria-current="true"]{background:var(--f);color:var(--blekk)}
+.faglinje a[aria-current="true"] .antall{background:rgba(0,0,0,.14);color:var(--blekk)}
+.fagdel{padding:64px 24px;scroll-margin-top:60px}
+.fagdel+.fagdel{border-top:1px solid var(--linje)}
+.fagdel .seksjon-topp{margin-bottom:32px}
+.fagdel .eyebrow{color:var(--f)}
+.mer{margin-top:36px}
+.mer h3{margin:0 0 14px;font-size:21px;font-weight:600}
+.merfliser{display:flex;flex-wrap:wrap;gap:14px}
+.merflis{flex:0 1 290px;display:flex;align-items:center;gap:14px;padding:10px;border-radius:18px;background:var(--kort);color:var(--lys);text-decoration:none;transition:background .2s}
+.merflis:hover{background:#24453E;color:var(--lys)}
+.merflis img{flex:0 0 84px;width:84px;height:60px;object-fit:cover;border-radius:11px}
+.merflis strong,.merflis small{display:block}
+.merflis strong{font-size:17px;line-height:1.25}
+.merflis small{font-size:14px;color:var(--lys-dempet)}
+@media (max-width:640px){.fagdel{padding:48px 20px}.merflis{flex:1 1 100%}}
+</style>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -54,155 +81,63 @@
     <a class="tilbake" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Tilbake til forsiden</a>
     <p class="eyebrow">Verktøykassa</p>
     <h1>Lærerverktøy</h1>
-    <p class="stor">Små verktøy som gjør hverdagen i klasserommet litt enklere. Alle kjører rett i nettleseren – på tavla, PC-en eller iPaden. Bildene under er ekte skjermbilder fra verktøyene.</p>
+    <p class="stor">Små verktøy som gjør hverdagen i klasserommet litt enklere. Alle kjører rett i nettleseren – på tavla, PC-en eller iPaden. Her er de sortert etter fag. De som er merket «Fra Myntland», åpnes på myntland.no. Bildene er ekte skjermbilder fra verktøyene.</p>
   </div>
 </section>
 
-<main class="seksjon" style="padding-top:64px">
+<nav class="faglinje" aria-label="Hopp til fag"><div class="faglinje-indre">
+  <a href="#matematikk" data-fag="matematikk" style="--f:#F4B942">Matematikk <span class="antall" aria-label="6 verktøy">6</span></a>
+  <a href="#norsk" data-fag="norsk" style="--f:#F58F70">Norsk <span class="antall" aria-label="4 verktøy">4</span></a>
+  <a href="#engelsk" data-fag="engelsk" style="--f:#B79CF0">Engelsk <span class="antall" aria-label="1 verktøy">1</span></a>
+  <a href="#naturfag" data-fag="naturfag" style="--f:#9BDB78">Naturfag <span class="antall" aria-label="1 verktøy">1</span></a>
+  <a href="#samfunnsfag" data-fag="samfunnsfag" style="--f:#F2A65A">Samfunnsfag <span class="antall" aria-label="3 opplegg">3</span></a>
+  <a href="#krle" data-fag="krle" style="--f:#EE9A78">KRLE <span class="antall" aria-label="1 opplegg">1</span></a>
+  <a href="#okonomi" data-fag="okonomi" style="--f:#5FD3BE">Økonomi <span class="antall" aria-label="3 verktøy">3</span></a>
+  <a href="#styre-timen" data-fag="styre-timen" style="--f:#7CC4EA">Styre timen <span class="antall" aria-label="4 verktøy">4</span></a>
+  <a href="#lage-materiell" data-fag="lage-materiell" style="--f:#F3EFE4">Lage materiell <span class="antall" aria-label="2 verktøy">2</span></a>
+</div></nav>
+
+<main>
+<section class="fagdel" id="matematikk" style="--f:#F4B942" aria-labelledby="matematikk-tittel">
   <div class="wrap">
+    <div class="seksjon-topp">
+      <p class="eyebrow">Fag</p>
+      <h2 id="matematikk-tittel">Matematikk</h2>
+      <p class="ingress">Regnearter, tekstoppgaver og oppstilling – på tavla, iPaden og papiret.</p>
+    </div>
     <div class="spillgrid">
       <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-morgentavla.webp" alt="Skjermbilde fra Morgentavla der navnelapper i to klassefarger er dratt til aktiviteter som brettspill, tegning og dans" loading="lazy"></div>
+        <div class="kort-bilde"><img src="img/verktoy-oppstilling.webp" alt="Skjermbilde fra Oppstilling med klosser der ti enere samles til én tier ved siden av regnestykket 59 + 75" loading="lazy"></div>
         <div class="kort-tekst">
-          <span class="tag">Morgenstart · Tavla</span>
-          <h2>Morgentavla</h2>
-          <p>Start dagen med sosiale aktiviteter. Elevene finner navnet sitt på tavla og drar det til det de vil være med på. Plass til 70 elever og 10 aktiviteter, og du bestemmer hvor mange det er plass til på hver. Med rolig musikk mens de velger, nedtelling og lås. Navnene lagres bare i nettleseren.</p>
-          <a class="btn btn-amber" href="verktoy/morgentavla/">Åpne Morgentavla</a>
+          <span class="tag">Matematikk · Tavla og iPad · 2.–7. trinn</span>
+          <h3>Oppstilling med klosser</h3>
+          <p>Eleven skriver regnestykket med finger eller blyant, og klossene viser hva som skjer: minnetall, lån og veksling. Pluss, minus, gange og deling, demoer og opplesing. En overgang fra konkreter til føring på papiret – til felles gjennomgang på tavla eller egen øving.</p>
+          <a class="btn btn-amber" href="verktoy/oppstilling/">Åpne Oppstilling</a>
         </div>
       </article>
       <article class="kort">
         <div class="kort-bilde"><img src="img/verktoy-tekstoppgaver.webp" alt="Skjermbilde fra Tekstoppgaver med tjue interesser til venstre og en krittavle der læreren velger trinn og tema og ser arket" loading="lazy"></div>
         <div class="kort-tekst">
           <span class="tag">Matematikk · Utskrift · 4.–7. trinn</span>
-          <h2>Tekstoppgaver</h2>
+          <h3>Tekstoppgaver</h3>
           <p>Lag arbeidsark om det elevene liker. Velg blant 20 interesser, fra fotball og hest til gaming og verdensrommet, og bestem trinn, tema og nivå. Elevene kan øve på det samme i hver sin interesse. Skriv ut med ruter til utregning, eller uten skrivefelt når elevene bruker skriveboka. Fasit følger med.</p>
           <a class="btn btn-amber" href="verktoy/tekstoppgaver/">Lag tekstoppgaver</a>
         </div>
       </article>
       <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-innstemt.webp" alt="Skjermbilde fra Innstemt der baller med ansikter hoper seg opp på en oransje og en blå side" loading="lazy"></div>
+        <div class="kort-bilde"><img src="img/verktoy-myntland-regneverkstedet.webp" alt="Skjermbilde fra Regneverkstedet på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
         <div class="kort-tekst">
-          <span class="tag">Oppstart av timen · Tavla</span>
-          <h2>Innstemt</h2>
-          <p>Få klassen inn fra friminuttet. Elevene stemmer på et morsomt dilemma når de kommer inn, og hver stemme blir en ball i haugen. Klokka går, og til slutt ser dere hvor mange prosent som rakk det. Velg blant 71 dilemmaer eller lag egne, og bytt mellom seks temaer – fra krittavle til verdensrommet.</p>
-          <a class="btn btn-amber" href="verktoy/innstemt/">Åpne Innstemt</a>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-oppstilling.webp" alt="Skjermbilde fra Oppstilling med klosser der ti enere samles til én tier ved siden av regnestykket 59 + 75" loading="lazy"></div>
-        <div class="kort-tekst">
-          <span class="tag">Matematikk · Tavla og iPad · 2.–7. trinn</span>
-          <h2>Oppstilling med klosser</h2>
-          <p>Eleven skriver regnestykket med finger eller blyant, og klossene viser hva som skjer: minnetall, lån og veksling. Pluss, minus, gange og deling, demoer og opplesing. En overgang fra konkreter til føring på papiret – til felles gjennomgang på tavla eller egen øving.</p>
-          <a class="btn btn-amber" href="verktoy/oppstilling/">Åpne Oppstilling</a>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-grunnstofflaben.webp" alt="Skjermbilde fra Grunnstofflaben med kammeret, vriderne for temperatur og trykk og hele periodesystemet" loading="lazy"></div>
-        <div class="kort-tekst">
-          <span class="tag">Naturfag · Kjemi · 5.–7. trinn</span>
-          <h2>Grunnstofflaben</h2>
-          <p>Simulator for periodesystemet. Dra et grunnstoff inn i kammeret, vri på temperatur og trykk, og se partiklene smelte, koke og reagere. 35 oppdrag, bibliotek med alle 118 grunnstoffene, historier om oppdagelser og forsøk til klasserommet.</p>
-          <a class="btn btn-amber" href="verktoy/grunnstofflaben/">Åpne Grunnstofflaben</a>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-lesebiblioteket.webp" alt="Skjermbilde fra Lesebiblioteket med bøker i bokhylla" loading="lazy"></div>
-        <div class="kort-tekst">
-          <span class="tag">Norsk · Lesing · 1.–7. trinn</span>
-          <h2>Lesebiblioteket</h2>
-          <p>20 begynnertekster som følger bokstavinnlæringen, og 100 tekster om alt fra dinosaurer og roboter til hester, havet og rommet – hver i tre nivåer. Pluss åtte korte bøker om hvordan grunnstoffer ble oppdaget. Med illustrasjoner, opplesing og spørsmål.</p>
-          <a class="btn btn-amber" href="verktoy/lesebiblioteket/">Åpne Lesebiblioteket</a>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-lesetrim.webp" alt="Skjermbilde fra Lesetrim der eleven velger lesemonster, ordliste og tempo" loading="lazy"></div>
-        <div class="kort-tekst">
-          <span class="tag">Norsk · Lesing</span>
-          <h2>Lesetrim</h2>
-          <p>Høyfrekvente ord på bokmål og nynorsk – ett ord om gangen på tavla. Velg lesemonster, tempo og modus, eller lim inn ukas egne ord. Ordkort kan skrives ut.</p>
-          <a class="btn btn-amber" href="verktoy/lesetrim/">Åpne Lesetrim</a>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-stasjonstavla.webp" alt="Skjermbilde fra Stasjonstavla med oppsett av tid, stasjoner og grupper" loading="lazy"></div>
-        <div class="kort-tekst">
-          <span class="tag">Stasjonsundervisning · Tavla</span>
-          <h2>Stasjonstavla</h2>
-          <p>Sett opp stasjoner, grupper og tid – så styrer tavla klokka, byttene og ryddinga, med musikk og lydmåler. Oppsettet huskes bare i nettleseren.</p>
-          <a class="btn btn-amber" href="verktoy/stasjonstavla/">Åpne tavla</a>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-spelling-express.webp" alt="Skjermbilde fra startsiden til Spelling Express der eleven skriver inn kode fra læreren" loading="lazy"></div>
-        <div class="kort-tekst">
-          <span class="tag">Engelsk · Gloser</span>
-          <h2>Spelling Express</h2>
-          <p>Engelsk rettskriving som togspill. Læreren lager en gloseliste og får en kort kode – elevene laster toget, bygger broen og kjører helt til Endestasjonen.</p>
-          <div class="knapperad">
-            <a class="btn btn-amber" href="verktoy/spelling-express/spelling-express-laerer.html">Lærersiden</a>
-            <a class="btn btn-teal" href="verktoy/spelling-express/spelling-express.html">Elevsiden</a>
-          </div>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-fotostudio.webp" alt="Skjermbilde fra Fotostudio med steg for bilde og bakgrunn" loading="lazy"></div>
-        <div class="kort-tekst">
-          <span class="tag">Bilde · Virker uten nett</span>
-          <h2>Fotostudio</h2>
-          <p>Ta et bilde av gruppa, klipp dere ut og sett dere foran en ny bakgrunn – på Mars, i verdensrommet eller hvor dere vil – med ramme og tekst. Alt skjer på enheten, ingen bilder sendes noe sted.</p>
-          <a class="btn btn-amber" href="verktoy/fotostudio/">Åpne Fotostudio</a>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-kopirommet.webp" alt="Skjermbilde fra Kopirommet med Heftemaskinen, Plakatskriveren, Bildekort-arket, Fjern bakgrunn og PDF-verkstedet" loading="lazy"></div>
-        <div class="kort-tekst">
-          <span class="tag">Utskrift · PDF · Bilder</span>
-          <h2>Kopirommet</h2>
-          <p>Lag hefter du bretter, plakater over flere A4-ark og bildekort med klippelinjer. Fjern bakgrunnen på bilder, eller slå sammen, del opp og krymp PDF-er. Alt skjer på din egen maskin – ingenting lastes opp.</p>
-          <a class="btn btn-amber" href="verktoy/kopirommet/">Åpne Kopirommet</a>
-        </div>
-      </article>
-    </div>
-
-    <div class="seksjon-topp" id="myntland" style="margin:96px 0 40px">
-      <p class="eyebrow">Fra Myntland</p>
-      <h2>Flere verktøy på myntland.no</h2>
-      <p class="ingress">Disse lærerverktøyene hører til Myntland og åpnes der, i Myntlands eget design. Mange av dem er laget for utskrift – rett til A4.</p>
-    </div>
-    <div class="spillgrid">
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-myntland-utskriftsmateriell.webp" alt="Skjermbilde fra Utskriftsmateriell på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
-        <div class="kort-tekst">
-          <span class="tag">Utskrift · Økonomi</span>
-          <h2>Utskriftsmateriell</h2>
-          <p>Plakater, monsterkort, diplomer, spillkort og arbeidshefter – ferdig til print.</p>
-          <a class="btn btn-amber" href="https://myntland.no/utskriftsmateriell.html">Se materiell</a>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-myntland-okonomiske-historier.webp" alt="Skjermbilde fra Økonomiske historier på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
-        <div class="kort-tekst">
-          <span class="tag">Økonomi · Fortelling</span>
-          <h2>Økonomiske historier</h2>
-          <p>Interaktive fortellinger der klassen tar økonomiske valg sammen, med opplest stemme og bilder.</p>
-          <a class="btn btn-amber" href="https://myntland.no/okonomiske-historier.html">Åpne historiene</a>
-        </div>
-      </article>
-      <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-myntland-escaperom.webp" alt="Skjermbilde fra Escaperom på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
-        <div class="kort-tekst">
-          <span class="tag">Økonomi · Gåter</span>
-          <h2>Escaperom</h2>
-          <p>Løs økonomigåter sammen og knekk koden før tiden renner ut – digitalt på skjerm eller fysisk i klasserommet.</p>
-          <a class="btn btn-amber" href="https://myntland.no/escaperom.html">Start escaperommet</a>
+          <span class="tag">Matematikk · 1.–7. trinn</span>
+          <h3>Regneverkstedet</h3>
+          <p>Mattekryss, monstergåter, regnehjul, tallmaskiner, balansevekter og mer – rett til utskrift.</p>
+          <a class="btn btn-amber" href="https://myntland.no/regneverkstedet.html">Lag regneoppgaver</a>
         </div>
       </article>
       <article class="kort">
         <div class="kort-bilde"><img src="img/verktoy-myntland-oppgavegenerator.webp" alt="Skjermbilde fra Oppgavegenerator på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
         <div class="kort-tekst">
           <span class="tag">Matematikk · A4</span>
-          <h2>Oppgavegenerator</h2>
+          <h3>Oppgavegenerator</h3>
           <p>Lag utskriftsvennlige matteark på sekunder, tilpasset trinn og regneart.</p>
           <a class="btn btn-amber" href="https://myntland.no/oppgavegenerator.html">Lag oppgaver</a>
         </div>
@@ -211,25 +146,61 @@
         <div class="kort-bilde"><img src="img/verktoy-myntland-leksegenerator.webp" alt="Skjermbilde fra Leksegenerator på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
         <div class="kort-tekst">
           <span class="tag">Matematikk · Lekser</span>
-          <h2>Leksegenerator</h2>
+          <h3>Leksegenerator</h3>
           <p>Lag ukas mattelekse på et øyeblikk – velg trinn, regnearter og vanskelighetsgrad.</p>
           <a class="btn btn-amber" href="https://myntland.no/leksegenerator.html">Lag lekse</a>
         </div>
       </article>
       <article class="kort">
-        <div class="kort-bilde"><img src="img/verktoy-myntland-regneverkstedet.webp" alt="Skjermbilde fra Regneverkstedet på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
+        <div class="kort-bilde"><img src="img/verktoy-myntland-begynneropplaering.webp" alt="Skjermbilde fra Begynneropplæring på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
         <div class="kort-tekst">
-          <span class="tag">Matematikk · 1.–7. trinn</span>
-          <h2>Regneverkstedet</h2>
-          <p>Mattekryss, monstergåter, regnehjul, tallmaskiner, balansevekter og mer – rett til utskrift.</p>
-          <a class="btn btn-amber" href="https://myntland.no/regneverkstedet.html">Lag regneoppgaver</a>
+          <span class="tag">Bokstaver · Tall · Tavle</span>
+          <h3>Begynneropplæring</h3>
+          <p>Verktøy for de første bokstavene, tallene og ordene – for interaktiv tavle og iPad.</p>
+          <a class="btn btn-amber" href="https://myntland.no/begynneropplaering.html">Åpne verktøyene</a>
+        </div>
+      </article>
+    </div>
+    <div class="mer">
+      <h3>Mer i matematikk</h3>
+      <div class="merfliser">
+        <a class="merflis" href="spill/slagskip.html"><img src="img/spill-slagskip.webp" alt="" loading="lazy"><span><strong>Slagskip</strong><small>Spill · Koordinater</small></span></a>
+        <a class="merflis" href="spill/fyrstikkspillet.html"><img src="img/spill-fyrstikkspillet.webp" alt="" loading="lazy"><span><strong>Fyrstikkspillet</strong><small>Spill · Strategi</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="fagdel" id="norsk" style="--f:#F58F70" aria-labelledby="norsk-tittel">
+  <div class="wrap">
+    <div class="seksjon-topp">
+      <p class="eyebrow">Fag</p>
+      <h2 id="norsk-tittel">Norsk</h2>
+      <p class="ingress">Lesing, bokstaver og ord.</p>
+    </div>
+    <div class="spillgrid">
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-lesebiblioteket.webp" alt="Skjermbilde fra Lesebiblioteket med bøker i bokhylla" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Norsk · Lesing · 1.–7. trinn</span>
+          <h3>Lesebiblioteket</h3>
+          <p>20 begynnertekster som følger bokstavinnlæringen, og 100 tekster om alt fra dinosaurer og roboter til hester, havet og rommet – hver i tre nivåer. Pluss åtte korte bøker om hvordan grunnstoffer ble oppdaget. Med illustrasjoner, opplesing og spørsmål.</p>
+          <a class="btn btn-amber" href="verktoy/lesebiblioteket/">Åpne Lesebiblioteket</a>
+        </div>
+      </article>
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-lesetrim.webp" alt="Skjermbilde fra Lesetrim der eleven velger lesemonster, ordliste og tempo" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Norsk · Lesing</span>
+          <h3>Lesetrim</h3>
+          <p>Høyfrekvente ord på bokmål og nynorsk – ett ord om gangen på tavla. Velg lesemonster, tempo og modus, eller lim inn ukas egne ord. Ordkort kan skrives ut.</p>
+          <a class="btn btn-amber" href="verktoy/lesetrim/">Åpne Lesetrim</a>
         </div>
       </article>
       <article class="kort">
         <div class="kort-bilde"><img src="img/verktoy-myntland-ordverkstedet.webp" alt="Skjermbilde fra Ordverkstedet på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
         <div class="kort-tekst">
           <span class="tag">Norsk · 1.–7. trinn</span>
-          <h2>Ordverkstedet</h2>
+          <h3>Ordverkstedet</h3>
           <p>Lim inn en tekst eller ordliste og få ferdig ordsøk, kryssord eller fyll inn-oppgave.</p>
           <a class="btn btn-amber" href="https://myntland.no/ordverkstedet.html">Lag ordoppgave</a>
         </div>
@@ -238,22 +209,270 @@
         <div class="kort-bilde"><img src="img/verktoy-myntland-begynneropplaering.webp" alt="Skjermbilde fra Begynneropplæring på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
         <div class="kort-tekst">
           <span class="tag">Bokstaver · Tall · Tavle</span>
-          <h2>Begynneropplæring</h2>
+          <h3>Begynneropplæring</h3>
           <p>Verktøy for de første bokstavene, tallene og ordene – for interaktiv tavle og iPad.</p>
           <a class="btn btn-amber" href="https://myntland.no/begynneropplaering.html">Åpne verktøyene</a>
+        </div>
+      </article>
+    </div>
+    <div class="mer">
+      <h3>Mer i norsk</h3>
+      <div class="merfliser">
+        <a class="merflis" href="spill/ordjakt.html"><img src="img/spill-ordjakt.webp" alt="" loading="lazy"><span><strong>Ordjakt</strong><small>Spill · Gjett ordet</small></span></a>
+        <a class="merflis" href="spill/gjetthvem.html"><img src="img/spill-gjett-hvem.webp" alt="" loading="lazy"><span><strong>Gjett hvem</strong><small>Spill · Still spørsmål</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="fagdel" id="engelsk" style="--f:#B79CF0" aria-labelledby="engelsk-tittel">
+  <div class="wrap">
+    <div class="seksjon-topp">
+      <p class="eyebrow">Fag</p>
+      <h2 id="engelsk-tittel">Engelsk</h2>
+      <p class="ingress">Gloser og rettskriving.</p>
+    </div>
+    <div class="spillgrid">
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-spelling-express.webp" alt="Skjermbilde fra startsiden til Spelling Express der eleven skriver inn kode fra læreren" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Engelsk · Gloser</span>
+          <h3>Spelling Express</h3>
+          <p>Engelsk rettskriving som togspill. Læreren lager en gloseliste og får en kort kode – elevene laster toget, bygger broen og kjører helt til Endestasjonen.</p>
+          <div class="knapperad">
+            <a class="btn btn-amber" href="verktoy/spelling-express/spelling-express-laerer.html">Lærersiden</a>
+            <a class="btn btn-teal" href="verktoy/spelling-express/spelling-express.html">Elevsiden</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="mer">
+      <h3>Mer i engelsk</h3>
+      <div class="merfliser">
+        <a class="merflis" href="https://jorda-rundt.no/usa/"><img src="img/reise-usa.webp" alt="" loading="lazy"><span><strong>Across America</strong><small>Klasseprosjekt</small></span></a>
+        <a class="merflis" href="https://jorda-rundt.no/uk/"><img src="img/reise-uk.webp" alt="" loading="lazy"><span><strong>Across the UK</strong><small>Klasseprosjekt</small></span></a>
+        <a class="merflis" href="https://jorda-rundt.no/australia/"><img src="img/reise-australia.webp" alt="" loading="lazy"><span><strong>Across Australia</strong><small>Klasseprosjekt</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="fagdel" id="naturfag" style="--f:#9BDB78" aria-labelledby="naturfag-tittel">
+  <div class="wrap">
+    <div class="seksjon-topp">
+      <p class="eyebrow">Fag</p>
+      <h2 id="naturfag-tittel">Naturfag</h2>
+      <p class="ingress">Grunnstoffer, partikler og forsøk.</p>
+    </div>
+    <div class="spillgrid">
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-grunnstofflaben.webp" alt="Skjermbilde fra Grunnstofflaben med kammeret, vriderne for temperatur og trykk og hele periodesystemet" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Naturfag · Kjemi · 5.–7. trinn</span>
+          <h3>Grunnstofflaben</h3>
+          <p>Simulator for periodesystemet. Dra et grunnstoff inn i kammeret, vri på temperatur og trykk, og se partiklene smelte, koke og reagere. 35 oppdrag, bibliotek med alle 118 grunnstoffene, historier om oppdagelser og forsøk til klasserommet.</p>
+          <a class="btn btn-amber" href="verktoy/grunnstofflaben/">Åpne Grunnstofflaben</a>
+        </div>
+      </article>
+    </div>
+    <div class="mer">
+      <h3>Mer i naturfag</h3>
+      <div class="merfliser">
+        <a class="merflis" href="spill/drivhuset/drivhuset-voxel.html"><img src="img/spill-drivhuset.webp" alt="" loading="lazy"><span><strong>Drivhuset</strong><small>Spill · Dyrk planter</small></span></a>
+        <a class="merflis" href="https://jorda-rundt.no/solsystem/"><img src="img/reise-solsystem.webp" alt="" loading="lazy"><span><strong>Solsystemet rundt</strong><small>Klasseprosjekt</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="fagdel" id="samfunnsfag" style="--f:#F2A65A" aria-labelledby="samfunnsfag-tittel">
+  <div class="wrap">
+    <div class="seksjon-topp">
+      <p class="eyebrow">Fag</p>
+      <h2 id="samfunnsfag-tittel">Samfunnsfag</h2>
+      <p class="ingress">Reis med klassen. Gruppene får et reisebudsjett, booker transport og overnatting og fører reiselogg. Reisene er gratis, krever ingen elevkontoer og åpnes på jorda-rundt.no.</p>
+    </div>
+    <div class="spillgrid">
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/reise-jorda.webp" alt="Skjermbilde fra Jorda rundt: en jordklode med en reiserute fra Norge" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Klasseprosjekt · 5.–7. trinn</span>
+          <h3>Jorda rundt</h3>
+          <p>Gruppene reiser verden rundt og kjemper om å besøke flest steder.</p>
+          <a class="btn btn-amber" href="https://jorda-rundt.no/">Åpne Jorda rundt</a>
+        </div>
+      </article>
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/reise-europa.webp" alt="Skjermbilde fra Europa rundt: en jordklode med en reiserute fra Norge sørover i Europa" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Klasseprosjekt · 5.–7. trinn</span>
+          <h3>Europa rundt</h3>
+          <p>Samme opplegg, men reisen går gjennom Europa.</p>
+          <a class="btn btn-amber" href="https://jorda-rundt.no/europa/">Åpne Europa rundt</a>
+        </div>
+      </article>
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/reise-norge.webp" alt="Skjermbilde fra Norge rundt: en jordklode med en reiserute i Norge" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Klasseprosjekt · 5.–7. trinn</span>
+          <h3>Norge rundt</h3>
+          <p>Samme opplegg, men reisen går gjennom Norge.</p>
+          <a class="btn btn-amber" href="https://jorda-rundt.no/norge/">Åpne Norge rundt</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="fagdel" id="krle" style="--f:#EE9A78" aria-labelledby="krle-tittel">
+  <div class="wrap">
+    <div class="seksjon-topp">
+      <p class="eyebrow">Fag</p>
+      <h2 id="krle-tittel">KRLE</h2>
+      <p class="ingress">Religioner og livssyn, høytider, filosofi og de store spørsmålene.</p>
+    </div>
+    <div class="spillgrid">
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/kroniken-pres.webp" alt="Skjermbilde av en presentasjon i Krøniken: «Hva er en stavkirke?» med bilde av takkonstruksjonen i en stavkirke" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">KRLE · 5.–7. trinn</span>
+          <h3>Krøniken</h3>
+          <p>Alt til KRLE på ett sted: 84 temaer med presentasjoner til tavla, oppgaver, quiz og prøver, elevbok med opplesing, lærerveiledning og årsplaner. Alt innhold er kildesjekket.</p>
+          <a class="btn btn-amber" href="kroniken/">Åpne Krøniken</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="fagdel" id="okonomi" style="--f:#5FD3BE" aria-labelledby="okonomi-tittel">
+  <div class="wrap">
+    <div class="seksjon-topp">
+      <p class="eyebrow">Fag</p>
+      <h2 id="okonomi-tittel">Økonomi</h2>
+      <p class="ingress">Penger, valg og sparing, sammen med Myntland.</p>
+    </div>
+    <div class="spillgrid">
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-myntland-okonomiske-historier.webp" alt="Skjermbilde fra Økonomiske historier på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
+        <div class="kort-tekst">
+          <span class="tag">Økonomi · Fortelling</span>
+          <h3>Økonomiske historier</h3>
+          <p>Interaktive fortellinger der klassen tar økonomiske valg sammen, med opplest stemme og bilder.</p>
+          <a class="btn btn-amber" href="https://myntland.no/okonomiske-historier.html">Åpne historiene</a>
+        </div>
+      </article>
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-myntland-escaperom.webp" alt="Skjermbilde fra Escaperom på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
+        <div class="kort-tekst">
+          <span class="tag">Økonomi · Gåter</span>
+          <h3>Escaperom</h3>
+          <p>Løs økonomigåter sammen og knekk koden før tiden renner ut – digitalt på skjerm eller fysisk i klasserommet.</p>
+          <a class="btn btn-amber" href="https://myntland.no/escaperom.html">Start escaperommet</a>
+        </div>
+      </article>
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-myntland-utskriftsmateriell.webp" alt="Skjermbilde fra Utskriftsmateriell på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
+        <div class="kort-tekst">
+          <span class="tag">Utskrift · Økonomi</span>
+          <h3>Utskriftsmateriell</h3>
+          <p>Plakater, monsterkort, diplomer, spillkort og arbeidshefter – ferdig til print.</p>
+          <a class="btn btn-amber" href="https://myntland.no/utskriftsmateriell.html">Se materiell</a>
+        </div>
+      </article>
+    </div>
+    <div class="mer">
+      <h3>Mer i økonomi</h3>
+      <div class="merfliser">
+        <a class="merflis" href="spill/myntland-livet-pa-egne-bein.html"><img src="img/spill-livet-pa-egne-bein.webp" alt="" loading="lazy"><span><strong>Livet på egne bein</strong><small>Spill · 12 måneder</small></span></a>
+        <a class="merflis" href="spill/pizzabutikken.html"><img src="img/spill-pizzabutikken.webp" alt="" loading="lazy"><span><strong>Pizzabutikken</strong><small>Spill · Driv butikk</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="fagdel" id="styre-timen" style="--f:#7CC4EA" aria-labelledby="styre-timen-tittel">
+  <div class="wrap">
+    <div class="seksjon-topp">
+      <p class="eyebrow">Alle fag</p>
+      <h2 id="styre-timen-tittel">Styre timen</h2>
+      <p class="ingress">Start dagen, få ro etter friminuttet og hold orden på stasjoner og tid.</p>
+    </div>
+    <div class="spillgrid">
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-morgentavla.webp" alt="Skjermbilde fra Morgentavla der navnelapper i to klassefarger er dratt til aktiviteter som brettspill, tegning og dans" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Morgenstart · Tavla</span>
+          <h3>Morgentavla</h3>
+          <p>Start dagen med sosiale aktiviteter. Elevene finner navnet sitt på tavla og drar det til det de vil være med på. Plass til 70 elever og 10 aktiviteter, og du bestemmer hvor mange det er plass til på hver. Med rolig musikk mens de velger, nedtelling og lås. Navnene lagres bare i nettleseren.</p>
+          <a class="btn btn-amber" href="verktoy/morgentavla/">Åpne Morgentavla</a>
+        </div>
+      </article>
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-innstemt.webp" alt="Skjermbilde fra Innstemt der baller med ansikter hoper seg opp på en oransje og en blå side" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Oppstart av timen · Tavla</span>
+          <h3>Innstemt</h3>
+          <p>Få klassen inn fra friminuttet. Elevene stemmer på et morsomt dilemma når de kommer inn, og hver stemme blir en ball i haugen. Klokka går, og til slutt ser dere hvor mange prosent som rakk det. Velg blant 71 dilemmaer eller lag egne, og bytt mellom seks temaer – fra krittavle til verdensrommet.</p>
+          <a class="btn btn-amber" href="verktoy/innstemt/">Åpne Innstemt</a>
+        </div>
+      </article>
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-stasjonstavla.webp" alt="Skjermbilde fra Stasjonstavla med oppsett av tid, stasjoner og grupper" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Stasjonsundervisning · Tavla</span>
+          <h3>Stasjonstavla</h3>
+          <p>Sett opp stasjoner, grupper og tid – så styrer tavla klokka, byttene og ryddinga, med musikk og lydmåler. Oppsettet huskes bare i nettleseren.</p>
+          <a class="btn btn-amber" href="verktoy/stasjonstavla/">Åpne tavla</a>
         </div>
       </article>
       <article class="kort">
         <div class="kort-bilde"><img src="img/verktoy-myntland-tavlespill.webp" alt="Skjermbilde fra Tavlespill på Myntland" loading="lazy"><span class="kort-merke">Fra Myntland</span></div>
         <div class="kort-tekst">
           <span class="tag">Hele klassen · Tavle</span>
-          <h2>Tavlespill</h2>
+          <h3>Tavlespill</h3>
           <p>Korte spill for hele klassen på tavla – lagdyster, ordleker og regnekonkurranser.</p>
           <a class="btn btn-amber" href="https://myntland.no/tavlespill.html">Åpne spillene</a>
         </div>
       </article>
     </div>
+    <div class="mer">
+      <h3>Mer til klassen</h3>
+      <div class="merfliser">
+        <a class="merflis" href="spill.html"><img src="img/spill-sjakkloftet.webp" alt="" loading="lazy"><span><strong>Spillrommet</strong><small>Alle spillene</small></span></a>
+      </div>
+    </div>
   </div>
+</section>
+<section class="fagdel" id="lage-materiell" style="--f:#F3EFE4" aria-labelledby="lage-materiell-tittel">
+  <div class="wrap">
+    <div class="seksjon-topp">
+      <p class="eyebrow">Alle fag</p>
+      <h2 id="lage-materiell-tittel">Lage materiell</h2>
+      <p class="ingress">Hefter, plakater, bildekort og gruppebilder.</p>
+    </div>
+    <div class="spillgrid">
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-kopirommet.webp" alt="Skjermbilde fra Kopirommet med Heftemaskinen, Plakatskriveren, Bildekort-arket, Fjern bakgrunn og PDF-verkstedet" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Utskrift · PDF · Bilder</span>
+          <h3>Kopirommet</h3>
+          <p>Lag hefter du bretter, plakater over flere A4-ark og bildekort med klippelinjer. Fjern bakgrunnen på bilder, eller slå sammen, del opp og krymp PDF-er. Alt skjer på din egen maskin – ingenting lastes opp.</p>
+          <a class="btn btn-amber" href="verktoy/kopirommet/">Åpne Kopirommet</a>
+        </div>
+      </article>
+      <article class="kort">
+        <div class="kort-bilde"><img src="img/verktoy-fotostudio.webp" alt="Skjermbilde fra Fotostudio med steg for bilde og bakgrunn" loading="lazy"></div>
+        <div class="kort-tekst">
+          <span class="tag">Bilde · Virker uten nett</span>
+          <h3>Fotostudio</h3>
+          <p>Ta et bilde av gruppa, klipp dere ut og sett dere foran en ny bakgrunn – på Mars, i verdensrommet eller hvor dere vil – med ramme og tekst. Alt skjer på enheten, ingen bilder sendes noe sted.</p>
+          <a class="btn btn-amber" href="verktoy/fotostudio/">Åpne Fotostudio</a>
+        </div>
+      </article>
+    </div>
+    <div class="mer">
+      <h3>Mer til utskrift</h3>
+      <div class="merfliser">
+        <a class="merflis" href="utskrift.html"><img src="img/verktoy-tekstoppgaver.webp" alt="" loading="lazy"><span><strong>Til utskrift</strong><small>Ark og materiell samlet</small></span></a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="bunn">
@@ -272,5 +491,24 @@
   </div>
 </footer>
 <script src="js/tavleloftet.js"></script>
+<script>
+// Faglinja: lyser opp faget du er ved mens du ruller
+(function () {
+  var linje = document.querySelector('.faglinje-indre');
+  if (!linje || !('IntersectionObserver' in window)) return;
+  var lenker = [].slice.call(linje.querySelectorAll('a[data-fag]'));
+  function sett(id) {
+    lenker.forEach(function (a) {
+      if (a.dataset.fag !== id) { a.removeAttribute('aria-current'); return; }
+      a.setAttribute('aria-current', 'true');
+      if (linje.scrollWidth > linje.clientWidth) linje.scrollTo({ left: a.offsetLeft - (linje.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+    });
+  }
+  var obs = new IntersectionObserver(function (treff) {
+    treff.forEach(function (t) { if (t.isIntersecting) sett(t.target.id); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.sidetopp, .fagdel').forEach(function (s) { obs.observe(s); });
+})();
+</script>
 </body>
 </html>
