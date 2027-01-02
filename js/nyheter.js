@@ -3,6 +3,7 @@
 // dato: åååå-mm-dd · tittel · tekst (én kort setning) · lenke · bilde (ekte skjermbilde, helst 16:10) · hvor (hvilken del av loftet)
 // jul: true på julespill – da vises linja bare fra 1. til 31. desember.
 window.TL_NYHETER = [
+  { dato: '2027-01-02', tittel: 'Morgentavla', tekst: 'Elevene drar navnet sitt til en morgenaktivitet på tavla. Med rolig musikk, nedtelling og lås.', lenke: 'verktoy/morgentavla/', bilde: 'img/verktoy-morgentavla.webp', hvor: 'Lærerverktøy' },
   { dato: '2026-12-27', tittel: 'Tekstoppgaver', tekst: 'Lag matteark om det elevene liker. 20 interesser, 4.–7. trinn, med ruter og fasit.', lenke: 'verktoy/tekstoppgaver/', bilde: 'img/verktoy-tekstoppgaver.webp', hvor: 'Lærerverktøy' },
   { dato: '2026-12-23', tittel: 'Innstemt', tekst: 'Få klassen inn fra friminuttet med et morsomt dilemma, nedtelling og stemmer på tavla. Seks temaer å velge mellom.', lenke: 'verktoy/innstemt/', bilde: 'img/verktoy-innstemt.webp', hvor: 'Lærerverktøy' },
   { dato: '2026-12-09', tittel: 'Lyslenka', jul: true, tekst: 'Julespill: vri ledningene på juletreet til alle lysene får strøm.', lenke: 'spill/lyslenka.html', bilde: 'img/spill-lyslenka.webp', hvor: 'Spillrommet' },
