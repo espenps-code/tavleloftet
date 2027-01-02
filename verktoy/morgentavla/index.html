@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morgentavla – elevene velger aktivitet</title>
+<meta name="description" content="Elevene finner navnet sitt og drar det til aktiviteten de vil være med på. Opptil 70 elever og 10 aktiviteter.">
+<meta name="robots" content="noindex"><!-- fjernes når verktøyet lenkes fra verktoy.html -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='114' fill='%231e0f52'/%3E%3Ctext x='256' y='360' font-family='Arial Black,sans-serif' font-size='320' font-weight='900' text-anchor='middle' fill='%23EF9F27'%3EM%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ MORGENTAVLA (Tavleloftet) ============
+   Samme uttrykk som Stasjonstavla. Aktivitetsikonene hentes fra
+   ../stasjonstavla/fagikoner/ og musikken fra ../innstemt/ (musikk.js
+   og mappa musikk/). Ellers ligger alt i denne fila.
+   Navn, aktiviteter og dagens valg lagres bare i nettleseren
+   (localStorage). Dagens valg slettes når det blir en ny dag.
+   ================================================ */
+:root{
+  --cream:#fbf2d6; --cream-2:#f6e8bf; --cream-3:#f1dda8;
+  --ink:#2a1f3d; --ink-soft:#4a3c63;
+  --gold:#e3a82a; --red:#b3261a; --green:#7bb026; --green-deep:#5d9417;
+  --teal:#27b3c6; --paper:#fffaf0;
+  --shadow:0 8px 0 rgba(42,31,61,.18), 0 14px 26px rgba(42,31,61,.14);
+  --border:4px solid var(--ink);
+  --radius:26px;
+  --font:'Fredoka', system-ui, sans-serif;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ height:100%; }
+body{ font-family:var(--font); background:#0d0a16; color:var(--ink); overflow:hidden; -webkit-font-smoothing:antialiased; }
+button,input,select,textarea{ font-family:inherit; color:inherit; }
+button{ cursor:pointer; }
+[hidden]{ display:none !important; }
+
+.stage{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:radial-gradient(120% 120% at 50% 0%, #1a1430, #0a0712); }
+.canvas{ position:relative; width:1920px; height:1080px; flex:none; transform-origin:center center; overflow:hidden; overflow:clip;
+  background:linear-gradient(180deg,#bfeaf2 0%, #cdeede 42%, #dcefc7 70%, #e7f3bf 100%); }
+
+/* ---------- landskap ---------- */
+.scene{ position:absolute; inset:0; pointer-events:none; }
+.sun{ position:absolute; top:-90px; right:-90px; width:340px; height:340px; border-radius:50%; background:radial-gradient(circle, #ffe9a3 0%, #ffd96b 38%, rgba(255,217,107,0) 70%); }
+.cloud{ position:absolute; height:46px; background:rgba(255,255,255,.9); border-radius:100px; box-shadow:0 0 0 14px rgba(255,255,255,.45); animation:drift linear infinite; }
+@keyframes drift{ from{ transform:translateX(-400px);} to{ transform:translateX(2300px);} }
+.mtn{ position:absolute; bottom:150px; width:0; height:0; border-style:solid; border-color:transparent; opacity:.5; }
+.mtn.m1{ left:1%;  border-width:0 320px 400px 320px; border-bottom-color:#a3c1d6; }
+.mtn.m2{ left:28%; border-width:0 440px 540px 440px; border-bottom-color:#93b6cf; }
+.mtn.m3{ left:60%; border-width:0 380px 460px 380px; border-bottom-color:#abc7da; }
+.hill{ position:absolute; left:-5%; right:-5%; bottom:0; height:250px; background:linear-gradient(180deg,#a5cc3c,#84ad1f); border-top:4px solid #5d8410; border-radius:50% 50% 0 0 / 70px 70px 0 0; }
+.tree{ position:absolute; }
+.tree svg{ display:block; width:100%; height:auto; }
+
+/* ---------- felles ---------- */
+.paper{ background:var(--paper); border:var(--border); border-radius:var(--radius); box-shadow:var(--shadow); }
+.btn{ border:var(--border); border-radius:20px; background:var(--cream); font-weight:600; font-size:28px; padding:12px 24px; box-shadow:0 6px 0 rgba(42,31,61,.22); transition:transform .08s, box-shadow .08s; }
+.btn:active{ transform:translateY(4px); box-shadow:0 2px 0 rgba(42,31,61,.22); }
+.btn.go{ background:var(--green-deep); color:#fff; text-shadow:0 2px 0 rgba(42,31,61,.45); }
+.btn.gold{ background:var(--gold); }
+.btn.round{ width:76px; height:76px; padding:0; border-radius:50%; font-size:32px; display:grid; place-items:center; flex:none; }
+:is(button,input,select,textarea,.act):focus-visible{ outline:5px solid var(--teal); outline-offset:3px; }
+
+/* ---------- OPPSETT ---------- */
+#setup{ position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; }
+.setup-card{ width:1780px; height:1044px; padding:26px 44px 24px; display:flex; flex-direction:column; gap:16px; }
+.setup-head{ display:flex; align-items:center; justify-content:space-between; }
+.setup-head h1{ font-size:60px; font-weight:700; line-height:1; }
+.setup-head h1 small{ display:block; font-size:27px; font-weight:500; color:var(--ink-soft); margin-top:8px; }
+.total{ background:var(--cream-2); border:var(--border); border-radius:20px; padding:8px 26px; font-size:26px; font-weight:600; text-align:center; }
+.total b{ font-size:42px; display:block; line-height:1; }
+.total.over{ background:#ffd3cc; }
+.setup-cols{ display:grid; grid-template-columns:740px 1fr; gap:44px; flex:1; min-height:0; }
+.col{ display:flex; flex-direction:column; min-height:0; }
+.col-head{ display:flex; align-items:center; justify-content:space-between; height:56px; margin-bottom:8px; }
+.col-head h2{ font-size:32px; font-weight:600; }
+.sbtn{ border:3px solid var(--ink); border-radius:30px; background:var(--cream); font-size:23px; font-weight:600; padding:6px 20px; }
+.sbtn:active{ transform:translateY(2px); }
+.sbtn:disabled{ opacity:.45; cursor:default; }
+.tabs{ display:flex; gap:8px; margin-bottom:-4px; padding-left:18px; }
+.tab{ border:var(--border); border-radius:18px 18px 0 0; background:var(--c); font-size:26px; font-weight:600; padding:6px 18px 10px; max-width:150px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; opacity:.65; }
+.tab[aria-selected="true"]{ opacity:1; padding-top:12px; }
+.tab.add{ background:var(--paper); opacity:1; }
+.klasse{ border:var(--border); border-radius:20px; background:var(--c); padding:14px; flex:1; display:flex; flex-direction:column; gap:10px; min-height:0; }
+.klasse-topp{ display:flex; align-items:center; gap:12px; font-size:25px; font-weight:500; }
+.klasse-topp input{ width:170px; }
+.klasse-topp span{ flex:1; }
+.felt{ font-size:26px; font-weight:500; padding:7px 14px; border:3px solid var(--ink); border-radius:14px; background:#fff; min-width:0; }
+textarea.felt{ flex:1; resize:none; line-height:1.35; width:100%; min-height:0; }
+.melding{ font-size:22px; line-height:1.25; color:var(--ink-soft); min-height:55px; padding-top:8px; }
+.melding.feil{ color:var(--red); font-weight:600; }
+.row{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:4px 0; border-top:3px dashed var(--cream-3); font-size:29px; font-weight:500; }
+.row small{ font-size:21px; color:var(--ink-soft); font-weight:400; margin-left:8px; }
+.row small.under{ display:block; margin:0; line-height:1.1; }
+.mus{ display:flex; align-items:center; gap:12px; }
+.mus select{ width:255px; }
+.mus input{ width:150px; height:36px; accent-color:var(--green-deep); }
+.stepper{ display:flex; align-items:center; gap:8px; flex:none; }
+.stepper button{ width:56px; height:56px; border-radius:50%; border:var(--border); background:var(--cream); font-size:36px; font-weight:700; line-height:1; touch-action:manipulation; }
+.stepper output{ min-width:120px; text-align:center; font-size:34px; font-weight:700; }
+.switch{ position:relative; width:104px; height:56px; border-radius:60px; border:var(--border); background:#ddd6c4; flex:none; }
+.switch::after{ content:""; position:absolute; top:3px; left:4px; width:42px; height:42px; border-radius:50%; background:var(--paper); border:var(--border); transition:left .2s; }
+.switch[aria-checked="true"]{ background:var(--green); }
+.switch[aria-checked="true"]::after{ left:50px; }
+.akt-hode, .akt-rad{ display:grid; grid-template-columns:60px 1fr 150px 56px; gap:12px; align-items:center; }
+.akt-hode{ font-size:22px; color:var(--ink-soft); margin-bottom:4px; }
+.akt-rad{ margin-bottom:7px; }
+.akt-rad .felt{ height:56px; width:100%; }
+.akt-ikon{ width:60px; height:58px; border-radius:16px; border:3px solid var(--ink); background:var(--cream-2); display:grid; place-items:center; font-size:26px; font-weight:700; }
+.akt-ikon img{ width:48px; height:48px; object-fit:contain; }
+.akt-slett{ width:52px; height:52px; border-radius:50%; border:3px solid var(--ink); background:var(--paper); font-size:22px; font-weight:700; }
+.setup-foot{ display:flex; align-items:center; gap:24px; }
+.setup-foot p{ font-size:22px; color:var(--ink-soft); flex:1; }
+.setup-foot .btn.go{ font-size:42px; padding:14px 56px; flex:none; }
+
+#picker{ position:absolute; inset:0; z-index:50; background:rgba(42,31,61,.5); display:flex; align-items:center; justify-content:center; }
+.picker-card{ width:1500px; padding:28px 40px 32px; position:relative; }
+.picker-card h2{ font-size:42px; margin-bottom:14px; }
+.picker-card .round{ position:absolute; right:24px; top:20px; }
+.pick-row{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+.pick-item{ display:flex; flex-direction:column; align-items:center; gap:2px; background:none; border:4px solid transparent; border-radius:22px; padding:6px; font-size:23px; font-weight:500; }
+.pick-item:hover{ background:var(--cream); }
+.pick-item.sel{ border-color:var(--ink); background:var(--cream-2); }
+.pick-item img{ width:112px; height:112px; object-fit:contain; }
+
+/* ---------- TAVLA ---------- */
+#board{ position:absolute; inset:0; z-index:10; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+.topp{ position:absolute; left:24px; right:24px; top:12px; height:92px; display:flex; align-items:center; gap:14px; }
+.topp h1{ font-size:48px; font-weight:700; line-height:1; flex:1; white-space:nowrap; }
+.topp h1 small{ display:block; font-size:26px; font-weight:500; margin-top:6px; }
+.teller{ padding:8px 22px; font-size:26px; font-weight:600; border-radius:22px; white-space:nowrap; }
+.teller b{ font-size:38px; font-weight:700; }
+.klokke{ display:flex; align-items:center; gap:14px; padding:4px 24px; height:78px; border-radius:22px; }
+.klokke span{ font-size:24px; font-weight:600; line-height:1.05; max-width:120px; }
+.klokke b{ font-size:58px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+.klokke.rydd{ background:#a9e3ec; }
+.klokke.ferdig{ background:#bfe58a; }
+.klokke.snart b{ color:var(--red); }
+.klokke.pause b{ opacity:.45; }
+
+.acts{ position:absolute; left:24px; right:24px; top:114px; display:grid; gap:16px; }
+.act{ display:flex; flex-direction:column; overflow:hidden; position:relative; min-width:0; min-height:0; border-radius:22px; transition:background .15s; }
+.act-head{ display:flex; align-items:center; gap:10px; height:62px; flex:none; padding:0 14px 0 10px; border-bottom:var(--border); background:var(--cream-2); }
+.act-head img{ width:50px; height:50px; object-fit:contain; flex:none; }
+.act-head b{ flex:1; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2; }
+.act-head i{ font-style:normal; font-weight:700; font-size:25px; white-space:nowrap; border:3px solid var(--ink); border-radius:30px; background:var(--paper); padding:0 12px; min-width:46px; text-align:center; }
+.act.full .act-head i{ background:var(--ink); color:#fff; }
+.act-body{ position:relative; flex:1; min-height:0; }
+.act-body > img{ position:absolute; left:50%; top:50%; width:150px; height:150px; transform:translate(-50%,-50%); object-fit:contain; }
+.act.over{ background:#dff3b8; outline:8px solid var(--green); outline-offset:-4px; }
+.act.over.full{ background:#ffd9d3; outline-color:var(--red); }
+.act.nei{ animation:nei .4s; }
+@keyframes nei{ 20%,60%{ transform:translateX(-12px);} 40%,80%{ transform:translateX(12px);} }
+
+.pool{ position:absolute; left:24px; right:24px; bottom:16px; display:flex; gap:14px; border-radius:26px; }
+.pool.over .gruppe{ outline:6px solid var(--teal); }
+.gruppe{ position:relative; background:rgba(255,250,240,.94); border:var(--border); border-radius:22px; }
+.gruppe-hode{ position:absolute; left:10px; right:10px; top:6px; height:38px; display:flex; align-items:center; justify-content:space-between; font-size:23px; font-weight:500; white-space:nowrap; }
+.gruppe-hode button{ border:3px solid var(--ink); border-radius:20px; background:var(--c); font-size:23px; font-weight:700; padding:1px 18px; }
+.gruppe-hode span{ padding-right:6px; }
+
+.chip{ position:absolute; display:flex; align-items:center; justify-content:center; border:3px solid var(--ink); border-radius:999px; background:var(--c); font-weight:600; white-space:nowrap; overflow:hidden; padding:0 8px; line-height:1.15; box-shadow:0 3px 0 rgba(42,31,61,.25); touch-action:none; cursor:grab; }
+.chip.borte{ background:transparent; border:3px dashed rgba(42,31,61,.35); box-shadow:none; color:#6b5f80; font-weight:500; }
+.chip.tett{ border-width:2px; padding:0 3px; box-shadow:none; }
+.chip.loft{ opacity:.3; }
+.chip.valgt{ outline:6px solid var(--teal); outline-offset:1px; z-index:3; animation:puls 1s ease-in-out infinite; }
+@keyframes puls{ 50%{ transform:scale(1.07);} }
+.chip.ny{ animation:pop .35s; }
+@keyframes pop{ 0%{ transform:scale(.4);} 60%{ transform:scale(1.15);} }
+.locked .chip{ cursor:default; }
+.ghost{ z-index:60; pointer-events:none; cursor:grabbing; box-shadow:0 14px 18px rgba(42,31,61,.35); transform:translate(-50%,-62%) scale(1.25); }
+.ghost.hjem{ transition:left .28s ease, top .28s ease, transform .28s ease; transform:translate(-50%,-50%) scale(1); }
+.velg-bort{ position:absolute; inset:0; display:grid; place-items:center; }
+.rest{ position:absolute; left:24px; right:24px; bottom:16px; padding:10px 26px; font-size:27px; font-weight:500; line-height:36px; overflow:hidden; }
+.tom{ position:absolute; inset:0; display:grid; place-items:center; font-size:32px; font-weight:500; text-align:center; }
+
+#si{ position:absolute; left:50%; top:470px; transform:translate(-50%,-50%); z-index:70; padding:22px 50px; font-size:46px; font-weight:700; text-align:center; pointer-events:none; width:max-content; opacity:0; visibility:hidden; transition:opacity .2s, visibility .2s; }
+#si.vis{ opacity:1; visibility:visible; }
+#si.stor{ font-size:110px; padding:50px 110px; background:#a9e3ec; }
+#si small{ display:block; font-size:.5em; font-weight:500; }
+#musikk{ position:relative; }
+#musikk[aria-pressed="false"]{ background:#ddd6c4; }
+#musikk[aria-pressed="false"]::after{ content:""; position:absolute; left:10px; right:10px; top:50%; height:5px; margin-top:-2px; border-radius:5px; background:var(--ink); transform:rotate(-45deg); }
+#laas{ position:relative; overflow:hidden; }
+#laas::before{ content:""; position:absolute; left:0; bottom:0; width:100%; height:0; background:var(--green); z-index:0; }
+#laas.holder::before{ height:100%; transition:height 1s linear; }
+#laas span{ position:relative; }
+@media (prefers-reduced-motion:reduce){ .cloud, .chip, .act{ animation:none !important; } }
+</style>
+</head>
+<body>
+<div class="stage"><div class="canvas" id="canvas">
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud" style="top:120px; width:190px; animation-duration:120s; animation-delay:-30s"></div>
+    <div class="cloud" style="top:230px; width:140px; animation-duration:160s; animation-delay:-110s"></div>
+    <div class="mtn m1"></div><div class="mtn m2"></div><div class="mtn m3"></div>
+    <div class="hill"></div>
+  </div>
+
+  <!-- ============ OPPSETT ============ -->
+  <section id="setup">
+    <div class="paper setup-card">
+      <div class="setup-head">
+        <h1>Morgentavla<small>Elevene finner navnet sitt og drar det til det de vil være med på.</small></h1>
+        <div class="total" id="antallBoks">Elever<b id="antall">0 av 70</b></div>
+      </div>
+      <div class="setup-cols">
+        <div class="col">
+          <div class="col-head"><h2>Elever</h2><button class="sbtn" id="eksempel">Prøv med eksempelnavn</button></div>
+          <div class="tabs" id="tabs" role="tablist" aria-label="Klasser"></div>
+          <div class="klasse" id="klasse">
+            <div class="klasse-topp"><label for="kNavn">Klasse</label><input class="felt" id="kNavn" maxlength="10" placeholder="5A"><span id="kAntall"></span><button class="sbtn" id="kSlett">Fjern klassen</button></div>
+            <textarea class="felt" id="kListe" spellcheck="false" aria-label="Navn, ett per linje" placeholder="Skriv eller lim inn navn, ett på hver linje"></textarea>
+          </div>
+          <div class="melding" id="melding" role="status"></div>
+          <div class="row"><span>Aktiviteten varer</span><div class="stepper" data-key="minutes" data-max="90" data-navn="minutter aktivitet"></div></div>
+          <div class="row"><span>Rydding etterpå</span><div class="stepper" data-key="clean" data-max="15" data-navn="minutter rydding"></div></div>
+          <div class="row"><span>Lydsignal</span><button class="switch" role="switch" id="lyd" aria-label="Lydsignal"></button></div>
+          <div class="row" id="musRad"><span>Musikk<small class="under">mens elevene velger</small></span><span class="mus"><select class="felt" id="laat" aria-label="Musikk mens elevene velger"></select><button class="akt-slett" id="prov"></button><input type="range" id="musVol" min="5" max="100" step="5" aria-label="Styrke på musikken"></span></div>
+        </div>
+        <div class="col">
+          <div class="col-head"><h2>Aktiviteter</h2><button class="sbtn" id="nyAkt">+ Legg til aktivitet</button></div>
+          <div class="akt-hode"><span>Ikon</span><span>Navn</span><span>Plasser</span><span></span></div>
+          <div id="aktListe"></div>
+        </div>
+      </div>
+      <div class="setup-foot">
+        <p id="personvern">🔒 Alt lagres bare i denne nettleseren, ingenting på nett. Dagens valg slettes når det blir en ny dag. Bruk bare fornavn, og en bokstav i tillegg hvis to heter det samme.</p>
+        <button class="btn" id="tomValg">Tøm dagens valg</button>
+        <button class="btn go" id="apne">Åpne tavla</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="picker" hidden>
+    <div class="paper picker-card" role="dialog" aria-modal="true" aria-label="Velg ikon">
+      <h2>Velg ikon</h2><button class="btn round" id="pickLukk" aria-label="Lukk">✕</button>
+      <div class="pick-row" id="pickRad"></div>
+    </div>
+  </div>
+
+  <!-- ============ TAVLA ============ -->
+  <section id="board" hidden>
+    <div class="topp">
+      <h1><span id="hilsen"></span><small id="hjelp"></small></h1>
+      <div class="paper teller" id="teller" role="status"></div>
+      <button class="btn round" id="pluss" aria-label="Ett minutt ekstra" title="Ett minutt ekstra" style="font-size:26px">+1</button>
+      <div class="paper klokke" id="klokke"><span id="fase"></span><b id="tid" role="timer"></b></div>
+      <button class="btn round go" id="spill"></button>
+      <button class="btn round" id="musikk">🎵</button>
+      <button class="btn round" id="laas"><span></span></button>
+      <button class="btn round" id="full" aria-label="Fullskjerm" title="Fullskjerm">⛶</button>
+      <button class="btn round" id="meny" aria-label="Til oppsettet" title="Til oppsettet">✕</button>
+    </div>
+    <div class="acts" id="acts"></div>
+    <div class="pool" id="pool"></div>
+    <div class="paper rest" id="rest" hidden></div>
+  </section>
+  <div class="paper" id="si" role="status"></div>
+</div></div>
+
+<script src="../innstemt/musikk.js"></script>
+<script>
+(function(){
+'use strict';
+/* ================= Faste verdier ================= */
+var MAX_ELEVER = 70, MAX_AKT = 10, MAX_KLASSER = 5;
+var FARGER = ['#a9d6f5','#ffd96b','#c5e88f','#f9c0d8','#d3c4fa'];      // én farge per klasse
+var IKONSTI = '../stasjonstavla/fagikoner/ikon-';
+var IKONER = [['brettspill','Brettspill'],['kortspill','Kortspill'],['puslespill','Puslespill'],['lek','Spill og lek'],['art','Tegning'],['klipp','Klipp og lim'],['book','Lesing'],
+  ['sosial','Samtale'],['samfunn','Samarbeid'],['gym','Bevegelse'],['music','Musikk'],['lytting','Lytting'],['digital','Digitalt'],['video','Video'],
+  ['arbeid','Skriving'],['math','Matte'],['engelsk','Engelsk'],['eksperiment','Eksperiment'],['nature','Utforsking'],['maaling','Måling'],['klokka','Klokka'],
+  ['krle','KRLE'],['mathelse','Mat og helse'],['svomming','Svømming'],['valgfag','Valgfritt'],['laererstasjon','Med læreren'],['annet','Annet']];
+var EKSEMPEL = ['Ada Aksel Amina Anders Astrid Birk Daniel Ella Emil Emma Filip Frida Hanna Henrik Ida Isak Jakob Jenny Jonas Kasper Leah Liam Lucas Maja'.split(' '),
+  'Adam Agnes Alma Aurora Ayan Ben Eline Elias Eva Felix Fatima Gustav Hedda Håkon Ingrid Iben Johannes Julie Kristian Lea Ludvig Magnus Maria'.split(' '),
+  'Aleksander Alva Axel Benjamin Celine Erik Even Hermine Ibrahim Iver Josefine Kaja Live Lukas Marius Mathilde Mohammed Nora Oda Oliver Sara Øyvind Åse'.split(' ')];
+
+/* ================= Hjelpere ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function uid(){ return Math.random().toString(36).slice(2,9); }
+function idag(){ var d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function ikonNavn(k){ for(var i=0;i<IKONER.length;i++) if(IKONER[i][0]===k) return IKONER[i][1]; return ''; }
+function ikon(k){ return ikonNavn(k) ? '<img src="'+IKONSTI+k+'.webp" alt="" draggable="false">' : ''; }
+/* Norsk alfabet, men «Aaron» skal stå under A (localeCompare på norsk legger Aa under Å). */
+var ALF = 'abcdefghijklmnopqrstuvwxyzæøå';
+function sortKey(s){ return s.toLowerCase().split('').map(function(c){
+  if(ALF.indexOf(c)<0) c = c.normalize('NFD').charAt(0);
+  var i = ALF.indexOf(c); return i<0 ? ' ' : String.fromCharCode(65+i); }).join(''); }
+
+/* ================= Lagring ================= */
+var KEY = 'tavleloftet-morgentavla-v1', DAG = 'tavleloftet-morgentavla-dag';
+var cfg = { klasser:[{id:'a',navn:'',tekst:''}], minutes:15, clean:2, sound:true, mus:false, laat:'spilledaase', musVol:70,
+  akt:['brettspill','kortspill','puslespill','art','book','sosial'].map(function(k){ return {id:k, navn:'', ikon:k, maks:0}; }) };
+var dag = nyDag();      // { dato, valg:{elevnøkkel:aktivitets-id}, laast, klokke }
+function nyDag(){ return { dato:idag(), valg:{}, laast:false, klokke:null }; }
+function les(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function skriv(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ $('personvern').textContent = '⚠️ Denne nettleseren lagrer ikke. Navn og valg forsvinner når du lukker siden. Sjekk om du er i et privat vindu.'; } }
+function lagre(){ skriv(KEY, cfg); }
+function lagreDag(){ skriv(DAG, dag); }
+(function(){
+  var c = les(KEY); if(c && Array.isArray(c.klasser) && c.klasser.length && Array.isArray(c.akt)) for(var k in cfg) if(c[k]!==undefined) cfg[k] = c[k];
+  var d = les(DAG); if(d && d.dato===idag() && d.valg) dag = d; else if(d) lagreDag();      // gårsdagens valg slettes
+})();
+function sjekkDato(){ if(dag.dato===idag()) return; dag = nyDag(); lagreDag(); valgt = null; if(!$('board').hidden) tegn(); }
+
+/* ================= Elevene ================= */
+function navnFra(tekst){
+  var linjer = tekst.split(/\r?\n/).filter(function(l){ return l.trim(); });
+  if(linjer.length===1 && /[,;]/.test(linjer[0])) linjer = linjer[0].split(/[,;]/);
+  return linjer.map(function(l){ return l.replace(/\s+/g,' ').trim().slice(0,24); }).filter(Boolean);
+}
+var elever = [], forMange = 0, like = [];
+function lesElever(){
+  elever = []; forMange = 0; like = [];
+  cfg.klasser.forEach(function(k, ki){
+    var sett = {};
+    navnFra(k.tekst).forEach(function(n){
+      var l = n.toLowerCase(); sett[l] = (sett[l]||0)+1;
+      if(sett[l]===2) like.push(n+(k.navn ? ' i '+k.navn : ''));
+      if(elever.length>=MAX_ELEVER){ forMange++; return; }
+      elever.push({ key:k.id+'|'+l+'|'+sett[l], navn:n, k:ki, s:sortKey(n) });
+    });
+  });
+  elever.sort(function(a,b){ return a.k-b.k || (a.s<b.s ? -1 : a.s>b.s ? 1 : 0); });
+}
+function elev(key){ for(var i=0;i<elever.length;i++) if(elever[i].key===key) return elever[i]; }
+function akt(id){ for(var i=0;i<cfg.akt.length;i++) if(cfg.akt[i].id===id) return cfg.akt[i]; }
+function aktNavn(a){ return a.navn.trim() || ikonNavn(a.ikon) || 'Aktivitet '+(cfg.akt.indexOf(a)+1); }
+function paa(id){ return elever.filter(function(e){ return dag.valg[e.key]===id; }); }
+function erFull(a){ return a.maks>0 && paa(a.id).length>=a.maks; }
+function harValgt(e){ return !!akt(dag.valg[e.key]); }
+
+/* ================= Oppsettsiden ================= */
+var apenKlasse = 0;
+function tegnKlasser(){
+  apenKlasse = Math.min(apenKlasse, cfg.klasser.length-1);
+  $('tabs').innerHTML = cfg.klasser.map(function(k,i){ return '<button class="tab" role="tab" data-i="'+i+'" aria-selected="'+(i===apenKlasse)+'" style="--c:'+FARGER[i]+'">'+esc(k.navn || 'Klasse '+(i+1))+'</button>'; }).join('')+
+    (cfg.klasser.length<MAX_KLASSER ? '<button class="tab add" data-ny>+ Klasse</button>' : '');
+  var k = cfg.klasser[apenKlasse];
+  $('klasse').style.setProperty('--c', FARGER[apenKlasse]);
+  $('kNavn').value = k.navn; $('kListe').value = k.tekst; $('kSlett').hidden = cfg.klasser.length<2; $('kSlett').textContent = 'Fjern klassen';
+  tegnAntall();
+}
+function tegnAntall(){
+  lesElever();
+  var n = navnFra(cfg.klasser[apenKlasse].tekst).length, m = $('melding');
+  $('kAntall').textContent = n + (n===1 ? ' elev' : ' elever');
+  $('antall').textContent = (elever.length+forMange)+' av '+MAX_ELEVER;
+  $('antallBoks').classList.toggle('over', forMange>0);
+  $('eksempel').hidden = elever.length>0;
+  m.className = 'melding'+(forMange ? ' feil' : '');
+  m.textContent = forMange ? 'Tavla har plass til '+MAX_ELEVER+' elever. '+(forMange===1 ? 'Den siste' : 'De siste '+forMange)+' kommer ikke med.' :
+    like.length ? 'Flere heter '+like.join(', ')+'. Legg til en bokstav, så vet de hvem som er hvem.' : '';
+}
+$('tabs').onclick = function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if('ny' in b.dataset){ cfg.klasser.push({id:uid(), navn:'', tekst:''}); apenKlasse = cfg.klasser.length-1; lagre(); tegnKlasser(); $('kNavn').focus(); }
+  else { apenKlasse = +b.dataset.i; tegnKlasser(); }
+};
+$('kNavn').oninput = function(){ cfg.klasser[apenKlasse].navn = this.value.trim(); $('tabs').children[apenKlasse].textContent = this.value.trim() || 'Klasse '+(apenKlasse+1); lagre(); tegnAntall(); };
+$('kListe').oninput = function(){ cfg.klasser[apenKlasse].tekst = this.value; lagre(); tegnAntall(); };
+/* Knapper som sletter noe, må trykkes to ganger. */
+function toTrykk(b, sporsmal, gjor){ var t = 0, tekst; b.onclick = function(){
+  if(t){ clearTimeout(t); t = 0; b.textContent = tekst; gjor(); return; }
+  tekst = b.textContent; b.textContent = sporsmal; t = setTimeout(function(){ t = 0; b.textContent = tekst; }, 3500); }; }
+toTrykk($('kSlett'), 'Sikker? Trykk igjen', function(){ cfg.klasser.splice(apenKlasse,1); lagre(); tegnKlasser(); });
+toTrykk($('tomValg'), 'Sikker? Trykk igjen', function(){ dag = nyDag(); lagreDag(); si('Valgene er tømt'); });
+$('eksempel').onclick = function(){ cfg.klasser = EKSEMPEL.map(function(l,i){ return {id:'eks'+i, navn:'5'+'ABC'[i], tekst:l.join('\n')}; }); apenKlasse = 0; lagre(); tegnKlasser(); };
+
+function tegnAkt(){
+  var valg = ''; for(var i=0;i<=35;i++) valg += '<option value="'+i+'">'+(i||'Fritt')+'</option>';
+  $('aktListe').innerHTML = cfg.akt.map(function(a,i){
+    return '<div class="akt-rad" data-i="'+i+'"><button class="akt-ikon" aria-label="Velg ikon til aktivitet '+(i+1)+'">'+(ikon(a.ikon)||i+1)+'</button>'+
+      '<input class="felt" maxlength="24" value="'+esc(a.navn)+'" placeholder="'+esc(ikonNavn(a.ikon)||'Aktivitet '+(i+1))+'" aria-label="Navn på aktivitet '+(i+1)+'">'+
+      '<select class="felt" aria-label="Plasser på aktivitet '+(i+1)+'">'+valg+'</select>'+
+      '<button class="akt-slett" aria-label="Fjern aktivitet '+(i+1)+'">✕</button></div>';
+  }).join('');
+  document.querySelectorAll('.akt-rad').forEach(function(r){
+    var i = +r.dataset.i, a = cfg.akt[i];
+    r.querySelector('select').value = a.maks;
+    r.querySelector('select').onchange = function(){ a.maks = +this.value; lagre(); };
+    r.querySelector('input').oninput = function(){ a.navn = this.value; lagre(); };
+    r.querySelector('.akt-ikon').onclick = function(){ velgIkon(a); };
+    r.querySelector('.akt-slett').onclick = function(){ cfg.akt.splice(i,1); lagre(); tegnAkt(); };
+  });
+  $('nyAkt').disabled = cfg.akt.length>=MAX_AKT;
+  $('nyAkt').textContent = cfg.akt.length>=MAX_AKT ? '10 av 10 aktiviteter' : '+ Legg til aktivitet';
+}
+$('nyAkt').onclick = function(){ cfg.akt.push({id:uid(), navn:'', ikon:'', maks:0}); lagre(); tegnAkt(); $('aktListe').lastChild.querySelector('input').focus(); };
+function velgIkon(a){
+  $('pickRad').innerHTML = IKONER.map(function(k){ return '<button class="pick-item'+(k[0]===a.ikon ? ' sel' : '')+'" data-k="'+k[0]+'">'+ikon(k[0])+k[1]+'</button>'; }).join('');
+  $('pickRad').onclick = function(e){ var b = e.target.closest('button'); if(!b) return; a.ikon = b.dataset.k; lagre(); $('picker').hidden = true; tegnAkt(); };
+  $('picker').hidden = false; ($('pickRad').querySelector('.sel')||$('pickLukk')).focus();
+}
+$('pickLukk').onclick = function(){ $('picker').hidden = true; };
+$('picker').onclick = function(e){ if(e.target===this) this.hidden = true; };
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ $('picker').hidden = true; if(valgt){ valgt = null; tegn(); } } });
+
+document.querySelectorAll('.stepper').forEach(function(el){
+  var key = el.dataset.key, maks = +el.dataset.max, t;
+  el.innerHTML = '<button aria-label="Færre '+el.dataset.navn+'">−</button><output></output><button aria-label="Flere '+el.dataset.navn+'">+</button>';
+  function vis(){ el.querySelector('output').textContent = cfg[key] ? cfg[key]+' min' : 'Av'; }
+  function endre(d){ cfg[key] = Math.max(0, Math.min(maks, cfg[key]+d)); vis(); lagre(); }
+  el.querySelectorAll('button').forEach(function(b,i){
+    var d = i ? 1 : -1, holdt = false;
+    b.onpointerdown = function(){ holdt = false; clearTimeout(t); t = setTimeout(function gjenta(){ holdt = true; endre(d); t = setTimeout(gjenta, 90); }, 450); };
+    b.onpointerup = b.onpointerleave = b.onpointercancel = function(){ clearTimeout(t); };
+    b.onclick = function(){ if(!holdt) endre(d); holdt = false; };
+  });
+  vis();
+});
+$('lyd').onclick = function(){ cfg.sound = !cfg.sound; lagre(); this.setAttribute('aria-checked', cfg.sound); if(cfg.sound) pling([660,880]); };
+$('lyd').setAttribute('aria-checked', cfg.sound);
+
+/* ================= Tavla: plassering av navnelappene ================= */
+var maaler = document.createElement('canvas').getContext('2d');
+function bredde(s){ maaler.font = '600 100px Fredoka, system-ui, sans-serif'; return maaler.measureText(s).width/100; }
+/* Finner antall rader som gir størst skrift. antall = antall lapper i hver gruppe. */
+function finnRutenett(antall, navn, W, H, maksSkrift, tett){
+  var luft = tett ? 4 : 8, kant = tett ? 12 : 26;
+  var b = navn.map(bredde).sort(function(x,y){ return x-y; }), typisk = b[Math.floor((b.length-1)*.9)] || 3, best = null, flest = Math.max.apply(null, antall.concat(1));
+  for(var r=1;r<=flest;r++){
+    var kol = antall.reduce(function(s,n){ return s+Math.ceil(n/r); },0) || 1, w = Math.min(W/kol, Math.max(300, maksSkrift*7)), h = Math.min(H/r, maksSkrift*2);
+    var f = Math.min((h-luft)*(tett ? .7 : .6), (w-luft-kant)/typisk, maksSkrift);
+    if(!best || f>best.f+.01) best = { r:r, w:w, h:h, f:f, luft:luft, kant:kant };
+  }
+  return best;
+}
+function lapp(e, x, y, g, kl){
+  var w = g.w-g.luft, h = g.h-g.luft, f = Math.min(g.f, (w-g.kant+4)/bredde(e.navn));
+  if(g.luft<8) kl = (kl||'')+' tett';
+  return '<button class="chip '+(kl||'')+(valgt===e.key ? ' valgt' : '')+(drar(e.key) ? ' loft' : '')+'" data-key="'+esc(e.key)+'" style="--c:'+FARGER[e.k]+'; left:'+(x+g.luft/2).toFixed(1)+'px; top:'+(y+g.luft/2).toFixed(1)+'px; width:'+w.toFixed(1)+'px; height:'+h.toFixed(1)+'px; font-size:'+Math.max(11,f).toFixed(1)+'px">'+esc(e.navn)+'</button>';
+}
+var valgt = null, nyss = null, visKlasse = -1;
+function tegn(){
+  lesElever();
+  var fokus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset : {}, fKey = fokus.key, fAkt = fokus.akt;
+  var laast = dag.laast, n = elever.length, antValgt = elever.filter(harValgt).length, ikke = elever.filter(function(e){ return !harValgt(e); });
+  $('board').classList.toggle('locked', laast);
+
+  /* høyden på navnefeltet følger antall elever. Låst tavle: bare en stripe med dem som ikke har valgt. */
+  var poolH = laast ? (ikke.length ? 30+36*Math.ceil(bredde('Ikke valgt: '+ikke.map(function(e){ return e.navn; }).join(', '))*27/1740) : 0) : n<=12 ? 190 : n<=26 ? 240 : n<=48 ? 320 : 390;
+  var aH = 1080 - 114 - 16 - (poolH ? poolH+16 : 0);
+
+  /* aktivitetene */
+  var m = cfg.akt.length, rader = m>5 ? 2 : 1, kol = Math.max(1, Math.ceil(m/rader)), aW = (1872-(kol-1)*16)/kol, kH = (aH-(rader-1)*16)/rader, bW = aW-8-16, bH = kH-8-62-10;
+  $('acts').style.cssText = 'height:'+aH+'px; grid-template-columns:repeat('+kol+',minmax(0,1fr)); grid-template-rows:repeat('+rader+',minmax(0,1fr))';
+  $('acts').innerHTML = cfg.akt.map(function(a){
+    var p = paa(a.id), full = erFull(a), navn = aktNavn(a), h = '';
+    if(p.length){
+      var g = finnRutenett([p.length], p.map(function(e){ return e.navn; }), bW, bH, laast ? 44 : 34, p.length>14), k = Math.ceil(p.length/g.r), x0 = (bW-k*g.w)/2+8;
+      p.forEach(function(e,i){ h += lapp(e, x0+(i%k)*g.w, 5+Math.floor(i/k)*g.h, g, nyss===e.key ? 'ny' : ''); });
+    } else h = ikon(a.ikon);
+    var hs = Math.min(32, (aW-8-24-(a.ikon ? 60 : 0)-(a.maks ? 120 : 62))/bredde(navn));
+    return '<div class="paper act'+(full ? ' full' : '')+'" role="group" tabindex="'+(valgt ? 0 : -1)+'" data-akt="'+esc(a.id)+'" aria-label="'+esc(navn)+', '+p.length+(a.maks ? ' av '+a.maks : '')+' elever">'+
+      '<div class="act-head">'+ikon(a.ikon)+'<b style="font-size:'+Math.max(19,hs).toFixed(1)+'px">'+esc(navn)+'</b><i>'+(full ? 'Fullt' : p.length+(a.maks ? ' av '+a.maks : ''))+'</i></div><div class="act-body">'+h+'</div></div>';
+  }).join('') || '<div class="tom paper">Ingen aktiviteter ennå. Legg dem til i oppsettet.</div>';
+
+  /* navnene – hver elev har fast plass, også etter at navnet er flyttet */
+  $('pool').hidden = laast; $('rest').hidden = !laast || !ikke.length;
+  if(laast){ $('rest').style.height = poolH+'px'; $('rest').innerHTML = '<b>Ikke valgt:</b> '+ikke.map(function(e){ return esc(e.navn); }).join(', '); }
+  else {
+    var grupper = cfg.klasser.map(function(k,i){ return { k:k, i:i, e:elever.filter(function(e){ return e.k===i; }) }; }).filter(function(g){ return g.e.length; });
+    if(!grupper.some(function(g){ return g.i===visKlasse; })) visKlasse = -1;
+    var flere = grupper.length>1, vis = grupper.filter(function(g){ return visKlasse<0 || g.i===visKlasse; });
+    $('pool').style.height = poolH+'px';
+    if(!n) $('pool').innerHTML = '<div class="paper tom">Ingen navn ennå. Legg dem til i oppsettet.</div>';
+    else {
+      var plass = 1872-(vis.length-1)*14-vis.length*24, pg = finnRutenett(vis.map(function(g){ return g.e.length; }), vis.reduce(function(s,g){ return s.concat(g.e.map(function(e){ return e.navn; })); },[]), plass, poolH-8-46-8, visKlasse<0 ? 40 : 56);
+      var sumKol = vis.reduce(function(s,g){ return s+Math.ceil(g.e.length/pg.r); },0), ekstra = (plass-sumKol*pg.w)/vis.length;
+      $('pool').innerHTML = vis.map(function(g){
+        var k = Math.ceil(g.e.length/pg.r), gw = k*pg.w+24+ekstra, x0 = (gw-8-k*pg.w)/2, igjen = g.e.filter(function(e){ return !harValgt(e); }).length, navn = g.k.navn || 'Klasse '+(g.i+1);
+        return '<div class="gruppe" style="--c:'+FARGER[g.i]+'; width:'+gw.toFixed(1)+'px"><div class="gruppe-hode">'+
+          (flere ? '<button data-vis="'+g.i+'" aria-pressed="'+(visKlasse===g.i)+'" title="'+(visKlasse<0 ? 'Vis bare '+esc(navn) : 'Vis alle klassene')+'">'+esc(navn)+(visKlasse<0 ? '' : ' · vis alle')+'</button>' : '<b>'+esc(g.k.navn || 'Finn navnet ditt')+'</b>')+
+          '<span>'+(igjen ? igjen+' igjen' : 'Alle har valgt!')+'</span></div>'+
+          g.e.map(function(e,i){ return lapp(e, x0+(i%k)*pg.w, 46+Math.floor(i/k)*pg.h, pg, harValgt(e) ? 'borte' : ''); }).join('')+'</div>';
+      }).join('');
+    }
+  }
+  nyss = null;
+  var t = new Date().getHours();
+  $('hilsen').textContent = (t<11 ? 'God morgen!' : 'Hei!')+' Det er '+new Date().toLocaleDateString('nb-NO',{weekday:'long', day:'numeric', month:'long'})+'.';
+  $('hilsen').style.fontSize = Math.min(48, 715/bredde($('hilsen').textContent)).toFixed(1)+'px';      // lange datoer får plass ved siden av knappene
+  $('teller').innerHTML = '<b>'+antValgt+'</b> av '+n+' har valgt';
+  $('hjelp').textContent = laast ? 'Tavla er låst. God fornøyelse!' : valgt && elev(valgt) ? elev(valgt).navn+', trykk på det du vil være med på.' : 'Finn navnet ditt og dra det dit du vil være med.';
+  $('laas').firstChild.textContent = laast ? '🔒' : '🔓';
+  $('laas').classList.toggle('gold', laast);
+  $('laas').title = laast ? 'Hold inne for å låse opp' : 'Lås tavla'; $('laas').setAttribute('aria-label', $('laas').title);
+  var f = fKey ? finn('.chip', 'key', fKey) : fAkt ? finn('.act', 'akt', fAkt) : null; if(f) f.focus({preventScroll:true});
+}
+function finn(sel, felt, verdi){ var l = document.querySelectorAll('#pool '+sel+', #acts '+sel+', #acts > '+sel); for(var i=0;i<l.length;i++) if(l[i].dataset[felt]===verdi) return l[i]; return null; }
+
+/* ================= Velge: dra, eller trykk på navnet og så på aktiviteten =================
+   Flere elever kan dra samtidig – hver finger har sin egen oppføring i «drag». */
+var drag = {}, valgtT = 0;
+function drar(key){ for(var id in drag) if(drag[id].key===key && drag[id].ghost) return true; return false; }
+function pkt(e){ var r = $('canvas').getBoundingClientRect(), s = r.width/1920; return { x:(e.clientX-r.left)/s, y:(e.clientY-r.top)/s }; }
+function under(e){ var el = document.elementFromPoint(e.clientX, e.clientY); return el ? el.closest('.act, #pool') : null; }
+function merk(){ var paa = Object.keys(drag).map(function(id){ return drag[id].over; }); document.querySelectorAll('.act, #pool').forEach(function(z){ z.classList.toggle('over', paa.indexOf(z.dataset.akt || z.id)>=0); }); }
+function velg(key){ valgt = key; clearTimeout(valgtT); if(key) valgtT = setTimeout(function(){ valgt = null; tegn(); }, 12000); }
+function plasser(key, id){      // true hvis navnet fikk plass
+  var a = akt(id), e = elev(key); if(!a || !e || dag.laast) return false;
+  if(dag.valg[key]===id){ tegn(); return true; }
+  if(erFull(a)){ var k = finn('.act','akt',id); k.classList.remove('nei'); void k.offsetWidth; k.classList.add('nei'); si(esc(aktNavn(a))+' er fullt<small>Velg noe annet, '+esc(e.navn)+'</small>'); return false; }
+  dag.valg[key] = id; nyss = key; lagreDag(); tegn();
+  if(elever.every(harValgt)) si('Alle har valgt! 🎉');
+  return true;
+}
+$('board').addEventListener('pointerdown', function(e){
+  if(e.button || e.target.closest('.topp, [data-vis]')) return;
+  var chip = e.target.closest('.chip'), kort = e.target.closest('.act');
+  if(dag.laast){ if(chip) si('Tavla er låst 🔒'); return; }
+  if(valgt && kort && (!chip || chip.dataset.key!==valgt)){ var key = valgt; velg(null); if(!plasser(key, kort.dataset.akt)) { velg(key); } return; }
+  if(!chip || drar(chip.dataset.key)) return;
+  e.preventDefault();
+  var p = pkt(e);
+  drag[e.pointerId] = { key:chip.dataset.key, x:p.x, y:p.y, w:chip.offsetWidth, h:chip.offsetHeight, f:chip.style.fontSize, ghost:null, over:'' };
+  try{ $('board').setPointerCapture(e.pointerId); }catch(er){}      // tavla tegnes på nytt mens noen drar, så lappen selv kan ikke holde fingeren
+});
+$('board').addEventListener('pointermove', function(e){
+  var d = drag[e.pointerId]; if(!d) return; var p = pkt(e);
+  if(!d.ghost){
+    if(Math.abs(p.x-d.x)+Math.abs(p.y-d.y)<12) return;
+    var el = elev(d.key); if(!el || drar(d.key)){ delete drag[e.pointerId]; return; }
+    d.ghost = document.createElement('div'); d.ghost.className = 'chip ghost'; d.ghost.textContent = el.navn;
+    d.ghost.style.cssText = '--c:'+FARGER[el.k]+'; min-width:'+Math.max(d.w,120)+'px; height:'+Math.max(d.h,48)+'px; padding:0 18px; font-size:'+Math.max(parseFloat(d.f),26)+'px';
+    $('canvas').appendChild(d.ghost); velg(null); tegn();
+  }
+  d.ghost.style.left = p.x+'px'; d.ghost.style.top = p.y+'px';
+  var z = under(e), o = z ? (z.dataset.akt || z.id) : ''; if(o!==d.over){ d.over = o; } merk();
+});
+function slipp(e, avbrutt){
+  var d = drag[e.pointerId]; if(!d) return; delete drag[e.pointerId];
+  if(!d.ghost){ if(!avbrutt){ velg(valgt===d.key ? null : d.key); tegn(); } return; }
+  var z = avbrutt || dag.laast ? null : under(e), ok = false;
+  if(z && z.id==='pool'){ delete dag.valg[d.key]; lagreDag(); ok = true; tegn(); }
+  else if(z) ok = plasser(d.key, z.dataset.akt);
+  if(ok) d.ghost.remove();
+  else {      // fly tilbake dit navnet lå
+    document.querySelectorAll('.chip.loft').forEach(function(c){ if(c.dataset.key===d.key) c.classList.remove('loft'); });
+    var l = document.querySelectorAll('#acts .chip, #pool .chip'), maal = null; for(var i=0;i<l.length && !maal;i++) if(l[i].dataset.key===d.key) maal = l[i];
+    if(maal){ var r = maal.getBoundingClientRect(), q = pkt({clientX:r.left+r.width/2, clientY:r.top+r.height/2}); d.ghost.classList.add('hjem'); d.ghost.style.left = q.x+'px'; d.ghost.style.top = q.y+'px'; }
+    setTimeout(function(){ d.ghost.remove(); }, 290);
+  }
+  merk();
+}
+$('board').addEventListener('pointerup', function(e){ slipp(e, false); });
+$('board').addEventListener('pointercancel', function(e){ slipp(e, true); });
+$('board').addEventListener('contextmenu', function(e){ e.preventDefault(); });
+$('board').addEventListener('click', function(e){
+  var v = e.target.closest('[data-vis]'); if(v){ visKlasse = visKlasse<0 ? +v.dataset.vis : -1; tegn(); return; }
+  if(e.detail!==0 || dag.laast) return;      // herfra: bare tastatur
+  var c = e.target.closest('.chip'); if(c){ velg(valgt===c.dataset.key ? null : c.dataset.key); tegn(); }
+});
+$('board').addEventListener('keydown', function(e){ if((e.key==='Enter' || e.key===' ') && valgt && e.target.classList.contains('act')){ e.preventDefault(); var k = valgt; velg(null); if(!plasser(k, e.target.dataset.akt)) velg(k); } });
+
+/* ================= Meldinger og lyd ================= */
+var siT = 0;
+function si(html, stor){ var s = $('si'); s.innerHTML = html; s.classList.toggle('stor', !!stor); s.classList.add('vis'); clearTimeout(siT); siT = setTimeout(function(){ s.classList.remove('vis'); }, stor ? 7000 : 2200); }
+var actx = null;
+function lydpaa(){ if(!actx){ var AC = window.AudioContext||window.webkitAudioContext; if(AC) actx = new AC(); } if(actx && actx.state==='suspended') actx.resume(); return actx; }
+document.addEventListener('pointerdown', lydpaa);
+function pling(toner){ if(!cfg.sound) return; var a = lydpaa(); if(!a) return;
+  toner.forEach(function(f,i){ var o = a.createOscillator(), g = a.createGain(), t = a.currentTime+i*.2; o.frequency.value = f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.35,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+1); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+1.05); }); }
+
+/* ================= Musikk mens elevene velger =================
+   Låtene og spilleren er de samme som i Innstemt (../innstemt/musikk.js). Musikken toner ut når alle har valgt,
+   når tavla låses eller når klokka startes. */
+var M = window.InnstemtMusikk, sp = null, prove = false;
+function musSync(){
+  if(!M) return;
+  var velger = !$('board').hidden && !dag.laast && !dag.klokke && !(elever.length && elever.every(harValgt));
+  if(!prove && !(cfg.mus && velger)){ if(sp) sp.stopp($('board').hidden ? .6 : 2.5); return; }
+  if(!actx || actx.state!=='running') return;      // nettleseren slipper ikke lyd fram før noen har tatt på skjermen
+  if(!sp){ sp = M.spiller(actx); sp.volum(cfg.musVol); }
+  sp.start(cfg.laat);
+}
+function musVis(){
+  $('laat').value = cfg.mus ? cfg.laat : ''; $('musVol').value = cfg.musVol;
+  $('prov').textContent = prove ? '⏸' : '▶'; $('prov').setAttribute('aria-label', prove ? 'Stopp prøven' : 'Hør på låta'); $('prov').style.visibility = $('musVol').style.visibility = cfg.mus ? '' : 'hidden';
+  $('musikk').setAttribute('aria-pressed', cfg.mus); $('musikk').title = cfg.mus ? 'Musikken er på' : 'Musikken er av'; $('musikk').setAttribute('aria-label', 'Musikk mens elevene velger');
+}
+if(M){
+  if(!M.LAATER[cfg.laat]) cfg.laat = 'spilledaase';
+  $('laat').innerHTML = '<option value="">Av</option>'+Object.keys(M.LAATER).map(function(k){ return '<option value="'+k+'">'+esc(M.LAATER[k].navn)+'</option>'; }).join('');
+  $('laat').onchange = function(){ cfg.mus = !!this.value; if(this.value) cfg.laat = this.value; else prove = false; lagre(); musVis(); musSync(); };
+  $('prov').onclick = function(){ prove = !prove; lydpaa(); musVis(); musSync(); };
+  $('musVol').oninput = function(){ cfg.musVol = +this.value; if(sp) sp.volum(cfg.musVol); lagre(); };
+  $('musikk').onclick = function(){ cfg.mus = !cfg.mus; lydpaa(); lagre(); musVis(); musSync(); };
+  musVis();
+} else $('musRad').hidden = $('musikk').hidden = true;
+
+/* ================= Nedtelling =================
+   dag.klokke = null (ikke startet) eller { fase:'akt'|'rydd'|'ferdig', slutt:tidspunkt, igjen:ms når pauset } */
+function igjen(k){ return k.igjen!==undefined ? k.igjen : k.slutt-Date.now(); }
+function tikk(){
+  sjekkDato(); musSync();
+  if($('board').hidden) return;
+  var k = dag.klokke, av = !cfg.minutes && !k;
+  while(k && k.fase!=='ferdig' && k.igjen===undefined && igjen(k)<=0){
+    if(k.fase==='akt' && cfg.clean){ k.fase = 'rydd'; k.slutt += cfg.clean*60000; if(igjen(k)>0){ pling([784,659,523,659,784]); si('Tid for å rydde!', true); } }
+    else { k.fase = 'ferdig'; pling([523,659,784,1047]); si(cfg.clean ? 'Klar for dagen!' : 'Tida er ute!', true); }
+    lagreDag();
+  }
+  var ms = !k ? cfg.minutes*60000 : k.fase==='ferdig' ? 0 : igjen(k), s = Math.max(0, Math.ceil(ms/1000)), pauset = !!k && k.igjen!==undefined, gaar = !!k && !pauset && k.fase!=='ferdig';
+  $('klokke').hidden = $('spill').hidden = av; $('pluss').hidden = av || !k || k.fase==='ferdig';
+  $('tid').textContent = Math.floor(s/60)+':'+('0'+s%60).slice(-2);
+  $('fase').textContent = !k ? 'Klar' : k.fase==='ferdig' ? 'Ferdig' : pauset ? 'Pause' : k.fase==='rydd' ? 'Rydd' : 'Tid igjen';
+  $('klokke').className = 'paper klokke'+(k && k.fase!=='akt' ? ' '+k.fase : '')+(pauset ? ' pause' : '')+(gaar && s<=60 ? ' snart' : '');
+  var t = gaar ? '⏸' : k && k.fase==='ferdig' ? '↺' : '▶', l = gaar ? 'Pause' : t==='↺' ? 'Nullstill klokka' : 'Start klokka';
+  if($('spill').textContent!==t){ $('spill').textContent = t; $('spill').title = l; $('spill').setAttribute('aria-label', l); }
+}
+$('spill').onclick = function(){
+  var k = dag.klokke;
+  if(!k) dag.klokke = { fase:'akt', slutt:Date.now()+cfg.minutes*60000 };
+  else if(k.fase==='ferdig') dag.klokke = null;
+  else if(k.igjen!==undefined){ k.slutt = Date.now()+k.igjen; delete k.igjen; }
+  else k.igjen = Math.max(0, k.slutt-Date.now());
+  lagreDag(); tikk();
+};
+$('pluss').onclick = function(){ var k = dag.klokke; if(!k) return; if(k.igjen!==undefined) k.igjen += 60000; else k.slutt += 60000; lagreDag(); tikk(); };
+setInterval(tikk, 250);
+document.addEventListener('visibilitychange', tikk);
+
+/* ================= Lås, fullskjerm, bytte side ================= */
+var laasT = 0, nettLaast = false;
+function laas(v){ dag.laast = v; lagreDag(); velg(null); tegn(); }
+$('laas').onpointerdown = function(){ nettLaast = false; if(!dag.laast) return; var b = this; b.classList.add('holder'); laasT = setTimeout(function(){ laasT = 0; nettLaast = true; b.classList.remove('holder'); laas(false); }, 1000); };
+$('laas').onpointerup = $('laas').onpointerleave = $('laas').onpointercancel = function(){ clearTimeout(laasT); this.classList.remove('holder'); };
+$('laas').onclick = function(e){
+  if(nettLaast){ nettLaast = false; return; }
+  if(!dag.laast) laas(true); else if(e.detail===0) laas(false); else si('Hold inne for å låse opp');
+};
+$('full').onclick = function(){ var d = document, el = d.documentElement; if(d.fullscreenElement||d.webkitFullscreenElement) (d.exitFullscreen||d.webkitExitFullscreen).call(d); else { var f = el.requestFullscreen||el.webkitRequestFullscreen; if(f) f.call(el); } };
+$('meny').onclick = function(){ $('board').hidden = true; $('setup').hidden = false; tegnKlasser(); tegnAkt(); };
+$('apne').onclick = function(){
+  lesElever(); sjekkDato();
+  if(!elever.length){ si('Legg inn noen navn først'); $('kListe').focus(); return; }
+  if(!cfg.akt.length){ si('Legg til en aktivitet først'); return; }
+  apneTavla();
+};
+function apneTavla(){
+  prove = false; if(M) musVis();
+  velg(null); $('setup').hidden = true; $('board').hidden = false; tegn(); tikk();
+}
+
+/* ---------- skalering og trær ---------- */
+function fit(){ $('canvas').style.transform = 'scale('+Math.min(innerWidth/1920, innerHeight/1080)+')'; }
+addEventListener('resize', fit); fit();
+$('canvas').addEventListener('scroll', function(){ this.scrollLeft = this.scrollTop = 0; });      // eldre Safari kjenner ikke overflow:clip
+(function(){
+  var gran = '<svg viewBox="0 0 120 200"><g stroke="#2a1f3d" stroke-width="4" stroke-linejoin="round"><rect x="52" y="160" width="16" height="36" rx="4" fill="#8a5a2b"/><path d="M60 6 L92 70 H76 L104 120 H84 L114 168 H6 L36 120 H16 L44 70 H28 Z" fill="#3f8f4e"/></g><path d="M60 22 L74 52 H46 Z M50 84 H70 M40 132 H80" stroke="#5aa862" stroke-width="5" fill="#5aa862" stroke-linecap="round"/></svg>';
+  [[60,230],[235,170],[330,140],[610,150],[1180,145],[1330,120],[1590,180],[1690,215],[1870,240]].forEach(function(s){
+    var t = document.createElement('div'), w = s[1]*.82, k = Math.abs(s[0]-960)/960; t.className = 'tree'; t.style.cssText = 'width:'+w+'px; left:'+(s[0]-w/2)+'px; bottom:'+(228-k*k*52)+'px'; t.innerHTML = gran; document.querySelector('.scene').appendChild(t); });
+})();
+
+tegnKlasser(); tegnAkt();
+/* Er det allerede valgt noe i dag (siden ble lastet på nytt), går vi rett til tavla. */
+if(elever.length && cfg.akt.length && (Object.keys(dag.valg).length || dag.klokke || dag.laast)) apneTavla();
+if(document.fonts && document.fonts.ready) document.fonts.load('600 20px Fredoka').then(function(){ if(!$('board').hidden) tegn(); });
+})();
+</script>
+</body>
+</html>
